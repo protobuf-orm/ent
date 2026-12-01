@@ -3353,7 +3353,8 @@ func (b *Builder) join(qs []Querier, sep string) *Builder {
 	return b
 }
 
-// Wrap gets a callback, and wraps its result with parentheses.
+// Wrap gets a callback, and wraps its result with parentheses. Errors the
+// callback adds are the builder's errors.
 func (b *Builder) Wrap(f func(*Builder)) *Builder {
 	nb := &Builder{dialect: b.dialect, total: b.total, sb: &strings.Builder{}}
 	nb.B('(')
@@ -3361,6 +3362,7 @@ func (b *Builder) Wrap(f func(*Builder)) *Builder {
 	nb.B(')')
 	b.S(nb.String())
 	b.args = append(b.args, nb.args...)
+	b.errs = append(b.errs, nb.errs...)
 	b.total = nb.total
 	return b
 }

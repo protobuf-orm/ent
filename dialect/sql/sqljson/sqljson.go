@@ -398,6 +398,15 @@ func Append[T any](u *sql.UpdateBuilder, column string, elems []T, opts ...Optio
 		u.AddError(err)
 		return
 	}
+	// The path writers would refuse such a segment too, but their error
+	// is recorded on the builder of the SET expression, which the update
+	// does not see. Refuse it here, before there is an update to run.
+	for _, s := range identPath(column, opts...).Path {
+		if strings.IndexByte(s, 0) >= 0 {
+			u.AddError(fmt.Errorf("sqljson: JSON path segment %q contains a NUL byte", s))
+			return
+		}
+	}
 	vs := make([]any, len(elems))
 	for i, e := range elems {
 		vs[i] = e
@@ -442,6 +451,11 @@ func Unquote(unquote bool) Option {
 // Cast indicates that the result value should be cast to the given type.
 //
 //	ValuePath(b, "column", Path("a", "b", "[1]", "c"), Cast("int"))
+//
+// The type name is written into the statement as given, unquoted, like the
+// column name: it is for a type the program names, and must never come from
+// a caller or a request. (Path segments, by contrast, are always written
+// quoted and may be any string.)
 func Cast(typ string) Option {
 	return func(p *PathOptions) {
 		p.Cast = typ
@@ -552,23 +566,41 @@ func (p *PathOptions) mysqlFunc(fn string, b *sql.Builder) {
 	b.B(')')
 }
 
-// mysqlPath writes the Json path in MySql (or SQLite) format.
+// mysqlPath writes the Json path in MySql (or SQLite) format: '$.a."b c"[1]'.
+// A segment that is not an index, "*" or an identifier is written as a
+// quoted member name (see writeMemberName), unless the caller quoted it
+// already and well (see isWellQuoted).
 func (p *PathOptions) mysqlPath(b *sql.Builder) {
-	b.S(`'$`)
+	for _, s := range p.Path {
+		// Checked before the JSON escaping below, which would turn it
+		// into an escape rather than leave it for writeLiteral to refuse.
+		if refuseNUL(b, s) {
+			return
+		}
+	}
+	sqlite := b.Dialect() == dialect.SQLite
+	var sb strings.Builder
+	sb.WriteByte('$')
 	for _, p := range p.Path {
 		switch _, isIndex := isJsonIdx(p); {
 		case isIndex:
-			b.S(p)
-		case p == "*" || isQuoted(p) || isIdentifier(p):
-			b.S("." + p)
+			sb.WriteString(p)
+		case p == "*" || isIdentifier(p):
+			sb.WriteByte('.')
+			sb.WriteString(p)
+		case isWellQuoted(p):
+			sb.WriteByte('.')
+			writeQuotedName(&sb, p, sqlite)
 		default:
-			b.S(`."` + p + `"`)
+			sb.WriteByte('.')
+			writeMemberName(&sb, p, sqlite)
 		}
 	}
-	b.B('\'')
+	writeLiteral(b, sb.String())
 }
 
 // pgTextPath writes the Json path in PostgreSQL text format: `"a"->'b'->>'c'`.
+// Each key is a string literal of its own.
 func (p *PathOptions) pgTextPath(b *sql.Builder) {
 	b.Ident(p.Ident)
 	for i, s := range p.Path {
@@ -579,24 +611,29 @@ func (p *PathOptions) pgTextPath(b *sql.Builder) {
 		if idx, ok := isJsonIdx(s); ok {
 			b.S(idx)
 		} else {
-			b.S("'" + s + "'")
+			writeLiteral(b, s)
 		}
 	}
 }
 
-// pgArrayPath writes the Json path in PostgreSQL array text[] format: '{a,1,b}'.
+// pgArrayPath writes the Json path in PostgreSQL array text[] format:
+// '{a, 1, b}'. A key the array parser would misread is written as a quoted
+// element (see writeArrayElem).
 func (p *PathOptions) pgArrayPath(b *sql.Builder) {
-	b.S("'{")
+	var sb strings.Builder
+	sb.WriteByte('{')
 	for i, s := range p.Path {
 		if i > 0 {
-			b.Comma()
+			sb.WriteString(", ")
 		}
 		if idx, ok := isJsonIdx(s); ok {
-			s = idx
+			sb.WriteString(idx)
+		} else {
+			writeArrayElem(&sb, s)
 		}
-		b.S(s)
 	}
-	b.S("}'")
+	sb.WriteByte('}')
+	writeLiteral(b, sb.String())
 }
 
 // ParsePath parses the "dotpath" for the DotPath option.
@@ -681,13 +718,6 @@ func isIdentifier(name string) bool {
 		}
 	}
 	return true
-}
-
-func isQuoted(s string) bool {
-	if s == "" {
-		return false
-	}
-	return s[0] == '"' && s[len(s)-1] == '"'
 }
 
 // isJsonIdx reports whether the string represents a Json index.
