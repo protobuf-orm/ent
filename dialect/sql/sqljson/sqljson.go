@@ -586,7 +586,8 @@ func (p *PathOptions) mysqlPath(b *sql.Builder) {
 		case isIndex:
 			sb.WriteString(p)
 		case p == "*" || isIdentifier(p):
-			sb.WriteString("." + p)
+			sb.WriteByte('.')
+			sb.WriteString(p)
 		case isWellQuoted(p):
 			sb.WriteByte('.')
 			writeQuotedName(&sb, p, sqlite)
