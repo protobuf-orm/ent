@@ -1011,12 +1011,51 @@ func ValidSchemaName(name string) error {
 		return fmt.Errorf("schema lowercase name conflicts with Go predeclared identifier %q", pkg)
 	}
 	if _, ok := globalIdent[pkg]; ok {
-		return fmt.Errorf("schema lowercase name conflicts ent predeclared identifier %q", pkg)
+		return fmt.Errorf("schema lowercase name conflicts with ent predeclared identifier %q", pkg)
 	}
 	if _, ok := globalIdent[name]; ok {
 		return fmt.Errorf("schema name conflicts with ent predeclared identifier %q", name)
 	}
+	if what, ok := takenPackage[pkg]; ok {
+		return fmt.Errorf("schema lowercase name conflicts with %s: %q", what, pkg)
+	}
 	return nil
+}
+
+// takenPackage holds the lower-cased schema names the generated code cannot
+// take, and what each meets. The generated code imports a schema's package by
+// an alias (see Type.PackageAlias), so no name it declares or imports hides
+// the package; what is left is a schema whose package, type or file is one
+// ent generates beside it, or whose alias is a name the generated code
+// imports. Each is refused for every schema whatever the features, since a
+// schema's name is hard to change once it holds data, and one taken today
+// and refused the day a feature is turned on is worse than either.
+//
+// The list was not written by hand. TestSchemaNames_probe gives every name
+// the generated code declares, imports or names a file or a directory by to
+// a schema that has every construct, generates it with no feature, with each
+// alone and with every one, and builds it; what fails is this list, and the
+// test fails while it is not. Run it again when a template changes:
+//
+//	ENT_PROBE_NAMES=1 go test -run TestSchemaNames_probe -v -timeout 5h ./entc/gen
+var takenPackage = map[string]string{
+	"dialect":      "the method Dialect of the generated Client, which the Client's field for the schema meets",
+	"ent":          "the file ent.go the generated package has, which the schema's type is written to",
+	"enttest":      "the generated package enttest",
+	"entql":        "the file entql.go the generated package has with entql, which the schema's type is written to",
+	"hooks":        "the function withHooks the generated package has, which the schema's mutation option meets",
+	"intercept":    "the generated package intercept",
+	"interceptors": "the function withInterceptors the generated package has, which the schema's mutation option meets",
+	"internal":     "the generated package internal",
+	"main":         "a package main, which cannot be imported",
+	"migrate":      "the generated package migrate",
+	"predicate":    "the generated package predicate",
+	"privacy":      "the generated package privacy",
+	"ql":           "the package entql, which its alias entql meets",
+	"querier":      "the type Querier the generated package declares",
+	"runtime":      "the generated package runtime",
+	"sql":          "the package entsql, which its alias entsql meets",
+	"tx":           "the type Tx, and the method Tx of the generated Client, which the Client's field for the schema meets",
 }
 
 // checkField checks the schema field.
