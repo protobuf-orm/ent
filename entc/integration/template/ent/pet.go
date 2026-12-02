@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/user"
+	entpet "github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/template/ent/user"
 )
 
 // Pet is the model entity for the Pet schema.
@@ -47,7 +47,7 @@ func (e PetEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -57,11 +57,11 @@ func (*Pet) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId, pet.FieldAge:
+		case entpet.FieldId, entpet.FieldAge:
 			values[i] = new(sql.NullInt64)
-		case pet.FieldLicensedAt:
+		case entpet.FieldLicensedAt:
 			values[i] = new(sql.NullTime)
-		case pet.ForeignKeys[0]: // user_pets
+		case entpet.ForeignKeys[0]: // user_pets
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -78,26 +78,26 @@ func (_m *Pet) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case entpet.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case pet.FieldAge:
+		case entpet.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int(value.Int64)
 			}
-		case pet.FieldLicensedAt:
+		case entpet.FieldLicensedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field licensed_at", values[i])
 			} else if value.Valid {
 				_m.LicensedAt = new(time.Time)
 				*_m.LicensedAt = value.Time
 			}
-		case pet.ForeignKeys[0]:
+		case entpet.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_pets", value)
 			} else if value.Valid {

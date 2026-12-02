@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
 )
 
 // LinkDelete is the builder for deleting a Link entity.
@@ -44,7 +45,7 @@ func (_d *LinkDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *LinkDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(link.Table, sqlgraph.NewFieldSpec(link.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entlink.Table, sqlgraph.NewFieldSpec(entlink.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *LinkDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{link.Label}
+		return &NotFoundError{entlink.Label}
 	default:
 		return nil
 	}

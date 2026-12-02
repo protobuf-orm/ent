@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/m2m2types/ent/group"
-	"github.com/protobuf-orm/ent/examples/m2m2types/ent/user"
+	entgroup "github.com/protobuf-orm/ent/examples/m2m2types/ent/group"
+	entuser "github.com/protobuf-orm/ent/examples/m2m2types/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -118,25 +118,25 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entuser.FieldAge, field.TypeInt, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.GroupsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

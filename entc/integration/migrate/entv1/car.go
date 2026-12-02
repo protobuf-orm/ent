@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 // Car is the model entity for the Car schema.
@@ -43,7 +43,7 @@ func (e CarEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entv1user.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -53,9 +53,9 @@ func (*Car) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entv1car.FieldId:
 			values[i] = new(sql.NullInt64)
-		case car.ForeignKeys[0]: // user_car
+		case entv1car.ForeignKeys[0]: // user_car
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -72,13 +72,13 @@ func (_m *Car) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entv1car.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case car.ForeignKeys[0]:
+		case entv1car.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_car", value)
 			} else if value.Valid {

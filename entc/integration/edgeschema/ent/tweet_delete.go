@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
 )
 
 // TweetDelete is the builder for deleting a Tweet entity.
@@ -44,7 +45,7 @@ func (_d *TweetDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *TweetDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(tweet.Table, sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(enttweet.Table, sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *TweetDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{tweet.Label}
+		return &NotFoundError{enttweet.Label}
 	default:
 		return nil
 	}

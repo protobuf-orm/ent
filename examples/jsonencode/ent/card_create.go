@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
+	entcard "github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,10 +93,10 @@ func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Card{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Number(); ok {
-		_spec.SetField(card.FieldNumber, field.TypeString, value)
+		_spec.SetField(entcard.FieldNumber, field.TypeString, value)
 		_node.Number = value
 	}
 	return _node, _spec

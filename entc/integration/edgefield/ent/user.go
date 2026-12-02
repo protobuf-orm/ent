@@ -12,9 +12,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -74,7 +74,7 @@ func (e UserEdges) ParentOrErr() (*User, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -94,7 +94,7 @@ func (e UserEdges) SpouseOrErr() (*User, error) {
 	if e.Spouse != nil {
 		return e.Spouse, nil
 	} else if e.loadedTypes[3] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "spouse"}
 }
@@ -105,7 +105,7 @@ func (e UserEdges) CardOrErr() (*Card, error) {
 	if e.Card != nil {
 		return e.Card, nil
 	} else if e.loadedTypes[4] {
-		return nil, &NotFoundError{label: card.Label}
+		return nil, &NotFoundError{label: entcard.Label}
 	}
 	return nil, &NotLoadedError{edge: "card"}
 }
@@ -116,7 +116,7 @@ func (e UserEdges) MetadataOrErr() (*Metadata, error) {
 	if e.Metadata != nil {
 		return e.Metadata, nil
 	} else if e.loadedTypes[5] {
-		return nil, &NotFoundError{label: metadata.Label}
+		return nil, &NotFoundError{label: entmetadata.Label}
 	}
 	return nil, &NotLoadedError{edge: "metadata"}
 }
@@ -144,7 +144,7 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId, user.FieldParentId, user.FieldSpouseId:
+		case entuser.FieldId, entuser.FieldParentId, entuser.FieldSpouseId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -161,19 +161,19 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldParentId:
+		case entuser.FieldParentId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field parent_id", values[i])
 			} else if value.Valid {
 				_m.ParentId = int(value.Int64)
 			}
-		case user.FieldSpouseId:
+		case entuser.FieldSpouseId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field spouse_id", values[i])
 			} else if value.Valid {

@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 )
 
 // FileTypeDelete is the builder for deleting a FileType entity.
@@ -44,7 +45,7 @@ func (_d *FileTypeDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *FileTypeDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(filetype.Table, sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entfiletype.Table, sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *FileTypeDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{filetype.Label}
+		return &NotFoundError{entfiletype.Label}
 	default:
 		return nil
 	}

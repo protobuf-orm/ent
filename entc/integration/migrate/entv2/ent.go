@@ -16,15 +16,24 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/group"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
+
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+
+	entv2car "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
+
+	entv2conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
+
+	entv2customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
+
+	entv2group "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/group"
+
+	entv2media "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
+
+	entv2pet "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
+
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -85,15 +94,15 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			blog.Table:       blog.ValidColumn,
-			car.Table:        car.ValidColumn,
-			conversion.Table: conversion.ValidColumn,
-			customtype.Table: customtype.ValidColumn,
-			group.Table:      group.ValidColumn,
-			media.Table:      media.ValidColumn,
-			pet.Table:        pet.ValidColumn,
-			user.Table:       user.ValidColumn,
-			zoo.Table:        zoo.ValidColumn,
+			entv2blog.Table:       entv2blog.ValidColumn,
+			entv2car.Table:        entv2car.ValidColumn,
+			entv2conversion.Table: entv2conversion.ValidColumn,
+			entv2customtype.Table: entv2customtype.ValidColumn,
+			entv2group.Table:      entv2group.ValidColumn,
+			entv2media.Table:      entv2media.ValidColumn,
+			entv2pet.Table:        entv2pet.ValidColumn,
+			entv2user.Table:       entv2user.ValidColumn,
+			entv2zoo.Table:        entv2zoo.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

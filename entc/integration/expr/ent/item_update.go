@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/dialect/sql/sqljson"
-	"github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/expr/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -147,8 +147,8 @@ func (_u *ItemUpdate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *ItemUpdate) defaults() {
 	if _, ok := _u.mutation.Revision(); !ok {
-		if _, ok := _u.mutation.FieldExpr(item.FieldRevision); !ok {
-			v := item.UpdateDefaultRevision()
+		if _, ok := _u.mutation.FieldExpr(entitem.FieldRevision); !ok {
+			v := entitem.UpdateDefaultRevision()
 			_u.mutation.SetRevision(v)
 		}
 	}
@@ -157,7 +157,7 @@ func (_u *ItemUpdate) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_u *ItemUpdate) check() error {
 	if v, ok := _u.mutation.Name(); ok {
-		if err := item.NameValidator(v); err != nil {
+		if err := entitem.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Item.name": %w`, err)}
 		}
 	}
@@ -168,7 +168,7 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -177,49 +177,49 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Label(); ok {
-		_spec.SetField(item.FieldLabel, field.TypeString, value)
+		_spec.SetField(entitem.FieldLabel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldLabel); ok {
-		_spec.SetField(item.FieldLabel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldLabel); ok {
+		_spec.SetField(entitem.FieldLabel, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Note(); ok {
-		_spec.SetField(item.FieldNote, field.TypeString, value)
+		_spec.SetField(entitem.FieldNote, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldNote); ok {
-		_spec.SetField(item.FieldNote, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldNote); ok {
+		_spec.SetField(entitem.FieldNote, field.TypeString, e)
 	}
 	if _u.mutation.NoteCleared() {
-		_spec.ClearField(item.FieldNote, field.TypeString)
+		_spec.ClearField(entitem.FieldNote, field.TypeString)
 	}
 	if value, ok := _u.mutation.Tags(); ok {
-		_spec.SetField(item.FieldTags, field.TypeJson, value)
+		_spec.SetField(entitem.FieldTags, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldTags); ok {
-		_spec.SetField(item.FieldTags, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldTags); ok {
+		_spec.SetField(entitem.FieldTags, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedTags(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, item.FieldTags, value)
+			sqljson.Append(u, entitem.FieldTags, value)
 		})
 	}
 	if _u.mutation.TagsCleared() {
-		_spec.ClearField(item.FieldTags, field.TypeJson)
+		_spec.ClearField(entitem.FieldTags, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Revision(); ok {
-		_spec.SetField(item.FieldRevision, field.TypeInt, value)
+		_spec.SetField(entitem.FieldRevision, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldRevision); ok {
-		_spec.SetField(item.FieldRevision, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldRevision); ok {
+		_spec.SetField(entitem.FieldRevision, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedRevision(); ok {
-		_spec.AddField(item.FieldRevision, field.TypeInt, value)
+		_spec.AddField(entitem.FieldRevision, field.TypeInt, value)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -365,8 +365,8 @@ func (_u *ItemUpdateOne) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *ItemUpdateOne) defaults() {
 	if _, ok := _u.mutation.Revision(); !ok {
-		if _, ok := _u.mutation.FieldExpr(item.FieldRevision); !ok {
-			v := item.UpdateDefaultRevision()
+		if _, ok := _u.mutation.FieldExpr(entitem.FieldRevision); !ok {
+			v := entitem.UpdateDefaultRevision()
 			_u.mutation.SetRevision(v)
 		}
 	}
@@ -375,7 +375,7 @@ func (_u *ItemUpdateOne) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_u *ItemUpdateOne) check() error {
 	if v, ok := _u.mutation.Name(); ok {
-		if err := item.NameValidator(v); err != nil {
+		if err := entitem.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Item.name": %w`, err)}
 		}
 	}
@@ -386,7 +386,7 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Item.id" for update`)}
@@ -394,12 +394,12 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, item.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entitem.FieldId)
 		for _, f := range fields {
-			if !item.ValidColumn(f) {
+			if !entitem.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != item.FieldId {
+			if f != entitem.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -412,52 +412,52 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Label(); ok {
-		_spec.SetField(item.FieldLabel, field.TypeString, value)
+		_spec.SetField(entitem.FieldLabel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldLabel); ok {
-		_spec.SetField(item.FieldLabel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldLabel); ok {
+		_spec.SetField(entitem.FieldLabel, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Note(); ok {
-		_spec.SetField(item.FieldNote, field.TypeString, value)
+		_spec.SetField(entitem.FieldNote, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldNote); ok {
-		_spec.SetField(item.FieldNote, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldNote); ok {
+		_spec.SetField(entitem.FieldNote, field.TypeString, e)
 	}
 	if _u.mutation.NoteCleared() {
-		_spec.ClearField(item.FieldNote, field.TypeString)
+		_spec.ClearField(entitem.FieldNote, field.TypeString)
 	}
 	if value, ok := _u.mutation.Tags(); ok {
-		_spec.SetField(item.FieldTags, field.TypeJson, value)
+		_spec.SetField(entitem.FieldTags, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldTags); ok {
-		_spec.SetField(item.FieldTags, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldTags); ok {
+		_spec.SetField(entitem.FieldTags, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedTags(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, item.FieldTags, value)
+			sqljson.Append(u, entitem.FieldTags, value)
 		})
 	}
 	if _u.mutation.TagsCleared() {
-		_spec.ClearField(item.FieldTags, field.TypeJson)
+		_spec.ClearField(entitem.FieldTags, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Revision(); ok {
-		_spec.SetField(item.FieldRevision, field.TypeInt, value)
+		_spec.SetField(entitem.FieldRevision, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldRevision); ok {
-		_spec.SetField(item.FieldRevision, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldRevision); ok {
+		_spec.SetField(entitem.FieldRevision, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedRevision(); ok {
-		_spec.AddField(item.FieldRevision, field.TypeInt, value)
+		_spec.AddField(entitem.FieldRevision, field.TypeInt, value)
 	}
 	_node = &Item{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -23,7 +23,7 @@ import (
 type ZooQuery struct {
 	config
 	ctx        *QueryContext
-	order      []zoo.OrderOption
+	order      []entv2zoo.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Zoo
 	// intermediate query (i.e. traversal path).
@@ -57,7 +57,7 @@ func (_q *ZooQuery) Unique(unique bool) *ZooQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ZooQuery) Order(o ...zoo.OrderOption) *ZooQuery {
+func (_q *ZooQuery) Order(o ...entv2zoo.OrderOption) *ZooQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -70,7 +70,7 @@ func (_q *ZooQuery) First(ctx context.Context) (*Zoo, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{zoo.Label}
+		return nil, &NotFoundError{entv2zoo.Label}
 	}
 	return nodes[0], nil
 }
@@ -92,7 +92,7 @@ func (_q *ZooQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{zoo.Label}
+		err = &NotFoundError{entv2zoo.Label}
 		return
 	}
 	return ids[0], nil
@@ -119,9 +119,9 @@ func (_q *ZooQuery) Only(ctx context.Context) (*Zoo, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{zoo.Label}
+		return nil, &NotFoundError{entv2zoo.Label}
 	default:
-		return nil, &NotSingularError{zoo.Label}
+		return nil, &NotSingularError{entv2zoo.Label}
 	}
 }
 
@@ -146,9 +146,9 @@ func (_q *ZooQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{zoo.Label}
+		err = &NotFoundError{entv2zoo.Label}
 	default:
-		err = &NotSingularError{zoo.Label}
+		err = &NotSingularError{entv2zoo.Label}
 	}
 	return
 }
@@ -187,7 +187,7 @@ func (_q *ZooQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(zoo.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entv2zoo.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -251,7 +251,7 @@ func (_q *ZooQuery) Clone() *ZooQuery {
 	return &ZooQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]zoo.OrderOption{}, _q.order...),
+		order:      append([]entv2zoo.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Zoo{}, _q.predicates...),
 		// clone intermediate query.
@@ -266,7 +266,7 @@ func (_q *ZooQuery) GroupBy(field string, fields ...string) *ZooGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ZooGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = zoo.Label
+	grbuild.label = entv2zoo.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -276,7 +276,7 @@ func (_q *ZooQuery) GroupBy(field string, fields ...string) *ZooGroupBy {
 func (_q *ZooQuery) Select(fields ...string) *ZooSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ZooSelect{ZooQuery: _q}
-	sbuild.label = zoo.Label
+	sbuild.label = entv2zoo.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -298,7 +298,7 @@ func (_q *ZooQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !zoo.ValidColumn(f) {
+		if !entv2zoo.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 		}
 	}
@@ -347,7 +347,7 @@ func (_q *ZooQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ZooQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(zoo.Table, zoo.Columns, sqlgraph.NewFieldSpec(zoo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entv2zoo.Table, entv2zoo.Columns, sqlgraph.NewFieldSpec(entv2zoo.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -356,9 +356,9 @@ func (_q *ZooQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, zoo.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2zoo.FieldId)
 		for i := range fields {
-			if fields[i] != zoo.FieldId {
+			if fields[i] != entv2zoo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -388,10 +388,10 @@ func (_q *ZooQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ZooQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(zoo.Table)
+	t1 := builder.Table(entv2zoo.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = zoo.Columns
+		columns = entv2zoo.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -14,10 +14,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -179,8 +179,8 @@ func (_u *CardUpdate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *CardUpdate) defaults() {
 	if _, ok := _u.mutation.UpdateTime(); !ok {
-		if _, ok := _u.mutation.FieldExpr(card.FieldUpdateTime); !ok {
-			v := card.UpdateDefaultUpdateTime()
+		if _, ok := _u.mutation.FieldExpr(entcard.FieldUpdateTime); !ok {
+			v := entcard.UpdateDefaultUpdateTime()
 			_u.mutation.SetUpdateTime(v)
 		}
 	}
@@ -189,7 +189,7 @@ func (_u *CardUpdate) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_u *CardUpdate) check() error {
 	if v, ok := _u.mutation.Name(); ok {
-		if err := card.NameValidator(v); err != nil {
+		if err := entcard.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Card.name": %w`, err)}
 		}
 	}
@@ -206,7 +206,7 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcard.Table, entcard.Columns, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -215,35 +215,35 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.UpdateTime(); ok {
-		_spec.SetField(card.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entcard.FieldUpdateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(card.FieldUpdateTime); ok {
-		_spec.SetField(card.FieldUpdateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entcard.FieldUpdateTime); ok {
+		_spec.SetField(entcard.FieldUpdateTime, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.Balance(); ok {
-		_spec.SetField(card.FieldBalance, field.TypeFloat64, value)
+		_spec.SetField(entcard.FieldBalance, field.TypeFloat64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(card.FieldBalance); ok {
-		_spec.SetField(card.FieldBalance, field.TypeFloat64, e)
+	if e, ok := _u.mutation.FieldExpr(entcard.FieldBalance); ok {
+		_spec.SetField(entcard.FieldBalance, field.TypeFloat64, e)
 	}
 	if value, ok := _u.mutation.AddedBalance(); ok {
-		_spec.AddField(card.FieldBalance, field.TypeFloat64, value)
+		_spec.AddField(entcard.FieldBalance, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(card.FieldName, field.TypeString, value)
+		_spec.SetField(entcard.FieldName, field.TypeString, value)
 	}
 	if _u.mutation.NameCleared() {
-		_spec.ClearField(card.FieldName, field.TypeString)
+		_spec.ClearField(entcard.FieldName, field.TypeString)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -252,11 +252,11 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -268,11 +268,11 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -281,11 +281,11 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -297,11 +297,11 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -312,7 +312,7 @@ func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{card.Label}
+			err = &NotFoundError{entcard.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -488,8 +488,8 @@ func (_u *CardUpdateOne) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *CardUpdateOne) defaults() {
 	if _, ok := _u.mutation.UpdateTime(); !ok {
-		if _, ok := _u.mutation.FieldExpr(card.FieldUpdateTime); !ok {
-			v := card.UpdateDefaultUpdateTime()
+		if _, ok := _u.mutation.FieldExpr(entcard.FieldUpdateTime); !ok {
+			v := entcard.UpdateDefaultUpdateTime()
 			_u.mutation.SetUpdateTime(v)
 		}
 	}
@@ -498,7 +498,7 @@ func (_u *CardUpdateOne) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_u *CardUpdateOne) check() error {
 	if v, ok := _u.mutation.Name(); ok {
-		if err := card.NameValidator(v); err != nil {
+		if err := entcard.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Card.name": %w`, err)}
 		}
 	}
@@ -515,7 +515,7 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcard.Table, entcard.Columns, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Card.id" for update`)}
@@ -523,12 +523,12 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, card.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcard.FieldId)
 		for _, f := range fields {
-			if !card.ValidColumn(f) {
+			if !entcard.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != card.FieldId {
+			if f != entcard.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -541,35 +541,35 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 		}
 	}
 	if value, ok := _u.mutation.UpdateTime(); ok {
-		_spec.SetField(card.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entcard.FieldUpdateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(card.FieldUpdateTime); ok {
-		_spec.SetField(card.FieldUpdateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entcard.FieldUpdateTime); ok {
+		_spec.SetField(entcard.FieldUpdateTime, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.Balance(); ok {
-		_spec.SetField(card.FieldBalance, field.TypeFloat64, value)
+		_spec.SetField(entcard.FieldBalance, field.TypeFloat64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(card.FieldBalance); ok {
-		_spec.SetField(card.FieldBalance, field.TypeFloat64, e)
+	if e, ok := _u.mutation.FieldExpr(entcard.FieldBalance); ok {
+		_spec.SetField(entcard.FieldBalance, field.TypeFloat64, e)
 	}
 	if value, ok := _u.mutation.AddedBalance(); ok {
-		_spec.AddField(card.FieldBalance, field.TypeFloat64, value)
+		_spec.AddField(entcard.FieldBalance, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(card.FieldName, field.TypeString, value)
+		_spec.SetField(entcard.FieldName, field.TypeString, value)
 	}
 	if _u.mutation.NameCleared() {
-		_spec.ClearField(card.FieldName, field.TypeString)
+		_spec.ClearField(entcard.FieldName, field.TypeString)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -578,11 +578,11 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -594,11 +594,11 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -607,11 +607,11 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -623,11 +623,11 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -641,7 +641,7 @@ func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{card.Label}
+			err = &NotFoundError{entcard.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

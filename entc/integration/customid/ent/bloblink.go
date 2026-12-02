@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 )
 
 // BlobLink is the model entity for the BlobLink schema.
@@ -50,7 +50,7 @@ func (e BlobLinkEdges) BlobOrErr() (*Blob, error) {
 	if e.Blob != nil {
 		return e.Blob, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: blob.Label}
+		return nil, &NotFoundError{label: entblob.Label}
 	}
 	return nil, &NotLoadedError{edge: "blob"}
 }
@@ -61,7 +61,7 @@ func (e BlobLinkEdges) LinkOrErr() (*Blob, error) {
 	if e.Link != nil {
 		return e.Link, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: blob.Label}
+		return nil, &NotFoundError{label: entblob.Label}
 	}
 	return nil, &NotLoadedError{edge: "link"}
 }
@@ -71,9 +71,9 @@ func (*BlobLink) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case bloblink.FieldCreatedAt:
+		case entbloblink.FieldCreatedAt:
 			values[i] = new(sql.NullTime)
-		case bloblink.FieldBlobId, bloblink.FieldLinksId:
+		case entbloblink.FieldBlobId, entbloblink.FieldLinksId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -90,19 +90,19 @@ func (_m *BlobLink) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case bloblink.FieldCreatedAt:
+		case entbloblink.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created_at", values[i])
 			} else if value.Valid {
 				_m.CreatedAt = value.Time
 			}
-		case bloblink.FieldBlobId:
+		case entbloblink.FieldBlobId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field blob_id", values[i])
 			} else if value != nil {
 				_m.BlobId = *value
 			}
-		case bloblink.FieldLinksId:
+		case entbloblink.FieldLinksId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field links_id", values[i])
 			} else if value != nil {

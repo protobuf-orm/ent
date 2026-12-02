@@ -15,12 +15,12 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
-	"github.com/protobuf-orm/ent/examples/migration/ent/pet"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entpet "github.com/protobuf-orm/ent/examples/migration/ent/pet"
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 )
 
 const (
@@ -42,7 +42,7 @@ const (
 
 // CardMutation represents an operation that mutates the Card nodes in the graph.
 type CardMutation struct {
-	card.Mutation
+	entcard.Mutation
 	config
 	id       *int
 	done     bool
@@ -57,7 +57,7 @@ type cardOption func(*CardMutation)
 // newCardMutation creates new mutation for the Card entity.
 func newCardMutation(c config, op Op, opts ...cardOption) *CardMutation {
 	m := &CardMutation{
-		Mutation: *card.NewMutation(op),
+		Mutation: *entcard.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -235,15 +235,15 @@ func (m *CardMutation) OldOwnerId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case card.FieldType:
+	case entcard.FieldType:
 		return m.OldType(ctx)
-	case card.FieldNumberHash:
+	case entcard.FieldNumberHash:
 		return m.OldNumberHash(ctx)
-	case card.FieldCvvHash:
+	case entcard.FieldCvvHash:
 		return m.OldCvvHash(ctx)
-	case card.FieldExpiresAt:
+	case entcard.FieldExpiresAt:
 		return m.OldExpiresAt(ctx)
-	case card.FieldOwnerId:
+	case entcard.FieldOwnerId:
 		return m.OldOwnerId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Card field %s", name)
@@ -251,7 +251,7 @@ func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // PaymentMutation represents an operation that mutates the Payment nodes in the graph.
 type PaymentMutation struct {
-	payment.Mutation
+	entpayment.Mutation
 	config
 	id       *int
 	done     bool
@@ -266,7 +266,7 @@ type paymentOption func(*PaymentMutation)
 // newPaymentMutation creates new mutation for the Payment entity.
 func newPaymentMutation(c config, op Op, opts ...paymentOption) *PaymentMutation {
 	m := &PaymentMutation{
-		Mutation: *payment.NewMutation(op),
+		Mutation: *entpayment.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -391,7 +391,7 @@ func (m *PaymentMutation) OldAmount(ctx context.Context) (v float64, err error) 
 // OldCurrency returns the old "currency" field's value of the Payment entity.
 // If the Payment object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *PaymentMutation) OldCurrency(ctx context.Context) (v payment.Currency, err error) {
+func (m *PaymentMutation) OldCurrency(ctx context.Context) (v entpayment.Currency, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldCurrency is only allowed on UpdateOne operations")
 	}
@@ -442,7 +442,7 @@ func (m *PaymentMutation) OldDescription(ctx context.Context) (v string, err err
 // OldStatus returns the old "status" field's value of the Payment entity.
 // If the Payment object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *PaymentMutation) OldStatus(ctx context.Context) (v payment.Status, err error) {
+func (m *PaymentMutation) OldStatus(ctx context.Context) (v entpayment.Status, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldStatus is only allowed on UpdateOne operations")
 	}
@@ -461,17 +461,17 @@ func (m *PaymentMutation) OldStatus(ctx context.Context) (v payment.Status, err 
 // database failed.
 func (m *PaymentMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case payment.FieldCardId:
+	case entpayment.FieldCardId:
 		return m.OldCardId(ctx)
-	case payment.FieldAmount:
+	case entpayment.FieldAmount:
 		return m.OldAmount(ctx)
-	case payment.FieldCurrency:
+	case entpayment.FieldCurrency:
 		return m.OldCurrency(ctx)
-	case payment.FieldTime:
+	case entpayment.FieldTime:
 		return m.OldTime(ctx)
-	case payment.FieldDescription:
+	case entpayment.FieldDescription:
 		return m.OldDescription(ctx)
-	case payment.FieldStatus:
+	case entpayment.FieldStatus:
 		return m.OldStatus(ctx)
 	}
 	return nil, fmt.Errorf("unknown Payment field %s", name)
@@ -479,7 +479,7 @@ func (m *PaymentMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entpet.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -494,7 +494,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -678,15 +678,15 @@ func (m *PetMutation) OldOwnerId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldName:
+	case entpet.FieldName:
 		return m.OldName(ctx)
-	case pet.FieldAge:
+	case entpet.FieldAge:
 		return m.OldAge(ctx)
-	case pet.FieldWeight:
+	case entpet.FieldWeight:
 		return m.OldWeight(ctx)
-	case pet.FieldBestFriendId:
+	case entpet.FieldBestFriendId:
 		return m.OldBestFriendId(ctx)
-	case pet.FieldOwnerId:
+	case entpet.FieldOwnerId:
 		return m.OldOwnerId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -694,7 +694,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // SessionMutation represents an operation that mutates the Session nodes in the graph.
 type SessionMutation struct {
-	session.Mutation
+	entsession.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -709,7 +709,7 @@ type sessionOption func(*SessionMutation)
 // newSessionMutation creates new mutation for the Session entity.
 func newSessionMutation(c config, op Op, opts ...sessionOption) *SessionMutation {
 	m := &SessionMutation{
-		Mutation: *session.NewMutation(op),
+		Mutation: *entsession.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -910,17 +910,17 @@ func (m *SessionMutation) OldDeviceId(ctx context.Context) (v uuid.UUID, err err
 // database failed.
 func (m *SessionMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case session.FieldActive:
+	case entsession.FieldActive:
 		return m.OldActive(ctx)
-	case session.FieldIssuedAt:
+	case entsession.FieldIssuedAt:
 		return m.OldIssuedAt(ctx)
-	case session.FieldExpiresAt:
+	case entsession.FieldExpiresAt:
 		return m.OldExpiresAt(ctx)
-	case session.FieldToken:
+	case entsession.FieldToken:
 		return m.OldToken(ctx)
-	case session.FieldMethod:
+	case entsession.FieldMethod:
 		return m.OldMethod(ctx)
-	case session.FieldDeviceId:
+	case entsession.FieldDeviceId:
 		return m.OldDeviceId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Session field %s", name)
@@ -928,7 +928,7 @@ func (m *SessionMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // SessionDeviceMutation represents an operation that mutates the SessionDevice nodes in the graph.
 type SessionDeviceMutation struct {
-	sessiondevice.Mutation
+	entsessiondevice.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -943,7 +943,7 @@ type sessiondeviceOption func(*SessionDeviceMutation)
 // newSessionDeviceMutation creates new mutation for the SessionDevice entity.
 func newSessionDeviceMutation(c config, op Op, opts ...sessiondeviceOption) *SessionDeviceMutation {
 	m := &SessionDeviceMutation{
-		Mutation: *sessiondevice.NewMutation(op),
+		Mutation: *entsessiondevice.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1127,15 +1127,15 @@ func (m *SessionDeviceMutation) OldUpdatedAt(ctx context.Context) (v time.Time, 
 // database failed.
 func (m *SessionDeviceMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case sessiondevice.FieldIpAddress:
+	case entsessiondevice.FieldIpAddress:
 		return m.OldIpAddress(ctx)
-	case sessiondevice.FieldUserAgent:
+	case entsessiondevice.FieldUserAgent:
 		return m.OldUserAgent(ctx)
-	case sessiondevice.FieldLocation:
+	case entsessiondevice.FieldLocation:
 		return m.OldLocation(ctx)
-	case sessiondevice.FieldCreatedAt:
+	case entsessiondevice.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case sessiondevice.FieldUpdatedAt:
+	case entsessiondevice.FieldUpdatedAt:
 		return m.OldUpdatedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown SessionDevice field %s", name)
@@ -1143,7 +1143,7 @@ func (m *SessionDeviceMutation) OldField(ctx context.Context, name string) (ent.
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -1158,7 +1158,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1319,13 +1319,13 @@ func (m *UserMutation) OldTags(ctx context.Context) (v []string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldFirstName:
+	case entuser.FieldFirstName:
 		return m.OldFirstName(ctx)
-	case user.FieldLastName:
+	case entuser.FieldLastName:
 		return m.OldLastName(ctx)
-	case user.FieldTags:
+	case entuser.FieldTags:
 		return m.OldTags(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

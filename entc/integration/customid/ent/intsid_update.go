@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -126,7 +126,7 @@ func (_u *IntSIdUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(intsid.Table, intsid.Columns, sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64))
+	_spec := sqlgraph.NewUpdateSpec(entintsid.Table, entintsid.Columns, sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -138,11 +138,11 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -151,11 +151,11 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -167,11 +167,11 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -180,11 +180,11 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -196,11 +196,11 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -210,7 +210,7 @@ func (_u *IntSIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{intsid.Label}
+			err = &NotFoundError{entintsid.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -335,7 +335,7 @@ func (_u *IntSIdUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err error) {
-	_spec := sqlgraph.NewUpdateSpec(intsid.Table, intsid.Columns, sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64))
+	_spec := sqlgraph.NewUpdateSpec(entintsid.Table, entintsid.Columns, sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "IntSId.id" for update`)}
@@ -343,12 +343,12 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, intsid.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entintsid.FieldId)
 		for _, f := range fields {
-			if !intsid.ValidColumn(f) {
+			if !entintsid.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != intsid.FieldId {
+			if f != entintsid.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -364,11 +364,11 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -377,11 +377,11 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -393,11 +393,11 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -406,11 +406,11 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -422,11 +422,11 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -439,7 +439,7 @@ func (_u *IntSIdUpdateOne) sqlSave(ctx context.Context) (_node *IntSId, err erro
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{intsid.Label}
+			err = &NotFoundError{entintsid.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

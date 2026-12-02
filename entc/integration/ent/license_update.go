@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -75,8 +75,8 @@ func (_u *LicenseUpdate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *LicenseUpdate) defaults() {
 	if _, ok := _u.mutation.UpdateTime(); !ok {
-		if _, ok := _u.mutation.FieldExpr(license.FieldUpdateTime); !ok {
-			v := license.UpdateDefaultUpdateTime()
+		if _, ok := _u.mutation.FieldExpr(entlicense.FieldUpdateTime); !ok {
+			v := entlicense.UpdateDefaultUpdateTime()
 			_u.mutation.SetUpdateTime(v)
 		}
 	}
@@ -89,7 +89,7 @@ func (_u *LicenseUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Licens
 }
 
 func (_u *LicenseUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(license.Table, license.Columns, sqlgraph.NewFieldSpec(license.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entlicense.Table, entlicense.Columns, sqlgraph.NewFieldSpec(entlicense.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -98,15 +98,15 @@ func (_u *LicenseUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.UpdateTime(); ok {
-		_spec.SetField(license.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entlicense.FieldUpdateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(license.FieldUpdateTime); ok {
-		_spec.SetField(license.FieldUpdateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entlicense.FieldUpdateTime); ok {
+		_spec.SetField(entlicense.FieldUpdateTime, field.TypeTime, e)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{license.Label}
+			err = &NotFoundError{entlicense.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -180,8 +180,8 @@ func (_u *LicenseUpdateOne) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *LicenseUpdateOne) defaults() {
 	if _, ok := _u.mutation.UpdateTime(); !ok {
-		if _, ok := _u.mutation.FieldExpr(license.FieldUpdateTime); !ok {
-			v := license.UpdateDefaultUpdateTime()
+		if _, ok := _u.mutation.FieldExpr(entlicense.FieldUpdateTime); !ok {
+			v := entlicense.UpdateDefaultUpdateTime()
 			_u.mutation.SetUpdateTime(v)
 		}
 	}
@@ -194,7 +194,7 @@ func (_u *LicenseUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Lic
 }
 
 func (_u *LicenseUpdateOne) sqlSave(ctx context.Context) (_node *License, err error) {
-	_spec := sqlgraph.NewUpdateSpec(license.Table, license.Columns, sqlgraph.NewFieldSpec(license.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entlicense.Table, entlicense.Columns, sqlgraph.NewFieldSpec(entlicense.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "License.id" for update`)}
@@ -202,12 +202,12 @@ func (_u *LicenseUpdateOne) sqlSave(ctx context.Context) (_node *License, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, license.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entlicense.FieldId)
 		for _, f := range fields {
-			if !license.ValidColumn(f) {
+			if !entlicense.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != license.FieldId {
+			if f != entlicense.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -220,10 +220,10 @@ func (_u *LicenseUpdateOne) sqlSave(ctx context.Context) (_node *License, err er
 		}
 	}
 	if value, ok := _u.mutation.UpdateTime(); ok {
-		_spec.SetField(license.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entlicense.FieldUpdateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(license.FieldUpdateTime); ok {
-		_spec.SetField(license.FieldUpdateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entlicense.FieldUpdateTime); ok {
+		_spec.SetField(entlicense.FieldUpdateTime, field.TypeTime, e)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &License{config: _u.config}
@@ -231,7 +231,7 @@ func (_u *LicenseUpdateOne) sqlSave(ctx context.Context) (_node *License, err er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{license.Label}
+			err = &NotFoundError{entlicense.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -15,7 +15,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
+	entthing "github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
 )
 
 // Thing is the model entity for the Thing schema.
@@ -39,13 +39,13 @@ func (*Thing) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case thing.FieldDoc:
+		case entthing.FieldDoc:
 			values[i] = new([]byte)
-		case thing.FieldId:
+		case entthing.FieldId:
 			values[i] = new(sql.NullInt64)
-		case thing.FieldName, thing.FieldMotto:
+		case entthing.FieldName, entthing.FieldMotto:
 			values[i] = new(sql.NullString)
-		case thing.FieldAt:
+		case entthing.FieldAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -62,31 +62,31 @@ func (_m *Thing) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case thing.FieldId:
+		case entthing.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case thing.FieldName:
+		case entthing.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case thing.FieldAt:
+		case entthing.FieldAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field at", values[i])
 			} else if value.Valid {
 				_m.At = value.Time
 			}
-		case thing.FieldMotto:
+		case entthing.FieldMotto:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field motto", values[i])
 			} else if value.Valid {
 				_m.Motto = value.String
 			}
-		case thing.FieldDoc:
+		case entthing.FieldDoc:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field doc", values[i])
 			} else if value != nil && len(*value) > 0 {

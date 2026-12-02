@@ -14,11 +14,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -175,22 +175,22 @@ func (_c *TweetCreate) sqlSave(ctx context.Context) (*Tweet, error) {
 func (_c *TweetCreate) createSpec() (*Tweet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Tweet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tweet.Table, sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(enttweet.Table, sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(tweet.FieldText, field.TypeString, value)
+		_spec.SetField(enttweet.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if nodes := _c.mutation.LikedUsersIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.LikedUsersTable,
-			Columns: tweet.LikedUsersPrimaryKey,
+			Table:   enttweet.LikedUsersTable,
+			Columns: enttweet.LikedUsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -206,11 +206,11 @@ func (_c *TweetCreate) createSpec() (*Tweet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.UserTable,
-			Columns: tweet.UserPrimaryKey,
+			Table:   enttweet.UserTable,
+			Columns: enttweet.UserPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -226,11 +226,11 @@ func (_c *TweetCreate) createSpec() (*Tweet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.TagsTable,
-			Columns: tweet.TagsPrimaryKey,
+			Table:   enttweet.TagsTable,
+			Columns: enttweet.TagsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -249,11 +249,11 @@ func (_c *TweetCreate) createSpec() (*Tweet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tweet.TweetUserTable,
-			Columns: []string{tweet.TweetUserColumn},
+			Table:   enttweet.TweetUserTable,
+			Columns: []string{enttweet.TweetUserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(usertweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entusertweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -265,11 +265,11 @@ func (_c *TweetCreate) createSpec() (*Tweet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tweet.TweetTagsTable,
-			Columns: []string{tweet.TweetTagsColumn},
+			Table:   enttweet.TweetTagsTable,
+			Columns: []string{enttweet.TweetTagsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweettag.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(enttweettag.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -331,13 +331,13 @@ type (
 
 // SetText sets the "text" field.
 func (u *TweetUpsert) SetText(v string) *TweetUpsert {
-	u.Set(tweet.FieldText, v)
+	u.Set(enttweet.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *TweetUpsert) UpdateText() *TweetUpsert {
-	u.SetExcluded(tweet.FieldText)
+	u.SetExcluded(enttweet.FieldText)
 	return u
 }
 

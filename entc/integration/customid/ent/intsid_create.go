@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -129,7 +129,7 @@ func (_c *IntSIdCreate) sqlSave(ctx context.Context) (*IntSId, error) {
 func (_c *IntSIdCreate) createSpec() (*IntSId, *sqlgraph.CreateSpec) {
 	var (
 		_node = &IntSId{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(intsid.Table, sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64))
+		_spec = sqlgraph.NewCreateSpec(entintsid.Table, sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -140,11 +140,11 @@ func (_c *IntSIdCreate) createSpec() (*IntSId, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -157,11 +157,11 @@ func (_c *IntSIdCreate) createSpec() (*IntSId, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64),
+				IdSpec: sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64),
 			},
 		}
 		for _, k := range nodes {
@@ -222,7 +222,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(intsid.FieldId)
+//				u.SetIgnore(entintsid.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -230,7 +230,7 @@ func (u *IntSIdUpsertOne) UpdateNewValues() *IntSIdUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(intsid.FieldId)
+			s.SetIgnore(entintsid.FieldId)
 		}
 	}))
 	return u
@@ -429,7 +429,7 @@ type IntSIdUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(intsid.FieldId)
+//				u.SetIgnore(entintsid.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -438,7 +438,7 @@ func (u *IntSIdUpsertBulk) UpdateNewValues() *IntSIdUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(intsid.FieldId)
+				s.SetIgnore(entintsid.FieldId)
 			}
 		}
 	}))

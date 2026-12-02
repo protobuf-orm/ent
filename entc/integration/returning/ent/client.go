@@ -20,8 +20,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entthing "github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
 )
 
 // Client is the client that holds all ent builders.
@@ -337,7 +337,7 @@ func (c *ItemClient) DeleteOne(_m *Item) *ItemDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ItemClient) DeleteOneId(id uuid.UUID) *ItemDeleteOne {
-	builder := c.Delete().Where(item.Id(id))
+	builder := c.Delete().Where(entitem.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ItemDeleteOne{builder}
@@ -354,7 +354,7 @@ func (c *ItemClient) Query() *ItemQuery {
 
 // Get returns a Item entity by its id.
 func (c *ItemClient) Get(ctx context.Context, id uuid.UUID) (*Item, error) {
-	return c.Query().Where(item.Id(id)).Only(ctx)
+	return c.Query().Where(entitem.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -470,7 +470,7 @@ func (c *ThingClient) DeleteOne(_m *Thing) *ThingDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ThingClient) DeleteOneId(id int) *ThingDeleteOne {
-	builder := c.Delete().Where(thing.Id(id))
+	builder := c.Delete().Where(entthing.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ThingDeleteOne{builder}
@@ -487,7 +487,7 @@ func (c *ThingClient) Query() *ThingQuery {
 
 // Get returns a Thing entity by its id.
 func (c *ThingClient) Get(ctx context.Context, id int) (*Thing, error) {
-	return c.Query().Where(thing.Id(id)).Only(ctx)
+	return c.Query().Where(entthing.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.

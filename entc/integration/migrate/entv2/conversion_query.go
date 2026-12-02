@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
+	entv2conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -23,7 +23,7 @@ import (
 type ConversionQuery struct {
 	config
 	ctx        *QueryContext
-	order      []conversion.OrderOption
+	order      []entv2conversion.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Conversion
 	// intermediate query (i.e. traversal path).
@@ -57,7 +57,7 @@ func (_q *ConversionQuery) Unique(unique bool) *ConversionQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ConversionQuery) Order(o ...conversion.OrderOption) *ConversionQuery {
+func (_q *ConversionQuery) Order(o ...entv2conversion.OrderOption) *ConversionQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -70,7 +70,7 @@ func (_q *ConversionQuery) First(ctx context.Context) (*Conversion, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{conversion.Label}
+		return nil, &NotFoundError{entv2conversion.Label}
 	}
 	return nodes[0], nil
 }
@@ -92,7 +92,7 @@ func (_q *ConversionQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{conversion.Label}
+		err = &NotFoundError{entv2conversion.Label}
 		return
 	}
 	return ids[0], nil
@@ -119,9 +119,9 @@ func (_q *ConversionQuery) Only(ctx context.Context) (*Conversion, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{conversion.Label}
+		return nil, &NotFoundError{entv2conversion.Label}
 	default:
-		return nil, &NotSingularError{conversion.Label}
+		return nil, &NotSingularError{entv2conversion.Label}
 	}
 }
 
@@ -146,9 +146,9 @@ func (_q *ConversionQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{conversion.Label}
+		err = &NotFoundError{entv2conversion.Label}
 	default:
-		err = &NotSingularError{conversion.Label}
+		err = &NotSingularError{entv2conversion.Label}
 	}
 	return
 }
@@ -187,7 +187,7 @@ func (_q *ConversionQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(conversion.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entv2conversion.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -251,7 +251,7 @@ func (_q *ConversionQuery) Clone() *ConversionQuery {
 	return &ConversionQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]conversion.OrderOption{}, _q.order...),
+		order:      append([]entv2conversion.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Conversion{}, _q.predicates...),
 		// clone intermediate query.
@@ -271,14 +271,14 @@ func (_q *ConversionQuery) Clone() *ConversionQuery {
 //	}
 //
 //	client.Conversion.Query().
-//		GroupBy(conversion.FieldName).
+//		GroupBy(entv2conversion.FieldName).
 //		Aggregate(entv2.Count()).
 //		Scan(ctx, &v)
 func (_q *ConversionQuery) GroupBy(field string, fields ...string) *ConversionGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ConversionGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = conversion.Label
+	grbuild.label = entv2conversion.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -293,12 +293,12 @@ func (_q *ConversionQuery) GroupBy(field string, fields ...string) *ConversionGr
 //	}
 //
 //	client.Conversion.Query().
-//		Select(conversion.FieldName).
+//		Select(entv2conversion.FieldName).
 //		Scan(ctx, &v)
 func (_q *ConversionQuery) Select(fields ...string) *ConversionSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ConversionSelect{ConversionQuery: _q}
-	sbuild.label = conversion.Label
+	sbuild.label = entv2conversion.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -320,7 +320,7 @@ func (_q *ConversionQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !conversion.ValidColumn(f) {
+		if !entv2conversion.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 		}
 	}
@@ -369,7 +369,7 @@ func (_q *ConversionQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ConversionQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(conversion.Table, conversion.Columns, sqlgraph.NewFieldSpec(conversion.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entv2conversion.Table, entv2conversion.Columns, sqlgraph.NewFieldSpec(entv2conversion.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -378,9 +378,9 @@ func (_q *ConversionQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, conversion.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2conversion.FieldId)
 		for i := range fields {
-			if fields[i] != conversion.FieldId {
+			if fields[i] != entv2conversion.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -410,10 +410,10 @@ func (_q *ConversionQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ConversionQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(conversion.Table)
+	t1 := builder.Table(entv2conversion.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = conversion.Columns
+		columns = entv2conversion.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

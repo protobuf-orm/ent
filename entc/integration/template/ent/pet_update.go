@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
+	entpet "github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/template/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/template/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -132,7 +132,7 @@ func (_u *PetUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *PetUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(pet.Table, pet.Columns, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpet.Table, entpet.Columns, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -141,32 +141,32 @@ func (_u *PetUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(pet.FieldAge, field.TypeInt, value)
+		_spec.SetField(entpet.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(pet.FieldAge); ok {
-		_spec.SetField(pet.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entpet.FieldAge); ok {
+		_spec.SetField(entpet.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(pet.FieldAge, field.TypeInt, value)
+		_spec.AddField(entpet.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.LicensedAt(); ok {
-		_spec.SetField(pet.FieldLicensedAt, field.TypeTime, value)
+		_spec.SetField(entpet.FieldLicensedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(pet.FieldLicensedAt); ok {
-		_spec.SetField(pet.FieldLicensedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entpet.FieldLicensedAt); ok {
+		_spec.SetField(entpet.FieldLicensedAt, field.TypeTime, e)
 	}
 	if _u.mutation.LicensedAtCleared() {
-		_spec.ClearField(pet.FieldLicensedAt, field.TypeTime)
+		_spec.ClearField(entpet.FieldLicensedAt, field.TypeTime)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -175,11 +175,11 @@ func (_u *PetUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -189,7 +189,7 @@ func (_u *PetUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{pet.Label}
+			err = &NotFoundError{entpet.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -319,7 +319,7 @@ func (_u *PetUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *PetUpdateOne) sqlSave(ctx context.Context) (_node *Pet, err error) {
-	_spec := sqlgraph.NewUpdateSpec(pet.Table, pet.Columns, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpet.Table, entpet.Columns, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Pet.id" for update`)}
@@ -327,12 +327,12 @@ func (_u *PetUpdateOne) sqlSave(ctx context.Context) (_node *Pet, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, pet.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpet.FieldId)
 		for _, f := range fields {
-			if !pet.ValidColumn(f) {
+			if !entpet.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != pet.FieldId {
+			if f != entpet.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -345,32 +345,32 @@ func (_u *PetUpdateOne) sqlSave(ctx context.Context) (_node *Pet, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(pet.FieldAge, field.TypeInt, value)
+		_spec.SetField(entpet.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(pet.FieldAge); ok {
-		_spec.SetField(pet.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entpet.FieldAge); ok {
+		_spec.SetField(entpet.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(pet.FieldAge, field.TypeInt, value)
+		_spec.AddField(entpet.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.LicensedAt(); ok {
-		_spec.SetField(pet.FieldLicensedAt, field.TypeTime, value)
+		_spec.SetField(entpet.FieldLicensedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(pet.FieldLicensedAt); ok {
-		_spec.SetField(pet.FieldLicensedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entpet.FieldLicensedAt); ok {
+		_spec.SetField(entpet.FieldLicensedAt, field.TypeTime, e)
 	}
 	if _u.mutation.LicensedAtCleared() {
-		_spec.ClearField(pet.FieldLicensedAt, field.TypeTime)
+		_spec.ClearField(entpet.FieldLicensedAt, field.TypeTime)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -379,11 +379,11 @@ func (_u *PetUpdateOne) sqlSave(ctx context.Context) (_node *Pet, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -396,7 +396,7 @@ func (_u *PetUpdateOne) sqlSave(ctx context.Context) (_node *Pet, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{pet.Label}
+			err = &NotFoundError{entpet.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -7,24 +7,24 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -37,87 +37,87 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 17)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   attachedfile.Table,
-			Columns: attachedfile.Columns,
+			Table:   entattachedfile.Table,
+			Columns: entattachedfile.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: attachedfile.FieldId,
+				Column: entattachedfile.FieldId,
 			},
 		},
 		Type: "AttachedFile",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			attachedfile.FieldAttachTime: {Type: field.TypeTime, Column: attachedfile.FieldAttachTime},
-			attachedfile.FieldFId:        {Type: field.TypeInt, Column: attachedfile.FieldFId},
-			attachedfile.FieldProcId:     {Type: field.TypeInt, Column: attachedfile.FieldProcId},
+			entattachedfile.FieldAttachTime: {Type: field.TypeTime, Column: entattachedfile.FieldAttachTime},
+			entattachedfile.FieldFId:        {Type: field.TypeInt, Column: entattachedfile.FieldFId},
+			entattachedfile.FieldProcId:     {Type: field.TypeInt, Column: entattachedfile.FieldProcId},
 		},
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   file.Table,
-			Columns: file.Columns,
+			Table:   entfile.Table,
+			Columns: entfile.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: file.FieldId,
+				Column: entfile.FieldId,
 			},
 		},
 		Type: "File",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			file.FieldName: {Type: field.TypeString, Column: file.FieldName},
+			entfile.FieldName: {Type: field.TypeString, Column: entfile.FieldName},
 		},
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   friendship.Table,
-			Columns: friendship.Columns,
+			Table:   entfriendship.Table,
+			Columns: entfriendship.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: friendship.FieldId,
+				Column: entfriendship.FieldId,
 			},
 		},
 		Type: "Friendship",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			friendship.FieldWeight:    {Type: field.TypeInt, Column: friendship.FieldWeight},
-			friendship.FieldCreatedAt: {Type: field.TypeTime, Column: friendship.FieldCreatedAt},
-			friendship.FieldUserId:    {Type: field.TypeInt, Column: friendship.FieldUserId},
-			friendship.FieldFriendsId: {Type: field.TypeInt, Column: friendship.FieldFriendsId},
+			entfriendship.FieldWeight:    {Type: field.TypeInt, Column: entfriendship.FieldWeight},
+			entfriendship.FieldCreatedAt: {Type: field.TypeTime, Column: entfriendship.FieldCreatedAt},
+			entfriendship.FieldUserId:    {Type: field.TypeInt, Column: entfriendship.FieldUserId},
+			entfriendship.FieldFriendsId: {Type: field.TypeInt, Column: entfriendship.FieldFriendsId},
 		},
 	}
 	graph.Nodes[3] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   group.Table,
-			Columns: group.Columns,
+			Table:   entgroup.Table,
+			Columns: entgroup.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: group.FieldId,
+				Column: entgroup.FieldId,
 			},
 		},
 		Type: "Group",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			group.FieldName: {Type: field.TypeString, Column: group.FieldName},
+			entgroup.FieldName: {Type: field.TypeString, Column: entgroup.FieldName},
 		},
 	}
 	graph.Nodes[4] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   grouptag.Table,
-			Columns: grouptag.Columns,
+			Table:   entgrouptag.Table,
+			Columns: entgrouptag.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: grouptag.FieldId,
+				Column: entgrouptag.FieldId,
 			},
 		},
 		Type: "GroupTag",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			grouptag.FieldTagId:   {Type: field.TypeInt, Column: grouptag.FieldTagId},
-			grouptag.FieldGroupId: {Type: field.TypeInt, Column: grouptag.FieldGroupId},
+			entgrouptag.FieldTagId:   {Type: field.TypeInt, Column: entgrouptag.FieldTagId},
+			entgrouptag.FieldGroupId: {Type: field.TypeInt, Column: entgrouptag.FieldGroupId},
 		},
 	}
 	graph.Nodes[5] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   process.Table,
-			Columns: process.Columns,
+			Table:   entprocess.Table,
+			Columns: entprocess.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: process.FieldId,
+				Column: entprocess.FieldId,
 			},
 		},
 		Type:   "Process",
@@ -125,188 +125,188 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[6] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   relationship.Table,
-			Columns: relationship.Columns,
+			Table:   entrelationship.Table,
+			Columns: entrelationship.Columns,
 			CompositeId: []*sqlgraph.FieldSpec{
 				{
 					Type:   field.TypeInt,
-					Column: relationship.FieldUserId,
+					Column: entrelationship.FieldUserId,
 				},
 				{
 					Type:   field.TypeInt,
-					Column: relationship.FieldRelativesId,
+					Column: entrelationship.FieldRelativesId,
 				},
 			},
 		},
 		Type: "Relationship",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			relationship.FieldWeight:      {Type: field.TypeInt, Column: relationship.FieldWeight},
-			relationship.FieldUserId:      {Type: field.TypeInt, Column: relationship.FieldUserId},
-			relationship.FieldRelativesId: {Type: field.TypeInt, Column: relationship.FieldRelativesId},
-			relationship.FieldInfoId:      {Type: field.TypeInt, Column: relationship.FieldInfoId},
+			entrelationship.FieldWeight:      {Type: field.TypeInt, Column: entrelationship.FieldWeight},
+			entrelationship.FieldUserId:      {Type: field.TypeInt, Column: entrelationship.FieldUserId},
+			entrelationship.FieldRelativesId: {Type: field.TypeInt, Column: entrelationship.FieldRelativesId},
+			entrelationship.FieldInfoId:      {Type: field.TypeInt, Column: entrelationship.FieldInfoId},
 		},
 	}
 	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   relationshipinfo.Table,
-			Columns: relationshipinfo.Columns,
+			Table:   entrelationshipinfo.Table,
+			Columns: entrelationshipinfo.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: relationshipinfo.FieldId,
+				Column: entrelationshipinfo.FieldId,
 			},
 		},
 		Type: "RelationshipInfo",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			relationshipinfo.FieldText: {Type: field.TypeString, Column: relationshipinfo.FieldText},
+			entrelationshipinfo.FieldText: {Type: field.TypeString, Column: entrelationshipinfo.FieldText},
 		},
 	}
 	graph.Nodes[8] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   role.Table,
-			Columns: role.Columns,
+			Table:   entrole.Table,
+			Columns: entrole.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: role.FieldId,
+				Column: entrole.FieldId,
 			},
 		},
 		Type: "Role",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			role.FieldName:      {Type: field.TypeString, Column: role.FieldName},
-			role.FieldCreatedAt: {Type: field.TypeTime, Column: role.FieldCreatedAt},
+			entrole.FieldName:      {Type: field.TypeString, Column: entrole.FieldName},
+			entrole.FieldCreatedAt: {Type: field.TypeTime, Column: entrole.FieldCreatedAt},
 		},
 	}
 	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   roleuser.Table,
-			Columns: roleuser.Columns,
+			Table:   entroleuser.Table,
+			Columns: entroleuser.Columns,
 			CompositeId: []*sqlgraph.FieldSpec{
 				{
 					Type:   field.TypeInt,
-					Column: roleuser.FieldUserId,
+					Column: entroleuser.FieldUserId,
 				},
 				{
 					Type:   field.TypeInt,
-					Column: roleuser.FieldRoleId,
+					Column: entroleuser.FieldRoleId,
 				},
 			},
 		},
 		Type: "RoleUser",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			roleuser.FieldCreatedAt: {Type: field.TypeTime, Column: roleuser.FieldCreatedAt},
-			roleuser.FieldRoleId:    {Type: field.TypeInt, Column: roleuser.FieldRoleId},
-			roleuser.FieldUserId:    {Type: field.TypeInt, Column: roleuser.FieldUserId},
+			entroleuser.FieldCreatedAt: {Type: field.TypeTime, Column: entroleuser.FieldCreatedAt},
+			entroleuser.FieldRoleId:    {Type: field.TypeInt, Column: entroleuser.FieldRoleId},
+			entroleuser.FieldUserId:    {Type: field.TypeInt, Column: entroleuser.FieldUserId},
 		},
 	}
 	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   tag.Table,
-			Columns: tag.Columns,
+			Table:   enttag.Table,
+			Columns: enttag.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: tag.FieldId,
+				Column: enttag.FieldId,
 			},
 		},
 		Type: "Tag",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tag.FieldValue: {Type: field.TypeString, Column: tag.FieldValue},
+			enttag.FieldValue: {Type: field.TypeString, Column: enttag.FieldValue},
 		},
 	}
 	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   tweet.Table,
-			Columns: tweet.Columns,
+			Table:   enttweet.Table,
+			Columns: enttweet.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: tweet.FieldId,
+				Column: enttweet.FieldId,
 			},
 		},
 		Type: "Tweet",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tweet.FieldText: {Type: field.TypeString, Column: tweet.FieldText},
+			enttweet.FieldText: {Type: field.TypeString, Column: enttweet.FieldText},
 		},
 	}
 	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   tweetlike.Table,
-			Columns: tweetlike.Columns,
+			Table:   enttweetlike.Table,
+			Columns: enttweetlike.Columns,
 			CompositeId: []*sqlgraph.FieldSpec{
 				{
 					Type:   field.TypeInt,
-					Column: tweetlike.FieldUserId,
+					Column: enttweetlike.FieldUserId,
 				},
 				{
 					Type:   field.TypeInt,
-					Column: tweetlike.FieldTweetId,
+					Column: enttweetlike.FieldTweetId,
 				},
 			},
 		},
 		Type: "TweetLike",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tweetlike.FieldLikedAt: {Type: field.TypeTime, Column: tweetlike.FieldLikedAt},
-			tweetlike.FieldUserId:  {Type: field.TypeInt, Column: tweetlike.FieldUserId},
-			tweetlike.FieldTweetId: {Type: field.TypeInt, Column: tweetlike.FieldTweetId},
+			enttweetlike.FieldLikedAt: {Type: field.TypeTime, Column: enttweetlike.FieldLikedAt},
+			enttweetlike.FieldUserId:  {Type: field.TypeInt, Column: enttweetlike.FieldUserId},
+			enttweetlike.FieldTweetId: {Type: field.TypeInt, Column: enttweetlike.FieldTweetId},
 		},
 	}
 	graph.Nodes[13] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   tweettag.Table,
-			Columns: tweettag.Columns,
+			Table:   enttweettag.Table,
+			Columns: enttweettag.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeUuid,
-				Column: tweettag.FieldId,
+				Column: enttweettag.FieldId,
 			},
 		},
 		Type: "TweetTag",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tweettag.FieldAddedAt: {Type: field.TypeTime, Column: tweettag.FieldAddedAt},
-			tweettag.FieldTagId:   {Type: field.TypeInt, Column: tweettag.FieldTagId},
-			tweettag.FieldTweetId: {Type: field.TypeInt, Column: tweettag.FieldTweetId},
+			enttweettag.FieldAddedAt: {Type: field.TypeTime, Column: enttweettag.FieldAddedAt},
+			enttweettag.FieldTagId:   {Type: field.TypeInt, Column: enttweettag.FieldTagId},
+			enttweettag.FieldTweetId: {Type: field.TypeInt, Column: enttweettag.FieldTweetId},
 		},
 	}
 	graph.Nodes[14] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   user.Table,
-			Columns: user.Columns,
+			Table:   entuser.Table,
+			Columns: entuser.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: user.FieldId,
+				Column: entuser.FieldId,
 			},
 		},
 		Type: "User",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			user.FieldName: {Type: field.TypeString, Column: user.FieldName},
+			entuser.FieldName: {Type: field.TypeString, Column: entuser.FieldName},
 		},
 	}
 	graph.Nodes[15] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   usergroup.Table,
-			Columns: usergroup.Columns,
+			Table:   entusergroup.Table,
+			Columns: entusergroup.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: usergroup.FieldId,
+				Column: entusergroup.FieldId,
 			},
 		},
 		Type: "UserGroup",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			usergroup.FieldJoinedAt: {Type: field.TypeTime, Column: usergroup.FieldJoinedAt},
-			usergroup.FieldUserId:   {Type: field.TypeInt, Column: usergroup.FieldUserId},
-			usergroup.FieldGroupId:  {Type: field.TypeInt, Column: usergroup.FieldGroupId},
+			entusergroup.FieldJoinedAt: {Type: field.TypeTime, Column: entusergroup.FieldJoinedAt},
+			entusergroup.FieldUserId:   {Type: field.TypeInt, Column: entusergroup.FieldUserId},
+			entusergroup.FieldGroupId:  {Type: field.TypeInt, Column: entusergroup.FieldGroupId},
 		},
 	}
 	graph.Nodes[16] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   usertweet.Table,
-			Columns: usertweet.Columns,
+			Table:   entusertweet.Table,
+			Columns: entusertweet.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: usertweet.FieldId,
+				Column: entusertweet.FieldId,
 			},
 		},
 		Type: "UserTweet",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			usertweet.FieldCreatedAt: {Type: field.TypeTime, Column: usertweet.FieldCreatedAt},
-			usertweet.FieldUserId:    {Type: field.TypeInt, Column: usertweet.FieldUserId},
-			usertweet.FieldTweetId:   {Type: field.TypeInt, Column: usertweet.FieldTweetId},
+			entusertweet.FieldCreatedAt: {Type: field.TypeTime, Column: entusertweet.FieldCreatedAt},
+			entusertweet.FieldUserId:    {Type: field.TypeInt, Column: entusertweet.FieldUserId},
+			entusertweet.FieldTweetId:   {Type: field.TypeInt, Column: entusertweet.FieldTweetId},
 		},
 	}
 	graph.MustAddE(
@@ -314,8 +314,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   attachedfile.FiTable,
-			Columns: []string{attachedfile.FiColumn},
+			Table:   entattachedfile.FiTable,
+			Columns: []string{entattachedfile.FiColumn},
 			Bidi:    false,
 		},
 		"AttachedFile",
@@ -326,8 +326,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   attachedfile.ProcTable,
-			Columns: []string{attachedfile.ProcColumn},
+			Table:   entattachedfile.ProcTable,
+			Columns: []string{entattachedfile.ProcColumn},
 			Bidi:    false,
 		},
 		"AttachedFile",
@@ -338,8 +338,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 		},
 		"File",
@@ -350,8 +350,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.UserTable,
-			Columns: []string{friendship.UserColumn},
+			Table:   entfriendship.UserTable,
+			Columns: []string{entfriendship.UserColumn},
 			Bidi:    false,
 		},
 		"Friendship",
@@ -362,8 +362,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.FriendTable,
-			Columns: []string{friendship.FriendColumn},
+			Table:   entfriendship.FriendTable,
+			Columns: []string{entfriendship.FriendColumn},
 			Bidi:    false,
 		},
 		"Friendship",
@@ -374,8 +374,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Group",
@@ -386,8 +386,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.TagsTable,
-			Columns: group.TagsPrimaryKey,
+			Table:   entgroup.TagsTable,
+			Columns: entgroup.TagsPrimaryKey,
 			Bidi:    false,
 		},
 		"Group",
@@ -398,8 +398,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   group.JoinedUsersTable,
-			Columns: []string{group.JoinedUsersColumn},
+			Table:   entgroup.JoinedUsersTable,
+			Columns: []string{entgroup.JoinedUsersColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -410,8 +410,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   group.GroupTagsTable,
-			Columns: []string{group.GroupTagsColumn},
+			Table:   entgroup.GroupTagsTable,
+			Columns: []string{entgroup.GroupTagsColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -422,8 +422,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   grouptag.TagTable,
-			Columns: []string{grouptag.TagColumn},
+			Table:   entgrouptag.TagTable,
+			Columns: []string{entgrouptag.TagColumn},
 			Bidi:    false,
 		},
 		"GroupTag",
@@ -434,8 +434,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   grouptag.GroupTable,
-			Columns: []string{grouptag.GroupColumn},
+			Table:   entgrouptag.GroupTable,
+			Columns: []string{entgrouptag.GroupColumn},
 			Bidi:    false,
 		},
 		"GroupTag",
@@ -446,8 +446,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   process.FilesTable,
-			Columns: process.FilesPrimaryKey,
+			Table:   entprocess.FilesTable,
+			Columns: entprocess.FilesPrimaryKey,
 			Bidi:    false,
 		},
 		"Process",
@@ -458,8 +458,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   process.AttachedFilesTable,
-			Columns: []string{process.AttachedFilesColumn},
+			Table:   entprocess.AttachedFilesTable,
+			Columns: []string{entprocess.AttachedFilesColumn},
 			Bidi:    false,
 		},
 		"Process",
@@ -470,8 +470,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 		},
 		"Relationship",
@@ -482,8 +482,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 		},
 		"Relationship",
@@ -494,8 +494,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 		},
 		"Relationship",
@@ -506,8 +506,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   role.UserTable,
-			Columns: role.UserPrimaryKey,
+			Table:   entrole.UserTable,
+			Columns: entrole.UserPrimaryKey,
 			Bidi:    false,
 		},
 		"Role",
@@ -518,8 +518,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   role.RolesUsersTable,
-			Columns: []string{role.RolesUsersColumn},
+			Table:   entrole.RolesUsersTable,
+			Columns: []string{entrole.RolesUsersColumn},
 			Bidi:    false,
 		},
 		"Role",
@@ -530,8 +530,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 		},
 		"RoleUser",
@@ -542,8 +542,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 		},
 		"RoleUser",
@@ -554,8 +554,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   tag.TweetsTable,
-			Columns: tag.TweetsPrimaryKey,
+			Table:   enttag.TweetsTable,
+			Columns: enttag.TweetsPrimaryKey,
 			Bidi:    false,
 		},
 		"Tag",
@@ -566,8 +566,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   tag.GroupsTable,
-			Columns: tag.GroupsPrimaryKey,
+			Table:   enttag.GroupsTable,
+			Columns: enttag.GroupsPrimaryKey,
 			Bidi:    false,
 		},
 		"Tag",
@@ -578,8 +578,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tag.TweetTagsTable,
-			Columns: []string{tag.TweetTagsColumn},
+			Table:   enttag.TweetTagsTable,
+			Columns: []string{enttag.TweetTagsColumn},
 			Bidi:    false,
 		},
 		"Tag",
@@ -590,8 +590,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tag.GroupTagsTable,
-			Columns: []string{tag.GroupTagsColumn},
+			Table:   enttag.GroupTagsTable,
+			Columns: []string{enttag.GroupTagsColumn},
 			Bidi:    false,
 		},
 		"Tag",
@@ -602,8 +602,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.LikedUsersTable,
-			Columns: tweet.LikedUsersPrimaryKey,
+			Table:   enttweet.LikedUsersTable,
+			Columns: enttweet.LikedUsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Tweet",
@@ -614,8 +614,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.UserTable,
-			Columns: tweet.UserPrimaryKey,
+			Table:   enttweet.UserTable,
+			Columns: enttweet.UserPrimaryKey,
 			Bidi:    false,
 		},
 		"Tweet",
@@ -626,8 +626,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   tweet.TagsTable,
-			Columns: tweet.TagsPrimaryKey,
+			Table:   enttweet.TagsTable,
+			Columns: enttweet.TagsPrimaryKey,
 			Bidi:    false,
 		},
 		"Tweet",
@@ -638,8 +638,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tweet.LikesTable,
-			Columns: []string{tweet.LikesColumn},
+			Table:   enttweet.LikesTable,
+			Columns: []string{enttweet.LikesColumn},
 			Bidi:    false,
 		},
 		"Tweet",
@@ -650,8 +650,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tweet.TweetUserTable,
-			Columns: []string{tweet.TweetUserColumn},
+			Table:   enttweet.TweetUserTable,
+			Columns: []string{enttweet.TweetUserColumn},
 			Bidi:    false,
 		},
 		"Tweet",
@@ -662,8 +662,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tweet.TweetTagsTable,
-			Columns: []string{tweet.TweetTagsColumn},
+			Table:   enttweet.TweetTagsTable,
+			Columns: []string{enttweet.TweetTagsColumn},
 			Bidi:    false,
 		},
 		"Tweet",
@@ -674,8 +674,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 		},
 		"TweetLike",
@@ -686,8 +686,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 		},
 		"TweetLike",
@@ -698,8 +698,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweettag.TagTable,
-			Columns: []string{tweettag.TagColumn},
+			Table:   enttweettag.TagTable,
+			Columns: []string{enttweettag.TagColumn},
 			Bidi:    false,
 		},
 		"TweetTag",
@@ -710,8 +710,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweettag.TweetTable,
-			Columns: []string{tweettag.TweetColumn},
+			Table:   enttweettag.TweetTable,
+			Columns: []string{enttweettag.TweetColumn},
 			Bidi:    false,
 		},
 		"TweetTag",
@@ -722,8 +722,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -734,8 +734,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 		},
 		"User",
@@ -746,8 +746,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.RelativesTable,
-			Columns: user.RelativesPrimaryKey,
+			Table:   entuser.RelativesTable,
+			Columns: entuser.RelativesPrimaryKey,
 			Bidi:    true,
 		},
 		"User",
@@ -758,8 +758,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.LikedTweetsTable,
-			Columns: user.LikedTweetsPrimaryKey,
+			Table:   entuser.LikedTweetsTable,
+			Columns: entuser.LikedTweetsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -770,8 +770,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.TweetsTable,
-			Columns: user.TweetsPrimaryKey,
+			Table:   entuser.TweetsTable,
+			Columns: entuser.TweetsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -782,8 +782,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.RolesTable,
-			Columns: user.RolesPrimaryKey,
+			Table:   entuser.RolesTable,
+			Columns: entuser.RolesPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -794,8 +794,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.JoinedGroupsTable,
-			Columns: []string{user.JoinedGroupsColumn},
+			Table:   entuser.JoinedGroupsTable,
+			Columns: []string{entuser.JoinedGroupsColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -806,8 +806,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.FriendshipsTable,
-			Columns: []string{user.FriendshipsColumn},
+			Table:   entuser.FriendshipsTable,
+			Columns: []string{entuser.FriendshipsColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -818,8 +818,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.RelationshipTable,
-			Columns: []string{user.RelationshipColumn},
+			Table:   entuser.RelationshipTable,
+			Columns: []string{entuser.RelationshipColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -830,8 +830,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.LikesTable,
-			Columns: []string{user.LikesColumn},
+			Table:   entuser.LikesTable,
+			Columns: []string{entuser.LikesColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -842,8 +842,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.UserTweetsTable,
-			Columns: []string{user.UserTweetsColumn},
+			Table:   entuser.UserTweetsTable,
+			Columns: []string{entuser.UserTweetsColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -854,8 +854,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.RolesUsersTable,
-			Columns: []string{user.RolesUsersColumn},
+			Table:   entuser.RolesUsersTable,
+			Columns: []string{entuser.RolesUsersColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -866,8 +866,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usergroup.UserTable,
-			Columns: []string{usergroup.UserColumn},
+			Table:   entusergroup.UserTable,
+			Columns: []string{entusergroup.UserColumn},
 			Bidi:    false,
 		},
 		"UserGroup",
@@ -878,8 +878,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usergroup.GroupTable,
-			Columns: []string{usergroup.GroupColumn},
+			Table:   entusergroup.GroupTable,
+			Columns: []string{entusergroup.GroupColumn},
 			Bidi:    false,
 		},
 		"UserGroup",
@@ -890,8 +890,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usertweet.UserTable,
-			Columns: []string{usertweet.UserColumn},
+			Table:   entusertweet.UserTable,
+			Columns: []string{entusertweet.UserColumn},
 			Bidi:    false,
 		},
 		"UserTweet",
@@ -902,8 +902,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usertweet.TweetTable,
-			Columns: []string{usertweet.TweetColumn},
+			Table:   entusertweet.TweetTable,
+			Columns: []string{entusertweet.TweetColumn},
 			Bidi:    false,
 		},
 		"UserTweet",
@@ -955,22 +955,22 @@ func (f *AttachedFileFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *AttachedFileFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(attachedfile.FieldId))
+	f.Where(p.Field(entattachedfile.FieldId))
 }
 
 // WhereAttachTime applies the entql time.Time predicate on the attach_time field.
 func (f *AttachedFileFilter) WhereAttachTime(p entql.TimeP) {
-	f.Where(p.Field(attachedfile.FieldAttachTime))
+	f.Where(p.Field(entattachedfile.FieldAttachTime))
 }
 
 // WhereFId applies the entql int predicate on the f_id field.
 func (f *AttachedFileFilter) WhereFId(p entql.IntP) {
-	f.Where(p.Field(attachedfile.FieldFId))
+	f.Where(p.Field(entattachedfile.FieldFId))
 }
 
 // WhereProcId applies the entql int predicate on the proc_id field.
 func (f *AttachedFileFilter) WhereProcId(p entql.IntP) {
-	f.Where(p.Field(attachedfile.FieldProcId))
+	f.Where(p.Field(entattachedfile.FieldProcId))
 }
 
 // WhereHasFi applies a predicate to check if query has an edge fi.
@@ -1038,12 +1038,12 @@ func (f *FileFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *FileFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(file.FieldId))
+	f.Where(p.Field(entfile.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *FileFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(file.FieldName))
+	f.Where(p.Field(entfile.FieldName))
 }
 
 // WhereHasProcesses applies a predicate to check if query has an edge processes.
@@ -1097,27 +1097,27 @@ func (f *FriendshipFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *FriendshipFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(friendship.FieldId))
+	f.Where(p.Field(entfriendship.FieldId))
 }
 
 // WhereWeight applies the entql int predicate on the weight field.
 func (f *FriendshipFilter) WhereWeight(p entql.IntP) {
-	f.Where(p.Field(friendship.FieldWeight))
+	f.Where(p.Field(entfriendship.FieldWeight))
 }
 
 // WhereCreatedAt applies the entql time.Time predicate on the created_at field.
 func (f *FriendshipFilter) WhereCreatedAt(p entql.TimeP) {
-	f.Where(p.Field(friendship.FieldCreatedAt))
+	f.Where(p.Field(entfriendship.FieldCreatedAt))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *FriendshipFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(friendship.FieldUserId))
+	f.Where(p.Field(entfriendship.FieldUserId))
 }
 
 // WhereFriendsId applies the entql int predicate on the friends_id field.
 func (f *FriendshipFilter) WhereFriendsId(p entql.IntP) {
-	f.Where(p.Field(friendship.FieldFriendsId))
+	f.Where(p.Field(entfriendship.FieldFriendsId))
 }
 
 // WhereHasUser applies a predicate to check if query has an edge user.
@@ -1185,12 +1185,12 @@ func (f *GroupFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(group.FieldId))
+	f.Where(p.Field(entgroup.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *GroupFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(group.FieldName))
+	f.Where(p.Field(entgroup.FieldName))
 }
 
 // WhereHasUsers applies a predicate to check if query has an edge users.
@@ -1286,17 +1286,17 @@ func (f *GroupTagFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupTagFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(grouptag.FieldId))
+	f.Where(p.Field(entgrouptag.FieldId))
 }
 
 // WhereTagId applies the entql int predicate on the tag_id field.
 func (f *GroupTagFilter) WhereTagId(p entql.IntP) {
-	f.Where(p.Field(grouptag.FieldTagId))
+	f.Where(p.Field(entgrouptag.FieldTagId))
 }
 
 // WhereGroupId applies the entql int predicate on the group_id field.
 func (f *GroupTagFilter) WhereGroupId(p entql.IntP) {
-	f.Where(p.Field(grouptag.FieldGroupId))
+	f.Where(p.Field(entgrouptag.FieldGroupId))
 }
 
 // WhereHasTag applies a predicate to check if query has an edge tag.
@@ -1364,7 +1364,7 @@ func (f *ProcessFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *ProcessFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(process.FieldId))
+	f.Where(p.Field(entprocess.FieldId))
 }
 
 // WhereHasFiles applies a predicate to check if query has an edge files.
@@ -1432,22 +1432,22 @@ func (f *RelationshipFilter) Where(p entql.P) {
 
 // WhereWeight applies the entql int predicate on the weight field.
 func (f *RelationshipFilter) WhereWeight(p entql.IntP) {
-	f.Where(p.Field(relationship.FieldWeight))
+	f.Where(p.Field(entrelationship.FieldWeight))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *RelationshipFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(relationship.FieldUserId))
+	f.Where(p.Field(entrelationship.FieldUserId))
 }
 
 // WhereRelativesId applies the entql int predicate on the relatives_id field.
 func (f *RelationshipFilter) WhereRelativesId(p entql.IntP) {
-	f.Where(p.Field(relationship.FieldRelativesId))
+	f.Where(p.Field(entrelationship.FieldRelativesId))
 }
 
 // WhereInfoId applies the entql int predicate on the info_id field.
 func (f *RelationshipFilter) WhereInfoId(p entql.IntP) {
-	f.Where(p.Field(relationship.FieldInfoId))
+	f.Where(p.Field(entrelationship.FieldInfoId))
 }
 
 // WhereHasUser applies a predicate to check if query has an edge user.
@@ -1529,12 +1529,12 @@ func (f *RelationshipInfoFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *RelationshipInfoFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(relationshipinfo.FieldId))
+	f.Where(p.Field(entrelationshipinfo.FieldId))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *RelationshipInfoFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(relationshipinfo.FieldText))
+	f.Where(p.Field(entrelationshipinfo.FieldText))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1574,17 +1574,17 @@ func (f *RoleFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *RoleFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(role.FieldId))
+	f.Where(p.Field(entrole.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *RoleFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(role.FieldName))
+	f.Where(p.Field(entrole.FieldName))
 }
 
 // WhereCreatedAt applies the entql time.Time predicate on the created_at field.
 func (f *RoleFilter) WhereCreatedAt(p entql.TimeP) {
-	f.Where(p.Field(role.FieldCreatedAt))
+	f.Where(p.Field(entrole.FieldCreatedAt))
 }
 
 // WhereHasUser applies a predicate to check if query has an edge user.
@@ -1652,17 +1652,17 @@ func (f *RoleUserFilter) Where(p entql.P) {
 
 // WhereCreatedAt applies the entql time.Time predicate on the created_at field.
 func (f *RoleUserFilter) WhereCreatedAt(p entql.TimeP) {
-	f.Where(p.Field(roleuser.FieldCreatedAt))
+	f.Where(p.Field(entroleuser.FieldCreatedAt))
 }
 
 // WhereRoleId applies the entql int predicate on the role_id field.
 func (f *RoleUserFilter) WhereRoleId(p entql.IntP) {
-	f.Where(p.Field(roleuser.FieldRoleId))
+	f.Where(p.Field(entroleuser.FieldRoleId))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *RoleUserFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(roleuser.FieldUserId))
+	f.Where(p.Field(entroleuser.FieldUserId))
 }
 
 // WhereHasRole applies a predicate to check if query has an edge role.
@@ -1730,12 +1730,12 @@ func (f *TagFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *TagFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(tag.FieldId))
+	f.Where(p.Field(enttag.FieldId))
 }
 
 // WhereValue applies the entql string predicate on the value field.
 func (f *TagFilter) WhereValue(p entql.StringP) {
-	f.Where(p.Field(tag.FieldValue))
+	f.Where(p.Field(enttag.FieldValue))
 }
 
 // WhereHasTweets applies a predicate to check if query has an edge tweets.
@@ -1831,12 +1831,12 @@ func (f *TweetFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *TweetFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(tweet.FieldId))
+	f.Where(p.Field(enttweet.FieldId))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *TweetFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(tweet.FieldText))
+	f.Where(p.Field(enttweet.FieldText))
 }
 
 // WhereHasLikedUsers applies a predicate to check if query has an edge liked_users.
@@ -1960,17 +1960,17 @@ func (f *TweetLikeFilter) Where(p entql.P) {
 
 // WhereLikedAt applies the entql time.Time predicate on the liked_at field.
 func (f *TweetLikeFilter) WhereLikedAt(p entql.TimeP) {
-	f.Where(p.Field(tweetlike.FieldLikedAt))
+	f.Where(p.Field(enttweetlike.FieldLikedAt))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *TweetLikeFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(tweetlike.FieldUserId))
+	f.Where(p.Field(enttweetlike.FieldUserId))
 }
 
 // WhereTweetId applies the entql int predicate on the tweet_id field.
 func (f *TweetLikeFilter) WhereTweetId(p entql.IntP) {
-	f.Where(p.Field(tweetlike.FieldTweetId))
+	f.Where(p.Field(enttweetlike.FieldTweetId))
 }
 
 // WhereHasTweet applies a predicate to check if query has an edge tweet.
@@ -2038,22 +2038,22 @@ func (f *TweetTagFilter) Where(p entql.P) {
 
 // WhereId applies the entql [16]byte predicate on the id field.
 func (f *TweetTagFilter) WhereId(p entql.ValueP) {
-	f.Where(p.Field(tweettag.FieldId))
+	f.Where(p.Field(enttweettag.FieldId))
 }
 
 // WhereAddedAt applies the entql time.Time predicate on the added_at field.
 func (f *TweetTagFilter) WhereAddedAt(p entql.TimeP) {
-	f.Where(p.Field(tweettag.FieldAddedAt))
+	f.Where(p.Field(enttweettag.FieldAddedAt))
 }
 
 // WhereTagId applies the entql int predicate on the tag_id field.
 func (f *TweetTagFilter) WhereTagId(p entql.IntP) {
-	f.Where(p.Field(tweettag.FieldTagId))
+	f.Where(p.Field(enttweettag.FieldTagId))
 }
 
 // WhereTweetId applies the entql int predicate on the tweet_id field.
 func (f *TweetTagFilter) WhereTweetId(p entql.IntP) {
-	f.Where(p.Field(tweettag.FieldTweetId))
+	f.Where(p.Field(enttweettag.FieldTweetId))
 }
 
 // WhereHasTag applies a predicate to check if query has an edge tag.
@@ -2121,12 +2121,12 @@ func (f *UserFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(user.FieldId))
+	f.Where(p.Field(entuser.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *UserFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(user.FieldName))
+	f.Where(p.Field(entuser.FieldName))
 }
 
 // WhereHasGroups applies a predicate to check if query has an edge groups.
@@ -2334,22 +2334,22 @@ func (f *UserGroupFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserGroupFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(usergroup.FieldId))
+	f.Where(p.Field(entusergroup.FieldId))
 }
 
 // WhereJoinedAt applies the entql time.Time predicate on the joined_at field.
 func (f *UserGroupFilter) WhereJoinedAt(p entql.TimeP) {
-	f.Where(p.Field(usergroup.FieldJoinedAt))
+	f.Where(p.Field(entusergroup.FieldJoinedAt))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *UserGroupFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(usergroup.FieldUserId))
+	f.Where(p.Field(entusergroup.FieldUserId))
 }
 
 // WhereGroupId applies the entql int predicate on the group_id field.
 func (f *UserGroupFilter) WhereGroupId(p entql.IntP) {
-	f.Where(p.Field(usergroup.FieldGroupId))
+	f.Where(p.Field(entusergroup.FieldGroupId))
 }
 
 // WhereHasUser applies a predicate to check if query has an edge user.
@@ -2417,22 +2417,22 @@ func (f *UserTweetFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserTweetFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(usertweet.FieldId))
+	f.Where(p.Field(entusertweet.FieldId))
 }
 
 // WhereCreatedAt applies the entql time.Time predicate on the created_at field.
 func (f *UserTweetFilter) WhereCreatedAt(p entql.TimeP) {
-	f.Where(p.Field(usertweet.FieldCreatedAt))
+	f.Where(p.Field(entusertweet.FieldCreatedAt))
 }
 
 // WhereUserId applies the entql int predicate on the user_id field.
 func (f *UserTweetFilter) WhereUserId(p entql.IntP) {
-	f.Where(p.Field(usertweet.FieldUserId))
+	f.Where(p.Field(entusertweet.FieldUserId))
 }
 
 // WhereTweetId applies the entql int predicate on the tweet_id field.
 func (f *UserTweetFilter) WhereTweetId(p entql.IntP) {
-	f.Where(p.Field(usertweet.FieldTweetId))
+	f.Where(p.Field(entusertweet.FieldTweetId))
 }
 
 // WhereHasUser applies a predicate to check if query has an edge user.

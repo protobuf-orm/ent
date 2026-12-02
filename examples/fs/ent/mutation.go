@@ -13,7 +13,7 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/fs/ent/file"
+	entfile "github.com/protobuf-orm/ent/examples/fs/ent/file"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 // FileMutation represents an operation that mutates the File nodes in the graph.
 type FileMutation struct {
-	file.Mutation
+	entfile.Mutation
 	config
 	id       *int
 	done     bool
@@ -45,7 +45,7 @@ type fileOption func(*FileMutation)
 // newFileMutation creates new mutation for the File entity.
 func newFileMutation(c config, op Op, opts ...fileOption) *FileMutation {
 	m := &FileMutation{
-		Mutation: *file.NewMutation(op),
+		Mutation: *entfile.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -189,11 +189,11 @@ func (m *FileMutation) OldParentId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *FileMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case file.FieldName:
+	case entfile.FieldName:
 		return m.OldName(ctx)
-	case file.FieldDeleted:
+	case entfile.FieldDeleted:
 		return m.OldDeleted(ctx)
-	case file.FieldParentId:
+	case entfile.FieldParentId:
 		return m.OldParentId(ctx)
 	}
 	return nil, fmt.Errorf("unknown File field %s", name)

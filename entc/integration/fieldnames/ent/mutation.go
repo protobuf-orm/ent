@@ -13,8 +13,8 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 )
 
 const (
@@ -32,7 +32,7 @@ const (
 
 // ItemMutation represents an operation that mutates the Item nodes in the graph.
 type ItemMutation struct {
-	item.Mutation
+	entitem.Mutation
 	config
 	id       *int
 	done     bool
@@ -47,7 +47,7 @@ type itemOption func(*ItemMutation)
 // newItemMutation creates new mutation for the Item entity.
 func newItemMutation(c config, op Op, opts ...itemOption) *ItemMutation {
 	m := &ItemMutation{
-		Mutation: *item.NewMutation(op),
+		Mutation: *entitem.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -259,19 +259,19 @@ func (m *ItemMutation) OldType(ctx context.Context) (v *int, err error) {
 // database failed.
 func (m *ItemMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case item.FieldField:
+	case entitem.FieldField:
 		return m.GetOldField(ctx)
-	case item.FieldFields:
+	case entitem.FieldFields:
 		return m.OldFields(ctx)
-	case item.FieldEdge:
+	case entitem.FieldEdge:
 		return m.OldEdge(ctx)
-	case item.FieldIds:
+	case entitem.FieldIds:
 		return m.OldIds(ctx)
-	case item.FieldWhere:
+	case entitem.FieldWhere:
 		return m.OldWhere(ctx)
-	case item.FieldOp:
+	case entitem.FieldOp:
 		return m.OldOp(ctx)
-	case item.FieldType:
+	case entitem.FieldType:
 		return m.OldType(ctx)
 	}
 	return nil, fmt.Errorf("unknown Item field %s", name)
@@ -279,7 +279,7 @@ func (m *ItemMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // OwnerMutation represents an operation that mutates the Owner nodes in the graph.
 type OwnerMutation struct {
-	owner.Mutation
+	entowner.Mutation
 	config
 	id       *int
 	done     bool
@@ -294,7 +294,7 @@ type ownerOption func(*OwnerMutation)
 // newOwnerMutation creates new mutation for the Owner entity.
 func newOwnerMutation(c config, op Op, opts ...ownerOption) *OwnerMutation {
 	m := &OwnerMutation{
-		Mutation: *owner.NewMutation(op),
+		Mutation: *entowner.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -404,7 +404,7 @@ func (m *OwnerMutation) GetOldField(ctx context.Context) (v *int, err error) {
 // database failed.
 func (m *OwnerMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case owner.FieldField:
+	case entowner.FieldField:
 		return m.GetOldField(ctx)
 	}
 	return nil, fmt.Errorf("unknown Owner field %s", name)

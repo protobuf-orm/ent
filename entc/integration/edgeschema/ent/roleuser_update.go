@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -145,7 +145,7 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(roleuser.Table, roleuser.Columns, sqlgraph.NewFieldSpec(roleuser.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(roleuser.FieldRoleId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entroleuser.Table, entroleuser.Columns, sqlgraph.NewFieldSpec(entroleuser.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(entroleuser.FieldRoleId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -154,20 +154,20 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(roleuser.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entroleuser.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(roleuser.FieldCreatedAt); ok {
-		_spec.SetField(roleuser.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entroleuser.FieldCreatedAt); ok {
+		_spec.SetField(entroleuser.FieldCreatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.RoleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -176,11 +176,11 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -192,11 +192,11 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -205,11 +205,11 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -219,7 +219,7 @@ func (_u *RoleUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{roleuser.Label}
+			err = &NotFoundError{entroleuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -361,7 +361,7 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(roleuser.Table, roleuser.Columns, sqlgraph.NewFieldSpec(roleuser.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(roleuser.FieldRoleId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entroleuser.Table, entroleuser.Columns, sqlgraph.NewFieldSpec(entroleuser.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(entroleuser.FieldRoleId, field.TypeInt))
 	if id, ok := _u.mutation.UserId(); !ok {
 		return nil, &ValidationError{Name: "user_id", err: errors.New(`ent: missing "RoleUser.user_id" for update`)}
 	} else {
@@ -375,7 +375,7 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, len(fields))
 		for i, f := range fields {
-			if !roleuser.ValidColumn(f) {
+			if !entroleuser.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
 			_spec.Node.Columns[i] = f
@@ -389,20 +389,20 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 		}
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(roleuser.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entroleuser.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(roleuser.FieldCreatedAt); ok {
-		_spec.SetField(roleuser.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entroleuser.FieldCreatedAt); ok {
+		_spec.SetField(entroleuser.FieldCreatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.RoleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -411,11 +411,11 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -427,11 +427,11 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -440,11 +440,11 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -457,7 +457,7 @@ func (_u *RoleUserUpdateOne) sqlSave(ctx context.Context) (_node *RoleUser, err 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{roleuser.Label}
+			err = &NotFoundError{entroleuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

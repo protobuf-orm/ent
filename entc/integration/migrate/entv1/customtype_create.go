@@ -11,7 +11,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -97,10 +97,10 @@ func (_c *CustomTypeCreate) sqlSave(ctx context.Context) (*CustomType, error) {
 func (_c *CustomTypeCreate) createSpec() (*CustomType, *sqlgraph.CreateSpec) {
 	var (
 		_node = &CustomType{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(customtype.Table, sqlgraph.NewFieldSpec(customtype.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv1customtype.Table, sqlgraph.NewFieldSpec(entv1customtype.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Custom(); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, value)
+		_spec.SetField(entv1customtype.FieldCustom, field.TypeString, value)
 		_node.Custom = value
 	}
 	return _node, _spec

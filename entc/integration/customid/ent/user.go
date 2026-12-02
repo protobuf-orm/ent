@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -57,7 +57,7 @@ func (e UserEdges) ParentOrErr() (*User, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -85,9 +85,9 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			values[i] = new(sql.NullInt64)
-		case user.ForeignKeys[0]: // user_children
+		case entuser.ForeignKeys[0]: // user_children
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -104,13 +104,13 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.ForeignKeys[0]:
+		case entuser.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_children", value)
 			} else if value.Valid {

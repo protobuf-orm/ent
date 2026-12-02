@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 )
 
 // Street is the model entity for the Street schema.
@@ -45,7 +45,7 @@ func (e StreetEdges) CityOrErr() (*City, error) {
 	if e.City != nil {
 		return e.City, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: city.Label}
+		return nil, &NotFoundError{label: entcity.Label}
 	}
 	return nil, &NotLoadedError{edge: "city"}
 }
@@ -55,11 +55,11 @@ func (*Street) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case street.FieldId:
+		case entstreet.FieldId:
 			values[i] = new(sql.NullInt64)
-		case street.FieldName:
+		case entstreet.FieldName:
 			values[i] = new(sql.NullString)
-		case street.ForeignKeys[0]: // city_streets
+		case entstreet.ForeignKeys[0]: // city_streets
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -76,19 +76,19 @@ func (_m *Street) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case street.FieldId:
+		case entstreet.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case street.FieldName:
+		case entstreet.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case street.ForeignKeys[0]:
+		case entstreet.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field city_streets", value)
 			} else if value.Valid {

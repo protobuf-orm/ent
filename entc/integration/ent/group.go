@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
 )
 
 // Group is the model entity for the Group schema.
@@ -90,7 +90,7 @@ func (e GroupEdges) InfoOrErr() (*GroupInfo, error) {
 	if e.Info != nil {
 		return e.Info, nil
 	} else if e.loadedTypes[3] {
-		return nil, &NotFoundError{label: groupinfo.Label}
+		return nil, &NotFoundError{label: entgroupinfo.Label}
 	}
 	return nil, &NotLoadedError{edge: "info"}
 }
@@ -100,15 +100,15 @@ func (*Group) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case group.FieldActive:
+		case entgroup.FieldActive:
 			values[i] = new(sql.NullBool)
-		case group.FieldId, group.FieldMaxUsers:
+		case entgroup.FieldId, entgroup.FieldMaxUsers:
 			values[i] = new(sql.NullInt64)
-		case group.FieldType, group.FieldName:
+		case entgroup.FieldType, entgroup.FieldName:
 			values[i] = new(sql.NullString)
-		case group.FieldExpire:
+		case entgroup.FieldExpire:
 			values[i] = new(sql.NullTime)
-		case group.ForeignKeys[0]: // group_info
+		case entgroup.ForeignKeys[0]: // group_info
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -125,44 +125,44 @@ func (_m *Group) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case group.FieldId:
+		case entgroup.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case group.FieldActive:
+		case entgroup.FieldActive:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field active", values[i])
 			} else if value.Valid {
 				_m.Active = value.Bool
 			}
-		case group.FieldExpire:
+		case entgroup.FieldExpire:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field expire", values[i])
 			} else if value.Valid {
 				_m.Expire = value.Time
 			}
-		case group.FieldType:
+		case entgroup.FieldType:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field type", values[i])
 			} else if value.Valid {
 				_m.Type = new(string)
 				*_m.Type = value.String
 			}
-		case group.FieldMaxUsers:
+		case entgroup.FieldMaxUsers:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field max_users", values[i])
 			} else if value.Valid {
 				_m.MaxUsers = int(value.Int64)
 			}
-		case group.FieldName:
+		case entgroup.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case group.ForeignKeys[0]:
+		case entgroup.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field group_info", value)
 			} else if value.Valid {

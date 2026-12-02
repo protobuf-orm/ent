@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/comment"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/ent/comment"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	schemadir "github.com/protobuf-orm/ent/entc/integration/ent/schema/dir"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -201,7 +201,7 @@ func (_u *CommentUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Commen
 }
 
 func (_u *CommentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(comment.Table, comment.Columns, sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcomment.Table, entcomment.Columns, sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -210,66 +210,66 @@ func (_u *CommentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.UniqueInt(); ok {
-		_spec.SetField(comment.FieldUniqueInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldUniqueInt, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldUniqueInt); ok {
-		_spec.SetField(comment.FieldUniqueInt, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldUniqueInt); ok {
+		_spec.SetField(entcomment.FieldUniqueInt, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedUniqueInt(); ok {
-		_spec.AddField(comment.FieldUniqueInt, field.TypeInt, value)
+		_spec.AddField(entcomment.FieldUniqueInt, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.UniqueFloat(); ok {
-		_spec.SetField(comment.FieldUniqueFloat, field.TypeFloat64, value)
+		_spec.SetField(entcomment.FieldUniqueFloat, field.TypeFloat64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldUniqueFloat); ok {
-		_spec.SetField(comment.FieldUniqueFloat, field.TypeFloat64, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldUniqueFloat); ok {
+		_spec.SetField(entcomment.FieldUniqueFloat, field.TypeFloat64, e)
 	}
 	if value, ok := _u.mutation.AddedUniqueFloat(); ok {
-		_spec.AddField(comment.FieldUniqueFloat, field.TypeFloat64, value)
+		_spec.AddField(entcomment.FieldUniqueFloat, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.NillableInt(); ok {
-		_spec.SetField(comment.FieldNillableInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldNillableInt, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldNillableInt); ok {
-		_spec.SetField(comment.FieldNillableInt, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldNillableInt); ok {
+		_spec.SetField(entcomment.FieldNillableInt, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedNillableInt(); ok {
-		_spec.AddField(comment.FieldNillableInt, field.TypeInt, value)
+		_spec.AddField(entcomment.FieldNillableInt, field.TypeInt, value)
 	}
 	if _u.mutation.NillableIntCleared() {
-		_spec.ClearField(comment.FieldNillableInt, field.TypeInt)
+		_spec.ClearField(entcomment.FieldNillableInt, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Table(); ok {
-		_spec.SetField(comment.FieldTable, field.TypeString, value)
+		_spec.SetField(entcomment.FieldTable, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldTable); ok {
-		_spec.SetField(comment.FieldTable, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldTable); ok {
+		_spec.SetField(entcomment.FieldTable, field.TypeString, e)
 	}
 	if _u.mutation.TableCleared() {
-		_spec.ClearField(comment.FieldTable, field.TypeString)
+		_spec.ClearField(entcomment.FieldTable, field.TypeString)
 	}
 	if value, ok := _u.mutation.Dir(); ok {
-		_spec.SetField(comment.FieldDir, field.TypeJson, value)
+		_spec.SetField(entcomment.FieldDir, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldDir); ok {
-		_spec.SetField(comment.FieldDir, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldDir); ok {
+		_spec.SetField(entcomment.FieldDir, field.TypeJson, e)
 	}
 	if _u.mutation.DirCleared() {
-		_spec.ClearField(comment.FieldDir, field.TypeJson)
+		_spec.ClearField(entcomment.FieldDir, field.TypeJson)
 	}
 	if value, ok := _u.mutation.GetClient(); ok {
-		_spec.SetField(comment.FieldClient, field.TypeString, value)
+		_spec.SetField(entcomment.FieldClient, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldClient); ok {
-		_spec.SetField(comment.FieldClient, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldClient); ok {
+		_spec.SetField(entcomment.FieldClient, field.TypeString, e)
 	}
 	if _u.mutation.ClientCleared() {
-		_spec.ClearField(comment.FieldClient, field.TypeString)
+		_spec.ClearField(entcomment.FieldClient, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{comment.Label}
+			err = &NotFoundError{entcomment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -469,7 +469,7 @@ func (_u *CommentUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Com
 }
 
 func (_u *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err error) {
-	_spec := sqlgraph.NewUpdateSpec(comment.Table, comment.Columns, sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcomment.Table, entcomment.Columns, sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Comment.id" for update`)}
@@ -477,12 +477,12 @@ func (_u *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, comment.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcomment.FieldId)
 		for _, f := range fields {
-			if !comment.ValidColumn(f) {
+			if !entcomment.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != comment.FieldId {
+			if f != entcomment.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -495,61 +495,61 @@ func (_u *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err er
 		}
 	}
 	if value, ok := _u.mutation.UniqueInt(); ok {
-		_spec.SetField(comment.FieldUniqueInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldUniqueInt, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldUniqueInt); ok {
-		_spec.SetField(comment.FieldUniqueInt, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldUniqueInt); ok {
+		_spec.SetField(entcomment.FieldUniqueInt, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedUniqueInt(); ok {
-		_spec.AddField(comment.FieldUniqueInt, field.TypeInt, value)
+		_spec.AddField(entcomment.FieldUniqueInt, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.UniqueFloat(); ok {
-		_spec.SetField(comment.FieldUniqueFloat, field.TypeFloat64, value)
+		_spec.SetField(entcomment.FieldUniqueFloat, field.TypeFloat64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldUniqueFloat); ok {
-		_spec.SetField(comment.FieldUniqueFloat, field.TypeFloat64, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldUniqueFloat); ok {
+		_spec.SetField(entcomment.FieldUniqueFloat, field.TypeFloat64, e)
 	}
 	if value, ok := _u.mutation.AddedUniqueFloat(); ok {
-		_spec.AddField(comment.FieldUniqueFloat, field.TypeFloat64, value)
+		_spec.AddField(entcomment.FieldUniqueFloat, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.NillableInt(); ok {
-		_spec.SetField(comment.FieldNillableInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldNillableInt, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldNillableInt); ok {
-		_spec.SetField(comment.FieldNillableInt, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldNillableInt); ok {
+		_spec.SetField(entcomment.FieldNillableInt, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedNillableInt(); ok {
-		_spec.AddField(comment.FieldNillableInt, field.TypeInt, value)
+		_spec.AddField(entcomment.FieldNillableInt, field.TypeInt, value)
 	}
 	if _u.mutation.NillableIntCleared() {
-		_spec.ClearField(comment.FieldNillableInt, field.TypeInt)
+		_spec.ClearField(entcomment.FieldNillableInt, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Table(); ok {
-		_spec.SetField(comment.FieldTable, field.TypeString, value)
+		_spec.SetField(entcomment.FieldTable, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldTable); ok {
-		_spec.SetField(comment.FieldTable, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldTable); ok {
+		_spec.SetField(entcomment.FieldTable, field.TypeString, e)
 	}
 	if _u.mutation.TableCleared() {
-		_spec.ClearField(comment.FieldTable, field.TypeString)
+		_spec.ClearField(entcomment.FieldTable, field.TypeString)
 	}
 	if value, ok := _u.mutation.Dir(); ok {
-		_spec.SetField(comment.FieldDir, field.TypeJson, value)
+		_spec.SetField(entcomment.FieldDir, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldDir); ok {
-		_spec.SetField(comment.FieldDir, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldDir); ok {
+		_spec.SetField(entcomment.FieldDir, field.TypeJson, e)
 	}
 	if _u.mutation.DirCleared() {
-		_spec.ClearField(comment.FieldDir, field.TypeJson)
+		_spec.ClearField(entcomment.FieldDir, field.TypeJson)
 	}
 	if value, ok := _u.mutation.GetClient(); ok {
-		_spec.SetField(comment.FieldClient, field.TypeString, value)
+		_spec.SetField(entcomment.FieldClient, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(comment.FieldClient); ok {
-		_spec.SetField(comment.FieldClient, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcomment.FieldClient); ok {
+		_spec.SetField(entcomment.FieldClient, field.TypeString, e)
 	}
 	if _u.mutation.ClientCleared() {
-		_spec.ClearField(comment.FieldClient, field.TypeString)
+		_spec.ClearField(entcomment.FieldClient, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &Comment{config: _u.config}
@@ -557,7 +557,7 @@ func (_u *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{comment.Label}
+			err = &NotFoundError{entcomment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

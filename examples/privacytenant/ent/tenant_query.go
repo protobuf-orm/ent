@@ -16,7 +16,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/examples/privacytenant/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
+	enttenant "github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -24,7 +24,7 @@ import (
 type TenantQuery struct {
 	config
 	ctx        *QueryContext
-	order      []tenant.OrderOption
+	order      []enttenant.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Tenant
 	// intermediate query (i.e. traversal path).
@@ -58,7 +58,7 @@ func (_q *TenantQuery) Unique(unique bool) *TenantQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TenantQuery) Order(o ...tenant.OrderOption) *TenantQuery {
+func (_q *TenantQuery) Order(o ...enttenant.OrderOption) *TenantQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -71,7 +71,7 @@ func (_q *TenantQuery) First(ctx context.Context) (*Tenant, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tenant.Label}
+		return nil, &NotFoundError{enttenant.Label}
 	}
 	return nodes[0], nil
 }
@@ -93,7 +93,7 @@ func (_q *TenantQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tenant.Label}
+		err = &NotFoundError{enttenant.Label}
 		return
 	}
 	return ids[0], nil
@@ -120,9 +120,9 @@ func (_q *TenantQuery) Only(ctx context.Context) (*Tenant, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tenant.Label}
+		return nil, &NotFoundError{enttenant.Label}
 	default:
-		return nil, &NotSingularError{tenant.Label}
+		return nil, &NotSingularError{enttenant.Label}
 	}
 }
 
@@ -147,9 +147,9 @@ func (_q *TenantQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tenant.Label}
+		err = &NotFoundError{enttenant.Label}
 	default:
-		err = &NotSingularError{tenant.Label}
+		err = &NotSingularError{enttenant.Label}
 	}
 	return
 }
@@ -188,7 +188,7 @@ func (_q *TenantQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tenant.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttenant.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -252,7 +252,7 @@ func (_q *TenantQuery) Clone() *TenantQuery {
 	return &TenantQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]tenant.OrderOption{}, _q.order...),
+		order:      append([]enttenant.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Tenant{}, _q.predicates...),
 		// clone intermediate query.
@@ -272,14 +272,14 @@ func (_q *TenantQuery) Clone() *TenantQuery {
 //	}
 //
 //	client.Tenant.Query().
-//		GroupBy(tenant.FieldName).
+//		GroupBy(enttenant.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TenantQuery) GroupBy(field string, fields ...string) *TenantGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TenantGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tenant.Label
+	grbuild.label = enttenant.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -294,12 +294,12 @@ func (_q *TenantQuery) GroupBy(field string, fields ...string) *TenantGroupBy {
 //	}
 //
 //	client.Tenant.Query().
-//		Select(tenant.FieldName).
+//		Select(enttenant.FieldName).
 //		Scan(ctx, &v)
 func (_q *TenantQuery) Select(fields ...string) *TenantSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TenantSelect{TenantQuery: _q}
-	sbuild.label = tenant.Label
+	sbuild.label = enttenant.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -321,7 +321,7 @@ func (_q *TenantQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tenant.ValidColumn(f) {
+		if !enttenant.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -332,10 +332,10 @@ func (_q *TenantQuery) prepareQuery(ctx context.Context) error {
 		}
 		_q.sql = prev
 	}
-	if tenant.Policy == nil {
-		return errors.New("ent: uninitialized tenant.Policy (forgotten import ent/runtime?)")
+	if enttenant.Policy == nil {
+		return errors.New("ent: uninitialized enttenant.Policy (forgotten import ent/runtime?)")
 	}
-	if err := tenant.Policy.EvalQuery(ctx, _q); err != nil {
+	if err := enttenant.Policy.EvalQuery(ctx, _q); err != nil {
 		return err
 	}
 	return nil
@@ -376,7 +376,7 @@ func (_q *TenantQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TenantQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tenant.Table, tenant.Columns, sqlgraph.NewFieldSpec(tenant.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(enttenant.Table, enttenant.Columns, sqlgraph.NewFieldSpec(enttenant.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -385,9 +385,9 @@ func (_q *TenantQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tenant.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttenant.FieldId)
 		for i := range fields {
-			if fields[i] != tenant.FieldId {
+			if fields[i] != enttenant.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -417,10 +417,10 @@ func (_q *TenantQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TenantQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tenant.Table)
+	t1 := builder.Table(enttenant.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tenant.Columns
+		columns = enttenant.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -38,7 +38,7 @@ func (_c *PaymentCreate) SetAmount(v float64) *PaymentCreate {
 }
 
 // SetCurrency sets the "currency" field.
-func (_c *PaymentCreate) SetCurrency(v payment.Currency) *PaymentCreate {
+func (_c *PaymentCreate) SetCurrency(v entpayment.Currency) *PaymentCreate {
 	_c.mutation.SetCurrency(v)
 	return _c
 }
@@ -56,7 +56,7 @@ func (_c *PaymentCreate) SetDescription(v string) *PaymentCreate {
 }
 
 // SetStatus sets the "status" field.
-func (_c *PaymentCreate) SetStatus(v payment.Status) *PaymentCreate {
+func (_c *PaymentCreate) SetStatus(v entpayment.Status) *PaymentCreate {
 	_c.mutation.SetStatus(v)
 	return _c
 }
@@ -110,7 +110,7 @@ func (_c *PaymentCreate) check() error {
 		return &ValidationError{Name: "amount", err: errors.New(`ent: missing required field "Payment.amount"`)}
 	}
 	if v, ok := _c.mutation.Amount(); ok {
-		if err := payment.AmountValidator(v); err != nil {
+		if err := entpayment.AmountValidator(v); err != nil {
 			return &ValidationError{Name: "amount", err: fmt.Errorf(`ent: validator failed for field "Payment.amount": %w`, err)}
 		}
 	}
@@ -118,7 +118,7 @@ func (_c *PaymentCreate) check() error {
 		return &ValidationError{Name: "currency", err: errors.New(`ent: missing required field "Payment.currency"`)}
 	}
 	if v, ok := _c.mutation.Currency(); ok {
-		if err := payment.CurrencyValidator(v); err != nil {
+		if err := entpayment.CurrencyValidator(v); err != nil {
 			return &ValidationError{Name: "currency", err: fmt.Errorf(`ent: validator failed for field "Payment.currency": %w`, err)}
 		}
 	}
@@ -132,7 +132,7 @@ func (_c *PaymentCreate) check() error {
 		return &ValidationError{Name: "status", err: errors.New(`ent: missing required field "Payment.status"`)}
 	}
 	if v, ok := _c.mutation.Status(); ok {
-		if err := payment.StatusValidator(v); err != nil {
+		if err := entpayment.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Payment.status": %w`, err)}
 		}
 	}
@@ -163,37 +163,37 @@ func (_c *PaymentCreate) sqlSave(ctx context.Context) (*Payment, error) {
 func (_c *PaymentCreate) createSpec() (*Payment, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Payment{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(payment.Table, sqlgraph.NewFieldSpec(payment.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entpayment.Table, sqlgraph.NewFieldSpec(entpayment.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Amount(); ok {
-		_spec.SetField(payment.FieldAmount, field.TypeFloat64, value)
+		_spec.SetField(entpayment.FieldAmount, field.TypeFloat64, value)
 		_node.Amount = value
 	}
 	if value, ok := _c.mutation.Currency(); ok {
-		_spec.SetField(payment.FieldCurrency, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldCurrency, field.TypeEnum, value)
 		_node.Currency = value
 	}
 	if value, ok := _c.mutation.Time(); ok {
-		_spec.SetField(payment.FieldTime, field.TypeTime, value)
+		_spec.SetField(entpayment.FieldTime, field.TypeTime, value)
 		_node.Time = value
 	}
 	if value, ok := _c.mutation.Description(); ok {
-		_spec.SetField(payment.FieldDescription, field.TypeString, value)
+		_spec.SetField(entpayment.FieldDescription, field.TypeString, value)
 		_node.Description = value
 	}
 	if value, ok := _c.mutation.Status(); ok {
-		_spec.SetField(payment.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldStatus, field.TypeEnum, value)
 		_node.Status = value
 	}
 	if nodes := _c.mutation.CardIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   payment.CardTable,
-			Columns: []string{payment.CardColumn},
+			Table:   entpayment.CardTable,
+			Columns: []string{entpayment.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

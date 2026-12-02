@@ -13,7 +13,7 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
+	entnode "github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 // NodeMutation represents an operation that mutates the Node nodes in the graph.
 type NodeMutation struct {
-	node.Mutation
+	entnode.Mutation
 	config
 	id       *int
 	done     bool
@@ -45,7 +45,7 @@ type nodeOption func(*NodeMutation)
 // newNodeMutation creates new mutation for the Node entity.
 func newNodeMutation(c config, op Op, opts ...nodeOption) *NodeMutation {
 	m := &NodeMutation{
-		Mutation: *node.NewMutation(op),
+		Mutation: *entnode.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -172,9 +172,9 @@ func (m *NodeMutation) OldParentId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *NodeMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case node.FieldValue:
+	case entnode.FieldValue:
 		return m.OldValue(ctx)
-	case node.FieldParentId:
+	case entnode.FieldParentId:
 		return m.OldParentId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Node field %s", name)

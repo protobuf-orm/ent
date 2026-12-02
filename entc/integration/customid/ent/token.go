@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 )
 
@@ -46,7 +46,7 @@ func (e TokenEdges) AccountOrErr() (*Account, error) {
 	if e.Account != nil {
 		return e.Account, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: account.Label}
+		return nil, &NotFoundError{label: entaccount.Label}
 	}
 	return nil, &NotLoadedError{edge: "account"}
 }
@@ -56,11 +56,11 @@ func (*Token) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case token.FieldId:
+		case enttoken.FieldId:
 			values[i] = new(sid.Id)
-		case token.FieldBody:
+		case enttoken.FieldBody:
 			values[i] = new(sql.NullString)
-		case token.ForeignKeys[0]: // account_token
+		case enttoken.ForeignKeys[0]: // account_token
 			values[i] = &sql.NullScanner{S: new(sid.Id)}
 		default:
 			values[i] = new(sql.UnknownType)
@@ -77,19 +77,19 @@ func (_m *Token) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case token.FieldId:
+		case enttoken.FieldId:
 			if value, ok := values[i].(*sid.Id); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case token.FieldBody:
+		case enttoken.FieldBody:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field body", values[i])
 			} else if value.Valid {
 				_m.Body = value.String
 			}
-		case token.ForeignKeys[0]:
+		case enttoken.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field account_token", values[i])
 			} else if value.Valid {

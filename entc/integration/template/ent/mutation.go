@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/user"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/template/ent/group"
+	entpet "github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/template/ent/user"
 )
 
 const (
@@ -35,7 +35,7 @@ const (
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	entgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -50,7 +50,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *entgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -160,7 +160,7 @@ func (m *GroupMutation) OldMaxUsers(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case group.FieldMaxUsers:
+	case entgroup.FieldMaxUsers:
 		return m.OldMaxUsers(ctx)
 	}
 	return nil, fmt.Errorf("unknown Group field %s", name)
@@ -168,7 +168,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entpet.Mutation
 	config
 	id       *int
 	done     bool
@@ -183,7 +183,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -310,9 +310,9 @@ func (m *PetMutation) OldLicensedAt(ctx context.Context) (v *time.Time, err erro
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldAge:
+	case entpet.FieldAge:
 		return m.OldAge(ctx)
-	case pet.FieldLicensedAt:
+	case entpet.FieldLicensedAt:
 		return m.OldLicensedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -320,7 +320,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -335,7 +335,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -445,7 +445,7 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

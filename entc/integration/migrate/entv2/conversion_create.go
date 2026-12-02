@@ -11,7 +11,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
+	entv2conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -209,42 +209,42 @@ func (_c *ConversionCreate) sqlSave(ctx context.Context) (*Conversion, error) {
 func (_c *ConversionCreate) createSpec() (*Conversion, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Conversion{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(conversion.Table, sqlgraph.NewFieldSpec(conversion.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2conversion.Table, sqlgraph.NewFieldSpec(entv2conversion.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(conversion.FieldName, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Int8ToString(); ok {
-		_spec.SetField(conversion.FieldInt8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt8ToString, field.TypeString, value)
 		_node.Int8ToString = value
 	}
 	if value, ok := _c.mutation.Uint8ToString(); ok {
-		_spec.SetField(conversion.FieldUint8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint8ToString, field.TypeString, value)
 		_node.Uint8ToString = value
 	}
 	if value, ok := _c.mutation.Int16ToString(); ok {
-		_spec.SetField(conversion.FieldInt16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt16ToString, field.TypeString, value)
 		_node.Int16ToString = value
 	}
 	if value, ok := _c.mutation.Uint16ToString(); ok {
-		_spec.SetField(conversion.FieldUint16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint16ToString, field.TypeString, value)
 		_node.Uint16ToString = value
 	}
 	if value, ok := _c.mutation.Int32ToString(); ok {
-		_spec.SetField(conversion.FieldInt32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt32ToString, field.TypeString, value)
 		_node.Int32ToString = value
 	}
 	if value, ok := _c.mutation.Uint32ToString(); ok {
-		_spec.SetField(conversion.FieldUint32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint32ToString, field.TypeString, value)
 		_node.Uint32ToString = value
 	}
 	if value, ok := _c.mutation.Int64ToString(); ok {
-		_spec.SetField(conversion.FieldInt64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt64ToString, field.TypeString, value)
 		_node.Int64ToString = value
 	}
 	if value, ok := _c.mutation.Uint64ToString(); ok {
-		_spec.SetField(conversion.FieldUint64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint64ToString, field.TypeString, value)
 		_node.Uint64ToString = value
 	}
 	return _node, _spec

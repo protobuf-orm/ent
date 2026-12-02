@@ -12,7 +12,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
 )
 
 // RoleUserDelete is the builder for deleting a RoleUser entity.
@@ -43,7 +44,7 @@ func (_d *RoleUserDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *RoleUserDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(roleuser.Table, nil)
+	_spec := sqlgraph.NewDeleteSpec(entroleuser.Table, nil)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -77,7 +78,7 @@ func (_d *RoleUserDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{roleuser.Label}
+		return &NotFoundError{entroleuser.Label}
 	default:
 		return nil
 	}

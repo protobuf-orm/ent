@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
 )
 
 // NoteDelete is the builder for deleting a Note entity.
@@ -44,7 +45,7 @@ func (_d *NoteDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *NoteDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(note.Table, sqlgraph.NewFieldSpec(note.FieldId, field.TypeString))
+	_spec := sqlgraph.NewDeleteSpec(entnote.Table, sqlgraph.NewFieldSpec(entnote.FieldId, field.TypeString))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *NoteDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{note.Label}
+		return &NotFoundError{entnote.Label}
 	default:
 		return nil
 	}

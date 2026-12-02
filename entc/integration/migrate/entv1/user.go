@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 // User is the model entity for the User schema.
@@ -38,7 +38,7 @@ type User struct {
 	// Blob holds the value of the "blob" field.
 	Blob []byte `json:"blob,omitempty"`
 	// State holds the value of the "state" field.
-	State user.State `json:"state,omitempty"`
+	State entv1user.State `json:"state,omitempty"`
 	// Status holds the value of the "status" field.
 	Status string `json:"status,omitempty"`
 	// Workplace holds the value of the "workplace" field.
@@ -74,7 +74,7 @@ func (e UserEdges) ParentOrErr() (*User, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entv1user.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -94,7 +94,7 @@ func (e UserEdges) SpouseOrErr() (*User, error) {
 	if e.Spouse != nil {
 		return e.Spouse, nil
 	} else if e.loadedTypes[2] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entv1user.Label}
 	}
 	return nil, &NotLoadedError{edge: "spouse"}
 }
@@ -105,7 +105,7 @@ func (e UserEdges) CarOrErr() (*Car, error) {
 	if e.Car != nil {
 		return e.Car, nil
 	} else if e.loadedTypes[3] {
-		return nil, &NotFoundError{label: car.Label}
+		return nil, &NotFoundError{label: entv1car.Label}
 	}
 	return nil, &NotLoadedError{edge: "car"}
 }
@@ -115,15 +115,15 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldBlob:
+		case entv1user.FieldBlob:
 			values[i] = new([]byte)
-		case user.FieldId, user.FieldAge:
+		case entv1user.FieldId, entv1user.FieldAge:
 			values[i] = new(sql.NullInt64)
-		case user.FieldName, user.FieldDescription, user.FieldNickname, user.FieldAddress, user.FieldRenamed, user.FieldOldToken, user.FieldState, user.FieldStatus, user.FieldWorkplace, user.FieldDropOptional:
+		case entv1user.FieldName, entv1user.FieldDescription, entv1user.FieldNickname, entv1user.FieldAddress, entv1user.FieldRenamed, entv1user.FieldOldToken, entv1user.FieldState, entv1user.FieldStatus, entv1user.FieldWorkplace, entv1user.FieldDropOptional:
 			values[i] = new(sql.NullString)
-		case user.ForeignKeys[0]: // user_children
+		case entv1user.ForeignKeys[0]: // user_children
 			values[i] = new(sql.NullInt64)
-		case user.ForeignKeys[1]: // user_spouse
+		case entv1user.ForeignKeys[1]: // user_spouse
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -140,92 +140,92 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entv1user.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldAge:
+		case entv1user.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int32(value.Int64)
 			}
-		case user.FieldName:
+		case entv1user.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case user.FieldDescription:
+		case entv1user.FieldDescription:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field description", values[i])
 			} else if value.Valid {
 				_m.Description = value.String
 			}
-		case user.FieldNickname:
+		case entv1user.FieldNickname:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field nickname", values[i])
 			} else if value.Valid {
 				_m.Nickname = value.String
 			}
-		case user.FieldAddress:
+		case entv1user.FieldAddress:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field address", values[i])
 			} else if value.Valid {
 				_m.Address = value.String
 			}
-		case user.FieldRenamed:
+		case entv1user.FieldRenamed:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field renamed", values[i])
 			} else if value.Valid {
 				_m.Renamed = value.String
 			}
-		case user.FieldOldToken:
+		case entv1user.FieldOldToken:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field old_token", values[i])
 			} else if value.Valid {
 				_m.OldToken = value.String
 			}
-		case user.FieldBlob:
+		case entv1user.FieldBlob:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field blob", values[i])
 			} else if value != nil {
 				_m.Blob = *value
 			}
-		case user.FieldState:
+		case entv1user.FieldState:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field state", values[i])
 			} else if value.Valid {
-				_m.State = user.State(value.String)
+				_m.State = entv1user.State(value.String)
 			}
-		case user.FieldStatus:
+		case entv1user.FieldStatus:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field status", values[i])
 			} else if value.Valid {
 				_m.Status = value.String
 			}
-		case user.FieldWorkplace:
+		case entv1user.FieldWorkplace:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field workplace", values[i])
 			} else if value.Valid {
 				_m.Workplace = value.String
 			}
-		case user.FieldDropOptional:
+		case entv1user.FieldDropOptional:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field drop_optional", values[i])
 			} else if value.Valid {
 				_m.DropOptional = value.String
 			}
-		case user.ForeignKeys[0]:
+		case entv1user.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_children", value)
 			} else if value.Valid {
 				_m.user_children = new(int)
 				*_m.user_children = int(value.Int64)
 			}
-		case user.ForeignKeys[1]:
+		case entv1user.ForeignKeys[1]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_spouse", value)
 			} else if value.Valid {

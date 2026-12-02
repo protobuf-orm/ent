@@ -11,7 +11,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -88,7 +88,7 @@ func (_c *ZooCreate) sqlSave(ctx context.Context) (*Zoo, error) {
 func (_c *ZooCreate) createSpec() (*Zoo, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Zoo{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(zoo.Table, sqlgraph.NewFieldSpec(zoo.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2zoo.Table, sqlgraph.NewFieldSpec(entv2zoo.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id

@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
+	entcard "github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
 )
 
 // Card is the model entity for the Card schema.
@@ -30,9 +30,9 @@ func (*Card) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId:
+		case entcard.FieldId:
 			values[i] = new(sql.NullInt64)
-		case card.FieldNumber:
+		case entcard.FieldNumber:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -49,13 +49,13 @@ func (_m *Card) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId:
+		case entcard.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case card.FieldNumber:
+		case entcard.FieldNumber:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field number", values[i])
 			} else if value.Valid {

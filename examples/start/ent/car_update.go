@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/start/ent/car"
+	entcar "github.com/protobuf-orm/ent/examples/start/ent/car"
 	"github.com/protobuf-orm/ent/examples/start/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/start/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/start/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -119,7 +119,7 @@ func (_u *CarUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcar.Table, entcar.Columns, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -128,26 +128,26 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Model(); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, value)
+		_spec.SetField(entcar.FieldModel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldModel); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldModel); ok {
+		_spec.SetField(entcar.FieldModel, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.RegisteredAt(); ok {
-		_spec.SetField(car.FieldRegisteredAt, field.TypeTime, value)
+		_spec.SetField(entcar.FieldRegisteredAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldRegisteredAt); ok {
-		_spec.SetField(car.FieldRegisteredAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldRegisteredAt); ok {
+		_spec.SetField(entcar.FieldRegisteredAt, field.TypeTime, e)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -156,11 +156,11 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -170,7 +170,7 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{car.Label}
+			err = &NotFoundError{entcar.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -287,7 +287,7 @@ func (_u *CarUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
-	_spec := sqlgraph.NewUpdateSpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcar.Table, entcar.Columns, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Car.id" for update`)}
@@ -295,12 +295,12 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, car.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcar.FieldId)
 		for _, f := range fields {
-			if !car.ValidColumn(f) {
+			if !entcar.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != car.FieldId {
+			if f != entcar.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -313,26 +313,26 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Model(); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, value)
+		_spec.SetField(entcar.FieldModel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldModel); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldModel); ok {
+		_spec.SetField(entcar.FieldModel, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.RegisteredAt(); ok {
-		_spec.SetField(car.FieldRegisteredAt, field.TypeTime, value)
+		_spec.SetField(entcar.FieldRegisteredAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldRegisteredAt); ok {
-		_spec.SetField(car.FieldRegisteredAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldRegisteredAt); ok {
+		_spec.SetField(entcar.FieldRegisteredAt, field.TypeTime, e)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -341,11 +341,11 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -358,7 +358,7 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{car.Label}
+			err = &NotFoundError{entcar.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

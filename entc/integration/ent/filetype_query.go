@@ -16,8 +16,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -26,7 +26,7 @@ import (
 type FileTypeQuery struct {
 	config
 	ctx            *QueryContext
-	order          []filetype.OrderOption
+	order          []entfiletype.OrderOption
 	inters         []Interceptor
 	predicates     []predicate.FileType
 	withFiles      *FileQuery
@@ -63,7 +63,7 @@ func (_q *FileTypeQuery) Unique(unique bool) *FileTypeQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *FileTypeQuery) Order(o ...filetype.OrderOption) *FileTypeQuery {
+func (_q *FileTypeQuery) Order(o ...entfiletype.OrderOption) *FileTypeQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *FileTypeQuery) QueryFiles() *FileQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(filetype.Table, filetype.FieldId, selector),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, filetype.FilesTable, filetype.FilesColumn),
+			sqlgraph.From(entfiletype.Table, entfiletype.FieldId, selector),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entfiletype.FilesTable, entfiletype.FilesColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -98,7 +98,7 @@ func (_q *FileTypeQuery) First(ctx context.Context) (*FileType, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{filetype.Label}
+		return nil, &NotFoundError{entfiletype.Label}
 	}
 	return nodes[0], nil
 }
@@ -120,7 +120,7 @@ func (_q *FileTypeQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{filetype.Label}
+		err = &NotFoundError{entfiletype.Label}
 		return
 	}
 	return ids[0], nil
@@ -147,9 +147,9 @@ func (_q *FileTypeQuery) Only(ctx context.Context) (*FileType, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{filetype.Label}
+		return nil, &NotFoundError{entfiletype.Label}
 	default:
-		return nil, &NotSingularError{filetype.Label}
+		return nil, &NotSingularError{entfiletype.Label}
 	}
 }
 
@@ -174,9 +174,9 @@ func (_q *FileTypeQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{filetype.Label}
+		err = &NotFoundError{entfiletype.Label}
 	default:
-		err = &NotSingularError{filetype.Label}
+		err = &NotSingularError{entfiletype.Label}
 	}
 	return
 }
@@ -215,7 +215,7 @@ func (_q *FileTypeQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(filetype.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entfiletype.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -279,7 +279,7 @@ func (_q *FileTypeQuery) Clone() *FileTypeQuery {
 	return &FileTypeQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]filetype.OrderOption{}, _q.order...),
+		order:      append([]entfiletype.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.FileType{}, _q.predicates...),
 		withFiles:  _q.withFiles.Clone(),
@@ -312,14 +312,14 @@ func (_q *FileTypeQuery) WithFiles(opts ...func(*FileQuery)) *FileTypeQuery {
 //	}
 //
 //	client.FileType.Query().
-//		GroupBy(filetype.FieldName).
+//		GroupBy(entfiletype.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *FileTypeQuery) GroupBy(field string, fields ...string) *FileTypeGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &FileTypeGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = filetype.Label
+	grbuild.label = entfiletype.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -334,12 +334,12 @@ func (_q *FileTypeQuery) GroupBy(field string, fields ...string) *FileTypeGroupB
 //	}
 //
 //	client.FileType.Query().
-//		Select(filetype.FieldName).
+//		Select(entfiletype.FieldName).
 //		Scan(ctx, &v)
 func (_q *FileTypeQuery) Select(fields ...string) *FileTypeSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &FileTypeSelect{FileTypeQuery: _q}
-	sbuild.label = filetype.Label
+	sbuild.label = entfiletype.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -361,7 +361,7 @@ func (_q *FileTypeQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !filetype.ValidColumn(f) {
+		if !entfiletype.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -443,7 +443,7 @@ func (_q *FileTypeQuery) loadFiles(ctx context.Context, query *FileQuery, nodes 
 	}
 	query.withFKs = true
 	query.Where(predicate.File(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(filetype.FilesColumn), fks...))
+		s.Where(sql.InValues(s.C(entfiletype.FilesColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -476,7 +476,7 @@ func (_q *FileTypeQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *FileTypeQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(filetype.Table, filetype.Columns, sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entfiletype.Table, entfiletype.Columns, sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -485,9 +485,9 @@ func (_q *FileTypeQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, filetype.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfiletype.FieldId)
 		for i := range fields {
-			if fields[i] != filetype.FieldId {
+			if fields[i] != entfiletype.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -517,10 +517,10 @@ func (_q *FileTypeQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *FileTypeQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(filetype.Table)
+	t1 := builder.Table(entfiletype.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = filetype.Columns
+		columns = entfiletype.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

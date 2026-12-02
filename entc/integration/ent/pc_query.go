@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pc"
+	entpc "github.com/protobuf-orm/ent/entc/integration/ent/pc"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type PCQuery struct {
 	config
 	ctx        *QueryContext
-	order      []pc.OrderOption
+	order      []entpc.OrderOption
 	inters     []Interceptor
 	predicates []predicate.PC
 	modifiers  []func(*sql.Selector)
@@ -59,7 +59,7 @@ func (_q *PCQuery) Unique(unique bool) *PCQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *PCQuery) Order(o ...pc.OrderOption) *PCQuery {
+func (_q *PCQuery) Order(o ...entpc.OrderOption) *PCQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -72,7 +72,7 @@ func (_q *PCQuery) First(ctx context.Context) (*PC, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{pc.Label}
+		return nil, &NotFoundError{entpc.Label}
 	}
 	return nodes[0], nil
 }
@@ -94,7 +94,7 @@ func (_q *PCQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{pc.Label}
+		err = &NotFoundError{entpc.Label}
 		return
 	}
 	return ids[0], nil
@@ -121,9 +121,9 @@ func (_q *PCQuery) Only(ctx context.Context) (*PC, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{pc.Label}
+		return nil, &NotFoundError{entpc.Label}
 	default:
-		return nil, &NotSingularError{pc.Label}
+		return nil, &NotSingularError{entpc.Label}
 	}
 }
 
@@ -148,9 +148,9 @@ func (_q *PCQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{pc.Label}
+		err = &NotFoundError{entpc.Label}
 	default:
-		err = &NotSingularError{pc.Label}
+		err = &NotSingularError{entpc.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *PCQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(pc.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entpc.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -253,7 +253,7 @@ func (_q *PCQuery) Clone() *PCQuery {
 	return &PCQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]pc.OrderOption{}, _q.order...),
+		order:      append([]entpc.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.PC{}, _q.predicates...),
 		// clone intermediate query.
@@ -269,7 +269,7 @@ func (_q *PCQuery) GroupBy(field string, fields ...string) *PCGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &PCGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = pc.Label
+	grbuild.label = entpc.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -279,7 +279,7 @@ func (_q *PCQuery) GroupBy(field string, fields ...string) *PCGroupBy {
 func (_q *PCQuery) Select(fields ...string) *PCSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &PCSelect{PCQuery: _q}
-	sbuild.label = pc.Label
+	sbuild.label = entpc.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -301,7 +301,7 @@ func (_q *PCQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !pc.ValidColumn(f) {
+		if !entpc.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -356,7 +356,7 @@ func (_q *PCQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *PCQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(pc.Table, pc.Columns, sqlgraph.NewFieldSpec(pc.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entpc.Table, entpc.Columns, sqlgraph.NewFieldSpec(entpc.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -365,9 +365,9 @@ func (_q *PCQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, pc.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpc.FieldId)
 		for i := range fields {
-			if fields[i] != pc.FieldId {
+			if fields[i] != entpc.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -397,10 +397,10 @@ func (_q *PCQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *PCQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(pc.Table)
+	t1 := builder.Table(entpc.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = pc.Columns
+		columns = entpc.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

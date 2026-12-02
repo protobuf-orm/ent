@@ -15,10 +15,10 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/dialect/sql/sqljson"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
+	entv2car "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
+	entv2pet "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -50,13 +50,13 @@ func (_u *UserUpdate) SetNillableMixedString(v *string) *UserUpdate {
 }
 
 // SetMixedEnum sets the "mixed_enum" field.
-func (_u *UserUpdate) SetMixedEnum(v user.MixedEnum) *UserUpdate {
+func (_u *UserUpdate) SetMixedEnum(v entv2user.MixedEnum) *UserUpdate {
 	_u.mutation.SetMixedEnum(v)
 	return _u
 }
 
 // SetNillableMixedEnum sets the "mixed_enum" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableMixedEnum(v *user.MixedEnum) *UserUpdate {
+func (_u *UserUpdate) SetNillableMixedEnum(v *entv2user.MixedEnum) *UserUpdate {
 	if v != nil {
 		_u.SetMixedEnum(*v)
 	}
@@ -233,13 +233,13 @@ func (_u *UserUpdate) ClearBlob() *UserUpdate {
 }
 
 // SetState sets the "state" field.
-func (_u *UserUpdate) SetState(v user.State) *UserUpdate {
+func (_u *UserUpdate) SetState(v entv2user.State) *UserUpdate {
 	_u.mutation.SetState(v)
 	return _u
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableState(v *user.State) *UserUpdate {
+func (_u *UserUpdate) SetNillableState(v *entv2user.State) *UserUpdate {
 	if v != nil {
 		_u.SetState(*v)
 	}
@@ -253,13 +253,13 @@ func (_u *UserUpdate) ClearState() *UserUpdate {
 }
 
 // SetStatus sets the "status" field.
-func (_u *UserUpdate) SetStatus(v user.Status) *UserUpdate {
+func (_u *UserUpdate) SetStatus(v entv2user.Status) *UserUpdate {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableStatus(v *user.Status) *UserUpdate {
+func (_u *UserUpdate) SetNillableStatus(v *entv2user.Status) *UserUpdate {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -510,27 +510,27 @@ func (_u *UserUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdate) check() error {
 	if v, ok := _u.mutation.MixedEnum(); ok {
-		if err := user.MixedEnumValidator(v); err != nil {
+		if err := entv2user.MixedEnumValidator(v); err != nil {
 			return &ValidationError{Name: "mixed_enum", err: fmt.Errorf(`entv2: validator failed for field "User.mixed_enum": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Nickname(); ok {
-		if err := user.NicknameValidator(v); err != nil {
+		if err := entv2user.NicknameValidator(v); err != nil {
 			return &ValidationError{Name: "nickname", err: fmt.Errorf(`entv2: validator failed for field "User.nickname": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Blob(); ok {
-		if err := user.BlobValidator(v); err != nil {
+		if err := entv2user.BlobValidator(v); err != nil {
 			return &ValidationError{Name: "blob", err: fmt.Errorf(`entv2: validator failed for field "User.blob": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.State(); ok {
-		if err := user.StateValidator(v); err != nil {
+		if err := entv2user.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`entv2: validator failed for field "User.state": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := user.StatusValidator(v); err != nil {
+		if err := entv2user.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`entv2: validator failed for field "User.status": %w`, err)}
 		}
 	}
@@ -541,7 +541,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2user.Table, entv2user.Columns, sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -550,163 +550,163 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.MixedString(); ok {
-		_spec.SetField(user.FieldMixedString, field.TypeString, value)
+		_spec.SetField(entv2user.FieldMixedString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldMixedString); ok {
-		_spec.SetField(user.FieldMixedString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldMixedString); ok {
+		_spec.SetField(entv2user.FieldMixedString, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MixedEnum(); ok {
-		_spec.SetField(user.FieldMixedEnum, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldMixedEnum, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Active(); ok {
-		_spec.SetField(user.FieldActive, field.TypeBool, value)
+		_spec.SetField(entv2user.FieldActive, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldActive); ok {
-		_spec.SetField(user.FieldActive, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldActive); ok {
+		_spec.SetField(entv2user.FieldActive, field.TypeBool, e)
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entv2user.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAge); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldAge); ok {
+		_spec.SetField(entv2user.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(user.FieldAge, field.TypeInt, value)
+		_spec.AddField(entv2user.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entv2user.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldName); ok {
-		_spec.SetField(user.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldName); ok {
+		_spec.SetField(entv2user.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(user.FieldDescription, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDescription); ok {
-		_spec.SetField(user.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDescription); ok {
+		_spec.SetField(entv2user.FieldDescription, field.TypeString, e)
 	}
 	if _u.mutation.DescriptionCleared() {
-		_spec.ClearField(user.FieldDescription, field.TypeString)
+		_spec.ClearField(entv2user.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNickname, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Phone(); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_spec.SetField(entv2user.FieldPhone, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPhone); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldPhone); ok {
+		_spec.SetField(entv2user.FieldPhone, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Buffer(); ok {
-		_spec.SetField(user.FieldBuffer, field.TypeBytes, value)
+		_spec.SetField(entv2user.FieldBuffer, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldBuffer); ok {
-		_spec.SetField(user.FieldBuffer, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldBuffer); ok {
+		_spec.SetField(entv2user.FieldBuffer, field.TypeBytes, e)
 	}
 	if _u.mutation.BufferCleared() {
-		_spec.ClearField(user.FieldBuffer, field.TypeBytes)
+		_spec.ClearField(entv2user.FieldBuffer, field.TypeBytes)
 	}
 	if value, ok := _u.mutation.Title(); ok {
-		_spec.SetField(user.FieldTitle, field.TypeString, value)
+		_spec.SetField(entv2user.FieldTitle, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldTitle); ok {
-		_spec.SetField(user.FieldTitle, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldTitle); ok {
+		_spec.SetField(entv2user.FieldTitle, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.NewName(); ok {
-		_spec.SetField(user.FieldNewName, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNewName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNewName); ok {
-		_spec.SetField(user.FieldNewName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldNewName); ok {
+		_spec.SetField(entv2user.FieldNewName, field.TypeString, e)
 	}
 	if _u.mutation.NewNameCleared() {
-		_spec.ClearField(user.FieldNewName, field.TypeString)
+		_spec.ClearField(entv2user.FieldNewName, field.TypeString)
 	}
 	if value, ok := _u.mutation.NewToken(); ok {
-		_spec.SetField(user.FieldNewToken, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNewToken, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNewToken); ok {
-		_spec.SetField(user.FieldNewToken, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldNewToken); ok {
+		_spec.SetField(entv2user.FieldNewToken, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Blob(); ok {
-		_spec.SetField(user.FieldBlob, field.TypeBytes, value)
+		_spec.SetField(entv2user.FieldBlob, field.TypeBytes, value)
 	}
 	if _u.mutation.BlobCleared() {
-		_spec.ClearField(user.FieldBlob, field.TypeBytes)
+		_spec.ClearField(entv2user.FieldBlob, field.TypeBytes)
 	}
 	if value, ok := _u.mutation.State(); ok {
-		_spec.SetField(user.FieldState, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldState, field.TypeEnum, value)
 	}
 	if _u.mutation.StateCleared() {
-		_spec.ClearField(user.FieldState, field.TypeEnum)
+		_spec.ClearField(entv2user.FieldState, field.TypeEnum)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldStatus, field.TypeEnum, value)
 	}
 	if _u.mutation.StatusCleared() {
-		_spec.ClearField(user.FieldStatus, field.TypeEnum)
+		_spec.ClearField(entv2user.FieldStatus, field.TypeEnum)
 	}
 	if value, ok := _u.mutation.Workplace(); ok {
-		_spec.SetField(user.FieldWorkplace, field.TypeString, value)
+		_spec.SetField(entv2user.FieldWorkplace, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldWorkplace); ok {
-		_spec.SetField(user.FieldWorkplace, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldWorkplace); ok {
+		_spec.SetField(entv2user.FieldWorkplace, field.TypeString, e)
 	}
 	if _u.mutation.WorkplaceCleared() {
-		_spec.ClearField(user.FieldWorkplace, field.TypeString)
+		_spec.ClearField(entv2user.FieldWorkplace, field.TypeString)
 	}
 	if value, ok := _u.mutation.Roles(); ok {
-		_spec.SetField(user.FieldRoles, field.TypeJson, value)
+		_spec.SetField(entv2user.FieldRoles, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldRoles); ok {
-		_spec.SetField(user.FieldRoles, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldRoles); ok {
+		_spec.SetField(entv2user.FieldRoles, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedRoles(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldRoles, value)
+			sqljson.Append(u, entv2user.FieldRoles, value)
 		})
 	}
 	if _u.mutation.RolesCleared() {
-		_spec.ClearField(user.FieldRoles, field.TypeJson)
+		_spec.ClearField(entv2user.FieldRoles, field.TypeJson)
 	}
 	if value, ok := _u.mutation.DefaultExpr(); ok {
-		_spec.SetField(user.FieldDefaultExpr, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDefaultExpr, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDefaultExpr); ok {
-		_spec.SetField(user.FieldDefaultExpr, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDefaultExpr); ok {
+		_spec.SetField(entv2user.FieldDefaultExpr, field.TypeString, e)
 	}
 	if _u.mutation.DefaultExprCleared() {
-		_spec.ClearField(user.FieldDefaultExpr, field.TypeString)
+		_spec.ClearField(entv2user.FieldDefaultExpr, field.TypeString)
 	}
 	if value, ok := _u.mutation.DefaultExprs(); ok {
-		_spec.SetField(user.FieldDefaultExprs, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDefaultExprs, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDefaultExprs); ok {
-		_spec.SetField(user.FieldDefaultExprs, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDefaultExprs); ok {
+		_spec.SetField(entv2user.FieldDefaultExprs, field.TypeString, e)
 	}
 	if _u.mutation.DefaultExprsCleared() {
-		_spec.ClearField(user.FieldDefaultExprs, field.TypeString)
+		_spec.ClearField(entv2user.FieldDefaultExprs, field.TypeString)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entv2user.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldCreatedAt); ok {
-		_spec.SetField(user.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldCreatedAt); ok {
+		_spec.SetField(entv2user.FieldCreatedAt, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.DropOptional(); ok {
-		_spec.SetField(user.FieldDropOptional, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDropOptional, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDropOptional); ok {
-		_spec.SetField(user.FieldDropOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDropOptional); ok {
+		_spec.SetField(entv2user.FieldDropOptional, field.TypeString, e)
 	}
 	if _u.mutation.CarCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -715,11 +715,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -731,11 +731,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -747,11 +747,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entv2user.PetsTable,
+			Columns: []string{entv2user.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2pet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -760,11 +760,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entv2user.PetsTable,
+			Columns: []string{entv2user.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2pet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -776,11 +776,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -789,11 +789,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -805,11 +805,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -819,7 +819,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entv2user.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -852,13 +852,13 @@ func (_u *UserUpdateOne) SetNillableMixedString(v *string) *UserUpdateOne {
 }
 
 // SetMixedEnum sets the "mixed_enum" field.
-func (_u *UserUpdateOne) SetMixedEnum(v user.MixedEnum) *UserUpdateOne {
+func (_u *UserUpdateOne) SetMixedEnum(v entv2user.MixedEnum) *UserUpdateOne {
 	_u.mutation.SetMixedEnum(v)
 	return _u
 }
 
 // SetNillableMixedEnum sets the "mixed_enum" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableMixedEnum(v *user.MixedEnum) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableMixedEnum(v *entv2user.MixedEnum) *UserUpdateOne {
 	if v != nil {
 		_u.SetMixedEnum(*v)
 	}
@@ -1035,13 +1035,13 @@ func (_u *UserUpdateOne) ClearBlob() *UserUpdateOne {
 }
 
 // SetState sets the "state" field.
-func (_u *UserUpdateOne) SetState(v user.State) *UserUpdateOne {
+func (_u *UserUpdateOne) SetState(v entv2user.State) *UserUpdateOne {
 	_u.mutation.SetState(v)
 	return _u
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableState(v *user.State) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableState(v *entv2user.State) *UserUpdateOne {
 	if v != nil {
 		_u.SetState(*v)
 	}
@@ -1055,13 +1055,13 @@ func (_u *UserUpdateOne) ClearState() *UserUpdateOne {
 }
 
 // SetStatus sets the "status" field.
-func (_u *UserUpdateOne) SetStatus(v user.Status) *UserUpdateOne {
+func (_u *UserUpdateOne) SetStatus(v entv2user.Status) *UserUpdateOne {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableStatus(v *user.Status) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableStatus(v *entv2user.Status) *UserUpdateOne {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -1325,27 +1325,27 @@ func (_u *UserUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdateOne) check() error {
 	if v, ok := _u.mutation.MixedEnum(); ok {
-		if err := user.MixedEnumValidator(v); err != nil {
+		if err := entv2user.MixedEnumValidator(v); err != nil {
 			return &ValidationError{Name: "mixed_enum", err: fmt.Errorf(`entv2: validator failed for field "User.mixed_enum": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Nickname(); ok {
-		if err := user.NicknameValidator(v); err != nil {
+		if err := entv2user.NicknameValidator(v); err != nil {
 			return &ValidationError{Name: "nickname", err: fmt.Errorf(`entv2: validator failed for field "User.nickname": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Blob(); ok {
-		if err := user.BlobValidator(v); err != nil {
+		if err := entv2user.BlobValidator(v); err != nil {
 			return &ValidationError{Name: "blob", err: fmt.Errorf(`entv2: validator failed for field "User.blob": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.State(); ok {
-		if err := user.StateValidator(v); err != nil {
+		if err := entv2user.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`entv2: validator failed for field "User.state": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := user.StatusValidator(v); err != nil {
+		if err := entv2user.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`entv2: validator failed for field "User.status": %w`, err)}
 		}
 	}
@@ -1356,7 +1356,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2user.Table, entv2user.Columns, sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`entv2: missing "User.id" for update`)}
@@ -1364,12 +1364,12 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2user.FieldId)
 		for _, f := range fields {
-			if !user.ValidColumn(f) {
+			if !entv2user.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 			}
-			if f != user.FieldId {
+			if f != entv2user.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -1382,163 +1382,163 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		}
 	}
 	if value, ok := _u.mutation.MixedString(); ok {
-		_spec.SetField(user.FieldMixedString, field.TypeString, value)
+		_spec.SetField(entv2user.FieldMixedString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldMixedString); ok {
-		_spec.SetField(user.FieldMixedString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldMixedString); ok {
+		_spec.SetField(entv2user.FieldMixedString, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MixedEnum(); ok {
-		_spec.SetField(user.FieldMixedEnum, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldMixedEnum, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Active(); ok {
-		_spec.SetField(user.FieldActive, field.TypeBool, value)
+		_spec.SetField(entv2user.FieldActive, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldActive); ok {
-		_spec.SetField(user.FieldActive, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldActive); ok {
+		_spec.SetField(entv2user.FieldActive, field.TypeBool, e)
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entv2user.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAge); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldAge); ok {
+		_spec.SetField(entv2user.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(user.FieldAge, field.TypeInt, value)
+		_spec.AddField(entv2user.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entv2user.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldName); ok {
-		_spec.SetField(user.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldName); ok {
+		_spec.SetField(entv2user.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(user.FieldDescription, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDescription); ok {
-		_spec.SetField(user.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDescription); ok {
+		_spec.SetField(entv2user.FieldDescription, field.TypeString, e)
 	}
 	if _u.mutation.DescriptionCleared() {
-		_spec.ClearField(user.FieldDescription, field.TypeString)
+		_spec.ClearField(entv2user.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNickname, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Phone(); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_spec.SetField(entv2user.FieldPhone, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPhone); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldPhone); ok {
+		_spec.SetField(entv2user.FieldPhone, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Buffer(); ok {
-		_spec.SetField(user.FieldBuffer, field.TypeBytes, value)
+		_spec.SetField(entv2user.FieldBuffer, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldBuffer); ok {
-		_spec.SetField(user.FieldBuffer, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldBuffer); ok {
+		_spec.SetField(entv2user.FieldBuffer, field.TypeBytes, e)
 	}
 	if _u.mutation.BufferCleared() {
-		_spec.ClearField(user.FieldBuffer, field.TypeBytes)
+		_spec.ClearField(entv2user.FieldBuffer, field.TypeBytes)
 	}
 	if value, ok := _u.mutation.Title(); ok {
-		_spec.SetField(user.FieldTitle, field.TypeString, value)
+		_spec.SetField(entv2user.FieldTitle, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldTitle); ok {
-		_spec.SetField(user.FieldTitle, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldTitle); ok {
+		_spec.SetField(entv2user.FieldTitle, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.NewName(); ok {
-		_spec.SetField(user.FieldNewName, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNewName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNewName); ok {
-		_spec.SetField(user.FieldNewName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldNewName); ok {
+		_spec.SetField(entv2user.FieldNewName, field.TypeString, e)
 	}
 	if _u.mutation.NewNameCleared() {
-		_spec.ClearField(user.FieldNewName, field.TypeString)
+		_spec.ClearField(entv2user.FieldNewName, field.TypeString)
 	}
 	if value, ok := _u.mutation.NewToken(); ok {
-		_spec.SetField(user.FieldNewToken, field.TypeString, value)
+		_spec.SetField(entv2user.FieldNewToken, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNewToken); ok {
-		_spec.SetField(user.FieldNewToken, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldNewToken); ok {
+		_spec.SetField(entv2user.FieldNewToken, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Blob(); ok {
-		_spec.SetField(user.FieldBlob, field.TypeBytes, value)
+		_spec.SetField(entv2user.FieldBlob, field.TypeBytes, value)
 	}
 	if _u.mutation.BlobCleared() {
-		_spec.ClearField(user.FieldBlob, field.TypeBytes)
+		_spec.ClearField(entv2user.FieldBlob, field.TypeBytes)
 	}
 	if value, ok := _u.mutation.State(); ok {
-		_spec.SetField(user.FieldState, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldState, field.TypeEnum, value)
 	}
 	if _u.mutation.StateCleared() {
-		_spec.ClearField(user.FieldState, field.TypeEnum)
+		_spec.ClearField(entv2user.FieldState, field.TypeEnum)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entv2user.FieldStatus, field.TypeEnum, value)
 	}
 	if _u.mutation.StatusCleared() {
-		_spec.ClearField(user.FieldStatus, field.TypeEnum)
+		_spec.ClearField(entv2user.FieldStatus, field.TypeEnum)
 	}
 	if value, ok := _u.mutation.Workplace(); ok {
-		_spec.SetField(user.FieldWorkplace, field.TypeString, value)
+		_spec.SetField(entv2user.FieldWorkplace, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldWorkplace); ok {
-		_spec.SetField(user.FieldWorkplace, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldWorkplace); ok {
+		_spec.SetField(entv2user.FieldWorkplace, field.TypeString, e)
 	}
 	if _u.mutation.WorkplaceCleared() {
-		_spec.ClearField(user.FieldWorkplace, field.TypeString)
+		_spec.ClearField(entv2user.FieldWorkplace, field.TypeString)
 	}
 	if value, ok := _u.mutation.Roles(); ok {
-		_spec.SetField(user.FieldRoles, field.TypeJson, value)
+		_spec.SetField(entv2user.FieldRoles, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldRoles); ok {
-		_spec.SetField(user.FieldRoles, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldRoles); ok {
+		_spec.SetField(entv2user.FieldRoles, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedRoles(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldRoles, value)
+			sqljson.Append(u, entv2user.FieldRoles, value)
 		})
 	}
 	if _u.mutation.RolesCleared() {
-		_spec.ClearField(user.FieldRoles, field.TypeJson)
+		_spec.ClearField(entv2user.FieldRoles, field.TypeJson)
 	}
 	if value, ok := _u.mutation.DefaultExpr(); ok {
-		_spec.SetField(user.FieldDefaultExpr, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDefaultExpr, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDefaultExpr); ok {
-		_spec.SetField(user.FieldDefaultExpr, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDefaultExpr); ok {
+		_spec.SetField(entv2user.FieldDefaultExpr, field.TypeString, e)
 	}
 	if _u.mutation.DefaultExprCleared() {
-		_spec.ClearField(user.FieldDefaultExpr, field.TypeString)
+		_spec.ClearField(entv2user.FieldDefaultExpr, field.TypeString)
 	}
 	if value, ok := _u.mutation.DefaultExprs(); ok {
-		_spec.SetField(user.FieldDefaultExprs, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDefaultExprs, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDefaultExprs); ok {
-		_spec.SetField(user.FieldDefaultExprs, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDefaultExprs); ok {
+		_spec.SetField(entv2user.FieldDefaultExprs, field.TypeString, e)
 	}
 	if _u.mutation.DefaultExprsCleared() {
-		_spec.ClearField(user.FieldDefaultExprs, field.TypeString)
+		_spec.ClearField(entv2user.FieldDefaultExprs, field.TypeString)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entv2user.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldCreatedAt); ok {
-		_spec.SetField(user.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldCreatedAt); ok {
+		_spec.SetField(entv2user.FieldCreatedAt, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.DropOptional(); ok {
-		_spec.SetField(user.FieldDropOptional, field.TypeString, value)
+		_spec.SetField(entv2user.FieldDropOptional, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDropOptional); ok {
-		_spec.SetField(user.FieldDropOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2user.FieldDropOptional); ok {
+		_spec.SetField(entv2user.FieldDropOptional, field.TypeString, e)
 	}
 	if _u.mutation.CarCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1547,11 +1547,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1563,11 +1563,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv2user.CarTable,
+			Columns: []string{entv2user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1579,11 +1579,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entv2user.PetsTable,
+			Columns: []string{entv2user.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2pet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1592,11 +1592,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entv2user.PetsTable,
+			Columns: []string{entv2user.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2pet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1608,11 +1608,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1621,11 +1621,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1637,11 +1637,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entv2user.FriendsTable,
+			Columns: entv2user.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1654,7 +1654,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entv2user.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

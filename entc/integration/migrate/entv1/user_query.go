@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type UserQuery struct {
 	config
 	ctx          *QueryContext
-	order        []user.OrderOption
+	order        []entv1user.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.User
 	withParent   *UserQuery
@@ -64,7 +64,7 @@ func (_q *UserQuery) Unique(unique bool) *UserQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *UserQuery) Order(o ...user.OrderOption) *UserQuery {
+func (_q *UserQuery) Order(o ...entv1user.OrderOption) *UserQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -81,9 +81,9 @@ func (_q *UserQuery) QueryParent() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, user.ParentTable, user.ParentColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, selector),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entv1user.ParentTable, entv1user.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -103,9 +103,9 @@ func (_q *UserQuery) QueryChildren() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.ChildrenTable, user.ChildrenColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, selector),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entv1user.ChildrenTable, entv1user.ChildrenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -125,9 +125,9 @@ func (_q *UserQuery) QuerySpouse() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, false, user.SpouseTable, user.SpouseColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, selector),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, false, entv1user.SpouseTable, entv1user.SpouseColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -147,9 +147,9 @@ func (_q *UserQuery) QueryCar() *CarQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(car.Table, car.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, false, user.CarTable, user.CarColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, selector),
+			sqlgraph.To(entv1car.Table, entv1car.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, false, entv1user.CarTable, entv1user.CarColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -165,7 +165,7 @@ func (_q *UserQuery) First(ctx context.Context) (*User, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{entv1user.Label}
 	}
 	return nodes[0], nil
 }
@@ -187,7 +187,7 @@ func (_q *UserQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{entv1user.Label}
 		return
 	}
 	return ids[0], nil
@@ -214,9 +214,9 @@ func (_q *UserQuery) Only(ctx context.Context) (*User, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{entv1user.Label}
 	default:
-		return nil, &NotSingularError{user.Label}
+		return nil, &NotSingularError{entv1user.Label}
 	}
 }
 
@@ -241,9 +241,9 @@ func (_q *UserQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{entv1user.Label}
 	default:
-		err = &NotSingularError{user.Label}
+		err = &NotSingularError{entv1user.Label}
 	}
 	return
 }
@@ -282,7 +282,7 @@ func (_q *UserQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(user.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entv1user.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -346,7 +346,7 @@ func (_q *UserQuery) Clone() *UserQuery {
 	return &UserQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]user.OrderOption{}, _q.order...),
+		order:        append([]entv1user.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.User{}, _q.predicates...),
 		withParent:   _q.withParent.Clone(),
@@ -414,14 +414,14 @@ func (_q *UserQuery) WithCar(opts ...func(*CarQuery)) *UserQuery {
 //	}
 //
 //	client.User.Query().
-//		GroupBy(user.FieldAge).
+//		GroupBy(entv1user.FieldAge).
 //		Aggregate(entv1.Count()).
 //		Scan(ctx, &v)
 func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &UserGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = user.Label
+	grbuild.label = entv1user.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -436,12 +436,12 @@ func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 //	}
 //
 //	client.User.Query().
-//		Select(user.FieldAge).
+//		Select(entv1user.FieldAge).
 //		Scan(ctx, &v)
 func (_q *UserQuery) Select(fields ...string) *UserSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &UserSelect{UserQuery: _q}
-	sbuild.label = user.Label
+	sbuild.label = entv1user.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -463,7 +463,7 @@ func (_q *UserQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !user.ValidColumn(f) {
+		if !entv1user.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("entv1: invalid field %q for query", f)}
 		}
 	}
@@ -493,7 +493,7 @@ func (_q *UserQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*User, e
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, user.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv1user.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*User).scanValues(nil, columns)
@@ -557,7 +557,7 @@ func (_q *UserQuery) loadParent(ctx context.Context, query *UserQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entv1user.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -585,7 +585,7 @@ func (_q *UserQuery) loadChildren(ctx context.Context, query *UserQuery, nodes [
 	}
 	query.withFKs = true
 	query.Where(predicate.User(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.ChildrenColumn), fks...))
+		s.Where(sql.InValues(s.C(entv1user.ChildrenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -620,7 +620,7 @@ func (_q *UserQuery) loadSpouse(ctx context.Context, query *UserQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entv1user.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -645,7 +645,7 @@ func (_q *UserQuery) loadCar(ctx context.Context, query *CarQuery, nodes []*User
 	}
 	query.withFKs = true
 	query.Where(predicate.Car(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.CarColumn), fks...))
+		s.Where(sql.InValues(s.C(entv1user.CarColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -675,7 +675,7 @@ func (_q *UserQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entv1user.Table, entv1user.Columns, sqlgraph.NewFieldSpec(entv1user.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -684,9 +684,9 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv1user.FieldId)
 		for i := range fields {
-			if fields[i] != user.FieldId {
+			if fields[i] != entv1user.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -716,10 +716,10 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *UserQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(user.Table)
+	t1 := builder.Table(entv1user.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = user.Columns
+		columns = entv1user.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/returning/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -98,7 +98,7 @@ func (_u *ItemUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -107,23 +107,23 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldName); ok {
-		_spec.SetField(item.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldName); ok {
+		_spec.SetField(entitem.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Motto(); ok {
-		_spec.SetField(item.FieldMotto, field.TypeString, value)
+		_spec.SetField(entitem.FieldMotto, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldMotto); ok {
-		_spec.SetField(item.FieldMotto, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldMotto); ok {
+		_spec.SetField(entitem.FieldMotto, field.TypeString, e)
 	}
 	if _u.mutation.MottoCleared() {
-		_spec.ClearField(item.FieldMotto, field.TypeString)
+		_spec.ClearField(entitem.FieldMotto, field.TypeString)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -221,7 +221,7 @@ func (_u *ItemUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Item.id" for update`)}
@@ -229,12 +229,12 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, item.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entitem.FieldId)
 		for _, f := range fields {
-			if !item.ValidColumn(f) {
+			if !entitem.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != item.FieldId {
+			if f != entitem.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -247,26 +247,26 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldName); ok {
-		_spec.SetField(item.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldName); ok {
+		_spec.SetField(entitem.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Motto(); ok {
-		_spec.SetField(item.FieldMotto, field.TypeString, value)
+		_spec.SetField(entitem.FieldMotto, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldMotto); ok {
-		_spec.SetField(item.FieldMotto, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldMotto); ok {
+		_spec.SetField(entitem.FieldMotto, field.TypeString, e)
 	}
 	if _u.mutation.MottoCleared() {
-		_spec.ClearField(item.FieldMotto, field.TypeString)
+		_spec.ClearField(entitem.FieldMotto, field.TypeString)
 	}
 	_node = &Item{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -7,25 +7,25 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -38,78 +38,78 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 18)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   account.Table,
-			Columns: account.Columns,
+			Table:   entaccount.Table,
+			Columns: entaccount.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeOther,
-				Column: account.FieldId,
+				Column: entaccount.FieldId,
 			},
 		},
 		Type: "Account",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			account.FieldEmail: {Type: field.TypeString, Column: account.FieldEmail},
+			entaccount.FieldEmail: {Type: field.TypeString, Column: entaccount.FieldEmail},
 		},
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   blob.Table,
-			Columns: blob.Columns,
+			Table:   entblob.Table,
+			Columns: entblob.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeUuid,
-				Column: blob.FieldId,
+				Column: entblob.FieldId,
 			},
 		},
 		Type: "Blob",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			blob.FieldUuid:  {Type: field.TypeUuid, Column: blob.FieldUuid},
-			blob.FieldCount: {Type: field.TypeInt, Column: blob.FieldCount},
+			entblob.FieldUuid:  {Type: field.TypeUuid, Column: entblob.FieldUuid},
+			entblob.FieldCount: {Type: field.TypeInt, Column: entblob.FieldCount},
 		},
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   bloblink.Table,
-			Columns: bloblink.Columns,
+			Table:   entbloblink.Table,
+			Columns: entbloblink.Columns,
 			CompositeId: []*sqlgraph.FieldSpec{
 				{
 					Type:   field.TypeUuid,
-					Column: bloblink.FieldBlobId,
+					Column: entbloblink.FieldBlobId,
 				},
 				{
 					Type:   field.TypeUuid,
-					Column: bloblink.FieldLinksId,
+					Column: entbloblink.FieldLinksId,
 				},
 			},
 		},
 		Type: "BlobLink",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			bloblink.FieldCreatedAt: {Type: field.TypeTime, Column: bloblink.FieldCreatedAt},
-			bloblink.FieldBlobId:    {Type: field.TypeUuid, Column: bloblink.FieldBlobId},
-			bloblink.FieldLinksId:   {Type: field.TypeUuid, Column: bloblink.FieldLinksId},
+			entbloblink.FieldCreatedAt: {Type: field.TypeTime, Column: entbloblink.FieldCreatedAt},
+			entbloblink.FieldBlobId:    {Type: field.TypeUuid, Column: entbloblink.FieldBlobId},
+			entbloblink.FieldLinksId:   {Type: field.TypeUuid, Column: entbloblink.FieldLinksId},
 		},
 	}
 	graph.Nodes[3] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   car.Table,
-			Columns: car.Columns,
+			Table:   entcar.Table,
+			Columns: entcar.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: car.FieldId,
+				Column: entcar.FieldId,
 			},
 		},
 		Type: "Car",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			car.FieldBeforeId: {Type: field.TypeFloat64, Column: car.FieldBeforeId},
-			car.FieldAfterId:  {Type: field.TypeFloat64, Column: car.FieldAfterId},
-			car.FieldModel:    {Type: field.TypeString, Column: car.FieldModel},
+			entcar.FieldBeforeId: {Type: field.TypeFloat64, Column: entcar.FieldBeforeId},
+			entcar.FieldAfterId:  {Type: field.TypeFloat64, Column: entcar.FieldAfterId},
+			entcar.FieldModel:    {Type: field.TypeString, Column: entcar.FieldModel},
 		},
 	}
 	graph.Nodes[4] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   device.Table,
-			Columns: device.Columns,
+			Table:   entdevice.Table,
+			Columns: entdevice.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeBytes,
-				Column: device.FieldId,
+				Column: entdevice.FieldId,
 			},
 		},
 		Type:   "Device",
@@ -117,25 +117,25 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[5] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   doc.Table,
-			Columns: doc.Columns,
+			Table:   entdoc.Table,
+			Columns: entdoc.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeString,
-				Column: doc.FieldId,
+				Column: entdoc.FieldId,
 			},
 		},
 		Type: "Doc",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			doc.FieldText: {Type: field.TypeString, Column: doc.FieldText},
+			entdoc.FieldText: {Type: field.TypeString, Column: entdoc.FieldText},
 		},
 	}
 	graph.Nodes[6] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   group.Table,
-			Columns: group.Columns,
+			Table:   entgroup.Table,
+			Columns: entgroup.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: group.FieldId,
+				Column: entgroup.FieldId,
 			},
 		},
 		Type:   "Group",
@@ -143,11 +143,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   intsid.Table,
-			Columns: intsid.Columns,
+			Table:   entintsid.Table,
+			Columns: entintsid.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt64,
-				Column: intsid.FieldId,
+				Column: entintsid.FieldId,
 			},
 		},
 		Type:   "IntSId",
@@ -155,54 +155,54 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[8] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   link.Table,
-			Columns: link.Columns,
+			Table:   entlink.Table,
+			Columns: entlink.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeUuid,
-				Column: link.FieldId,
+				Column: entlink.FieldId,
 			},
 		},
 		Type: "Link",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			link.FieldLinkInformation: {Type: field.TypeJson, Column: link.FieldLinkInformation},
+			entlink.FieldLinkInformation: {Type: field.TypeJson, Column: entlink.FieldLinkInformation},
 		},
 	}
 	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   mixinid.Table,
-			Columns: mixinid.Columns,
+			Table:   entmixinid.Table,
+			Columns: entmixinid.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeUuid,
-				Column: mixinid.FieldId,
+				Column: entmixinid.FieldId,
 			},
 		},
 		Type: "MixinId",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			mixinid.FieldSomeField:  {Type: field.TypeString, Column: mixinid.FieldSomeField},
-			mixinid.FieldMixinField: {Type: field.TypeString, Column: mixinid.FieldMixinField},
+			entmixinid.FieldSomeField:  {Type: field.TypeString, Column: entmixinid.FieldSomeField},
+			entmixinid.FieldMixinField: {Type: field.TypeString, Column: entmixinid.FieldMixinField},
 		},
 	}
 	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   note.Table,
-			Columns: note.Columns,
+			Table:   entnote.Table,
+			Columns: entnote.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeString,
-				Column: note.FieldId,
+				Column: entnote.FieldId,
 			},
 		},
 		Type: "Note",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			note.FieldText: {Type: field.TypeString, Column: note.FieldText},
+			entnote.FieldText: {Type: field.TypeString, Column: entnote.FieldText},
 		},
 	}
 	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   other.Table,
-			Columns: other.Columns,
+			Table:   entother.Table,
+			Columns: entother.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeOther,
-				Column: other.FieldId,
+				Column: entother.FieldId,
 			},
 		},
 		Type:   "Other",
@@ -210,11 +210,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   pet.Table,
-			Columns: pet.Columns,
+			Table:   entpet.Table,
+			Columns: entpet.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeString,
-				Column: pet.FieldId,
+				Column: entpet.FieldId,
 			},
 		},
 		Type:   "Pet",
@@ -222,11 +222,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[13] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   revision.Table,
-			Columns: revision.Columns,
+			Table:   entrevision.Table,
+			Columns: entrevision.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeString,
-				Column: revision.FieldId,
+				Column: entrevision.FieldId,
 			},
 		},
 		Type:   "Revision",
@@ -234,11 +234,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[14] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   session.Table,
-			Columns: session.Columns,
+			Table:   entsession.Table,
+			Columns: entsession.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeBytes,
-				Column: session.FieldId,
+				Column: entsession.FieldId,
 			},
 		},
 		Type:   "Session",
@@ -246,25 +246,25 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[15] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   token.Table,
-			Columns: token.Columns,
+			Table:   enttoken.Table,
+			Columns: enttoken.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeOther,
-				Column: token.FieldId,
+				Column: enttoken.FieldId,
 			},
 		},
 		Type: "Token",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			token.FieldBody: {Type: field.TypeString, Column: token.FieldBody},
+			enttoken.FieldBody: {Type: field.TypeString, Column: enttoken.FieldBody},
 		},
 	}
 	graph.Nodes[16] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   user.Table,
-			Columns: user.Columns,
+			Table:   entuser.Table,
+			Columns: entuser.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: user.FieldId,
+				Column: entuser.FieldId,
 			},
 		},
 		Type:   "User",
@@ -272,16 +272,16 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[17] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   valuescan.Table,
-			Columns: valuescan.Columns,
+			Table:   entvaluescan.Table,
+			Columns: entvaluescan.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: valuescan.FieldId,
+				Column: entvaluescan.FieldId,
 			},
 		},
 		Type: "ValueScan",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			valuescan.FieldName: {Type: field.TypeString, Column: valuescan.FieldName},
+			entvaluescan.FieldName: {Type: field.TypeString, Column: entvaluescan.FieldName},
 		},
 	}
 	graph.MustAddE(
@@ -289,8 +289,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 		},
 		"Account",
@@ -301,8 +301,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   blob.ParentTable,
-			Columns: []string{blob.ParentColumn},
+			Table:   entblob.ParentTable,
+			Columns: []string{entblob.ParentColumn},
 			Bidi:    true,
 		},
 		"Blob",
@@ -313,8 +313,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   blob.LinksTable,
-			Columns: blob.LinksPrimaryKey,
+			Table:   entblob.LinksTable,
+			Columns: entblob.LinksPrimaryKey,
 			Bidi:    true,
 		},
 		"Blob",
@@ -325,8 +325,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   blob.BlobLinksTable,
-			Columns: []string{blob.BlobLinksColumn},
+			Table:   entblob.BlobLinksTable,
+			Columns: []string{entblob.BlobLinksColumn},
 			Bidi:    false,
 		},
 		"Blob",
@@ -337,8 +337,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 		},
 		"BlobLink",
@@ -349,8 +349,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 		},
 		"BlobLink",
@@ -361,8 +361,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 		},
 		"Car",
@@ -373,8 +373,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   device.ActiveSessionTable,
-			Columns: []string{device.ActiveSessionColumn},
+			Table:   entdevice.ActiveSessionTable,
+			Columns: []string{entdevice.ActiveSessionColumn},
 			Bidi:    false,
 		},
 		"Device",
@@ -385,8 +385,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   device.SessionsTable,
-			Columns: []string{device.SessionsColumn},
+			Table:   entdevice.SessionsTable,
+			Columns: []string{entdevice.SessionsColumn},
 			Bidi:    false,
 		},
 		"Device",
@@ -397,8 +397,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   doc.ParentTable,
-			Columns: []string{doc.ParentColumn},
+			Table:   entdoc.ParentTable,
+			Columns: []string{entdoc.ParentColumn},
 			Bidi:    false,
 		},
 		"Doc",
@@ -409,8 +409,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   doc.ChildrenTable,
-			Columns: []string{doc.ChildrenColumn},
+			Table:   entdoc.ChildrenTable,
+			Columns: []string{entdoc.ChildrenColumn},
 			Bidi:    false,
 		},
 		"Doc",
@@ -421,8 +421,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   doc.RelatedTable,
-			Columns: doc.RelatedPrimaryKey,
+			Table:   entdoc.RelatedTable,
+			Columns: entdoc.RelatedPrimaryKey,
 			Bidi:    true,
 		},
 		"Doc",
@@ -433,8 +433,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Group",
@@ -445,8 +445,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   intsid.ParentTable,
-			Columns: []string{intsid.ParentColumn},
+			Table:   entintsid.ParentTable,
+			Columns: []string{entintsid.ParentColumn},
 			Bidi:    true,
 		},
 		"IntSId",
@@ -457,8 +457,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   intsid.ChildrenTable,
-			Columns: []string{intsid.ChildrenColumn},
+			Table:   entintsid.ChildrenTable,
+			Columns: []string{entintsid.ChildrenColumn},
 			Bidi:    false,
 		},
 		"IntSId",
@@ -469,8 +469,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   note.ParentTable,
-			Columns: []string{note.ParentColumn},
+			Table:   entnote.ParentTable,
+			Columns: []string{entnote.ParentColumn},
 			Bidi:    false,
 		},
 		"Note",
@@ -481,8 +481,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   note.ChildrenTable,
-			Columns: []string{note.ChildrenColumn},
+			Table:   entnote.ChildrenTable,
+			Columns: []string{entnote.ChildrenColumn},
 			Bidi:    false,
 		},
 		"Note",
@@ -493,8 +493,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 		},
 		"Pet",
@@ -505,8 +505,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   pet.CarsTable,
-			Columns: []string{pet.CarsColumn},
+			Table:   entpet.CarsTable,
+			Columns: []string{entpet.CarsColumn},
 			Bidi:    false,
 		},
 		"Pet",
@@ -517,8 +517,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   pet.FriendsTable,
-			Columns: pet.FriendsPrimaryKey,
+			Table:   entpet.FriendsTable,
+			Columns: entpet.FriendsPrimaryKey,
 			Bidi:    true,
 		},
 		"Pet",
@@ -529,8 +529,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   pet.BestFriendTable,
-			Columns: []string{pet.BestFriendColumn},
+			Table:   entpet.BestFriendTable,
+			Columns: []string{entpet.BestFriendColumn},
 			Bidi:    true,
 		},
 		"Pet",
@@ -541,8 +541,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   session.DeviceTable,
-			Columns: []string{session.DeviceColumn},
+			Table:   entsession.DeviceTable,
+			Columns: []string{entsession.DeviceColumn},
 			Bidi:    false,
 		},
 		"Session",
@@ -553,8 +553,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   token.AccountTable,
-			Columns: []string{token.AccountColumn},
+			Table:   enttoken.AccountTable,
+			Columns: []string{enttoken.AccountColumn},
 			Bidi:    false,
 		},
 		"Token",
@@ -565,8 +565,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -577,8 +577,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -589,8 +589,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -601,8 +601,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -654,12 +654,12 @@ func (f *AccountFilter) Where(p entql.P) {
 
 // WhereId applies the entql other predicate on the id field.
 func (f *AccountFilter) WhereId(p entql.OtherP) {
-	f.Where(p.Field(account.FieldId))
+	f.Where(p.Field(entaccount.FieldId))
 }
 
 // WhereEmail applies the entql string predicate on the email field.
 func (f *AccountFilter) WhereEmail(p entql.StringP) {
-	f.Where(p.Field(account.FieldEmail))
+	f.Where(p.Field(entaccount.FieldEmail))
 }
 
 // WhereHasToken applies a predicate to check if query has an edge token.
@@ -713,17 +713,17 @@ func (f *BlobFilter) Where(p entql.P) {
 
 // WhereId applies the entql [16]byte predicate on the id field.
 func (f *BlobFilter) WhereId(p entql.ValueP) {
-	f.Where(p.Field(blob.FieldId))
+	f.Where(p.Field(entblob.FieldId))
 }
 
 // WhereUuid applies the entql [16]byte predicate on the uuid field.
 func (f *BlobFilter) WhereUuid(p entql.ValueP) {
-	f.Where(p.Field(blob.FieldUuid))
+	f.Where(p.Field(entblob.FieldUuid))
 }
 
 // WhereCount applies the entql int predicate on the count field.
 func (f *BlobFilter) WhereCount(p entql.IntP) {
-	f.Where(p.Field(blob.FieldCount))
+	f.Where(p.Field(entblob.FieldCount))
 }
 
 // WhereHasParent applies a predicate to check if query has an edge parent.
@@ -805,17 +805,17 @@ func (f *BlobLinkFilter) Where(p entql.P) {
 
 // WhereCreatedAt applies the entql time.Time predicate on the created_at field.
 func (f *BlobLinkFilter) WhereCreatedAt(p entql.TimeP) {
-	f.Where(p.Field(bloblink.FieldCreatedAt))
+	f.Where(p.Field(entbloblink.FieldCreatedAt))
 }
 
 // WhereBlobId applies the entql [16]byte predicate on the blob_id field.
 func (f *BlobLinkFilter) WhereBlobId(p entql.ValueP) {
-	f.Where(p.Field(bloblink.FieldBlobId))
+	f.Where(p.Field(entbloblink.FieldBlobId))
 }
 
 // WhereLinksId applies the entql [16]byte predicate on the links_id field.
 func (f *BlobLinkFilter) WhereLinksId(p entql.ValueP) {
-	f.Where(p.Field(bloblink.FieldLinksId))
+	f.Where(p.Field(entbloblink.FieldLinksId))
 }
 
 // WhereHasBlob applies a predicate to check if query has an edge blob.
@@ -883,22 +883,22 @@ func (f *CarFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *CarFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(car.FieldId))
+	f.Where(p.Field(entcar.FieldId))
 }
 
 // WhereBeforeId applies the entql float64 predicate on the before_id field.
 func (f *CarFilter) WhereBeforeId(p entql.Float64P) {
-	f.Where(p.Field(car.FieldBeforeId))
+	f.Where(p.Field(entcar.FieldBeforeId))
 }
 
 // WhereAfterId applies the entql float64 predicate on the after_id field.
 func (f *CarFilter) WhereAfterId(p entql.Float64P) {
-	f.Where(p.Field(car.FieldAfterId))
+	f.Where(p.Field(entcar.FieldAfterId))
 }
 
 // WhereModel applies the entql string predicate on the model field.
 func (f *CarFilter) WhereModel(p entql.StringP) {
-	f.Where(p.Field(car.FieldModel))
+	f.Where(p.Field(entcar.FieldModel))
 }
 
 // WhereHasOwner applies a predicate to check if query has an edge owner.
@@ -952,7 +952,7 @@ func (f *DeviceFilter) Where(p entql.P) {
 
 // WhereId applies the entql []byte predicate on the id field.
 func (f *DeviceFilter) WhereId(p entql.BytesP) {
-	f.Where(p.Field(device.FieldId))
+	f.Where(p.Field(entdevice.FieldId))
 }
 
 // WhereHasActiveSession applies a predicate to check if query has an edge active_session.
@@ -1020,12 +1020,12 @@ func (f *DocFilter) Where(p entql.P) {
 
 // WhereId applies the entql string predicate on the id field.
 func (f *DocFilter) WhereId(p entql.StringP) {
-	f.Where(p.Field(doc.FieldId))
+	f.Where(p.Field(entdoc.FieldId))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *DocFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(doc.FieldText))
+	f.Where(p.Field(entdoc.FieldText))
 }
 
 // WhereHasParent applies a predicate to check if query has an edge parent.
@@ -1107,7 +1107,7 @@ func (f *GroupFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(group.FieldId))
+	f.Where(p.Field(entgroup.FieldId))
 }
 
 // WhereHasUsers applies a predicate to check if query has an edge users.
@@ -1161,7 +1161,7 @@ func (f *IntSIdFilter) Where(p entql.P) {
 
 // WhereId applies the entql int64 predicate on the id field.
 func (f *IntSIdFilter) WhereId(p entql.Int64P) {
-	f.Where(p.Field(intsid.FieldId))
+	f.Where(p.Field(entintsid.FieldId))
 }
 
 // WhereHasParent applies a predicate to check if query has an edge parent.
@@ -1229,12 +1229,12 @@ func (f *LinkFilter) Where(p entql.P) {
 
 // WhereId applies the entql [16]byte predicate on the id field.
 func (f *LinkFilter) WhereId(p entql.ValueP) {
-	f.Where(p.Field(link.FieldId))
+	f.Where(p.Field(entlink.FieldId))
 }
 
 // WhereLinkInformation applies the entql json.RawMessage predicate on the link_information field.
 func (f *LinkFilter) WhereLinkInformation(p entql.BytesP) {
-	f.Where(p.Field(link.FieldLinkInformation))
+	f.Where(p.Field(entlink.FieldLinkInformation))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1274,17 +1274,17 @@ func (f *MixinIdFilter) Where(p entql.P) {
 
 // WhereId applies the entql [16]byte predicate on the id field.
 func (f *MixinIdFilter) WhereId(p entql.ValueP) {
-	f.Where(p.Field(mixinid.FieldId))
+	f.Where(p.Field(entmixinid.FieldId))
 }
 
 // WhereSomeField applies the entql string predicate on the some_field field.
 func (f *MixinIdFilter) WhereSomeField(p entql.StringP) {
-	f.Where(p.Field(mixinid.FieldSomeField))
+	f.Where(p.Field(entmixinid.FieldSomeField))
 }
 
 // WhereMixinField applies the entql string predicate on the mixin_field field.
 func (f *MixinIdFilter) WhereMixinField(p entql.StringP) {
-	f.Where(p.Field(mixinid.FieldMixinField))
+	f.Where(p.Field(entmixinid.FieldMixinField))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1324,12 +1324,12 @@ func (f *NoteFilter) Where(p entql.P) {
 
 // WhereId applies the entql string predicate on the id field.
 func (f *NoteFilter) WhereId(p entql.StringP) {
-	f.Where(p.Field(note.FieldId))
+	f.Where(p.Field(entnote.FieldId))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *NoteFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(note.FieldText))
+	f.Where(p.Field(entnote.FieldText))
 }
 
 // WhereHasParent applies a predicate to check if query has an edge parent.
@@ -1397,7 +1397,7 @@ func (f *OtherFilter) Where(p entql.P) {
 
 // WhereId applies the entql other predicate on the id field.
 func (f *OtherFilter) WhereId(p entql.OtherP) {
-	f.Where(p.Field(other.FieldId))
+	f.Where(p.Field(entother.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1437,7 +1437,7 @@ func (f *PetFilter) Where(p entql.P) {
 
 // WhereId applies the entql string predicate on the id field.
 func (f *PetFilter) WhereId(p entql.StringP) {
-	f.Where(p.Field(pet.FieldId))
+	f.Where(p.Field(entpet.FieldId))
 }
 
 // WhereHasOwner applies a predicate to check if query has an edge owner.
@@ -1533,7 +1533,7 @@ func (f *RevisionFilter) Where(p entql.P) {
 
 // WhereId applies the entql string predicate on the id field.
 func (f *RevisionFilter) WhereId(p entql.StringP) {
-	f.Where(p.Field(revision.FieldId))
+	f.Where(p.Field(entrevision.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1573,7 +1573,7 @@ func (f *SessionFilter) Where(p entql.P) {
 
 // WhereId applies the entql []byte predicate on the id field.
 func (f *SessionFilter) WhereId(p entql.BytesP) {
-	f.Where(p.Field(session.FieldId))
+	f.Where(p.Field(entsession.FieldId))
 }
 
 // WhereHasDevice applies a predicate to check if query has an edge device.
@@ -1627,12 +1627,12 @@ func (f *TokenFilter) Where(p entql.P) {
 
 // WhereId applies the entql other predicate on the id field.
 func (f *TokenFilter) WhereId(p entql.OtherP) {
-	f.Where(p.Field(token.FieldId))
+	f.Where(p.Field(enttoken.FieldId))
 }
 
 // WhereBody applies the entql string predicate on the body field.
 func (f *TokenFilter) WhereBody(p entql.StringP) {
-	f.Where(p.Field(token.FieldBody))
+	f.Where(p.Field(enttoken.FieldBody))
 }
 
 // WhereHasAccount applies a predicate to check if query has an edge account.
@@ -1686,7 +1686,7 @@ func (f *UserFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(user.FieldId))
+	f.Where(p.Field(entuser.FieldId))
 }
 
 // WhereHasGroups applies a predicate to check if query has an edge groups.
@@ -1782,10 +1782,10 @@ func (f *ValueScanFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *ValueScanFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(valuescan.FieldId))
+	f.Where(p.Field(entvaluescan.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *ValueScanFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(valuescan.FieldName))
+	f.Where(p.Field(entvaluescan.FieldName))
 }

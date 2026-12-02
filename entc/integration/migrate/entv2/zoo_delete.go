@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 )
 
 // ZooDelete is the builder for deleting a Zoo entity.
@@ -44,7 +45,7 @@ func (_d *ZooDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ZooDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(zoo.Table, sqlgraph.NewFieldSpec(zoo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entv2zoo.Table, sqlgraph.NewFieldSpec(entv2zoo.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *ZooDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{zoo.Label}
+		return &NotFoundError{entv2zoo.Label}
 	default:
 		return nil
 	}

@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -98,12 +98,12 @@ func (_c *ValueScanCreate) sqlSave(ctx context.Context) (*ValueScan, error) {
 	if _spec.Id.Value != nil {
 		sv, ok := _spec.Id.Value.(field.ValueScanner)
 		if !ok {
-			sv = valuescan.ValueScanner.Id.ScanValue()
+			sv = entvaluescan.ValueScanner.Id.ScanValue()
 			if err := sv.Scan(_spec.Id.Value); err != nil {
 				return nil, err
 			}
 		}
-		if value, err := valuescan.ValueScanner.Id.FromValue(sv); err != nil {
+		if value, err := entvaluescan.ValueScanner.Id.FromValue(sv); err != nil {
 			return nil, err
 		} else {
 			_node.Id = value
@@ -117,19 +117,19 @@ func (_c *ValueScanCreate) sqlSave(ctx context.Context) (*ValueScan, error) {
 func (_c *ValueScanCreate) createSpec() (*ValueScan, *sqlgraph.CreateSpec, error) {
 	var (
 		_node = &ValueScan{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(valuescan.Table, sqlgraph.NewFieldSpec(valuescan.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entvaluescan.Table, sqlgraph.NewFieldSpec(entvaluescan.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
-		vv, err := valuescan.ValueScanner.Id.Value(id)
+		vv, err := entvaluescan.ValueScanner.Id.Value(id)
 		if err != nil {
 			return nil, nil, err
 		}
 		_spec.Id.Value = vv
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(valuescan.FieldName, field.TypeString, value)
+		_spec.SetField(entvaluescan.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	return _node, _spec, nil
@@ -186,13 +186,13 @@ type (
 
 // SetName sets the "name" field.
 func (u *ValueScanUpsert) SetName(v string) *ValueScanUpsert {
-	u.Set(valuescan.FieldName, v)
+	u.Set(entvaluescan.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *ValueScanUpsert) UpdateName() *ValueScanUpsert {
-	u.SetExcluded(valuescan.FieldName)
+	u.SetExcluded(entvaluescan.FieldName)
 	return u
 }
 
@@ -203,7 +203,7 @@ func (u *ValueScanUpsert) UpdateName() *ValueScanUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(valuescan.FieldId)
+//				u.SetIgnore(entvaluescan.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -211,7 +211,7 @@ func (u *ValueScanUpsertOne) UpdateNewValues() *ValueScanUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(valuescan.FieldId)
+			s.SetIgnore(entvaluescan.FieldId)
 		}
 	}))
 	return u
@@ -343,12 +343,12 @@ func (_c *ValueScanCreateBulk) Save(ctx context.Context) ([]*ValueScan, error) {
 				if specs[i].Id.Value != nil {
 					sv, ok := specs[i].Id.Value.(field.ValueScanner)
 					if !ok {
-						sv = valuescan.ValueScanner.Id.ScanValue()
+						sv = entvaluescan.ValueScanner.Id.ScanValue()
 						if err := sv.Scan(specs[i].Id.Value); err != nil {
 							return nil, err
 						}
 					}
-					if id, err := valuescan.ValueScanner.Id.FromValue(sv); err != nil {
+					if id, err := entvaluescan.ValueScanner.Id.FromValue(sv); err != nil {
 						return nil, err
 					} else {
 						nodes[i].Id = id
@@ -441,7 +441,7 @@ type ValueScanUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(valuescan.FieldId)
+//				u.SetIgnore(entvaluescan.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -450,7 +450,7 @@ func (u *ValueScanUpsertBulk) UpdateNewValues() *ValueScanUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(valuescan.FieldId)
+				s.SetIgnore(entvaluescan.FieldId)
 			}
 		}
 	}))

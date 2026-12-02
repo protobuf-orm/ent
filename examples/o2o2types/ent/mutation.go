@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
+	entuser "github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
 )
 
 const (
@@ -33,7 +33,7 @@ const (
 
 // CardMutation represents an operation that mutates the Card nodes in the graph.
 type CardMutation struct {
-	card.Mutation
+	entcard.Mutation
 	config
 	id       *int
 	done     bool
@@ -48,7 +48,7 @@ type cardOption func(*CardMutation)
 // newCardMutation creates new mutation for the Card entity.
 func newCardMutation(c config, op Op, opts ...cardOption) *CardMutation {
 	m := &CardMutation{
-		Mutation: *card.NewMutation(op),
+		Mutation: *entcard.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -175,9 +175,9 @@ func (m *CardMutation) OldNumber(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case card.FieldExpired:
+	case entcard.FieldExpired:
 		return m.OldExpired(ctx)
-	case card.FieldNumber:
+	case entcard.FieldNumber:
 		return m.OldNumber(ctx)
 	}
 	return nil, fmt.Errorf("unknown Card field %s", name)
@@ -185,7 +185,7 @@ func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -200,7 +200,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -327,9 +327,9 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

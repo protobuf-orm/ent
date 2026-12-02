@@ -13,11 +13,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -139,8 +139,8 @@ func (_c *GroupCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *GroupCreate) defaults() {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(group.FieldName); !ok {
-			v := group.DefaultName
+		if _, ok := _c.mutation.FieldExpr(entgroup.FieldName); !ok {
+			v := entgroup.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -178,22 +178,22 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgroup.Table, sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(group.FieldName, field.TypeString, value)
+		_spec.SetField(entgroup.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.UsersIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -209,11 +209,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.TagsTable,
-			Columns: group.TagsPrimaryKey,
+			Table:   entgroup.TagsTable,
+			Columns: entgroup.TagsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -225,11 +225,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   group.JoinedUsersTable,
-			Columns: []string{group.JoinedUsersColumn},
+			Table:   entgroup.JoinedUsersTable,
+			Columns: []string{entgroup.JoinedUsersColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(usergroup.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entusergroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -241,11 +241,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   group.GroupTagsTable,
-			Columns: []string{group.GroupTagsColumn},
+			Table:   entgroup.GroupTagsTable,
+			Columns: []string{entgroup.GroupTagsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(grouptag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgrouptag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -307,13 +307,13 @@ type (
 
 // SetName sets the "name" field.
 func (u *GroupUpsert) SetName(v string) *GroupUpsert {
-	u.Set(group.FieldName, v)
+	u.Set(entgroup.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateName() *GroupUpsert {
-	u.SetExcluded(group.FieldName)
+	u.SetExcluded(entgroup.FieldName)
 	return u
 }
 

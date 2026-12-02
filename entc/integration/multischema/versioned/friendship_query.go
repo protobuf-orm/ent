@@ -14,10 +14,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/internal"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type FriendshipQuery struct {
 	config
 	ctx        *QueryContext
-	order      []friendship.OrderOption
+	order      []versionedfriendship.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Friendship
 	withUser   *UserQuery
@@ -62,7 +62,7 @@ func (_q *FriendshipQuery) Unique(unique bool) *FriendshipQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *FriendshipQuery) Order(o ...friendship.OrderOption) *FriendshipQuery {
+func (_q *FriendshipQuery) Order(o ...versionedfriendship.OrderOption) *FriendshipQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *FriendshipQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.UserTable, friendship.UserColumn),
+			sqlgraph.From(versionedfriendship.Table, versionedfriendship.FieldId, selector),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, versionedfriendship.UserTable, versionedfriendship.UserColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -104,9 +104,9 @@ func (_q *FriendshipQuery) QueryFriend() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.FriendTable, friendship.FriendColumn),
+			sqlgraph.From(versionedfriendship.Table, versionedfriendship.FieldId, selector),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, versionedfriendship.FriendTable, versionedfriendship.FriendColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -125,7 +125,7 @@ func (_q *FriendshipQuery) First(ctx context.Context) (*Friendship, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{friendship.Label}
+		return nil, &NotFoundError{versionedfriendship.Label}
 	}
 	return nodes[0], nil
 }
@@ -147,7 +147,7 @@ func (_q *FriendshipQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{friendship.Label}
+		err = &NotFoundError{versionedfriendship.Label}
 		return
 	}
 	return ids[0], nil
@@ -174,9 +174,9 @@ func (_q *FriendshipQuery) Only(ctx context.Context) (*Friendship, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{friendship.Label}
+		return nil, &NotFoundError{versionedfriendship.Label}
 	default:
-		return nil, &NotSingularError{friendship.Label}
+		return nil, &NotSingularError{versionedfriendship.Label}
 	}
 }
 
@@ -201,9 +201,9 @@ func (_q *FriendshipQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{friendship.Label}
+		err = &NotFoundError{versionedfriendship.Label}
 	default:
-		err = &NotSingularError{friendship.Label}
+		err = &NotSingularError{versionedfriendship.Label}
 	}
 	return
 }
@@ -242,7 +242,7 @@ func (_q *FriendshipQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(friendship.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(versionedfriendship.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -306,7 +306,7 @@ func (_q *FriendshipQuery) Clone() *FriendshipQuery {
 	return &FriendshipQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]friendship.OrderOption{}, _q.order...),
+		order:      append([]versionedfriendship.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Friendship{}, _q.predicates...),
 		withUser:   _q.withUser.Clone(),
@@ -351,14 +351,14 @@ func (_q *FriendshipQuery) WithFriend(opts ...func(*UserQuery)) *FriendshipQuery
 //	}
 //
 //	client.Friendship.Query().
-//		GroupBy(friendship.FieldWeight).
+//		GroupBy(versionedfriendship.FieldWeight).
 //		Aggregate(versioned.Count()).
 //		Scan(ctx, &v)
 func (_q *FriendshipQuery) GroupBy(field string, fields ...string) *FriendshipGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &FriendshipGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = friendship.Label
+	grbuild.label = versionedfriendship.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -373,12 +373,12 @@ func (_q *FriendshipQuery) GroupBy(field string, fields ...string) *FriendshipGr
 //	}
 //
 //	client.Friendship.Query().
-//		Select(friendship.FieldWeight).
+//		Select(versionedfriendship.FieldWeight).
 //		Scan(ctx, &v)
 func (_q *FriendshipQuery) Select(fields ...string) *FriendshipSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &FriendshipSelect{FriendshipQuery: _q}
-	sbuild.label = friendship.Label
+	sbuild.label = versionedfriendship.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -400,7 +400,7 @@ func (_q *FriendshipQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !friendship.ValidColumn(f) {
+		if !versionedfriendship.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("versioned: invalid field %q for query", f)}
 		}
 	}
@@ -474,7 +474,7 @@ func (_q *FriendshipQuery) loadUser(ctx context.Context, query *UserQuery, nodes
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(versioneduser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -503,7 +503,7 @@ func (_q *FriendshipQuery) loadFriend(ctx context.Context, query *UserQuery, nod
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(versioneduser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -535,7 +535,7 @@ func (_q *FriendshipQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *FriendshipQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(friendship.Table, friendship.Columns, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(versionedfriendship.Table, versionedfriendship.Columns, sqlgraph.NewFieldSpec(versionedfriendship.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -544,17 +544,17 @@ func (_q *FriendshipQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, friendship.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, versionedfriendship.FieldId)
 		for i := range fields {
-			if fields[i] != friendship.FieldId {
+			if fields[i] != versionedfriendship.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withUser != nil {
-			_spec.Node.AddColumnOnce(friendship.FieldUserId)
+			_spec.Node.AddColumnOnce(versionedfriendship.FieldUserId)
 		}
 		if _q.withFriend != nil {
-			_spec.Node.AddColumnOnce(friendship.FieldFriendsId)
+			_spec.Node.AddColumnOnce(versionedfriendship.FieldFriendsId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -582,10 +582,10 @@ func (_q *FriendshipQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *FriendshipQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(friendship.Table)
+	t1 := builder.Table(versionedfriendship.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = friendship.Columns
+		columns = versionedfriendship.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

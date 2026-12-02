@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -47,7 +47,7 @@ func (e UserEdges) SpouseOrErr() (*User, error) {
 	if e.Spouse != nil {
 		return e.Spouse, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "spouse"}
 }
@@ -57,13 +57,13 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldName:
+		case entuser.FieldName:
 			values[i] = new(sql.NullString)
-		case user.FieldRef:
+		case entuser.FieldRef:
 			values[i] = new(sql.Null[uuid.UUID])
-		case user.FieldId:
+		case entuser.FieldId:
 			values[i] = new(uuid.UUID)
-		case user.ForeignKeys[0]: // user_spouse
+		case entuser.ForeignKeys[0]: // user_spouse
 			values[i] = new(sql.Null[uuid.UUID])
 		default:
 			values[i] = new(sql.UnknownType)
@@ -80,25 +80,25 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case user.FieldName:
+		case entuser.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case user.FieldRef:
+		case entuser.FieldRef:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field ref", values[i])
 			} else if value.Valid {
 				_m.Ref = value.V
 			}
-		case user.ForeignKeys[0]:
+		case entuser.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field user_spouse", values[i])
 			} else if value.Valid {

@@ -16,9 +16,12 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
+
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -79,9 +82,9 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			comment.Table: comment.ValidColumn,
-			post.Table:    post.ValidColumn,
-			user.Table:    user.ValidColumn,
+			entcomment.Table: entcomment.ValidColumn,
+			entpost.Table:    entpost.ValidColumn,
+			entuser.Table:    entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

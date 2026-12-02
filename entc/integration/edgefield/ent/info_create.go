@@ -13,8 +13,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -122,25 +122,25 @@ func (_c *InfoCreate) sqlSave(ctx context.Context) (*Info, error) {
 func (_c *InfoCreate) createSpec() (*Info, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Info{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(info.Table, sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entinfo.Table, sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Content(); ok {
-		_spec.SetField(info.FieldContent, field.TypeJson, value)
+		_spec.SetField(entinfo.FieldContent, field.TypeJson, value)
 		_node.Content = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   info.UserTable,
-			Columns: []string{info.UserColumn},
+			Table:   entinfo.UserTable,
+			Columns: []string{entinfo.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

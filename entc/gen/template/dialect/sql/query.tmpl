@@ -390,7 +390,8 @@ func ({{ $receiver }} *{{ $builder }}) querySpec() *sqlgraph.QuerySpec {
 {{ $receiver := $.Scope.Receiver }}
 
 func ({{ $receiver }} *{{ $builder }}) sqlQuery(ctx context.Context) *sql.Selector {
-	{{- $builderV := "builder" }}{{ if eq $.Package $builderV }}{{ $builderV = "builderC" }}{{ end }}
+	{{- /* A schema named Builder had its package hidden by this local before the package had an alias; the local keeps the name it had. */}}
+	{{- $builderV := "builder" }}{{ if eq $.PackageName $builderV }}{{ $builderV = "builderC" }}{{ end }}
 	{{ $builderV }} := sql.Dialect({{ $receiver }}.driver.Dialect())
 	t1 := {{ $builderV }}.Table({{ $.Package }}.Table)
 	columns := {{ $receiver }}.ctx.Fields

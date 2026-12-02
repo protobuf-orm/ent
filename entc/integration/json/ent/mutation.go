@@ -17,7 +17,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/json/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/json/ent/user"
 )
 
 const (
@@ -34,7 +34,7 @@ const (
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -49,7 +49,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -363,31 +363,31 @@ func (m *UserMutation) OldUnknown(ctx context.Context) (v any, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldT:
+	case entuser.FieldT:
 		return m.OldT(ctx)
-	case user.FieldUrl:
+	case entuser.FieldUrl:
 		return m.OldUrl(ctx)
-	case user.FieldUrls:
+	case entuser.FieldUrls:
 		return m.OldUrls(ctx)
-	case user.FieldRaw:
+	case entuser.FieldRaw:
 		return m.OldRaw(ctx)
-	case user.FieldDirs:
+	case entuser.FieldDirs:
 		return m.OldDirs(ctx)
-	case user.FieldInts:
+	case entuser.FieldInts:
 		return m.OldInts(ctx)
-	case user.FieldFloats:
+	case entuser.FieldFloats:
 		return m.OldFloats(ctx)
-	case user.FieldStrings:
+	case entuser.FieldStrings:
 		return m.OldStrings(ctx)
-	case user.FieldIntsValidate:
+	case entuser.FieldIntsValidate:
 		return m.OldIntsValidate(ctx)
-	case user.FieldFloatsValidate:
+	case entuser.FieldFloatsValidate:
 		return m.OldFloatsValidate(ctx)
-	case user.FieldStringsValidate:
+	case entuser.FieldStringsValidate:
 		return m.OldStringsValidate(ctx)
-	case user.FieldAddr:
+	case entuser.FieldAddr:
 		return m.OldAddr(ctx)
-	case user.FieldUnknown:
+	case entuser.FieldUnknown:
 		return m.OldUnknown(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

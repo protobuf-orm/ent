@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -25,7 +25,7 @@ import (
 type NoteQuery struct {
 	config
 	ctx          *QueryContext
-	order        []note.OrderOption
+	order        []entnote.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.Note
 	withParent   *NoteQuery
@@ -62,7 +62,7 @@ func (_q *NoteQuery) Unique(unique bool) *NoteQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *NoteQuery) Order(o ...note.OrderOption) *NoteQuery {
+func (_q *NoteQuery) Order(o ...entnote.OrderOption) *NoteQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *NoteQuery) QueryParent() *NoteQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(note.Table, note.FieldId, selector),
-			sqlgraph.To(note.Table, note.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, note.ParentTable, note.ParentColumn),
+			sqlgraph.From(entnote.Table, entnote.FieldId, selector),
+			sqlgraph.To(entnote.Table, entnote.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entnote.ParentTable, entnote.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *NoteQuery) QueryChildren() *NoteQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(note.Table, note.FieldId, selector),
-			sqlgraph.To(note.Table, note.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, note.ChildrenTable, note.ChildrenColumn),
+			sqlgraph.From(entnote.Table, entnote.FieldId, selector),
+			sqlgraph.To(entnote.Table, entnote.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entnote.ChildrenTable, entnote.ChildrenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,7 +119,7 @@ func (_q *NoteQuery) First(ctx context.Context) (*Note, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{note.Label}
+		return nil, &NotFoundError{entnote.Label}
 	}
 	return nodes[0], nil
 }
@@ -141,7 +141,7 @@ func (_q *NoteQuery) FirstId(ctx context.Context) (id schema.NoteId, err error) 
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{note.Label}
+		err = &NotFoundError{entnote.Label}
 		return
 	}
 	return ids[0], nil
@@ -168,9 +168,9 @@ func (_q *NoteQuery) Only(ctx context.Context) (*Note, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{note.Label}
+		return nil, &NotFoundError{entnote.Label}
 	default:
-		return nil, &NotSingularError{note.Label}
+		return nil, &NotSingularError{entnote.Label}
 	}
 }
 
@@ -195,9 +195,9 @@ func (_q *NoteQuery) OnlyId(ctx context.Context) (id schema.NoteId, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{note.Label}
+		err = &NotFoundError{entnote.Label}
 	default:
-		err = &NotSingularError{note.Label}
+		err = &NotSingularError{entnote.Label}
 	}
 	return
 }
@@ -236,7 +236,7 @@ func (_q *NoteQuery) Ids(ctx context.Context) (ids []schema.NoteId, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(note.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entnote.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -300,7 +300,7 @@ func (_q *NoteQuery) Clone() *NoteQuery {
 	return &NoteQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]note.OrderOption{}, _q.order...),
+		order:        append([]entnote.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.Note{}, _q.predicates...),
 		withParent:   _q.withParent.Clone(),
@@ -344,14 +344,14 @@ func (_q *NoteQuery) WithChildren(opts ...func(*NoteQuery)) *NoteQuery {
 //	}
 //
 //	client.Note.Query().
-//		GroupBy(note.FieldText).
+//		GroupBy(entnote.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *NoteQuery) GroupBy(field string, fields ...string) *NoteGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &NoteGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = note.Label
+	grbuild.label = entnote.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -366,12 +366,12 @@ func (_q *NoteQuery) GroupBy(field string, fields ...string) *NoteGroupBy {
 //	}
 //
 //	client.Note.Query().
-//		Select(note.FieldText).
+//		Select(entnote.FieldText).
 //		Scan(ctx, &v)
 func (_q *NoteQuery) Select(fields ...string) *NoteSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &NoteSelect{NoteQuery: _q}
-	sbuild.label = note.Label
+	sbuild.label = entnote.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -393,7 +393,7 @@ func (_q *NoteQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !note.ValidColumn(f) {
+		if !entnote.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -421,7 +421,7 @@ func (_q *NoteQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Note, e
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, note.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entnote.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Note).scanValues(nil, columns)
@@ -473,7 +473,7 @@ func (_q *NoteQuery) loadParent(ctx context.Context, query *NoteQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(note.IdIn(ids...))
+	query.Where(entnote.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -501,7 +501,7 @@ func (_q *NoteQuery) loadChildren(ctx context.Context, query *NoteQuery, nodes [
 	}
 	query.withFKs = true
 	query.Where(predicate.Note(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(note.ChildrenColumn), fks...))
+		s.Where(sql.InValues(s.C(entnote.ChildrenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -531,7 +531,7 @@ func (_q *NoteQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *NoteQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(note.Table, note.Columns, sqlgraph.NewFieldSpec(note.FieldId, field.TypeString))
+	_spec := sqlgraph.NewQuerySpec(entnote.Table, entnote.Columns, sqlgraph.NewFieldSpec(entnote.FieldId, field.TypeString))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -540,9 +540,9 @@ func (_q *NoteQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, note.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entnote.FieldId)
 		for i := range fields {
-			if fields[i] != note.FieldId {
+			if fields[i] != entnote.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -572,10 +572,10 @@ func (_q *NoteQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *NoteQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(note.Table)
+	t1 := builder.Table(entnote.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = note.Columns
+		columns = entnote.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

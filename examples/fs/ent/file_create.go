@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/fs/ent/file"
+	entfile "github.com/protobuf-orm/ent/examples/fs/ent/file"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -113,8 +113,8 @@ func (_c *FileCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FileCreate) defaults() {
 	if _, ok := _c.mutation.Deleted(); !ok {
-		if _, ok := _c.mutation.FieldExpr(file.FieldDeleted); !ok {
-			v := file.DefaultDeleted
+		if _, ok := _c.mutation.FieldExpr(entfile.FieldDeleted); !ok {
+			v := entfile.DefaultDeleted
 			_c.mutation.SetDeleted(v)
 		}
 	}
@@ -155,25 +155,25 @@ func (_c *FileCreate) sqlSave(ctx context.Context) (*File, error) {
 func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 	var (
 		_node = &File{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(file.Table, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfile.Table, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Deleted(); ok {
-		_spec.SetField(file.FieldDeleted, field.TypeBool, value)
+		_spec.SetField(entfile.FieldDeleted, field.TypeBool, value)
 		_node.Deleted = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.ParentTable,
-			Columns: []string{file.ParentColumn},
+			Table:   entfile.ParentTable,
+			Columns: []string{entfile.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -186,11 +186,11 @@ func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.ChildrenTable,
-			Columns: []string{file.ChildrenColumn},
+			Table:   entfile.ChildrenTable,
+			Columns: []string{entfile.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

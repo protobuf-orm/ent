@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -102,11 +102,11 @@ func (_c *TweetLikeCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *TweetLikeCreate) defaults() error {
 	if _, ok := _c.mutation.LikedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(tweetlike.FieldLikedAt); !ok {
-			if tweetlike.DefaultLikedAt == nil {
-				return fmt.Errorf("ent: uninitialized tweetlike.DefaultLikedAt (forgotten import ent/runtime?)")
+		if _, ok := _c.mutation.FieldExpr(enttweetlike.FieldLikedAt); !ok {
+			if enttweetlike.DefaultLikedAt == nil {
+				return fmt.Errorf("ent: uninitialized enttweetlike.DefaultLikedAt (forgotten import ent/runtime?)")
 			}
-			v := tweetlike.DefaultLikedAt()
+			v := enttweetlike.DefaultLikedAt()
 			_c.mutation.SetLikedAt(v)
 		}
 	}
@@ -153,22 +153,22 @@ func (_c *TweetLikeCreate) sqlSave(ctx context.Context) (*TweetLike, error) {
 func (_c *TweetLikeCreate) createSpec() (*TweetLike, *sqlgraph.CreateSpec) {
 	var (
 		_node = &TweetLike{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tweetlike.Table, nil)
+		_spec = sqlgraph.NewCreateSpec(enttweetlike.Table, nil)
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.LikedAt(); ok {
-		_spec.SetField(tweetlike.FieldLikedAt, field.TypeTime, value)
+		_spec.SetField(enttweetlike.FieldLikedAt, field.TypeTime, value)
 		_node.LikedAt = value
 	}
 	if nodes := _c.mutation.TweetIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -181,11 +181,11 @@ func (_c *TweetLikeCreate) createSpec() (*TweetLike, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -248,37 +248,37 @@ type (
 
 // SetLikedAt sets the "liked_at" field.
 func (u *TweetLikeUpsert) SetLikedAt(v time.Time) *TweetLikeUpsert {
-	u.Set(tweetlike.FieldLikedAt, v)
+	u.Set(enttweetlike.FieldLikedAt, v)
 	return u
 }
 
 // UpdateLikedAt sets the "liked_at" field to the value that was provided on create.
 func (u *TweetLikeUpsert) UpdateLikedAt() *TweetLikeUpsert {
-	u.SetExcluded(tweetlike.FieldLikedAt)
+	u.SetExcluded(enttweetlike.FieldLikedAt)
 	return u
 }
 
 // SetUserId sets the "user_id" field.
 func (u *TweetLikeUpsert) SetUserId(v int) *TweetLikeUpsert {
-	u.Set(tweetlike.FieldUserId, v)
+	u.Set(enttweetlike.FieldUserId, v)
 	return u
 }
 
 // UpdateUserId sets the "user_id" field to the value that was provided on create.
 func (u *TweetLikeUpsert) UpdateUserId() *TweetLikeUpsert {
-	u.SetExcluded(tweetlike.FieldUserId)
+	u.SetExcluded(enttweetlike.FieldUserId)
 	return u
 }
 
 // SetTweetId sets the "tweet_id" field.
 func (u *TweetLikeUpsert) SetTweetId(v int) *TweetLikeUpsert {
-	u.Set(tweetlike.FieldTweetId, v)
+	u.Set(enttweetlike.FieldTweetId, v)
 	return u
 }
 
 // UpdateTweetId sets the "tweet_id" field to the value that was provided on create.
 func (u *TweetLikeUpsert) UpdateTweetId() *TweetLikeUpsert {
-	u.SetExcluded(tweetlike.FieldTweetId)
+	u.SetExcluded(enttweetlike.FieldTweetId)
 	return u
 }
 

@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -136,13 +136,13 @@ func (_c *CardCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *CardCreate) defaults() {
 	if _, ok := _c.mutation.GetType(); !ok {
-		if _, ok := _c.mutation.FieldExpr(card.FieldType); !ok {
-			v := card.DefaultType
+		if _, ok := _c.mutation.FieldExpr(entcard.FieldType); !ok {
+			v := entcard.DefaultType
 			_c.mutation.SetType(v)
 		}
 	}
 	if _, ok := _c.mutation.OwnerId(); !ok {
-		v := card.DefaultOwnerId
+		v := entcard.DefaultOwnerId
 		_c.mutation.SetOwnerId(v)
 	}
 }
@@ -191,33 +191,33 @@ func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Card{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.GetType(); ok {
-		_spec.SetField(card.FieldType, field.TypeString, value)
+		_spec.SetField(entcard.FieldType, field.TypeString, value)
 		_node.Type = value
 	}
 	if value, ok := _c.mutation.NumberHash(); ok {
-		_spec.SetField(card.FieldNumberHash, field.TypeString, value)
+		_spec.SetField(entcard.FieldNumberHash, field.TypeString, value)
 		_node.NumberHash = value
 	}
 	if value, ok := _c.mutation.CvvHash(); ok {
-		_spec.SetField(card.FieldCvvHash, field.TypeString, value)
+		_spec.SetField(entcard.FieldCvvHash, field.TypeString, value)
 		_node.CvvHash = value
 	}
 	if value, ok := _c.mutation.ExpiresAt(); ok {
-		_spec.SetField(card.FieldExpiresAt, field.TypeTime, value)
+		_spec.SetField(entcard.FieldExpiresAt, field.TypeTime, value)
 		_node.ExpiresAt = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -230,11 +230,11 @@ func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   card.PaymentsTable,
-			Columns: []string{card.PaymentsColumn},
+			Table:   entcard.PaymentsTable,
+			Columns: []string{entcard.PaymentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(payment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpayment.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -96,7 +96,7 @@ func (_c *ItemCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *ItemCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := item.DefaultId()
+		v := entitem.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -142,11 +142,11 @@ func (_c *ItemCreate) sqlSave(ctx context.Context) (*Item, error) {
 func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Item{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(item.Table, sqlgraph.NewFieldSpec(item.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entitem.Table, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &Item{config: _c.config}
-		_spec.Returning = item.Columns
+		_spec.Returning = entitem.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -161,11 +161,11 @@ func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Motto(); ok {
-		_spec.SetField(item.FieldMotto, field.TypeString, value)
+		_spec.SetField(entitem.FieldMotto, field.TypeString, value)
 		_node.Motto = value
 	}
 	return _node, _spec

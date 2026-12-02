@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -105,13 +105,13 @@ func (_c *UserCreate) SetBlob(v []byte) *UserCreate {
 }
 
 // SetState sets the "state" field.
-func (_c *UserCreate) SetState(v user.State) *UserCreate {
+func (_c *UserCreate) SetState(v entv1user.State) *UserCreate {
 	_c.mutation.SetState(v)
 	return _c
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_c *UserCreate) SetNillableState(v *user.State) *UserCreate {
+func (_c *UserCreate) SetNillableState(v *entv1user.State) *UserCreate {
 	if v != nil {
 		_c.SetState(*v)
 	}
@@ -274,13 +274,13 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.OldToken(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldOldToken); !ok {
-			v := user.DefaultOldToken()
+		if _, ok := _c.mutation.FieldExpr(entv1user.FieldOldToken); !ok {
+			v := entv1user.DefaultOldToken()
 			_c.mutation.SetOldToken(v)
 		}
 	}
 	if _, ok := _c.mutation.State(); !ok {
-		v := user.DefaultState
+		v := entv1user.DefaultState
 		_c.mutation.SetState(v)
 	}
 }
@@ -297,7 +297,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`entv1: missing required field "User.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := user.NameValidator(v); err != nil {
+		if err := entv1user.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`entv1: validator failed for field "User.name": %w`, err)}
 		}
 	}
@@ -308,17 +308,17 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "old_token", err: errors.New(`entv1: missing required field "User.old_token"`)}
 	}
 	if v, ok := _c.mutation.Blob(); ok {
-		if err := user.BlobValidator(v); err != nil {
+		if err := entv1user.BlobValidator(v); err != nil {
 			return &ValidationError{Name: "blob", err: fmt.Errorf(`entv1: validator failed for field "User.blob": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.State(); ok {
-		if err := user.StateValidator(v); err != nil {
+		if err := entv1user.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`entv1: validator failed for field "User.state": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Workplace(); ok {
-		if err := user.WorkplaceValidator(v); err != nil {
+		if err := entv1user.WorkplaceValidator(v); err != nil {
 			return &ValidationError{Name: "workplace", err: fmt.Errorf(`entv1: validator failed for field "User.workplace": %w`, err)}
 		}
 	}
@@ -348,69 +348,69 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv1user.Table, sqlgraph.NewFieldSpec(entv1user.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt32, value)
+		_spec.SetField(entv1user.FieldAge, field.TypeInt32, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entv1user.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Description(); ok {
-		_spec.SetField(user.FieldDescription, field.TypeString, value)
+		_spec.SetField(entv1user.FieldDescription, field.TypeString, value)
 		_node.Description = value
 	}
 	if value, ok := _c.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entv1user.FieldNickname, field.TypeString, value)
 		_node.Nickname = value
 	}
 	if value, ok := _c.mutation.Address(); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, value)
+		_spec.SetField(entv1user.FieldAddress, field.TypeString, value)
 		_node.Address = value
 	}
 	if value, ok := _c.mutation.Renamed(); ok {
-		_spec.SetField(user.FieldRenamed, field.TypeString, value)
+		_spec.SetField(entv1user.FieldRenamed, field.TypeString, value)
 		_node.Renamed = value
 	}
 	if value, ok := _c.mutation.OldToken(); ok {
-		_spec.SetField(user.FieldOldToken, field.TypeString, value)
+		_spec.SetField(entv1user.FieldOldToken, field.TypeString, value)
 		_node.OldToken = value
 	}
 	if value, ok := _c.mutation.Blob(); ok {
-		_spec.SetField(user.FieldBlob, field.TypeBytes, value)
+		_spec.SetField(entv1user.FieldBlob, field.TypeBytes, value)
 		_node.Blob = value
 	}
 	if value, ok := _c.mutation.State(); ok {
-		_spec.SetField(user.FieldState, field.TypeEnum, value)
+		_spec.SetField(entv1user.FieldState, field.TypeEnum, value)
 		_node.State = value
 	}
 	if value, ok := _c.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeString, value)
+		_spec.SetField(entv1user.FieldStatus, field.TypeString, value)
 		_node.Status = value
 	}
 	if value, ok := _c.mutation.Workplace(); ok {
-		_spec.SetField(user.FieldWorkplace, field.TypeString, value)
+		_spec.SetField(entv1user.FieldWorkplace, field.TypeString, value)
 		_node.Workplace = value
 	}
 	if value, ok := _c.mutation.DropOptional(); ok {
-		_spec.SetField(user.FieldDropOptional, field.TypeString, value)
+		_spec.SetField(entv1user.FieldDropOptional, field.TypeString, value)
 		_node.DropOptional = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entv1user.ParentTable,
+			Columns: []string{entv1user.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv1user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -423,11 +423,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entv1user.ChildrenTable,
+			Columns: []string{entv1user.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv1user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -439,11 +439,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entv1user.SpouseTable,
+			Columns: []string{entv1user.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv1user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -456,11 +456,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CarTable,
-			Columns: []string{user.CarColumn},
+			Table:   entv1user.CarTable,
+			Columns: []string{entv1user.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv1car.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

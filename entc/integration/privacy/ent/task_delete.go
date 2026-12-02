@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
 )
 
 // TaskDelete is the builder for deleting a Task entity.
@@ -44,7 +45,7 @@ func (_d *TaskDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *TaskDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(task.Table, sqlgraph.NewFieldSpec(task.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(enttask.Table, sqlgraph.NewFieldSpec(enttask.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *TaskDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{task.Label}
+		return &NotFoundError{enttask.Label}
 	default:
 		return nil
 	}

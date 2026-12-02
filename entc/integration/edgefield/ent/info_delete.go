@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
 )
 
 // InfoDelete is the builder for deleting a Info entity.
@@ -44,7 +45,7 @@ func (_d *InfoDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *InfoDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(info.Table, sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entinfo.Table, sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *InfoDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{info.Label}
+		return &NotFoundError{entinfo.Label}
 	default:
 		return nil
 	}

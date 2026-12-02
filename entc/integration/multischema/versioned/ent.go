@@ -16,10 +16,14 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -80,10 +84,10 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			friendship.Table: friendship.ValidColumn,
-			group.Table:      group.ValidColumn,
-			pet.Table:        pet.ValidColumn,
-			user.Table:       user.ValidColumn,
+			versionedfriendship.Table: versionedfriendship.ValidColumn,
+			versionedgroup.Table:      versionedgroup.ValidColumn,
+			versionedpet.Table:        versionedpet.ValidColumn,
+			versioneduser.Table:       versioneduser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 )
 
@@ -47,7 +47,7 @@ func (e NoteEdges) ParentOrErr() (*Note, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: note.Label}
+		return nil, &NotFoundError{label: entnote.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -66,9 +66,9 @@ func (*Note) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case note.FieldId, note.FieldText:
+		case entnote.FieldId, entnote.FieldText:
 			values[i] = new(sql.NullString)
-		case note.ForeignKeys[0]: // note_children
+		case entnote.ForeignKeys[0]: // note_children
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -85,19 +85,19 @@ func (_m *Note) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case note.FieldId:
+		case entnote.FieldId:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value.Valid {
 				_m.Id = schema.NoteId(value.String)
 			}
-		case note.FieldText:
+		case entnote.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
 				_m.Text = value.String
 			}
-		case note.ForeignKeys[0]:
+		case entnote.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field note_children", values[i])
 			} else if value.Valid {

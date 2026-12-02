@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/comment"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/ent/comment"
 	schemadir "github.com/protobuf-orm/ent/entc/integration/ent/schema/dir"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -161,31 +161,31 @@ func (_c *CommentCreate) sqlSave(ctx context.Context) (*Comment, error) {
 func (_c *CommentCreate) createSpec() (*Comment, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Comment{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(comment.Table, sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcomment.Table, sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.UniqueInt(); ok {
-		_spec.SetField(comment.FieldUniqueInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldUniqueInt, field.TypeInt, value)
 		_node.UniqueInt = value
 	}
 	if value, ok := _c.mutation.UniqueFloat(); ok {
-		_spec.SetField(comment.FieldUniqueFloat, field.TypeFloat64, value)
+		_spec.SetField(entcomment.FieldUniqueFloat, field.TypeFloat64, value)
 		_node.UniqueFloat = value
 	}
 	if value, ok := _c.mutation.NillableInt(); ok {
-		_spec.SetField(comment.FieldNillableInt, field.TypeInt, value)
+		_spec.SetField(entcomment.FieldNillableInt, field.TypeInt, value)
 		_node.NillableInt = &value
 	}
 	if value, ok := _c.mutation.Table(); ok {
-		_spec.SetField(comment.FieldTable, field.TypeString, value)
+		_spec.SetField(entcomment.FieldTable, field.TypeString, value)
 		_node.Table = value
 	}
 	if value, ok := _c.mutation.Dir(); ok {
-		_spec.SetField(comment.FieldDir, field.TypeJson, value)
+		_spec.SetField(entcomment.FieldDir, field.TypeJson, value)
 		_node.Dir = value
 	}
 	if value, ok := _c.mutation.GetClient(); ok {
-		_spec.SetField(comment.FieldClient, field.TypeString, value)
+		_spec.SetField(entcomment.FieldClient, field.TypeString, value)
 		_node.Client = value
 	}
 	return _node, _spec
@@ -242,115 +242,115 @@ type (
 
 // SetUniqueInt sets the "unique_int" field.
 func (u *CommentUpsert) SetUniqueInt(v int) *CommentUpsert {
-	u.Set(comment.FieldUniqueInt, v)
+	u.Set(entcomment.FieldUniqueInt, v)
 	return u
 }
 
 // UpdateUniqueInt sets the "unique_int" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateUniqueInt() *CommentUpsert {
-	u.SetExcluded(comment.FieldUniqueInt)
+	u.SetExcluded(entcomment.FieldUniqueInt)
 	return u
 }
 
 // AddUniqueInt adds v to the "unique_int" field.
 func (u *CommentUpsert) AddUniqueInt(v int) *CommentUpsert {
-	u.Add(comment.FieldUniqueInt, v)
+	u.Add(entcomment.FieldUniqueInt, v)
 	return u
 }
 
 // SetUniqueFloat sets the "unique_float" field.
 func (u *CommentUpsert) SetUniqueFloat(v float64) *CommentUpsert {
-	u.Set(comment.FieldUniqueFloat, v)
+	u.Set(entcomment.FieldUniqueFloat, v)
 	return u
 }
 
 // UpdateUniqueFloat sets the "unique_float" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateUniqueFloat() *CommentUpsert {
-	u.SetExcluded(comment.FieldUniqueFloat)
+	u.SetExcluded(entcomment.FieldUniqueFloat)
 	return u
 }
 
 // AddUniqueFloat adds v to the "unique_float" field.
 func (u *CommentUpsert) AddUniqueFloat(v float64) *CommentUpsert {
-	u.Add(comment.FieldUniqueFloat, v)
+	u.Add(entcomment.FieldUniqueFloat, v)
 	return u
 }
 
 // SetNillableInt sets the "nillable_int" field.
 func (u *CommentUpsert) SetNillableInt(v int) *CommentUpsert {
-	u.Set(comment.FieldNillableInt, v)
+	u.Set(entcomment.FieldNillableInt, v)
 	return u
 }
 
 // UpdateNillableInt sets the "nillable_int" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateNillableInt() *CommentUpsert {
-	u.SetExcluded(comment.FieldNillableInt)
+	u.SetExcluded(entcomment.FieldNillableInt)
 	return u
 }
 
 // AddNillableInt adds v to the "nillable_int" field.
 func (u *CommentUpsert) AddNillableInt(v int) *CommentUpsert {
-	u.Add(comment.FieldNillableInt, v)
+	u.Add(entcomment.FieldNillableInt, v)
 	return u
 }
 
 // ClearNillableInt clears the value of the "nillable_int" field.
 func (u *CommentUpsert) ClearNillableInt() *CommentUpsert {
-	u.SetNull(comment.FieldNillableInt)
+	u.SetNull(entcomment.FieldNillableInt)
 	return u
 }
 
 // SetTable sets the "table" field.
 func (u *CommentUpsert) SetTable(v string) *CommentUpsert {
-	u.Set(comment.FieldTable, v)
+	u.Set(entcomment.FieldTable, v)
 	return u
 }
 
 // UpdateTable sets the "table" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateTable() *CommentUpsert {
-	u.SetExcluded(comment.FieldTable)
+	u.SetExcluded(entcomment.FieldTable)
 	return u
 }
 
 // ClearTable clears the value of the "table" field.
 func (u *CommentUpsert) ClearTable() *CommentUpsert {
-	u.SetNull(comment.FieldTable)
+	u.SetNull(entcomment.FieldTable)
 	return u
 }
 
 // SetDir sets the "dir" field.
 func (u *CommentUpsert) SetDir(v schemadir.Dir) *CommentUpsert {
-	u.Set(comment.FieldDir, v)
+	u.Set(entcomment.FieldDir, v)
 	return u
 }
 
 // UpdateDir sets the "dir" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateDir() *CommentUpsert {
-	u.SetExcluded(comment.FieldDir)
+	u.SetExcluded(entcomment.FieldDir)
 	return u
 }
 
 // ClearDir clears the value of the "dir" field.
 func (u *CommentUpsert) ClearDir() *CommentUpsert {
-	u.SetNull(comment.FieldDir)
+	u.SetNull(entcomment.FieldDir)
 	return u
 }
 
 // SetClient sets the "client" field.
 func (u *CommentUpsert) SetClient(v string) *CommentUpsert {
-	u.Set(comment.FieldClient, v)
+	u.Set(entcomment.FieldClient, v)
 	return u
 }
 
 // UpdateClient sets the "client" field to the value that was provided on create.
 func (u *CommentUpsert) UpdateClient() *CommentUpsert {
-	u.SetExcluded(comment.FieldClient)
+	u.SetExcluded(entcomment.FieldClient)
 	return u
 }
 
 // ClearClient clears the value of the "client" field.
 func (u *CommentUpsert) ClearClient() *CommentUpsert {
-	u.SetNull(comment.FieldClient)
+	u.SetNull(entcomment.FieldClient)
 	return u
 }
 

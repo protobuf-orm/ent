@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
+	entnode "github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -127,21 +127,21 @@ func (_c *NodeCreate) sqlSave(ctx context.Context) (*Node, error) {
 func (_c *NodeCreate) createSpec() (*Node, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Node{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(node.Table, sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entnode.Table, sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Value(); ok {
-		_spec.SetField(node.FieldValue, field.TypeInt, value)
+		_spec.SetField(entnode.FieldValue, field.TypeInt, value)
 		_node.Value = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   node.ParentTable,
-			Columns: []string{node.ParentColumn},
+			Table:   entnode.ParentTable,
+			Columns: []string{entnode.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -154,11 +154,11 @@ func (_c *NodeCreate) createSpec() (*Node, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   node.ChildrenTable,
-			Columns: []string{node.ChildrenColumn},
+			Table:   entnode.ChildrenTable,
+			Columns: []string{entnode.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

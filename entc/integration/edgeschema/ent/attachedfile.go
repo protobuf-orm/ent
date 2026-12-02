@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 )
 
 // AttachedFile is the model entity for the AttachedFile schema.
@@ -52,7 +52,7 @@ func (e AttachedFileEdges) FiOrErr() (*File, error) {
 	if e.Fi != nil {
 		return e.Fi, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: file.Label}
+		return nil, &NotFoundError{label: entfile.Label}
 	}
 	return nil, &NotLoadedError{edge: "fi"}
 }
@@ -63,7 +63,7 @@ func (e AttachedFileEdges) ProcOrErr() (*Process, error) {
 	if e.Proc != nil {
 		return e.Proc, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: process.Label}
+		return nil, &NotFoundError{label: entprocess.Label}
 	}
 	return nil, &NotLoadedError{edge: "proc"}
 }
@@ -73,9 +73,9 @@ func (*AttachedFile) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case attachedfile.FieldId, attachedfile.FieldFId, attachedfile.FieldProcId:
+		case entattachedfile.FieldId, entattachedfile.FieldFId, entattachedfile.FieldProcId:
 			values[i] = new(sql.NullInt64)
-		case attachedfile.FieldAttachTime:
+		case entattachedfile.FieldAttachTime:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -92,25 +92,25 @@ func (_m *AttachedFile) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case attachedfile.FieldId:
+		case entattachedfile.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case attachedfile.FieldAttachTime:
+		case entattachedfile.FieldAttachTime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field attach_time", values[i])
 			} else if value.Valid {
 				_m.AttachTime = value.Time
 			}
-		case attachedfile.FieldFId:
+		case entattachedfile.FieldFId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field f_id", values[i])
 			} else if value.Valid {
 				_m.FId = int(value.Int64)
 			}
-		case attachedfile.FieldProcId:
+		case entattachedfile.FieldProcId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field proc_id", values[i])
 			} else if value.Valid {

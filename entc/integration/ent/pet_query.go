@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type PetQuery struct {
 	config
 	ctx        *QueryContext
-	order      []pet.OrderOption
+	order      []entpet.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Pet
 	withTeam   *UserQuery
@@ -63,7 +63,7 @@ func (_q *PetQuery) Unique(unique bool) *PetQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *PetQuery) Order(o ...pet.OrderOption) *PetQuery {
+func (_q *PetQuery) Order(o ...entpet.OrderOption) *PetQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *PetQuery) QueryTeam() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(pet.Table, pet.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, true, pet.TeamTable, pet.TeamColumn),
+			sqlgraph.From(entpet.Table, entpet.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, true, entpet.TeamTable, entpet.TeamColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -102,9 +102,9 @@ func (_q *PetQuery) QueryOwner() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(pet.Table, pet.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, pet.OwnerTable, pet.OwnerColumn),
+			sqlgraph.From(entpet.Table, entpet.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entpet.OwnerTable, entpet.OwnerColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -120,7 +120,7 @@ func (_q *PetQuery) First(ctx context.Context) (*Pet, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{pet.Label}
+		return nil, &NotFoundError{entpet.Label}
 	}
 	return nodes[0], nil
 }
@@ -142,7 +142,7 @@ func (_q *PetQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{pet.Label}
+		err = &NotFoundError{entpet.Label}
 		return
 	}
 	return ids[0], nil
@@ -169,9 +169,9 @@ func (_q *PetQuery) Only(ctx context.Context) (*Pet, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{pet.Label}
+		return nil, &NotFoundError{entpet.Label}
 	default:
-		return nil, &NotSingularError{pet.Label}
+		return nil, &NotSingularError{entpet.Label}
 	}
 }
 
@@ -196,9 +196,9 @@ func (_q *PetQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{pet.Label}
+		err = &NotFoundError{entpet.Label}
 	default:
-		err = &NotSingularError{pet.Label}
+		err = &NotSingularError{entpet.Label}
 	}
 	return
 }
@@ -237,7 +237,7 @@ func (_q *PetQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(pet.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entpet.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -301,7 +301,7 @@ func (_q *PetQuery) Clone() *PetQuery {
 	return &PetQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]pet.OrderOption{}, _q.order...),
+		order:      append([]entpet.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Pet{}, _q.predicates...),
 		withTeam:   _q.withTeam.Clone(),
@@ -346,14 +346,14 @@ func (_q *PetQuery) WithOwner(opts ...func(*UserQuery)) *PetQuery {
 //	}
 //
 //	client.Pet.Query().
-//		GroupBy(pet.FieldAge).
+//		GroupBy(entpet.FieldAge).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *PetQuery) GroupBy(field string, fields ...string) *PetGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &PetGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = pet.Label
+	grbuild.label = entpet.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -368,12 +368,12 @@ func (_q *PetQuery) GroupBy(field string, fields ...string) *PetGroupBy {
 //	}
 //
 //	client.Pet.Query().
-//		Select(pet.FieldAge).
+//		Select(entpet.FieldAge).
 //		Scan(ctx, &v)
 func (_q *PetQuery) Select(fields ...string) *PetSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &PetSelect{PetQuery: _q}
-	sbuild.label = pet.Label
+	sbuild.label = entpet.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -395,7 +395,7 @@ func (_q *PetQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !pet.ValidColumn(f) {
+		if !entpet.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -423,7 +423,7 @@ func (_q *PetQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Pet, err
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, pet.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpet.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Pet).scanValues(nil, columns)
@@ -482,7 +482,7 @@ func (_q *PetQuery) loadTeam(ctx context.Context, query *UserQuery, nodes []*Pet
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -514,7 +514,7 @@ func (_q *PetQuery) loadOwner(ctx context.Context, query *UserQuery, nodes []*Pe
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -544,7 +544,7 @@ func (_q *PetQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *PetQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(pet.Table, pet.Columns, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entpet.Table, entpet.Columns, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -553,9 +553,9 @@ func (_q *PetQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, pet.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpet.FieldId)
 		for i := range fields {
-			if fields[i] != pet.FieldId {
+			if fields[i] != entpet.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -585,10 +585,10 @@ func (_q *PetQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *PetQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(pet.Table)
+	t1 := builder.Table(entpet.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = pet.Columns
+		columns = entpet.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

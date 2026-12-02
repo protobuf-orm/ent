@@ -13,9 +13,9 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entuser "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
 )
 
 const (
@@ -34,7 +34,7 @@ const (
 
 // CommentMutation represents an operation that mutates the Comment nodes in the graph.
 type CommentMutation struct {
-	comment.Mutation
+	entcomment.Mutation
 	config
 	id       *int
 	done     bool
@@ -49,7 +49,7 @@ type commentOption func(*CommentMutation)
 // newCommentMutation creates new mutation for the Comment entity.
 func newCommentMutation(c config, op Op, opts ...commentOption) *CommentMutation {
 	m := &CommentMutation{
-		Mutation: *comment.NewMutation(op),
+		Mutation: *entcomment.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -176,9 +176,9 @@ func (m *CommentMutation) OldPostId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *CommentMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case comment.FieldText:
+	case entcomment.FieldText:
 		return m.OldText(ctx)
-	case comment.FieldPostId:
+	case entcomment.FieldPostId:
 		return m.OldPostId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Comment field %s", name)
@@ -186,7 +186,7 @@ func (m *CommentMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // PostMutation represents an operation that mutates the Post nodes in the graph.
 type PostMutation struct {
-	post.Mutation
+	entpost.Mutation
 	config
 	id       *int
 	done     bool
@@ -201,7 +201,7 @@ type postOption func(*PostMutation)
 // newPostMutation creates new mutation for the Post entity.
 func newPostMutation(c config, op Op, opts ...postOption) *PostMutation {
 	m := &PostMutation{
-		Mutation: *post.NewMutation(op),
+		Mutation: *entpost.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -328,9 +328,9 @@ func (m *PostMutation) OldAuthorId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *PostMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case post.FieldText:
+	case entpost.FieldText:
 		return m.OldText(ctx)
-	case post.FieldAuthorId:
+	case entpost.FieldAuthorId:
 		return m.OldAuthorId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Post field %s", name)
@@ -338,7 +338,7 @@ func (m *PostMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -353,7 +353,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -463,7 +463,7 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

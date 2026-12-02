@@ -14,9 +14,9 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -99,8 +99,8 @@ func (_c *RentalCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *RentalCreate) defaults() {
 	if _, ok := _c.mutation.Date(); !ok {
-		if _, ok := _c.mutation.FieldExpr(rental.FieldDate); !ok {
-			v := rental.DefaultDate()
+		if _, ok := _c.mutation.FieldExpr(entrental.FieldDate); !ok {
+			v := entrental.DefaultDate()
 			_c.mutation.SetDate(v)
 		}
 	}
@@ -150,21 +150,21 @@ func (_c *RentalCreate) sqlSave(ctx context.Context) (*Rental, error) {
 func (_c *RentalCreate) createSpec() (*Rental, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Rental{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(rental.Table, sqlgraph.NewFieldSpec(rental.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entrental.Table, sqlgraph.NewFieldSpec(entrental.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Date(); ok {
-		_spec.SetField(rental.FieldDate, field.TypeTime, value)
+		_spec.SetField(entrental.FieldDate, field.TypeTime, value)
 		_node.Date = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   rental.UserTable,
-			Columns: []string{rental.UserColumn},
+			Table:   entrental.UserTable,
+			Columns: []string{entrental.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -177,11 +177,11 @@ func (_c *RentalCreate) createSpec() (*Rental, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   rental.CarTable,
-			Columns: []string{rental.CarColumn},
+			Table:   entrental.CarTable,
+			Columns: []string{entrental.CarColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {

@@ -19,7 +19,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql/sqljson"
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/json/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/json/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -284,17 +284,17 @@ func (_u *UserUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdate) check() error {
 	if v, ok := _u.mutation.IntsValidate(); ok {
-		if err := user.IntsValidateValidator(v); err != nil {
+		if err := entuser.IntsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "ints_validate", err: fmt.Errorf(`ent: validator failed for field "User.ints_validate": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.FloatsValidate(); ok {
-		if err := user.FloatsValidateValidator(v); err != nil {
+		if err := entuser.FloatsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "floats_validate", err: fmt.Errorf(`ent: validator failed for field "User.floats_validate": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.StringsValidate(); ok {
-		if err := user.StringsValidateValidator(v); err != nil {
+		if err := entuser.StringsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "strings_validate", err: fmt.Errorf(`ent: validator failed for field "User.strings_validate": %w`, err)}
 		}
 	}
@@ -311,7 +311,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -320,159 +320,159 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.T(); ok {
-		_spec.SetField(user.FieldT, field.TypeJson, value)
+		_spec.SetField(entuser.FieldT, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldT); ok {
-		_spec.SetField(user.FieldT, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldT); ok {
+		_spec.SetField(entuser.FieldT, field.TypeJson, e)
 	}
 	if _u.mutation.TCleared() {
-		_spec.ClearField(user.FieldT, field.TypeJson)
+		_spec.ClearField(entuser.FieldT, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Url(); ok {
-		_spec.SetField(user.FieldUrl, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrl, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUrl); ok {
-		_spec.SetField(user.FieldUrl, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUrl); ok {
+		_spec.SetField(entuser.FieldUrl, field.TypeJson, e)
 	}
 	if _u.mutation.UrlCleared() {
-		_spec.ClearField(user.FieldUrl, field.TypeJson)
+		_spec.ClearField(entuser.FieldUrl, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Urls(); ok {
-		_spec.SetField(user.FieldUrls, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrls, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUrls); ok {
-		_spec.SetField(user.FieldUrls, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUrls); ok {
+		_spec.SetField(entuser.FieldUrls, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedUrls(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldUrls, value)
+			sqljson.Append(u, entuser.FieldUrls, value)
 		})
 	}
 	if _u.mutation.UrlsCleared() {
-		_spec.ClearField(user.FieldUrls, field.TypeJson)
+		_spec.ClearField(entuser.FieldUrls, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Raw(); ok {
-		_spec.SetField(user.FieldRaw, field.TypeJson, value)
+		_spec.SetField(entuser.FieldRaw, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldRaw); ok {
-		_spec.SetField(user.FieldRaw, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldRaw); ok {
+		_spec.SetField(entuser.FieldRaw, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedRaw(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldRaw, value)
+			sqljson.Append(u, entuser.FieldRaw, value)
 		})
 	}
 	if _u.mutation.RawCleared() {
-		_spec.ClearField(user.FieldRaw, field.TypeJson)
+		_spec.ClearField(entuser.FieldRaw, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Dirs(); ok {
-		_spec.SetField(user.FieldDirs, field.TypeJson, value)
+		_spec.SetField(entuser.FieldDirs, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDirs); ok {
-		_spec.SetField(user.FieldDirs, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldDirs); ok {
+		_spec.SetField(entuser.FieldDirs, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedDirs(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldDirs, value)
+			sqljson.Append(u, entuser.FieldDirs, value)
 		})
 	}
 	if value, ok := _u.mutation.Ints(); ok {
-		_spec.SetField(user.FieldInts, field.TypeJson, value)
+		_spec.SetField(entuser.FieldInts, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldInts); ok {
-		_spec.SetField(user.FieldInts, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldInts); ok {
+		_spec.SetField(entuser.FieldInts, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedInts(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldInts, value)
+			sqljson.Append(u, entuser.FieldInts, value)
 		})
 	}
 	if _u.mutation.IntsCleared() {
-		_spec.ClearField(user.FieldInts, field.TypeJson)
+		_spec.ClearField(entuser.FieldInts, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Floats(); ok {
-		_spec.SetField(user.FieldFloats, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloats, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldFloats); ok {
-		_spec.SetField(user.FieldFloats, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldFloats); ok {
+		_spec.SetField(entuser.FieldFloats, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedFloats(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldFloats, value)
+			sqljson.Append(u, entuser.FieldFloats, value)
 		})
 	}
 	if _u.mutation.FloatsCleared() {
-		_spec.ClearField(user.FieldFloats, field.TypeJson)
+		_spec.ClearField(entuser.FieldFloats, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Strings(); ok {
-		_spec.SetField(user.FieldStrings, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStrings, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldStrings); ok {
-		_spec.SetField(user.FieldStrings, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldStrings); ok {
+		_spec.SetField(entuser.FieldStrings, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedStrings(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldStrings, value)
+			sqljson.Append(u, entuser.FieldStrings, value)
 		})
 	}
 	if _u.mutation.StringsCleared() {
-		_spec.ClearField(user.FieldStrings, field.TypeJson)
+		_spec.ClearField(entuser.FieldStrings, field.TypeJson)
 	}
 	if value, ok := _u.mutation.IntsValidate(); ok {
-		_spec.SetField(user.FieldIntsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldIntsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedIntsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldIntsValidate, value)
+			sqljson.Append(u, entuser.FieldIntsValidate, value)
 		})
 	}
 	if _u.mutation.IntsValidateCleared() {
-		_spec.ClearField(user.FieldIntsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldIntsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.FloatsValidate(); ok {
-		_spec.SetField(user.FieldFloatsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloatsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedFloatsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldFloatsValidate, value)
+			sqljson.Append(u, entuser.FieldFloatsValidate, value)
 		})
 	}
 	if _u.mutation.FloatsValidateCleared() {
-		_spec.ClearField(user.FieldFloatsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldFloatsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.StringsValidate(); ok {
-		_spec.SetField(user.FieldStringsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStringsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedStringsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldStringsValidate, value)
+			sqljson.Append(u, entuser.FieldStringsValidate, value)
 		})
 	}
 	if _u.mutation.StringsValidateCleared() {
-		_spec.ClearField(user.FieldStringsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldStringsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Addr(); ok {
-		_spec.SetField(user.FieldAddr, field.TypeJson, value)
+		_spec.SetField(entuser.FieldAddr, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAddr); ok {
-		_spec.SetField(user.FieldAddr, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAddr); ok {
+		_spec.SetField(entuser.FieldAddr, field.TypeJson, e)
 	}
 	if _u.mutation.AddrCleared() {
-		_spec.ClearField(user.FieldAddr, field.TypeJson)
+		_spec.ClearField(entuser.FieldAddr, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Unknown(); ok {
-		_spec.SetField(user.FieldUnknown, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUnknown, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUnknown); ok {
-		_spec.SetField(user.FieldUnknown, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUnknown); ok {
+		_spec.SetField(entuser.FieldUnknown, field.TypeJson, e)
 	}
 	if _u.mutation.UnknownCleared() {
-		_spec.ClearField(user.FieldUnknown, field.TypeJson)
+		_spec.ClearField(entuser.FieldUnknown, field.TypeJson)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -751,17 +751,17 @@ func (_u *UserUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdateOne) check() error {
 	if v, ok := _u.mutation.IntsValidate(); ok {
-		if err := user.IntsValidateValidator(v); err != nil {
+		if err := entuser.IntsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "ints_validate", err: fmt.Errorf(`ent: validator failed for field "User.ints_validate": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.FloatsValidate(); ok {
-		if err := user.FloatsValidateValidator(v); err != nil {
+		if err := entuser.FloatsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "floats_validate", err: fmt.Errorf(`ent: validator failed for field "User.floats_validate": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.StringsValidate(); ok {
-		if err := user.StringsValidateValidator(v); err != nil {
+		if err := entuser.StringsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "strings_validate", err: fmt.Errorf(`ent: validator failed for field "User.strings_validate": %w`, err)}
 		}
 	}
@@ -778,7 +778,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "User.id" for update`)}
@@ -786,12 +786,12 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entuser.FieldId)
 		for _, f := range fields {
-			if !user.ValidColumn(f) {
+			if !entuser.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != user.FieldId {
+			if f != entuser.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -804,154 +804,154 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		}
 	}
 	if value, ok := _u.mutation.T(); ok {
-		_spec.SetField(user.FieldT, field.TypeJson, value)
+		_spec.SetField(entuser.FieldT, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldT); ok {
-		_spec.SetField(user.FieldT, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldT); ok {
+		_spec.SetField(entuser.FieldT, field.TypeJson, e)
 	}
 	if _u.mutation.TCleared() {
-		_spec.ClearField(user.FieldT, field.TypeJson)
+		_spec.ClearField(entuser.FieldT, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Url(); ok {
-		_spec.SetField(user.FieldUrl, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrl, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUrl); ok {
-		_spec.SetField(user.FieldUrl, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUrl); ok {
+		_spec.SetField(entuser.FieldUrl, field.TypeJson, e)
 	}
 	if _u.mutation.UrlCleared() {
-		_spec.ClearField(user.FieldUrl, field.TypeJson)
+		_spec.ClearField(entuser.FieldUrl, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Urls(); ok {
-		_spec.SetField(user.FieldUrls, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrls, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUrls); ok {
-		_spec.SetField(user.FieldUrls, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUrls); ok {
+		_spec.SetField(entuser.FieldUrls, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedUrls(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldUrls, value)
+			sqljson.Append(u, entuser.FieldUrls, value)
 		})
 	}
 	if _u.mutation.UrlsCleared() {
-		_spec.ClearField(user.FieldUrls, field.TypeJson)
+		_spec.ClearField(entuser.FieldUrls, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Raw(); ok {
-		_spec.SetField(user.FieldRaw, field.TypeJson, value)
+		_spec.SetField(entuser.FieldRaw, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldRaw); ok {
-		_spec.SetField(user.FieldRaw, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldRaw); ok {
+		_spec.SetField(entuser.FieldRaw, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedRaw(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldRaw, value)
+			sqljson.Append(u, entuser.FieldRaw, value)
 		})
 	}
 	if _u.mutation.RawCleared() {
-		_spec.ClearField(user.FieldRaw, field.TypeJson)
+		_spec.ClearField(entuser.FieldRaw, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Dirs(); ok {
-		_spec.SetField(user.FieldDirs, field.TypeJson, value)
+		_spec.SetField(entuser.FieldDirs, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldDirs); ok {
-		_spec.SetField(user.FieldDirs, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldDirs); ok {
+		_spec.SetField(entuser.FieldDirs, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedDirs(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldDirs, value)
+			sqljson.Append(u, entuser.FieldDirs, value)
 		})
 	}
 	if value, ok := _u.mutation.Ints(); ok {
-		_spec.SetField(user.FieldInts, field.TypeJson, value)
+		_spec.SetField(entuser.FieldInts, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldInts); ok {
-		_spec.SetField(user.FieldInts, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldInts); ok {
+		_spec.SetField(entuser.FieldInts, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedInts(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldInts, value)
+			sqljson.Append(u, entuser.FieldInts, value)
 		})
 	}
 	if _u.mutation.IntsCleared() {
-		_spec.ClearField(user.FieldInts, field.TypeJson)
+		_spec.ClearField(entuser.FieldInts, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Floats(); ok {
-		_spec.SetField(user.FieldFloats, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloats, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldFloats); ok {
-		_spec.SetField(user.FieldFloats, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldFloats); ok {
+		_spec.SetField(entuser.FieldFloats, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedFloats(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldFloats, value)
+			sqljson.Append(u, entuser.FieldFloats, value)
 		})
 	}
 	if _u.mutation.FloatsCleared() {
-		_spec.ClearField(user.FieldFloats, field.TypeJson)
+		_spec.ClearField(entuser.FieldFloats, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Strings(); ok {
-		_spec.SetField(user.FieldStrings, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStrings, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldStrings); ok {
-		_spec.SetField(user.FieldStrings, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldStrings); ok {
+		_spec.SetField(entuser.FieldStrings, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedStrings(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldStrings, value)
+			sqljson.Append(u, entuser.FieldStrings, value)
 		})
 	}
 	if _u.mutation.StringsCleared() {
-		_spec.ClearField(user.FieldStrings, field.TypeJson)
+		_spec.ClearField(entuser.FieldStrings, field.TypeJson)
 	}
 	if value, ok := _u.mutation.IntsValidate(); ok {
-		_spec.SetField(user.FieldIntsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldIntsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedIntsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldIntsValidate, value)
+			sqljson.Append(u, entuser.FieldIntsValidate, value)
 		})
 	}
 	if _u.mutation.IntsValidateCleared() {
-		_spec.ClearField(user.FieldIntsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldIntsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.FloatsValidate(); ok {
-		_spec.SetField(user.FieldFloatsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloatsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedFloatsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldFloatsValidate, value)
+			sqljson.Append(u, entuser.FieldFloatsValidate, value)
 		})
 	}
 	if _u.mutation.FloatsValidateCleared() {
-		_spec.ClearField(user.FieldFloatsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldFloatsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.StringsValidate(); ok {
-		_spec.SetField(user.FieldStringsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStringsValidate, field.TypeJson, value)
 	}
 	if value, ok := _u.mutation.AppendedStringsValidate(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, user.FieldStringsValidate, value)
+			sqljson.Append(u, entuser.FieldStringsValidate, value)
 		})
 	}
 	if _u.mutation.StringsValidateCleared() {
-		_spec.ClearField(user.FieldStringsValidate, field.TypeJson)
+		_spec.ClearField(entuser.FieldStringsValidate, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Addr(); ok {
-		_spec.SetField(user.FieldAddr, field.TypeJson, value)
+		_spec.SetField(entuser.FieldAddr, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAddr); ok {
-		_spec.SetField(user.FieldAddr, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAddr); ok {
+		_spec.SetField(entuser.FieldAddr, field.TypeJson, e)
 	}
 	if _u.mutation.AddrCleared() {
-		_spec.ClearField(user.FieldAddr, field.TypeJson)
+		_spec.ClearField(entuser.FieldAddr, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Unknown(); ok {
-		_spec.SetField(user.FieldUnknown, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUnknown, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldUnknown); ok {
-		_spec.SetField(user.FieldUnknown, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldUnknown); ok {
+		_spec.SetField(entuser.FieldUnknown, field.TypeJson, e)
 	}
 	if _u.mutation.UnknownCleared() {
-		_spec.ClearField(user.FieldUnknown, field.TypeJson)
+		_spec.ClearField(entuser.FieldUnknown, field.TypeJson)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &User{config: _u.config}
@@ -959,7 +959,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

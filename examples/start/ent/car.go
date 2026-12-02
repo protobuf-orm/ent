@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/start/ent/car"
-	"github.com/protobuf-orm/ent/examples/start/ent/user"
+	entcar "github.com/protobuf-orm/ent/examples/start/ent/car"
+	entuser "github.com/protobuf-orm/ent/examples/start/ent/user"
 )
 
 // Car is the model entity for the Car schema.
@@ -48,7 +48,7 @@ func (e CarEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -58,13 +58,13 @@ func (*Car) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entcar.FieldId:
 			values[i] = new(sql.NullInt64)
-		case car.FieldModel:
+		case entcar.FieldModel:
 			values[i] = new(sql.NullString)
-		case car.FieldRegisteredAt:
+		case entcar.FieldRegisteredAt:
 			values[i] = new(sql.NullTime)
-		case car.ForeignKeys[0]: // user_cars
+		case entcar.ForeignKeys[0]: // user_cars
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -81,25 +81,25 @@ func (_m *Car) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entcar.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case car.FieldModel:
+		case entcar.FieldModel:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field model", values[i])
 			} else if value.Valid {
 				_m.Model = value.String
 			}
-		case car.FieldRegisteredAt:
+		case entcar.FieldRegisteredAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field registered_at", values[i])
 			} else if value.Valid {
 				_m.RegisteredAt = value.Time
 			}
-		case car.ForeignKeys[0]:
+		case entcar.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_cars", value)
 			} else if value.Valid {

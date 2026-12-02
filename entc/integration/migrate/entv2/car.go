@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2car "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 )
 
 // Car is the model entity for the Car schema.
@@ -45,7 +45,7 @@ func (e CarEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entv2user.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -55,11 +55,11 @@ func (*Car) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entv2car.FieldId:
 			values[i] = new(sql.NullInt64)
-		case car.FieldName:
+		case entv2car.FieldName:
 			values[i] = new(sql.NullString)
-		case car.ForeignKeys[0]: // user_car
+		case entv2car.ForeignKeys[0]: // user_car
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -76,19 +76,19 @@ func (_m *Car) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case car.FieldId:
+		case entv2car.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case car.FieldName:
+		case entv2car.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case car.ForeignKeys[0]:
+		case entv2car.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_car", value)
 			} else if value.Valid {

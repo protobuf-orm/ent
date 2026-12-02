@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
 )
 
 // TeamDelete is the builder for deleting a Team entity.
@@ -44,7 +45,7 @@ func (_d *TeamDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *TeamDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(team.Table, sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entteam.Table, sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *TeamDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{team.Label}
+		return &NotFoundError{entteam.Label}
 	default:
 		return nil
 	}

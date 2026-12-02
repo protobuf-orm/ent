@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 )
 
@@ -45,7 +45,7 @@ func (e IntSIdEdges) ParentOrErr() (*IntSId, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: intsid.Label}
+		return nil, &NotFoundError{label: entintsid.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -64,9 +64,9 @@ func (*IntSId) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case intsid.FieldId:
+		case entintsid.FieldId:
 			values[i] = new(sid.Id)
-		case intsid.ForeignKeys[0]: // int_sid_parent
+		case entintsid.ForeignKeys[0]: // int_sid_parent
 			values[i] = &sql.NullScanner{S: new(sid.Id)}
 		default:
 			values[i] = new(sql.UnknownType)
@@ -83,13 +83,13 @@ func (_m *IntSId) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case intsid.FieldId:
+		case entintsid.FieldId:
 			if value, ok := values[i].(*sid.Id); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case intsid.ForeignKeys[0]:
+		case entintsid.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field int_sid_parent", values[i])
 			} else if value.Valid {

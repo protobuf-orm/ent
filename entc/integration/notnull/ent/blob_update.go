@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -82,7 +82,7 @@ func (_u *BlobUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *BlobUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(blob.Table, blob.Columns, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entblob.Table, entblob.Columns, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -91,23 +91,23 @@ func (_u *BlobUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Data(); ok {
-		_spec.SetField(blob.FieldData, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldData, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blob.FieldData); ok {
-		_spec.SetField(blob.FieldData, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entblob.FieldData); ok {
+		_spec.SetField(entblob.FieldData, field.TypeBytes, e)
 	}
 	if value, ok := _u.mutation.Note(); ok {
-		_spec.SetField(blob.FieldNote, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldNote, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blob.FieldNote); ok {
-		_spec.SetField(blob.FieldNote, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entblob.FieldNote); ok {
+		_spec.SetField(entblob.FieldNote, field.TypeBytes, e)
 	}
 	if _u.mutation.NoteCleared() {
-		_spec.ClearField(blob.FieldNote, field.TypeBytes)
+		_spec.ClearField(entblob.FieldNote, field.TypeBytes)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{blob.Label}
+			err = &NotFoundError{entblob.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -189,7 +189,7 @@ func (_u *BlobUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *BlobUpdateOne) sqlSave(ctx context.Context) (_node *Blob, err error) {
-	_spec := sqlgraph.NewUpdateSpec(blob.Table, blob.Columns, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entblob.Table, entblob.Columns, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Blob.id" for update`)}
@@ -197,12 +197,12 @@ func (_u *BlobUpdateOne) sqlSave(ctx context.Context) (_node *Blob, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, blob.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entblob.FieldId)
 		for _, f := range fields {
-			if !blob.ValidColumn(f) {
+			if !entblob.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != blob.FieldId {
+			if f != entblob.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -215,26 +215,26 @@ func (_u *BlobUpdateOne) sqlSave(ctx context.Context) (_node *Blob, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Data(); ok {
-		_spec.SetField(blob.FieldData, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldData, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blob.FieldData); ok {
-		_spec.SetField(blob.FieldData, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entblob.FieldData); ok {
+		_spec.SetField(entblob.FieldData, field.TypeBytes, e)
 	}
 	if value, ok := _u.mutation.Note(); ok {
-		_spec.SetField(blob.FieldNote, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldNote, field.TypeBytes, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blob.FieldNote); ok {
-		_spec.SetField(blob.FieldNote, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entblob.FieldNote); ok {
+		_spec.SetField(entblob.FieldNote, field.TypeBytes, e)
 	}
 	if _u.mutation.NoteCleared() {
-		_spec.ClearField(blob.FieldNote, field.TypeBytes)
+		_spec.ClearField(entblob.FieldNote, field.TypeBytes)
 	}
 	_node = &Blob{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{blob.Label}
+			err = &NotFoundError{entblob.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

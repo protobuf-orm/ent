@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -130,7 +130,7 @@ func (_c *SessionDeviceCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *SessionDeviceCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := sessiondevice.DefaultId()
+		v := entsessiondevice.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -144,7 +144,7 @@ func (_c *SessionDeviceCreate) check() error {
 		return &ValidationError{Name: "ip_address", err: errors.New(`ent: missing required field "SessionDevice.ip_address"`)}
 	}
 	if v, ok := _c.mutation.IpAddress(); ok {
-		if err := sessiondevice.IpAddressValidator(v); err != nil {
+		if err := entsessiondevice.IpAddressValidator(v); err != nil {
 			return &ValidationError{Name: "ip_address", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.ip_address": %w`, err)}
 		}
 	}
@@ -152,7 +152,7 @@ func (_c *SessionDeviceCreate) check() error {
 		return &ValidationError{Name: "user_agent", err: errors.New(`ent: missing required field "SessionDevice.user_agent"`)}
 	}
 	if v, ok := _c.mutation.UserAgent(); ok {
-		if err := sessiondevice.UserAgentValidator(v); err != nil {
+		if err := entsessiondevice.UserAgentValidator(v); err != nil {
 			return &ValidationError{Name: "user_agent", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.user_agent": %w`, err)}
 		}
 	}
@@ -160,7 +160,7 @@ func (_c *SessionDeviceCreate) check() error {
 		return &ValidationError{Name: "location", err: errors.New(`ent: missing required field "SessionDevice.location"`)}
 	}
 	if v, ok := _c.mutation.Location(); ok {
-		if err := sessiondevice.LocationValidator(v); err != nil {
+		if err := entsessiondevice.LocationValidator(v); err != nil {
 			return &ValidationError{Name: "location", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.location": %w`, err)}
 		}
 	}
@@ -200,41 +200,41 @@ func (_c *SessionDeviceCreate) sqlSave(ctx context.Context) (*SessionDevice, err
 func (_c *SessionDeviceCreate) createSpec() (*SessionDevice, *sqlgraph.CreateSpec) {
 	var (
 		_node = &SessionDevice{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(sessiondevice.Table, sqlgraph.NewFieldSpec(sessiondevice.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entsessiondevice.Table, sqlgraph.NewFieldSpec(entsessiondevice.FieldId, field.TypeUuid))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.IpAddress(); ok {
-		_spec.SetField(sessiondevice.FieldIpAddress, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldIpAddress, field.TypeString, value)
 		_node.IpAddress = value
 	}
 	if value, ok := _c.mutation.UserAgent(); ok {
-		_spec.SetField(sessiondevice.FieldUserAgent, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldUserAgent, field.TypeString, value)
 		_node.UserAgent = value
 	}
 	if value, ok := _c.mutation.Location(); ok {
-		_spec.SetField(sessiondevice.FieldLocation, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldLocation, field.TypeString, value)
 		_node.Location = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if value, ok := _c.mutation.UpdatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldUpdatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldUpdatedAt, field.TypeTime, value)
 		_node.UpdatedAt = value
 	}
 	if nodes := _c.mutation.SessionsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {

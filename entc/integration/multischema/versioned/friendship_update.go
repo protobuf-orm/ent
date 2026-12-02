@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/internal"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -122,7 +122,7 @@ func (_u *FriendshipUpdate) sqlSave(ctx context.Context) (_node int, err error) 
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(friendship.Table, friendship.Columns, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(versionedfriendship.Table, versionedfriendship.Columns, sqlgraph.NewFieldSpec(versionedfriendship.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -131,26 +131,26 @@ func (_u *FriendshipUpdate) sqlSave(ctx context.Context) (_node int, err error) 
 		}
 	}
 	if value, ok := _u.mutation.Weight(); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(versionedfriendship.FieldWeight, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(friendship.FieldWeight); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(versionedfriendship.FieldWeight); ok {
+		_spec.SetField(versionedfriendship.FieldWeight, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWeight(); ok {
-		_spec.AddField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.AddField(versionedfriendship.FieldWeight, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(versionedfriendship.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(friendship.FieldCreatedAt); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(versionedfriendship.FieldCreatedAt); ok {
+		_spec.SetField(versionedfriendship.FieldCreatedAt, field.TypeTime, e)
 	}
 	_spec.Node.Schema = _u.schemaConfig.Friendship
 	ctx = internal.NewSchemaConfigContext(ctx, _u.schemaConfig)
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{friendship.Label}
+			err = &NotFoundError{versionedfriendship.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -270,7 +270,7 @@ func (_u *FriendshipUpdateOne) sqlSave(ctx context.Context) (_node *Friendship, 
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(friendship.Table, friendship.Columns, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(versionedfriendship.Table, versionedfriendship.Columns, sqlgraph.NewFieldSpec(versionedfriendship.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`versioned: missing "Friendship.id" for update`)}
@@ -278,12 +278,12 @@ func (_u *FriendshipUpdateOne) sqlSave(ctx context.Context) (_node *Friendship, 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, friendship.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, versionedfriendship.FieldId)
 		for _, f := range fields {
-			if !friendship.ValidColumn(f) {
+			if !versionedfriendship.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("versioned: invalid field %q for query", f)}
 			}
-			if f != friendship.FieldId {
+			if f != versionedfriendship.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -296,19 +296,19 @@ func (_u *FriendshipUpdateOne) sqlSave(ctx context.Context) (_node *Friendship, 
 		}
 	}
 	if value, ok := _u.mutation.Weight(); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(versionedfriendship.FieldWeight, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(friendship.FieldWeight); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(versionedfriendship.FieldWeight); ok {
+		_spec.SetField(versionedfriendship.FieldWeight, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWeight(); ok {
-		_spec.AddField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.AddField(versionedfriendship.FieldWeight, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(versionedfriendship.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(friendship.FieldCreatedAt); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(versionedfriendship.FieldCreatedAt); ok {
+		_spec.SetField(versionedfriendship.FieldCreatedAt, field.TypeTime, e)
 	}
 	_spec.Node.Schema = _u.schemaConfig.Friendship
 	ctx = internal.NewSchemaConfigContext(ctx, _u.schemaConfig)
@@ -318,7 +318,7 @@ func (_u *FriendshipUpdateOne) sqlSave(ctx context.Context) (_node *Friendship, 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{friendship.Label}
+			err = &NotFoundError{versionedfriendship.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

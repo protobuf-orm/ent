@@ -16,9 +16,12 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/traversal/ent/group"
-	"github.com/protobuf-orm/ent/examples/traversal/ent/pet"
-	"github.com/protobuf-orm/ent/examples/traversal/ent/user"
+
+	entgroup "github.com/protobuf-orm/ent/examples/traversal/ent/group"
+
+	entpet "github.com/protobuf-orm/ent/examples/traversal/ent/pet"
+
+	entuser "github.com/protobuf-orm/ent/examples/traversal/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -79,9 +82,9 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			group.Table: group.ValidColumn,
-			pet.Table:   pet.ValidColumn,
-			user.Table:  user.ValidColumn,
+			entgroup.Table: entgroup.ValidColumn,
+			entpet.Table:   entpet.ValidColumn,
+			entuser.Table:  entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

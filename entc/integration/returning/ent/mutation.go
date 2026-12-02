@@ -16,8 +16,8 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entthing "github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
 )
 
 const (
@@ -35,7 +35,7 @@ const (
 
 // ItemMutation represents an operation that mutates the Item nodes in the graph.
 type ItemMutation struct {
-	item.Mutation
+	entitem.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -50,7 +50,7 @@ type itemOption func(*ItemMutation)
 // newItemMutation creates new mutation for the Item entity.
 func newItemMutation(c config, op Op, opts ...itemOption) *ItemMutation {
 	m := &ItemMutation{
-		Mutation: *item.NewMutation(op),
+		Mutation: *entitem.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -183,9 +183,9 @@ func (m *ItemMutation) OldMotto(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *ItemMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case item.FieldName:
+	case entitem.FieldName:
 		return m.OldName(ctx)
-	case item.FieldMotto:
+	case entitem.FieldMotto:
 		return m.OldMotto(ctx)
 	}
 	return nil, fmt.Errorf("unknown Item field %s", name)
@@ -193,7 +193,7 @@ func (m *ItemMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // ThingMutation represents an operation that mutates the Thing nodes in the graph.
 type ThingMutation struct {
-	thing.Mutation
+	entthing.Mutation
 	config
 	id       *int
 	done     bool
@@ -208,7 +208,7 @@ type thingOption func(*ThingMutation)
 // newThingMutation creates new mutation for the Thing entity.
 func newThingMutation(c config, op Op, opts ...thingOption) *ThingMutation {
 	m := &ThingMutation{
-		Mutation: *thing.NewMutation(op),
+		Mutation: *entthing.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -369,13 +369,13 @@ func (m *ThingMutation) OldDoc(ctx context.Context) (v jsontext.Value, err error
 // database failed.
 func (m *ThingMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case thing.FieldName:
+	case entthing.FieldName:
 		return m.OldName(ctx)
-	case thing.FieldAt:
+	case entthing.FieldAt:
 		return m.OldAt(ctx)
-	case thing.FieldMotto:
+	case entthing.FieldMotto:
 		return m.OldMotto(ctx)
-	case thing.FieldDoc:
+	case entthing.FieldDoc:
 		return m.OldDoc(ctx)
 	}
 	return nil, fmt.Errorf("unknown Thing field %s", name)

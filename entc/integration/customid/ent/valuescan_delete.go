@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 )
 
 // ValueScanDelete is the builder for deleting a ValueScan entity.
@@ -44,7 +45,7 @@ func (_d *ValueScanDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ValueScanDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(valuescan.Table, sqlgraph.NewFieldSpec(valuescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entvaluescan.Table, sqlgraph.NewFieldSpec(entvaluescan.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *ValueScanDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{valuescan.Label}
+		return &NotFoundError{entvaluescan.Label}
 	default:
 		return nil
 	}

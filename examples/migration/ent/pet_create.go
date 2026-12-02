@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/pet"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entpet "github.com/protobuf-orm/ent/examples/migration/ent/pet"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -124,11 +124,11 @@ func (_c *PetCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *PetCreate) defaults() {
 	if _, ok := _c.mutation.OwnerId(); !ok {
-		v := pet.DefaultOwnerId
+		v := entpet.DefaultOwnerId
 		_c.mutation.SetOwnerId(v)
 	}
 	if _, ok := _c.mutation.Id(); !ok {
-		v := pet.DefaultId()
+		v := entpet.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -192,33 +192,33 @@ func (_c *PetCreate) sqlSave(ctx context.Context) (*Pet, error) {
 func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Pet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pet.Table, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entpet.Table, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeUuid))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(pet.FieldName, field.TypeString, value)
+		_spec.SetField(entpet.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(pet.FieldAge, field.TypeFloat64, value)
+		_spec.SetField(entpet.FieldAge, field.TypeFloat64, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Weight(); ok {
-		_spec.SetField(pet.FieldWeight, field.TypeFloat64, value)
+		_spec.SetField(entpet.FieldWeight, field.TypeFloat64, value)
 		_node.Weight = value
 	}
 	if nodes := _c.mutation.BestFriendIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   pet.BestFriendTable,
-			Columns: []string{pet.BestFriendColumn},
+			Table:   entpet.BestFriendTable,
+			Columns: []string{entpet.BestFriendColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -231,11 +231,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

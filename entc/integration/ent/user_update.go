@@ -13,12 +13,12 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -193,13 +193,13 @@ func (_u *UserUpdate) ClearPassword() *UserUpdate {
 }
 
 // SetRole sets the "role" field.
-func (_u *UserUpdate) SetRole(v user.Role) *UserUpdate {
+func (_u *UserUpdate) SetRole(v entuser.Role) *UserUpdate {
 	_u.mutation.SetRole(v)
 	return _u
 }
 
 // SetNillableRole sets the "role" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableRole(v *user.Role) *UserUpdate {
+func (_u *UserUpdate) SetNillableRole(v *entuser.Role) *UserUpdate {
 	if v != nil {
 		_u.SetRole(*v)
 	}
@@ -207,13 +207,13 @@ func (_u *UserUpdate) SetNillableRole(v *user.Role) *UserUpdate {
 }
 
 // SetEmployment sets the "employment" field.
-func (_u *UserUpdate) SetEmployment(v user.Employment) *UserUpdate {
+func (_u *UserUpdate) SetEmployment(v entuser.Employment) *UserUpdate {
 	_u.mutation.SetEmployment(v)
 	return _u
 }
 
 // SetNillableEmployment sets the "employment" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableEmployment(v *user.Employment) *UserUpdate {
+func (_u *UserUpdate) SetNillableEmployment(v *entuser.Employment) *UserUpdate {
 	if v != nil {
 		_u.SetEmployment(*v)
 	}
@@ -654,17 +654,17 @@ func (_u *UserUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdate) check() error {
 	if v, ok := _u.mutation.OptionalInt(); ok {
-		if err := user.OptionalIntValidator(v); err != nil {
+		if err := entuser.OptionalIntValidator(v); err != nil {
 			return &ValidationError{Name: "optional_int", err: fmt.Errorf(`ent: validator failed for field "User.optional_int": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Role(); ok {
-		if err := user.RoleValidator(v); err != nil {
+		if err := entuser.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Employment(); ok {
-		if err := user.EmploymentValidator(v); err != nil {
+		if err := entuser.EmploymentValidator(v); err != nil {
 			return &ValidationError{Name: "employment", err: fmt.Errorf(`ent: validator failed for field "User.employment": %w`, err)}
 		}
 	}
@@ -681,7 +681,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -690,107 +690,107 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.OptionalInt(); ok {
-		_spec.SetField(user.FieldOptionalInt, field.TypeInt, value)
+		_spec.SetField(entuser.FieldOptionalInt, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedOptionalInt(); ok {
-		_spec.AddField(user.FieldOptionalInt, field.TypeInt, value)
+		_spec.AddField(entuser.FieldOptionalInt, field.TypeInt, value)
 	}
 	if _u.mutation.OptionalIntCleared() {
-		_spec.ClearField(user.FieldOptionalInt, field.TypeInt)
+		_spec.ClearField(entuser.FieldOptionalInt, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entuser.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAge); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAge); ok {
+		_spec.SetField(entuser.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(user.FieldAge, field.TypeInt, value)
+		_spec.AddField(entuser.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldName); ok {
-		_spec.SetField(user.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldName); ok {
+		_spec.SetField(entuser.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Last(); ok {
-		_spec.SetField(user.FieldLast, field.TypeString, value)
+		_spec.SetField(entuser.FieldLast, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldLast); ok {
-		_spec.SetField(user.FieldLast, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldLast); ok {
+		_spec.SetField(entuser.FieldLast, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entuser.FieldNickname, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNickname); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldNickname); ok {
+		_spec.SetField(entuser.FieldNickname, field.TypeString, e)
 	}
 	if _u.mutation.NicknameCleared() {
-		_spec.ClearField(user.FieldNickname, field.TypeString)
+		_spec.ClearField(entuser.FieldNickname, field.TypeString)
 	}
 	if value, ok := _u.mutation.Address(); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, value)
+		_spec.SetField(entuser.FieldAddress, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAddress); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAddress); ok {
+		_spec.SetField(entuser.FieldAddress, field.TypeString, e)
 	}
 	if _u.mutation.AddressCleared() {
-		_spec.ClearField(user.FieldAddress, field.TypeString)
+		_spec.ClearField(entuser.FieldAddress, field.TypeString)
 	}
 	if value, ok := _u.mutation.Phone(); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_spec.SetField(entuser.FieldPhone, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPhone); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldPhone); ok {
+		_spec.SetField(entuser.FieldPhone, field.TypeString, e)
 	}
 	if _u.mutation.PhoneCleared() {
-		_spec.ClearField(user.FieldPhone, field.TypeString)
+		_spec.ClearField(entuser.FieldPhone, field.TypeString)
 	}
 	if value, ok := _u.mutation.Password(); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, value)
+		_spec.SetField(entuser.FieldPassword, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPassword); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldPassword); ok {
+		_spec.SetField(entuser.FieldPassword, field.TypeString, e)
 	}
 	if _u.mutation.PasswordCleared() {
-		_spec.ClearField(user.FieldPassword, field.TypeString)
+		_spec.ClearField(entuser.FieldPassword, field.TypeString)
 	}
 	if value, ok := _u.mutation.Role(); ok {
-		_spec.SetField(user.FieldRole, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldRole, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Employment(); ok {
-		_spec.SetField(user.FieldEmployment, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldEmployment, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.SsoCert(); ok {
-		_spec.SetField(user.FieldSsoCert, field.TypeString, value)
+		_spec.SetField(entuser.FieldSsoCert, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldSsoCert); ok {
-		_spec.SetField(user.FieldSsoCert, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldSsoCert); ok {
+		_spec.SetField(entuser.FieldSsoCert, field.TypeString, e)
 	}
 	if _u.mutation.SsoCertCleared() {
-		_spec.ClearField(user.FieldSsoCert, field.TypeString)
+		_spec.ClearField(entuser.FieldSsoCert, field.TypeString)
 	}
 	if value, ok := _u.mutation.FilesCount(); ok {
-		_spec.SetField(user.FieldFilesCount, field.TypeInt, value)
+		_spec.SetField(entuser.FieldFilesCount, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldFilesCount); ok {
-		_spec.SetField(user.FieldFilesCount, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldFilesCount); ok {
+		_spec.SetField(entuser.FieldFilesCount, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFilesCount(); ok {
-		_spec.AddField(user.FieldFilesCount, field.TypeInt, value)
+		_spec.AddField(entuser.FieldFilesCount, field.TypeInt, value)
 	}
 	if _u.mutation.FilesCountCleared() {
-		_spec.ClearField(user.FieldFilesCount, field.TypeInt)
+		_spec.ClearField(entuser.FieldFilesCount, field.TypeInt)
 	}
 	if _u.mutation.CardCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -799,11 +799,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -815,11 +815,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -828,11 +828,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -844,11 +844,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -860,11 +860,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -873,11 +873,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -889,11 +889,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -905,11 +905,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -918,11 +918,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -934,11 +934,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -950,11 +950,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -963,11 +963,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -979,11 +979,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -995,11 +995,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1008,11 +1008,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1024,11 +1024,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1040,11 +1040,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1053,11 +1053,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1069,11 +1069,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1085,11 +1085,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1098,11 +1098,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1114,11 +1114,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1127,11 +1127,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1143,11 +1143,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1156,11 +1156,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1172,11 +1172,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1188,11 +1188,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1201,11 +1201,11 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1216,7 +1216,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -1392,13 +1392,13 @@ func (_u *UserUpdateOne) ClearPassword() *UserUpdateOne {
 }
 
 // SetRole sets the "role" field.
-func (_u *UserUpdateOne) SetRole(v user.Role) *UserUpdateOne {
+func (_u *UserUpdateOne) SetRole(v entuser.Role) *UserUpdateOne {
 	_u.mutation.SetRole(v)
 	return _u
 }
 
 // SetNillableRole sets the "role" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableRole(v *user.Role) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableRole(v *entuser.Role) *UserUpdateOne {
 	if v != nil {
 		_u.SetRole(*v)
 	}
@@ -1406,13 +1406,13 @@ func (_u *UserUpdateOne) SetNillableRole(v *user.Role) *UserUpdateOne {
 }
 
 // SetEmployment sets the "employment" field.
-func (_u *UserUpdateOne) SetEmployment(v user.Employment) *UserUpdateOne {
+func (_u *UserUpdateOne) SetEmployment(v entuser.Employment) *UserUpdateOne {
 	_u.mutation.SetEmployment(v)
 	return _u
 }
 
 // SetNillableEmployment sets the "employment" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableEmployment(v *user.Employment) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableEmployment(v *entuser.Employment) *UserUpdateOne {
 	if v != nil {
 		_u.SetEmployment(*v)
 	}
@@ -1866,17 +1866,17 @@ func (_u *UserUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdateOne) check() error {
 	if v, ok := _u.mutation.OptionalInt(); ok {
-		if err := user.OptionalIntValidator(v); err != nil {
+		if err := entuser.OptionalIntValidator(v); err != nil {
 			return &ValidationError{Name: "optional_int", err: fmt.Errorf(`ent: validator failed for field "User.optional_int": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Role(); ok {
-		if err := user.RoleValidator(v); err != nil {
+		if err := entuser.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Employment(); ok {
-		if err := user.EmploymentValidator(v); err != nil {
+		if err := entuser.EmploymentValidator(v); err != nil {
 			return &ValidationError{Name: "employment", err: fmt.Errorf(`ent: validator failed for field "User.employment": %w`, err)}
 		}
 	}
@@ -1893,7 +1893,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "User.id" for update`)}
@@ -1901,12 +1901,12 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entuser.FieldId)
 		for _, f := range fields {
-			if !user.ValidColumn(f) {
+			if !entuser.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != user.FieldId {
+			if f != entuser.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -1919,107 +1919,107 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		}
 	}
 	if value, ok := _u.mutation.OptionalInt(); ok {
-		_spec.SetField(user.FieldOptionalInt, field.TypeInt, value)
+		_spec.SetField(entuser.FieldOptionalInt, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedOptionalInt(); ok {
-		_spec.AddField(user.FieldOptionalInt, field.TypeInt, value)
+		_spec.AddField(entuser.FieldOptionalInt, field.TypeInt, value)
 	}
 	if _u.mutation.OptionalIntCleared() {
-		_spec.ClearField(user.FieldOptionalInt, field.TypeInt)
+		_spec.ClearField(entuser.FieldOptionalInt, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entuser.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAge); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAge); ok {
+		_spec.SetField(entuser.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(user.FieldAge, field.TypeInt, value)
+		_spec.AddField(entuser.FieldAge, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldName); ok {
-		_spec.SetField(user.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldName); ok {
+		_spec.SetField(entuser.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Last(); ok {
-		_spec.SetField(user.FieldLast, field.TypeString, value)
+		_spec.SetField(entuser.FieldLast, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldLast); ok {
-		_spec.SetField(user.FieldLast, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldLast); ok {
+		_spec.SetField(entuser.FieldLast, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entuser.FieldNickname, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldNickname); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldNickname); ok {
+		_spec.SetField(entuser.FieldNickname, field.TypeString, e)
 	}
 	if _u.mutation.NicknameCleared() {
-		_spec.ClearField(user.FieldNickname, field.TypeString)
+		_spec.ClearField(entuser.FieldNickname, field.TypeString)
 	}
 	if value, ok := _u.mutation.Address(); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, value)
+		_spec.SetField(entuser.FieldAddress, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldAddress); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldAddress); ok {
+		_spec.SetField(entuser.FieldAddress, field.TypeString, e)
 	}
 	if _u.mutation.AddressCleared() {
-		_spec.ClearField(user.FieldAddress, field.TypeString)
+		_spec.ClearField(entuser.FieldAddress, field.TypeString)
 	}
 	if value, ok := _u.mutation.Phone(); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_spec.SetField(entuser.FieldPhone, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPhone); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldPhone); ok {
+		_spec.SetField(entuser.FieldPhone, field.TypeString, e)
 	}
 	if _u.mutation.PhoneCleared() {
-		_spec.ClearField(user.FieldPhone, field.TypeString)
+		_spec.ClearField(entuser.FieldPhone, field.TypeString)
 	}
 	if value, ok := _u.mutation.Password(); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, value)
+		_spec.SetField(entuser.FieldPassword, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldPassword); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldPassword); ok {
+		_spec.SetField(entuser.FieldPassword, field.TypeString, e)
 	}
 	if _u.mutation.PasswordCleared() {
-		_spec.ClearField(user.FieldPassword, field.TypeString)
+		_spec.ClearField(entuser.FieldPassword, field.TypeString)
 	}
 	if value, ok := _u.mutation.Role(); ok {
-		_spec.SetField(user.FieldRole, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldRole, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Employment(); ok {
-		_spec.SetField(user.FieldEmployment, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldEmployment, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.SsoCert(); ok {
-		_spec.SetField(user.FieldSsoCert, field.TypeString, value)
+		_spec.SetField(entuser.FieldSsoCert, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldSsoCert); ok {
-		_spec.SetField(user.FieldSsoCert, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldSsoCert); ok {
+		_spec.SetField(entuser.FieldSsoCert, field.TypeString, e)
 	}
 	if _u.mutation.SsoCertCleared() {
-		_spec.ClearField(user.FieldSsoCert, field.TypeString)
+		_spec.ClearField(entuser.FieldSsoCert, field.TypeString)
 	}
 	if value, ok := _u.mutation.FilesCount(); ok {
-		_spec.SetField(user.FieldFilesCount, field.TypeInt, value)
+		_spec.SetField(entuser.FieldFilesCount, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldFilesCount); ok {
-		_spec.SetField(user.FieldFilesCount, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldFilesCount); ok {
+		_spec.SetField(entuser.FieldFilesCount, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFilesCount(); ok {
-		_spec.AddField(user.FieldFilesCount, field.TypeInt, value)
+		_spec.AddField(entuser.FieldFilesCount, field.TypeInt, value)
 	}
 	if _u.mutation.FilesCountCleared() {
-		_spec.ClearField(user.FieldFilesCount, field.TypeInt)
+		_spec.ClearField(entuser.FieldFilesCount, field.TypeInt)
 	}
 	if _u.mutation.CardCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2028,11 +2028,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2044,11 +2044,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2057,11 +2057,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2073,11 +2073,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2089,11 +2089,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2102,11 +2102,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2118,11 +2118,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2134,11 +2134,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2147,11 +2147,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2163,11 +2163,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2179,11 +2179,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2192,11 +2192,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2208,11 +2208,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2224,11 +2224,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2237,11 +2237,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2253,11 +2253,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2269,11 +2269,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2282,11 +2282,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2298,11 +2298,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2314,11 +2314,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2327,11 +2327,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2343,11 +2343,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2356,11 +2356,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2372,11 +2372,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2385,11 +2385,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2401,11 +2401,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2417,11 +2417,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -2430,11 +2430,11 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -2448,7 +2448,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

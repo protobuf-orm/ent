@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -115,18 +115,18 @@ func (_c *ProcessCreate) sqlSave(ctx context.Context) (*Process, error) {
 func (_c *ProcessCreate) createSpec() (*Process, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Process{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(process.Table, sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entprocess.Table, sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if nodes := _c.mutation.FilesIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   process.FilesTable,
-			Columns: process.FilesPrimaryKey,
+			Table:   entprocess.FilesTable,
+			Columns: entprocess.FilesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -142,11 +142,11 @@ func (_c *ProcessCreate) createSpec() (*Process, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   process.AttachedFilesTable,
-			Columns: []string{process.AttachedFilesColumn},
+			Table:   entprocess.AttachedFilesTable,
+			Columns: []string{entprocess.AttachedFilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(attachedfile.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entattachedfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -33,13 +33,13 @@ func (_c *FileTypeCreate) SetName(v string) *FileTypeCreate {
 }
 
 // SetType sets the "type" field.
-func (_c *FileTypeCreate) SetType(v filetype.Type) *FileTypeCreate {
+func (_c *FileTypeCreate) SetType(v entfiletype.Type) *FileTypeCreate {
 	_c.mutation.SetType(v)
 	return _c
 }
 
 // SetNillableType sets the "type" field if the given value is not nil.
-func (_c *FileTypeCreate) SetNillableType(v *filetype.Type) *FileTypeCreate {
+func (_c *FileTypeCreate) SetNillableType(v *entfiletype.Type) *FileTypeCreate {
 	if v != nil {
 		_c.SetType(*v)
 	}
@@ -47,13 +47,13 @@ func (_c *FileTypeCreate) SetNillableType(v *filetype.Type) *FileTypeCreate {
 }
 
 // SetState sets the "state" field.
-func (_c *FileTypeCreate) SetState(v filetype.State) *FileTypeCreate {
+func (_c *FileTypeCreate) SetState(v entfiletype.State) *FileTypeCreate {
 	_c.mutation.SetState(v)
 	return _c
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_c *FileTypeCreate) SetNillableState(v *filetype.State) *FileTypeCreate {
+func (_c *FileTypeCreate) SetNillableState(v *entfiletype.State) *FileTypeCreate {
 	if v != nil {
 		_c.SetState(*v)
 	}
@@ -111,11 +111,11 @@ func (_c *FileTypeCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FileTypeCreate) defaults() {
 	if _, ok := _c.mutation.GetType(); !ok {
-		v := filetype.DefaultType
+		v := entfiletype.DefaultType
 		_c.mutation.SetType(v)
 	}
 	if _, ok := _c.mutation.State(); !ok {
-		v := filetype.DefaultState
+		v := entfiletype.DefaultState
 		_c.mutation.SetState(v)
 	}
 }
@@ -132,7 +132,7 @@ func (_c *FileTypeCreate) check() error {
 		return &ValidationError{Name: "type", err: errors.New(`ent: missing required field "FileType.type"`)}
 	}
 	if v, ok := _c.mutation.GetType(); ok {
-		if err := filetype.TypeValidator(v); err != nil {
+		if err := entfiletype.TypeValidator(v); err != nil {
 			return &ValidationError{Name: "type", err: fmt.Errorf(`ent: validator failed for field "FileType.type": %w`, err)}
 		}
 	}
@@ -140,7 +140,7 @@ func (_c *FileTypeCreate) check() error {
 		return &ValidationError{Name: "state", err: errors.New(`ent: missing required field "FileType.state"`)}
 	}
 	if v, ok := _c.mutation.State(); ok {
-		if err := filetype.StateValidator(v); err != nil {
+		if err := entfiletype.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`ent: validator failed for field "FileType.state": %w`, err)}
 		}
 	}
@@ -168,30 +168,30 @@ func (_c *FileTypeCreate) sqlSave(ctx context.Context) (*FileType, error) {
 func (_c *FileTypeCreate) createSpec() (*FileType, *sqlgraph.CreateSpec) {
 	var (
 		_node = &FileType{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(filetype.Table, sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfiletype.Table, sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(filetype.FieldName, field.TypeString, value)
+		_spec.SetField(entfiletype.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.GetType(); ok {
-		_spec.SetField(filetype.FieldType, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldType, field.TypeEnum, value)
 		_node.Type = value
 	}
 	if value, ok := _c.mutation.State(); ok {
-		_spec.SetField(filetype.FieldState, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldState, field.TypeEnum, value)
 		_node.State = value
 	}
 	if nodes := _c.mutation.FilesIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -253,37 +253,37 @@ type (
 
 // SetName sets the "name" field.
 func (u *FileTypeUpsert) SetName(v string) *FileTypeUpsert {
-	u.Set(filetype.FieldName, v)
+	u.Set(entfiletype.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *FileTypeUpsert) UpdateName() *FileTypeUpsert {
-	u.SetExcluded(filetype.FieldName)
+	u.SetExcluded(entfiletype.FieldName)
 	return u
 }
 
 // SetType sets the "type" field.
-func (u *FileTypeUpsert) SetType(v filetype.Type) *FileTypeUpsert {
-	u.Set(filetype.FieldType, v)
+func (u *FileTypeUpsert) SetType(v entfiletype.Type) *FileTypeUpsert {
+	u.Set(entfiletype.FieldType, v)
 	return u
 }
 
 // UpdateType sets the "type" field to the value that was provided on create.
 func (u *FileTypeUpsert) UpdateType() *FileTypeUpsert {
-	u.SetExcluded(filetype.FieldType)
+	u.SetExcluded(entfiletype.FieldType)
 	return u
 }
 
 // SetState sets the "state" field.
-func (u *FileTypeUpsert) SetState(v filetype.State) *FileTypeUpsert {
-	u.Set(filetype.FieldState, v)
+func (u *FileTypeUpsert) SetState(v entfiletype.State) *FileTypeUpsert {
+	u.Set(entfiletype.FieldState, v)
 	return u
 }
 
 // UpdateState sets the "state" field to the value that was provided on create.
 func (u *FileTypeUpsert) UpdateState() *FileTypeUpsert {
-	u.SetExcluded(filetype.FieldState)
+	u.SetExcluded(entfiletype.FieldState)
 	return u
 }
 
@@ -342,7 +342,7 @@ func (u *FileTypeUpsertOne) UpdateName() *FileTypeUpsertOne {
 }
 
 // SetType sets the "type" field.
-func (u *FileTypeUpsertOne) SetType(v filetype.Type) *FileTypeUpsertOne {
+func (u *FileTypeUpsertOne) SetType(v entfiletype.Type) *FileTypeUpsertOne {
 	return u.Update(func(s *FileTypeUpsert) {
 		s.SetType(v)
 	})
@@ -356,7 +356,7 @@ func (u *FileTypeUpsertOne) UpdateType() *FileTypeUpsertOne {
 }
 
 // SetState sets the "state" field.
-func (u *FileTypeUpsertOne) SetState(v filetype.State) *FileTypeUpsertOne {
+func (u *FileTypeUpsertOne) SetState(v entfiletype.State) *FileTypeUpsertOne {
 	return u.Update(func(s *FileTypeUpsert) {
 		s.SetState(v)
 	})
@@ -588,7 +588,7 @@ func (u *FileTypeUpsertBulk) UpdateName() *FileTypeUpsertBulk {
 }
 
 // SetType sets the "type" field.
-func (u *FileTypeUpsertBulk) SetType(v filetype.Type) *FileTypeUpsertBulk {
+func (u *FileTypeUpsertBulk) SetType(v entfiletype.Type) *FileTypeUpsertBulk {
 	return u.Update(func(s *FileTypeUpsert) {
 		s.SetType(v)
 	})
@@ -602,7 +602,7 @@ func (u *FileTypeUpsertBulk) UpdateType() *FileTypeUpsertBulk {
 }
 
 // SetState sets the "state" field.
-func (u *FileTypeUpsertBulk) SetState(v filetype.State) *FileTypeUpsertBulk {
+func (u *FileTypeUpsertBulk) SetState(v entfiletype.State) *FileTypeUpsertBulk {
 	return u.Update(func(s *FileTypeUpsert) {
 		s.SetState(v)
 	})

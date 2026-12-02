@@ -14,9 +14,9 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 )
 
 const (
@@ -35,7 +35,7 @@ const (
 
 // TaskMutation represents an operation that mutates the Task nodes in the graph.
 type TaskMutation struct {
-	task.Mutation
+	enttask.Mutation
 	config
 	id       *int
 	done     bool
@@ -50,7 +50,7 @@ type taskOption func(*TaskMutation)
 // newTaskMutation creates new mutation for the Task entity.
 func newTaskMutation(c config, op Op, opts ...taskOption) *TaskMutation {
 	m := &TaskMutation{
-		Mutation: *task.NewMutation(op),
+		Mutation: *enttask.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -175,7 +175,7 @@ func (m *TaskMutation) OldDescription(ctx context.Context) (v string, err error)
 // OldStatus returns the old "status" field's value of the Task entity.
 // If the Task object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *TaskMutation) OldStatus(ctx context.Context) (v task.Status, err error) {
+func (m *TaskMutation) OldStatus(ctx context.Context) (v enttask.Status, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldStatus is only allowed on UpdateOne operations")
 	}
@@ -211,13 +211,13 @@ func (m *TaskMutation) OldUuid(ctx context.Context) (v uuid.UUID, err error) {
 // database failed.
 func (m *TaskMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case task.FieldTitle:
+	case enttask.FieldTitle:
 		return m.OldTitle(ctx)
-	case task.FieldDescription:
+	case enttask.FieldDescription:
 		return m.OldDescription(ctx)
-	case task.FieldStatus:
+	case enttask.FieldStatus:
 		return m.OldStatus(ctx)
-	case task.FieldUuid:
+	case enttask.FieldUuid:
 		return m.OldUuid(ctx)
 	}
 	return nil, fmt.Errorf("unknown Task field %s", name)
@@ -225,7 +225,7 @@ func (m *TaskMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // TeamMutation represents an operation that mutates the Team nodes in the graph.
 type TeamMutation struct {
-	team.Mutation
+	entteam.Mutation
 	config
 	id       *int
 	done     bool
@@ -240,7 +240,7 @@ type teamOption func(*TeamMutation)
 // newTeamMutation creates new mutation for the Team entity.
 func newTeamMutation(c config, op Op, opts ...teamOption) *TeamMutation {
 	m := &TeamMutation{
-		Mutation: *team.NewMutation(op),
+		Mutation: *entteam.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -350,7 +350,7 @@ func (m *TeamMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *TeamMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case team.FieldName:
+	case entteam.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Team field %s", name)
@@ -358,7 +358,7 @@ func (m *TeamMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -373,7 +373,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -500,9 +500,9 @@ func (m *UserMutation) OldAge(ctx context.Context) (v uint, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

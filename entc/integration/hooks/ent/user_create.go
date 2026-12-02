@@ -12,9 +12,9 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
+	entpet "github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -189,14 +189,14 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() error {
 	if _, ok := _c.mutation.Version(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldVersion); !ok {
-			v := user.DefaultVersion
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldVersion); !ok {
+			v := entuser.DefaultVersion
 			_c.mutation.SetVersion(v)
 		}
 	}
 	if _, ok := _c.mutation.Active(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldActive); !ok {
-			v := user.DefaultActive
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldActive); !ok {
+			v := entuser.DefaultActive
 			_c.mutation.SetActive(v)
 		}
 	}
@@ -241,37 +241,37 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Version(); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt, value)
+		_spec.SetField(entuser.FieldVersion, field.TypeInt, value)
 		_node.Version = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Worth(); ok {
-		_spec.SetField(user.FieldWorth, field.TypeUint, value)
+		_spec.SetField(entuser.FieldWorth, field.TypeUint, value)
 		_node.Worth = value
 	}
 	if value, ok := _c.mutation.Password(); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, value)
+		_spec.SetField(entuser.FieldPassword, field.TypeString, value)
 		_node.Password = value
 	}
 	if value, ok := _c.mutation.Active(); ok {
-		_spec.SetField(user.FieldActive, field.TypeBool, value)
+		_spec.SetField(entuser.FieldActive, field.TypeBool, value)
 		_node.Active = value
 	}
 	if nodes := _c.mutation.CardsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CardsTable,
-			Columns: []string{user.CardsColumn},
+			Table:   entuser.CardsTable,
+			Columns: []string{entuser.CardsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -283,11 +283,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -299,11 +299,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -315,11 +315,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.BestFriendTable,
-			Columns: []string{user.BestFriendColumn},
+			Table:   entuser.BestFriendTable,
+			Columns: []string{entuser.BestFriendColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

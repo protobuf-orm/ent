@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 )
 
 // Zoo is the model entity for the Zoo schema.
@@ -28,7 +28,7 @@ func (*Zoo) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case zoo.FieldId:
+		case entv2zoo.FieldId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -45,7 +45,7 @@ func (_m *Zoo) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case zoo.FieldId:
+		case entv2zoo.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)

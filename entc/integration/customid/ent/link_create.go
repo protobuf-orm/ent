@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	uuidc "github.com/protobuf-orm/ent/entc/integration/customid/uuidcompatible"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -84,13 +84,13 @@ func (_c *LinkCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *LinkCreate) defaults() {
 	if _, ok := _c.mutation.LinkInformation(); !ok {
-		if _, ok := _c.mutation.FieldExpr(link.FieldLinkInformation); !ok {
-			v := link.DefaultLinkInformation
+		if _, ok := _c.mutation.FieldExpr(entlink.FieldLinkInformation); !ok {
+			v := entlink.DefaultLinkInformation
 			_c.mutation.SetLinkInformation(v)
 		}
 	}
 	if _, ok := _c.mutation.Id(); !ok {
-		v := link.DefaultId()
+		v := entlink.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -132,7 +132,7 @@ func (_c *LinkCreate) sqlSave(ctx context.Context) (*Link, error) {
 func (_c *LinkCreate) createSpec() (*Link, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Link{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(link.Table, sqlgraph.NewFieldSpec(link.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entlink.Table, sqlgraph.NewFieldSpec(entlink.FieldId, field.TypeUuid))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -140,7 +140,7 @@ func (_c *LinkCreate) createSpec() (*Link, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.LinkInformation(); ok {
-		_spec.SetField(link.FieldLinkInformation, field.TypeJson, value)
+		_spec.SetField(entlink.FieldLinkInformation, field.TypeJson, value)
 		_node.LinkInformation = value
 	}
 	return _node, _spec
@@ -197,13 +197,13 @@ type (
 
 // SetLinkInformation sets the "link_information" field.
 func (u *LinkUpsert) SetLinkInformation(v map[string]schema.LinkInformation) *LinkUpsert {
-	u.Set(link.FieldLinkInformation, v)
+	u.Set(entlink.FieldLinkInformation, v)
 	return u
 }
 
 // UpdateLinkInformation sets the "link_information" field to the value that was provided on create.
 func (u *LinkUpsert) UpdateLinkInformation() *LinkUpsert {
-	u.SetExcluded(link.FieldLinkInformation)
+	u.SetExcluded(entlink.FieldLinkInformation)
 	return u
 }
 
@@ -214,7 +214,7 @@ func (u *LinkUpsert) UpdateLinkInformation() *LinkUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(link.FieldId)
+//				u.SetIgnore(entlink.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -222,7 +222,7 @@ func (u *LinkUpsertOne) UpdateNewValues() *LinkUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(link.FieldId)
+			s.SetIgnore(entlink.FieldId)
 		}
 	}))
 	return u
@@ -441,7 +441,7 @@ type LinkUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(link.FieldId)
+//				u.SetIgnore(entlink.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -450,7 +450,7 @@ func (u *LinkUpsertBulk) UpdateNewValues() *LinkUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(link.FieldId)
+				s.SetIgnore(entlink.FieldId)
 			}
 		}
 	}))

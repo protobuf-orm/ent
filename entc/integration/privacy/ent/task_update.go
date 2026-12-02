@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -69,13 +69,13 @@ func (_u *TaskUpdate) ClearDescription() *TaskUpdate {
 }
 
 // SetStatus sets the "status" field.
-func (_u *TaskUpdate) SetStatus(v task.Status) *TaskUpdate {
+func (_u *TaskUpdate) SetStatus(v enttask.Status) *TaskUpdate {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *TaskUpdate) SetNillableStatus(v *task.Status) *TaskUpdate {
+func (_u *TaskUpdate) SetNillableStatus(v *enttask.Status) *TaskUpdate {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -198,12 +198,12 @@ func (_u *TaskUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *TaskUpdate) check() error {
 	if v, ok := _u.mutation.Title(); ok {
-		if err := task.TitleValidator(v); err != nil {
+		if err := enttask.TitleValidator(v); err != nil {
 			return &ValidationError{Name: "title", err: fmt.Errorf(`ent: validator failed for field "Task.title": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := task.StatusValidator(v); err != nil {
+		if err := enttask.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Task.status": %w`, err)}
 		}
 	}
@@ -214,7 +214,7 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(task.Table, task.Columns, sqlgraph.NewFieldSpec(task.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(enttask.Table, enttask.Columns, sqlgraph.NewFieldSpec(enttask.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -223,38 +223,38 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Title(); ok {
-		_spec.SetField(task.FieldTitle, field.TypeString, value)
+		_spec.SetField(enttask.FieldTitle, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, value)
+		_spec.SetField(enttask.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(task.FieldDescription); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttask.FieldDescription); ok {
+		_spec.SetField(enttask.FieldDescription, field.TypeString, e)
 	}
 	if _u.mutation.DescriptionCleared() {
-		_spec.ClearField(task.FieldDescription, field.TypeString)
+		_spec.ClearField(enttask.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(task.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(enttask.FieldStatus, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Uuid(); ok {
-		_spec.SetField(task.FieldUuid, field.TypeUuid, value)
+		_spec.SetField(enttask.FieldUuid, field.TypeUuid, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(task.FieldUuid); ok {
-		_spec.SetField(task.FieldUuid, field.TypeUuid, e)
+	if e, ok := _u.mutation.FieldExpr(enttask.FieldUuid); ok {
+		_spec.SetField(enttask.FieldUuid, field.TypeUuid, e)
 	}
 	if _u.mutation.UuidCleared() {
-		_spec.ClearField(task.FieldUuid, field.TypeUuid)
+		_spec.ClearField(enttask.FieldUuid, field.TypeUuid)
 	}
 	if _u.mutation.TeamsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -263,11 +263,11 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -279,11 +279,11 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -295,11 +295,11 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -308,11 +308,11 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -322,7 +322,7 @@ func (_u *TaskUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{task.Label}
+			err = &NotFoundError{enttask.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -375,13 +375,13 @@ func (_u *TaskUpdateOne) ClearDescription() *TaskUpdateOne {
 }
 
 // SetStatus sets the "status" field.
-func (_u *TaskUpdateOne) SetStatus(v task.Status) *TaskUpdateOne {
+func (_u *TaskUpdateOne) SetStatus(v enttask.Status) *TaskUpdateOne {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *TaskUpdateOne) SetNillableStatus(v *task.Status) *TaskUpdateOne {
+func (_u *TaskUpdateOne) SetNillableStatus(v *enttask.Status) *TaskUpdateOne {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -517,12 +517,12 @@ func (_u *TaskUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *TaskUpdateOne) check() error {
 	if v, ok := _u.mutation.Title(); ok {
-		if err := task.TitleValidator(v); err != nil {
+		if err := enttask.TitleValidator(v); err != nil {
 			return &ValidationError{Name: "title", err: fmt.Errorf(`ent: validator failed for field "Task.title": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := task.StatusValidator(v); err != nil {
+		if err := enttask.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Task.status": %w`, err)}
 		}
 	}
@@ -533,7 +533,7 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(task.Table, task.Columns, sqlgraph.NewFieldSpec(task.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(enttask.Table, enttask.Columns, sqlgraph.NewFieldSpec(enttask.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Task.id" for update`)}
@@ -541,12 +541,12 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, task.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttask.FieldId)
 		for _, f := range fields {
-			if !task.ValidColumn(f) {
+			if !enttask.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != task.FieldId {
+			if f != enttask.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -559,38 +559,38 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Title(); ok {
-		_spec.SetField(task.FieldTitle, field.TypeString, value)
+		_spec.SetField(enttask.FieldTitle, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, value)
+		_spec.SetField(enttask.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(task.FieldDescription); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttask.FieldDescription); ok {
+		_spec.SetField(enttask.FieldDescription, field.TypeString, e)
 	}
 	if _u.mutation.DescriptionCleared() {
-		_spec.ClearField(task.FieldDescription, field.TypeString)
+		_spec.ClearField(enttask.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(task.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(enttask.FieldStatus, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Uuid(); ok {
-		_spec.SetField(task.FieldUuid, field.TypeUuid, value)
+		_spec.SetField(enttask.FieldUuid, field.TypeUuid, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(task.FieldUuid); ok {
-		_spec.SetField(task.FieldUuid, field.TypeUuid, e)
+	if e, ok := _u.mutation.FieldExpr(enttask.FieldUuid); ok {
+		_spec.SetField(enttask.FieldUuid, field.TypeUuid, e)
 	}
 	if _u.mutation.UuidCleared() {
-		_spec.ClearField(task.FieldUuid, field.TypeUuid)
+		_spec.ClearField(enttask.FieldUuid, field.TypeUuid)
 	}
 	if _u.mutation.TeamsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -599,11 +599,11 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -615,11 +615,11 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -631,11 +631,11 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -644,11 +644,11 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -661,7 +661,7 @@ func (_u *TaskUpdateOne) sqlSave(ctx context.Context) (_node *Task, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{task.Label}
+			err = &NotFoundError{enttask.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -14,8 +14,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -99,7 +99,7 @@ func (_c *AccountCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *AccountCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := account.DefaultId()
+		v := entaccount.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -110,7 +110,7 @@ func (_c *AccountCreate) check() error {
 		return &ValidationError{Name: "email", err: errors.New(`ent: missing required field "Account.email"`)}
 	}
 	if v, ok := _c.mutation.Email(); ok {
-		if err := account.EmailValidator(v); err != nil {
+		if err := entaccount.EmailValidator(v); err != nil {
 			return &ValidationError{Name: "email", err: fmt.Errorf(`ent: validator failed for field "Account.email": %w`, err)}
 		}
 	}
@@ -143,7 +143,7 @@ func (_c *AccountCreate) sqlSave(ctx context.Context) (*Account, error) {
 func (_c *AccountCreate) createSpec() (*Account, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Account{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(account.Table, sqlgraph.NewFieldSpec(account.FieldId, field.TypeOther))
+		_spec = sqlgraph.NewCreateSpec(entaccount.Table, sqlgraph.NewFieldSpec(entaccount.FieldId, field.TypeOther))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -151,18 +151,18 @@ func (_c *AccountCreate) createSpec() (*Account, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Email(); ok {
-		_spec.SetField(account.FieldEmail, field.TypeString, value)
+		_spec.SetField(entaccount.FieldEmail, field.TypeString, value)
 		_node.Email = value
 	}
 	if nodes := _c.mutation.TokenIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -224,13 +224,13 @@ type (
 
 // SetEmail sets the "email" field.
 func (u *AccountUpsert) SetEmail(v string) *AccountUpsert {
-	u.Set(account.FieldEmail, v)
+	u.Set(entaccount.FieldEmail, v)
 	return u
 }
 
 // UpdateEmail sets the "email" field to the value that was provided on create.
 func (u *AccountUpsert) UpdateEmail() *AccountUpsert {
-	u.SetExcluded(account.FieldEmail)
+	u.SetExcluded(entaccount.FieldEmail)
 	return u
 }
 
@@ -241,7 +241,7 @@ func (u *AccountUpsert) UpdateEmail() *AccountUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(account.FieldId)
+//				u.SetIgnore(entaccount.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -249,7 +249,7 @@ func (u *AccountUpsertOne) UpdateNewValues() *AccountUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(account.FieldId)
+			s.SetIgnore(entaccount.FieldId)
 		}
 	}))
 	return u
@@ -468,7 +468,7 @@ type AccountUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(account.FieldId)
+//				u.SetIgnore(entaccount.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -477,7 +477,7 @@ func (u *AccountUpsertBulk) UpdateNewValues() *AccountUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(account.FieldId)
+				s.SetIgnore(entaccount.FieldId)
 			}
 		}
 	}))

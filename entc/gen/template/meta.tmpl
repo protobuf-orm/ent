@@ -8,7 +8,7 @@ in the LICENSE file in the root directory of this source tree.
 
 {{ define "meta" }}
 
-{{- with extend $ "Package" $.Package -}}
+{{- with extend $ "Package" $.PackageName -}}
 	{{ template "header" . }}
 {{ end }}
 
@@ -154,7 +154,7 @@ const (
 			case {{ range $i, $e := $f.Enums }}{{ if ne $i 0 }},{{ end }}{{ if $f.HasGoType }}"{{ $e.Value }}"{{ else }}{{ $e.Name }}{{ end }}{{ end }}:
 				return nil
 			default:
-				return fmt.Errorf("{{ $.Package }}: invalid enum value for {{ $f.Name }} field: %q", {{ $receiver }})
+				return fmt.Errorf("{{ $.PackageName }}: invalid enum value for {{ $f.Name }} field: %q", {{ $receiver }})
 		}
 	}
 {{ end }}

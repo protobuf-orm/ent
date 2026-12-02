@@ -12,9 +12,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
 )
 
 // Device is the model entity for the Device schema.
@@ -46,7 +46,7 @@ func (e DeviceEdges) ActiveSessionOrErr() (*Session, error) {
 	if e.ActiveSession != nil {
 		return e.ActiveSession, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: session.Label}
+		return nil, &NotFoundError{label: entsession.Label}
 	}
 	return nil, &NotLoadedError{edge: "active_session"}
 }
@@ -65,9 +65,9 @@ func (*Device) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case device.FieldId:
+		case entdevice.FieldId:
 			values[i] = new(schema.Id)
-		case device.ForeignKeys[0]: // device_active_session
+		case entdevice.ForeignKeys[0]: // device_active_session
 			values[i] = &sql.NullScanner{S: new(schema.Id)}
 		default:
 			values[i] = new(sql.UnknownType)
@@ -84,13 +84,13 @@ func (_m *Device) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case device.FieldId:
+		case entdevice.FieldId:
 			if value, ok := values[i].(*schema.Id); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case device.ForeignKeys[0]:
+		case entdevice.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field device_active_session", values[i])
 			} else if value.Valid {

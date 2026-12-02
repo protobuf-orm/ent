@@ -7,7 +7,7 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/examples/fs/ent/file"
+	entfile "github.com/protobuf-orm/ent/examples/fs/ent/file"
 	"github.com/protobuf-orm/ent/examples/fs/ent/schema"
 )
 
@@ -19,6 +19,6 @@ func init() {
 	_ = fileFields
 	// fileDescDeleted is the schema descriptor for deleted field.
 	fileDescDeleted := fileFields[1].Descriptor()
-	// file.DefaultDeleted holds the default value on creation for the deleted field.
-	file.DefaultDeleted = fileDescDeleted.Default.(bool)
+	// entfile.DefaultDeleted holds the default value on creation for the deleted field.
+	entfile.DefaultDeleted = fileDescDeleted.Default.(bool)
 }

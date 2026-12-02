@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
 )
 
 // Item is the model entity for the Item schema.
@@ -41,11 +41,11 @@ func (*Item) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldTags:
+		case entitem.FieldTags:
 			values[i] = new([]byte)
-		case item.FieldId, item.FieldRevision:
+		case entitem.FieldId, entitem.FieldRevision:
 			values[i] = new(sql.NullInt64)
-		case item.FieldName, item.FieldCode, item.FieldLabel, item.FieldNote:
+		case entitem.FieldName, entitem.FieldCode, entitem.FieldLabel, entitem.FieldNote:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -62,38 +62,38 @@ func (_m *Item) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldId:
+		case entitem.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case item.FieldName:
+		case entitem.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case item.FieldCode:
+		case entitem.FieldCode:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field code", values[i])
 			} else if value.Valid {
 				_m.Code = value.String
 			}
-		case item.FieldLabel:
+		case entitem.FieldLabel:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field label", values[i])
 			} else if value.Valid {
 				_m.Label = value.String
 			}
-		case item.FieldNote:
+		case entitem.FieldNote:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field note", values[i])
 			} else if value.Valid {
 				_m.Note = new(string)
 				*_m.Note = value.String
 			}
-		case item.FieldTags:
+		case entitem.FieldTags:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field tags", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -101,7 +101,7 @@ func (_m *Item) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field tags: %w", err)
 				}
 			}
-		case item.FieldRevision:
+		case entitem.FieldRevision:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field revision", values[i])
 			} else if value.Valid {

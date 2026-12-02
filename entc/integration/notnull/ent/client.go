@@ -18,7 +18,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 )
 
 // Client is the client that holds all ent builders.
@@ -325,7 +325,7 @@ func (c *BlobClient) DeleteOne(_m *Blob) *BlobDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *BlobClient) DeleteOneId(id int) *BlobDeleteOne {
-	builder := c.Delete().Where(blob.Id(id))
+	builder := c.Delete().Where(entblob.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &BlobDeleteOne{builder}
@@ -342,7 +342,7 @@ func (c *BlobClient) Query() *BlobQuery {
 
 // Get returns a Blob entity by its id.
 func (c *BlobClient) Get(ctx context.Context, id int) (*Blob, error) {
-	return c.Query().Where(blob.Id(id)).Only(ctx)
+	return c.Query().Where(entblob.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.

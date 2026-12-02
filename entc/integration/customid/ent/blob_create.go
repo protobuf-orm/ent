@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -139,19 +139,19 @@ func (_c *BlobCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *BlobCreate) defaults() {
 	if _, ok := _c.mutation.Uuid(); !ok {
-		if _, ok := _c.mutation.FieldExpr(blob.FieldUuid); !ok {
-			v := blob.DefaultUuid()
+		if _, ok := _c.mutation.FieldExpr(entblob.FieldUuid); !ok {
+			v := entblob.DefaultUuid()
 			_c.mutation.SetUuid(v)
 		}
 	}
 	if _, ok := _c.mutation.Count(); !ok {
-		if _, ok := _c.mutation.FieldExpr(blob.FieldCount); !ok {
-			v := blob.DefaultCount
+		if _, ok := _c.mutation.FieldExpr(entblob.FieldCount); !ok {
+			v := entblob.DefaultCount
 			_c.mutation.SetCount(v)
 		}
 	}
 	if _, ok := _c.mutation.Id(); !ok {
-		v := blob.DefaultId()
+		v := entblob.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -200,7 +200,7 @@ func (_c *BlobCreate) sqlSave(ctx context.Context) (*Blob, error) {
 func (_c *BlobCreate) createSpec() (*Blob, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Blob{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(blob.Table, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entblob.Table, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -208,22 +208,22 @@ func (_c *BlobCreate) createSpec() (*Blob, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Uuid(); ok {
-		_spec.SetField(blob.FieldUuid, field.TypeUuid, value)
+		_spec.SetField(entblob.FieldUuid, field.TypeUuid, value)
 		_node.Uuid = value
 	}
 	if value, ok := _c.mutation.Count(); ok {
-		_spec.SetField(blob.FieldCount, field.TypeInt, value)
+		_spec.SetField(entblob.FieldCount, field.TypeInt, value)
 		_node.Count = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   blob.ParentTable,
-			Columns: []string{blob.ParentColumn},
+			Table:   entblob.ParentTable,
+			Columns: []string{entblob.ParentColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -236,11 +236,11 @@ func (_c *BlobCreate) createSpec() (*Blob, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   blob.LinksTable,
-			Columns: blob.LinksPrimaryKey,
+			Table:   entblob.LinksTable,
+			Columns: entblob.LinksPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -306,31 +306,31 @@ type (
 
 // SetUuid sets the "uuid" field.
 func (u *BlobUpsert) SetUuid(v uuid.UUID) *BlobUpsert {
-	u.Set(blob.FieldUuid, v)
+	u.Set(entblob.FieldUuid, v)
 	return u
 }
 
 // UpdateUuid sets the "uuid" field to the value that was provided on create.
 func (u *BlobUpsert) UpdateUuid() *BlobUpsert {
-	u.SetExcluded(blob.FieldUuid)
+	u.SetExcluded(entblob.FieldUuid)
 	return u
 }
 
 // SetCount sets the "count" field.
 func (u *BlobUpsert) SetCount(v int) *BlobUpsert {
-	u.Set(blob.FieldCount, v)
+	u.Set(entblob.FieldCount, v)
 	return u
 }
 
 // UpdateCount sets the "count" field to the value that was provided on create.
 func (u *BlobUpsert) UpdateCount() *BlobUpsert {
-	u.SetExcluded(blob.FieldCount)
+	u.SetExcluded(entblob.FieldCount)
 	return u
 }
 
 // AddCount adds v to the "count" field.
 func (u *BlobUpsert) AddCount(v int) *BlobUpsert {
-	u.Add(blob.FieldCount, v)
+	u.Add(entblob.FieldCount, v)
 	return u
 }
 
@@ -341,7 +341,7 @@ func (u *BlobUpsert) AddCount(v int) *BlobUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(blob.FieldId)
+//				u.SetIgnore(entblob.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -349,7 +349,7 @@ func (u *BlobUpsertOne) UpdateNewValues() *BlobUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(blob.FieldId)
+			s.SetIgnore(entblob.FieldId)
 		}
 	}))
 	return u
@@ -589,7 +589,7 @@ type BlobUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(blob.FieldId)
+//				u.SetIgnore(entblob.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -598,7 +598,7 @@ func (u *BlobUpsertBulk) UpdateNewValues() *BlobUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(blob.FieldId)
+				s.SetIgnore(entblob.FieldId)
 			}
 		}
 	}))

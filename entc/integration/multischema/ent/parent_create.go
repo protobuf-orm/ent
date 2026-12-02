@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+	entuser "github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -108,8 +108,8 @@ func (_c *ParentCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *ParentCreate) defaults() {
 	if _, ok := _c.mutation.ByAdoption(); !ok {
-		if _, ok := _c.mutation.FieldExpr(parent.FieldByAdoption); !ok {
-			v := parent.DefaultByAdoption
+		if _, ok := _c.mutation.FieldExpr(entparent.FieldByAdoption); !ok {
+			v := entparent.DefaultByAdoption
 			_c.mutation.SetByAdoption(v)
 		}
 	}
@@ -159,22 +159,22 @@ func (_c *ParentCreate) sqlSave(ctx context.Context) (*Parent, error) {
 func (_c *ParentCreate) createSpec() (*Parent, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Parent{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(parent.Table, sqlgraph.NewFieldSpec(parent.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entparent.Table, sqlgraph.NewFieldSpec(entparent.FieldId, field.TypeInt))
 	)
 	_spec.Schema = _c.schemaConfig.Parent
 	if value, ok := _c.mutation.ByAdoption(); ok {
-		_spec.SetField(parent.FieldByAdoption, field.TypeBool, value)
+		_spec.SetField(entparent.FieldByAdoption, field.TypeBool, value)
 		_node.ByAdoption = value
 	}
 	if nodes := _c.mutation.ChildIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   parent.ChildTable,
-			Columns: []string{parent.ChildColumn},
+			Table:   entparent.ChildTable,
+			Columns: []string{entparent.ChildColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Parent
@@ -188,11 +188,11 @@ func (_c *ParentCreate) createSpec() (*Parent, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   parent.ParentTable,
-			Columns: []string{parent.ParentColumn},
+			Table:   entparent.ParentTable,
+			Columns: []string{entparent.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Parent

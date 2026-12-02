@@ -19,7 +19,7 @@ import (
 )
 
 {{ range $n := $.Nodes -}}
-	// {{ $n.Name }} is the predicate function for {{ $n.Package }} builders.
+	// {{ $n.Name }} is the predicate function for {{ $n.PackageName }} builders.
 	type {{ $n.Name }} func({{ $.Storage.Builder }})
 
 	{{- with $n.HasValueScanner }}

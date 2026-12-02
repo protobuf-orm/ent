@@ -11,10 +11,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/internal"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
 )
 
 // GroupDelete is the builder for deleting a Group entity.
@@ -45,7 +46,7 @@ func (_d *GroupDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *GroupDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(versionedgroup.Table, sqlgraph.NewFieldSpec(versionedgroup.FieldId, field.TypeInt))
 	_spec.Node.Schema = _d.schemaConfig.Group
 	ctx = internal.NewSchemaConfigContext(ctx, _d.schemaConfig)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
@@ -81,7 +82,7 @@ func (_d *GroupDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{group.Label}
+		return &NotFoundError{versionedgroup.Label}
 	default:
 		return nil
 	}

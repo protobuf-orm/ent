@@ -13,10 +13,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
 	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -147,7 +147,7 @@ func (_u *PostUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(post.Table, post.Columns, sqlgraph.NewFieldSpec(post.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpost.Table, entpost.Columns, sqlgraph.NewFieldSpec(entpost.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -156,20 +156,20 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(post.FieldText, field.TypeString, value)
+		_spec.SetField(entpost.FieldText, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(post.FieldText); ok {
-		_spec.SetField(post.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entpost.FieldText); ok {
+		_spec.SetField(entpost.FieldText, field.TypeString, e)
 	}
 	if _u.mutation.AuthorCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   post.AuthorTable,
-			Columns: []string{post.AuthorColumn},
+			Table:   entpost.AuthorTable,
+			Columns: []string{entpost.AuthorColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -178,11 +178,11 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   post.AuthorTable,
-			Columns: []string{post.AuthorColumn},
+			Table:   entpost.AuthorTable,
+			Columns: []string{entpost.AuthorColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -194,11 +194,11 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -207,11 +207,11 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -223,11 +223,11 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -237,7 +237,7 @@ func (_u *PostUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{post.Label}
+			err = &NotFoundError{entpost.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -382,7 +382,7 @@ func (_u *PostUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
-	_spec := sqlgraph.NewUpdateSpec(post.Table, post.Columns, sqlgraph.NewFieldSpec(post.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpost.Table, entpost.Columns, sqlgraph.NewFieldSpec(entpost.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Post.id" for update`)}
@@ -390,12 +390,12 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, post.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpost.FieldId)
 		for _, f := range fields {
-			if !post.ValidColumn(f) {
+			if !entpost.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != post.FieldId {
+			if f != entpost.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -408,20 +408,20 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(post.FieldText, field.TypeString, value)
+		_spec.SetField(entpost.FieldText, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(post.FieldText); ok {
-		_spec.SetField(post.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entpost.FieldText); ok {
+		_spec.SetField(entpost.FieldText, field.TypeString, e)
 	}
 	if _u.mutation.AuthorCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   post.AuthorTable,
-			Columns: []string{post.AuthorColumn},
+			Table:   entpost.AuthorTable,
+			Columns: []string{entpost.AuthorColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -430,11 +430,11 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   post.AuthorTable,
-			Columns: []string{post.AuthorColumn},
+			Table:   entpost.AuthorTable,
+			Columns: []string{entpost.AuthorColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -446,11 +446,11 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -459,11 +459,11 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -475,11 +475,11 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   post.CommentsTable,
-			Columns: []string{post.CommentsColumn},
+			Table:   entpost.CommentsTable,
+			Columns: []string{entpost.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -492,7 +492,7 @@ func (_u *PostUpdateOne) sqlSave(ctx context.Context) (_node *Post, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{post.Label}
+			err = &NotFoundError{entpost.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

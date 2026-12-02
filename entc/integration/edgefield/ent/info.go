@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // Info is the model entity for the Info schema.
@@ -46,7 +46,7 @@ func (e InfoEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -56,9 +56,9 @@ func (*Info) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case info.FieldContent:
+		case entinfo.FieldContent:
 			values[i] = new([]byte)
-		case info.FieldId:
+		case entinfo.FieldId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,13 +75,13 @@ func (_m *Info) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case info.FieldId:
+		case entinfo.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case info.FieldContent:
+		case entinfo.FieldContent:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field content", values[i])
 			} else if value != nil && len(*value) > 0 {

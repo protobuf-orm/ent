@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -116,11 +116,11 @@ func (_c *OwnerCreate) sqlSave(ctx context.Context) (*Owner, error) {
 func (_c *OwnerCreate) createSpec() (*Owner, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Owner{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(owner.Table, sqlgraph.NewFieldSpec(owner.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entowner.Table, sqlgraph.NewFieldSpec(entowner.FieldId, field.TypeInt))
 	)
 	if _c.stored != nil {
 		_stored := &Owner{config: _c.config}
-		_spec.Returning = append(append([]string{}, owner.Columns...), owner.ForeignKeys...)
+		_spec.Returning = append(append([]string{}, entowner.Columns...), entowner.ForeignKeys...)
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -132,18 +132,18 @@ func (_c *OwnerCreate) createSpec() (*Owner, *sqlgraph.CreateSpec) {
 	}
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.GetField(); ok {
-		_spec.SetField(owner.FieldField, field.TypeInt, value)
+		_spec.SetField(entowner.FieldField, field.TypeInt, value)
 		_node.Field = &value
 	}
 	if nodes := _c.mutation.EdgeIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -232,25 +232,25 @@ type (
 
 // SetField sets the "field" field.
 func (u *OwnerUpsert) SetField(v int) *OwnerUpsert {
-	u.Set(owner.FieldField, v)
+	u.Set(entowner.FieldField, v)
 	return u
 }
 
 // UpdateField sets the "field" field to the value that was provided on create.
 func (u *OwnerUpsert) UpdateField() *OwnerUpsert {
-	u.SetExcluded(owner.FieldField)
+	u.SetExcluded(entowner.FieldField)
 	return u
 }
 
 // AddField adds v to the "field" field.
 func (u *OwnerUpsert) AddField(v int) *OwnerUpsert {
-	u.Add(owner.FieldField, v)
+	u.Add(entowner.FieldField, v)
 	return u
 }
 
 // ClearField clears the value of the "field" field.
 func (u *OwnerUpsert) ClearField() *OwnerUpsert {
-	u.SetNull(owner.FieldField)
+	u.SetNull(entowner.FieldField)
 	return u
 }
 

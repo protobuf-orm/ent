@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
 )
 
 // TweetTag is the model entity for the TweetTag schema.
@@ -53,7 +53,7 @@ func (e TweetTagEdges) TagOrErr() (*Tag, error) {
 	if e.Tag != nil {
 		return e.Tag, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: tag.Label}
+		return nil, &NotFoundError{label: enttag.Label}
 	}
 	return nil, &NotLoadedError{edge: "tag"}
 }
@@ -64,7 +64,7 @@ func (e TweetTagEdges) TweetOrErr() (*Tweet, error) {
 	if e.Tweet != nil {
 		return e.Tweet, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: tweet.Label}
+		return nil, &NotFoundError{label: enttweet.Label}
 	}
 	return nil, &NotLoadedError{edge: "tweet"}
 }
@@ -74,11 +74,11 @@ func (*TweetTag) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case tweettag.FieldTagId, tweettag.FieldTweetId:
+		case enttweettag.FieldTagId, enttweettag.FieldTweetId:
 			values[i] = new(sql.NullInt64)
-		case tweettag.FieldAddedAt:
+		case enttweettag.FieldAddedAt:
 			values[i] = new(sql.NullTime)
-		case tweettag.FieldId:
+		case enttweettag.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -95,25 +95,25 @@ func (_m *TweetTag) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case tweettag.FieldId:
+		case enttweettag.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case tweettag.FieldAddedAt:
+		case enttweettag.FieldAddedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field added_at", values[i])
 			} else if value.Valid {
 				_m.AddedAt = value.Time
 			}
-		case tweettag.FieldTagId:
+		case enttweettag.FieldTagId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field tag_id", values[i])
 			} else if value.Valid {
 				_m.TagId = int(value.Int64)
 			}
-		case tweettag.FieldTweetId:
+		case enttweettag.FieldTweetId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field tweet_id", values[i])
 			} else if value.Valid {

@@ -12,10 +12,10 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -166,8 +166,8 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldName); !ok {
-			v := user.DefaultName
+		if _, ok := _c.mutation.FieldExpr(versioneduser.FieldName); !ok {
+			v := versioneduser.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -205,22 +205,22 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versioneduser.Table, sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt))
 	)
 	_spec.Schema = _c.schemaConfig.User
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(versioneduser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.PetsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   versioneduser.PetsTable,
+			Columns: []string{versioneduser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versionedpet.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Pet
@@ -233,11 +233,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   versioneduser.GroupsTable,
+			Columns: versioneduser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versionedgroup.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.GroupUsers
@@ -250,11 +250,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   versioneduser.FriendsTable,
+			Columns: versioneduser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Friendship
@@ -271,11 +271,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   versioneduser.FollowersTable,
+			Columns: versioneduser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.UserFollowing
@@ -288,11 +288,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   versioneduser.FollowingTable,
+			Columns: versioneduser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.UserFollowing
@@ -305,11 +305,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.FriendshipsTable,
-			Columns: []string{user.FriendshipsColumn},
+			Table:   versioneduser.FriendshipsTable,
+			Columns: []string{versioneduser.FriendshipsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versionedfriendship.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Friendship

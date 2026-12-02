@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 )
 
 // File is the model entity for the File schema.
@@ -68,7 +68,7 @@ func (e FileEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -79,7 +79,7 @@ func (e FileEdges) TypeOrErr() (*FileType, error) {
 	if e.Type != nil {
 		return e.Type, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: filetype.Label}
+		return nil, &NotFoundError{label: entfiletype.Label}
 	}
 	return nil, &NotLoadedError{edge: "type"}
 }
@@ -98,19 +98,19 @@ func (*File) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case file.FieldOp:
+		case entfile.FieldOp:
 			values[i] = new(sql.NullBool)
-		case file.FieldId, file.FieldSetId, file.FieldSize, file.FieldFieldId:
+		case entfile.FieldId, entfile.FieldSetId, entfile.FieldSize, entfile.FieldFieldId:
 			values[i] = new(sql.NullInt64)
-		case file.FieldName, file.FieldUser, file.FieldGroup:
+		case entfile.FieldName, entfile.FieldUser, entfile.FieldGroup:
 			values[i] = new(sql.NullString)
-		case file.FieldCreateTime:
+		case entfile.FieldCreateTime:
 			values[i] = new(sql.NullTime)
-		case file.ForeignKeys[0]: // file_type_files
+		case entfile.ForeignKeys[0]: // file_type_files
 			values[i] = new(sql.NullInt64)
-		case file.ForeignKeys[1]: // group_files
+		case entfile.ForeignKeys[1]: // group_files
 			values[i] = new(sql.NullInt64)
-		case file.ForeignKeys[2]: // user_files
+		case entfile.ForeignKeys[2]: // user_files
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -127,76 +127,76 @@ func (_m *File) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case file.FieldId:
+		case entfile.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case file.FieldSetId:
+		case entfile.FieldSetId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field set_id", values[i])
 			} else if value.Valid {
 				_m.SetId = int(value.Int64)
 			}
-		case file.FieldSize:
+		case entfile.FieldSize:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field size", values[i])
 			} else if value.Valid {
 				_m.Size = int(value.Int64)
 			}
-		case file.FieldName:
+		case entfile.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case file.FieldUser:
+		case entfile.FieldUser:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field user", values[i])
 			} else if value.Valid {
 				_m.User = new(string)
 				*_m.User = value.String
 			}
-		case file.FieldGroup:
+		case entfile.FieldGroup:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field group", values[i])
 			} else if value.Valid {
 				_m.Group = value.String
 			}
-		case file.FieldOp:
+		case entfile.FieldOp:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field op", values[i])
 			} else if value.Valid {
 				_m.Op = value.Bool
 			}
-		case file.FieldFieldId:
+		case entfile.FieldFieldId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field field_id", values[i])
 			} else if value.Valid {
 				_m.FieldId = int(value.Int64)
 			}
-		case file.FieldCreateTime:
+		case entfile.FieldCreateTime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field create_time", values[i])
 			} else if value.Valid {
 				_m.CreateTime = value.Time
 			}
-		case file.ForeignKeys[0]:
+		case entfile.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field file_type_files", value)
 			} else if value.Valid {
 				_m.file_type_files = new(int)
 				*_m.file_type_files = int(value.Int64)
 			}
-		case file.ForeignKeys[1]:
+		case entfile.ForeignKeys[1]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field group_files", value)
 			} else if value.Valid {
 				_m.group_files = new(int)
 				*_m.group_files = int(value.Int64)
 			}
-		case file.ForeignKeys[2]:
+		case entfile.ForeignKeys[2]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_files", value)
 			} else if value.Valid {

@@ -307,21 +307,35 @@ func (t Type) EntSql() *entsql.Annotation {
 	return sqlAnnotate(t.Annotations)
 }
 
-// Package returns the package name of this node.
-func (t Type) Package() string {
-	if name := t.PackageAlias(); name != "" {
-		return name
-	}
-	return t.PackageDir()
-}
+// Package returns the name the generated code uses the package of this node
+// by: its alias (see PackageAlias).
+func (t Type) Package() string { return t.PackageAlias() }
 
 // PackageDir returns the name of the package directory.
 func (t Type) PackageDir() string { return strings.ToLower(t.Name) }
 
-// PackageAlias returns local package name of a type if there is one.
-// A package has an alias if its generated name conflicts with
-// one of the imports of the user-defined or ent builtin types.
-func (t Type) PackageAlias() string { return t.alias }
+// PackageAlias returns the local name the generated code imports the package
+// of this node by: the generated package's name and the directory's, "entpet"
+// for a package "pet". It is the alias always, so that no name the generated
+// code declares or imports -- a parameter ctx, a local err, an import fmt --
+// can hide the package of a schema named after it.
+func (t Type) PackageAlias() string {
+	if t.Config == nil || t.Config.Package == "" {
+		return t.PackageDir()
+	}
+	return path.Base(t.Config.Package) + t.PackageDir()
+}
+
+// PackageName returns the name in the package clause of the package of this
+// node: its directory's, or its alias if the directory's name is the name of
+// one of the imports of the user-defined or ent builtin types, which code
+// written by hand imports the package beside.
+func (t Type) PackageName() string {
+	if t.alias != "" {
+		return t.alias
+	}
+	return t.PackageDir()
+}
 
 // Receiver returns the receiver name of this node. It makes sure the
 // receiver names doesn't conflict with import names.
@@ -997,12 +1011,51 @@ func ValidSchemaName(name string) error {
 		return fmt.Errorf("schema lowercase name conflicts with Go predeclared identifier %q", pkg)
 	}
 	if _, ok := globalIdent[pkg]; ok {
-		return fmt.Errorf("schema lowercase name conflicts ent predeclared identifier %q", pkg)
+		return fmt.Errorf("schema lowercase name conflicts with ent predeclared identifier %q", pkg)
 	}
 	if _, ok := globalIdent[name]; ok {
 		return fmt.Errorf("schema name conflicts with ent predeclared identifier %q", name)
 	}
+	if what, ok := takenPackage[pkg]; ok {
+		return fmt.Errorf("schema lowercase name conflicts with %s: %q", what, pkg)
+	}
 	return nil
+}
+
+// takenPackage holds the lower-cased schema names the generated code cannot
+// take, and what each meets. The generated code imports a schema's package by
+// an alias (see Type.PackageAlias), so no name it declares or imports hides
+// the package; what is left is a schema whose package, type or file is one
+// ent generates beside it, or whose alias is a name the generated code
+// imports. Each is refused for every schema whatever the features, since a
+// schema's name is hard to change once it holds data, and one taken today
+// and refused the day a feature is turned on is worse than either.
+//
+// The list was not written by hand. TestSchemaNames_probe gives every name
+// the generated code declares, imports or names a file or a directory by to
+// a schema that has every construct, generates it with no feature, with each
+// alone and with every one, and builds it; what fails is this list, and the
+// test fails while it is not. Run it again when a template changes:
+//
+//	ENT_PROBE_NAMES=1 go test -run TestSchemaNames_probe -v -timeout 5h ./entc/gen
+var takenPackage = map[string]string{
+	"dialect":      "the method Dialect of the generated Client, which the Client's field for the schema meets",
+	"ent":          "the file ent.go the generated package has, which the schema's type is written to",
+	"enttest":      "the generated package enttest",
+	"entql":        "the file entql.go the generated package has with entql, which the schema's type is written to",
+	"hooks":        "the function withHooks the generated package has, which the schema's mutation option meets",
+	"intercept":    "the generated package intercept",
+	"interceptors": "the function withInterceptors the generated package has, which the schema's mutation option meets",
+	"internal":     "the generated package internal",
+	"main":         "a package main, which cannot be imported",
+	"migrate":      "the generated package migrate",
+	"predicate":    "the generated package predicate",
+	"privacy":      "the generated package privacy",
+	"ql":           "the package entql, which its alias entql meets",
+	"querier":      "the type Querier the generated package declares",
+	"runtime":      "the generated package runtime",
+	"sql":          "the package entsql, which its alias entsql meets",
+	"tx":           "the type Tx, and the method Tx of the generated Client, which the Client's field for the schema meets",
 }
 
 // checkField checks the schema field.
@@ -1020,8 +1073,14 @@ func (t *Type) checkField(tf *Field, f *load.Field) (err error) {
 		err = fmt.Errorf("sensitive field %q cannot have struct tags", f.Name)
 	case f.Info.Type == field.TypeEnum:
 		if tf.Enums, err = tf.enums(f); err == nil && !tf.HasGoType() {
-			// Enum types should be named as follows: typepkg.Field.
+			// Enum types should be named as follows: typepkg.Field. The
+			// schema keeps the package directory's name, as a snapshot of it
+			// records, and the field the name the generated code imports the
+			// type's package by.
 			f.Info.Ident = fmt.Sprintf("%s.%s", t.PackageDir(), pascal(f.Name))
+			info := *f.Info
+			info.Ident = fmt.Sprintf("%s.%s", t.PackageAlias(), pascal(f.Name))
+			tf.Type = &info
 		}
 	case tf.Validators > 0 && !tf.ConvertedToBasic() && f.Info.Type != field.TypeJson:
 		err = fmt.Errorf("GoType %q for field %q must be converted to the basic %q type for validators", tf.Type, f.Name, tf.Type.Type)
@@ -1029,6 +1088,50 @@ func (t *Type) checkField(tf *Field, f *load.Field) (err error) {
 		err = fmt.Errorf("field %q cannot have both default value and default expression annotations", f.Name)
 	}
 	return err
+}
+
+// checkMethods refuses a field or an edge whose generated method is one the
+// type's mutation or query already has, which the generated code cannot
+// take: it does not compile, or the field's method is hidden behind the
+// other. The namers rename such a method where one would be declared twice
+// in the same place; what is left is refused here, by the rule it breaks.
+func (t *Type) checkMethods() error {
+	getters := make(map[string]*Field, len(t.Fields))
+	for _, f := range t.Fields {
+		getters[f.MutationGet()] = f
+	}
+	for _, f := range t.Fields {
+		if g, ok := getters[f.MutationGetOld()]; ok {
+			return fmt.Errorf("field %q of schema %q conflicts with field %q: the getter of one and the old-value getter of the other are both %s", g.Name, t.Name, f.Name, f.MutationGetOld())
+		}
+		if m := f.MutationGet(); entqlMethods[m] {
+			return fmt.Errorf("field %q of schema %q conflicts with the method %s that entql generates on the query and the mutation", f.Name, t.Name, m)
+		}
+	}
+	for _, e := range t.Edges {
+		for _, m := range e.mutationMethods() {
+			if mutMethods[m] {
+				return fmt.Errorf("edge %q of schema %q conflicts with the mutation method %s", e.Name, t.Name, m)
+			}
+		}
+	}
+	return nil
+}
+
+// entqlMethods are the exported methods the entql feature generates on a
+// type's query and mutation. A field whose getter is one of them is refused
+// whether entql is on or not: a schema that takes it today could not turn
+// entql on later without renaming a field that holds data.
+var entqlMethods = map[string]bool{"Filter": true}
+
+// mutationMethods are the names of the methods an edge gives the mutation of
+// its type, as mutation.tmpl declares them.
+func (e Edge) mutationMethods() []string {
+	ms := []string{e.MutationClear(), e.MutationCleared(), e.MutationReset(), e.StructField() + "Ids"}
+	if e.Unique {
+		return append(ms, e.MutationSet(), e.StructField()+"Id")
+	}
+	return append(ms, e.MutationAdd(), e.MutationRemove(), "Removed"+e.StructField()+"Ids")
 }
 
 // UnexportedForeignKeys returns all foreign-keys that belong to the type
@@ -1043,8 +1146,9 @@ func (t Type) UnexportedForeignKeys() []*ForeignKey {
 	return fks
 }
 
-// aliases adds package aliases (local names) for all type-packages that
-// their import identifier conflicts with user-defined packages (i.e. GoType).
+// aliases names the package clause of each type-package whose directory's
+// name conflicts with user-defined packages (i.e. GoType) by its alias (see
+// PackageName). Every type-package is imported by its alias.
 func aliases(g *Graph) {
 	mayAlias := make(map[string]*Type)
 	for _, n := range g.Nodes {

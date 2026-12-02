@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -85,7 +85,7 @@ func (e UserEdges) BestFriendOrErr() (*User, error) {
 	if e.BestFriend != nil {
 		return e.BestFriend, nil
 	} else if e.loadedTypes[3] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "best_friend"}
 }
@@ -95,13 +95,13 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldActive:
+		case entuser.FieldActive:
 			values[i] = new(sql.NullBool)
-		case user.FieldId, user.FieldVersion, user.FieldWorth:
+		case entuser.FieldId, entuser.FieldVersion, entuser.FieldWorth:
 			values[i] = new(sql.NullInt64)
-		case user.FieldName, user.FieldPassword:
+		case entuser.FieldName, entuser.FieldPassword:
 			values[i] = new(sql.NullString)
-		case user.ForeignKeys[0]: // user_best_friend
+		case entuser.ForeignKeys[0]: // user_best_friend
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -118,43 +118,43 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldVersion:
+		case entuser.FieldVersion:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field version", values[i])
 			} else if value.Valid {
 				_m.Version = int(value.Int64)
 			}
-		case user.FieldName:
+		case entuser.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case user.FieldWorth:
+		case entuser.FieldWorth:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field worth", values[i])
 			} else if value.Valid {
 				_m.Worth = uint(value.Int64)
 			}
-		case user.FieldPassword:
+		case entuser.FieldPassword:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field password", values[i])
 			} else if value.Valid {
 				_m.Password = value.String
 			}
-		case user.FieldActive:
+		case entuser.FieldActive:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field active", values[i])
 			} else if value.Valid {
 				_m.Active = value.Bool
 			}
-		case user.ForeignKeys[0]:
+		case entuser.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_best_friend", value)
 			} else if value.Valid {

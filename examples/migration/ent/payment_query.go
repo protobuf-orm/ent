@@ -14,8 +14,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
 	"github.com/protobuf-orm/ent/examples/migration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type PaymentQuery struct {
 	config
 	ctx        *QueryContext
-	order      []payment.OrderOption
+	order      []entpayment.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Payment
 	withCard   *CardQuery
@@ -59,7 +59,7 @@ func (_q *PaymentQuery) Unique(unique bool) *PaymentQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *PaymentQuery) Order(o ...payment.OrderOption) *PaymentQuery {
+func (_q *PaymentQuery) Order(o ...entpayment.OrderOption) *PaymentQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -76,9 +76,9 @@ func (_q *PaymentQuery) QueryCard() *CardQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(payment.Table, payment.FieldId, selector),
-			sqlgraph.To(card.Table, card.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, payment.CardTable, payment.CardColumn),
+			sqlgraph.From(entpayment.Table, entpayment.FieldId, selector),
+			sqlgraph.To(entcard.Table, entcard.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entpayment.CardTable, entpayment.CardColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -94,7 +94,7 @@ func (_q *PaymentQuery) First(ctx context.Context) (*Payment, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{payment.Label}
+		return nil, &NotFoundError{entpayment.Label}
 	}
 	return nodes[0], nil
 }
@@ -116,7 +116,7 @@ func (_q *PaymentQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{payment.Label}
+		err = &NotFoundError{entpayment.Label}
 		return
 	}
 	return ids[0], nil
@@ -143,9 +143,9 @@ func (_q *PaymentQuery) Only(ctx context.Context) (*Payment, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{payment.Label}
+		return nil, &NotFoundError{entpayment.Label}
 	default:
-		return nil, &NotSingularError{payment.Label}
+		return nil, &NotSingularError{entpayment.Label}
 	}
 }
 
@@ -170,9 +170,9 @@ func (_q *PaymentQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{payment.Label}
+		err = &NotFoundError{entpayment.Label}
 	default:
-		err = &NotSingularError{payment.Label}
+		err = &NotSingularError{entpayment.Label}
 	}
 	return
 }
@@ -211,7 +211,7 @@ func (_q *PaymentQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(payment.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entpayment.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -275,7 +275,7 @@ func (_q *PaymentQuery) Clone() *PaymentQuery {
 	return &PaymentQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]payment.OrderOption{}, _q.order...),
+		order:      append([]entpayment.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Payment{}, _q.predicates...),
 		withCard:   _q.withCard.Clone(),
@@ -307,14 +307,14 @@ func (_q *PaymentQuery) WithCard(opts ...func(*CardQuery)) *PaymentQuery {
 //	}
 //
 //	client.Payment.Query().
-//		GroupBy(payment.FieldCardId).
+//		GroupBy(entpayment.FieldCardId).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *PaymentQuery) GroupBy(field string, fields ...string) *PaymentGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &PaymentGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = payment.Label
+	grbuild.label = entpayment.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -329,12 +329,12 @@ func (_q *PaymentQuery) GroupBy(field string, fields ...string) *PaymentGroupBy 
 //	}
 //
 //	client.Payment.Query().
-//		Select(payment.FieldCardId).
+//		Select(entpayment.FieldCardId).
 //		Scan(ctx, &v)
 func (_q *PaymentQuery) Select(fields ...string) *PaymentSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &PaymentSelect{PaymentQuery: _q}
-	sbuild.label = payment.Label
+	sbuild.label = entpayment.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -356,7 +356,7 @@ func (_q *PaymentQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !payment.ValidColumn(f) {
+		if !entpayment.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -418,7 +418,7 @@ func (_q *PaymentQuery) loadCard(ctx context.Context, query *CardQuery, nodes []
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(card.IdIn(ids...))
+	query.Where(entcard.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -445,7 +445,7 @@ func (_q *PaymentQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *PaymentQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(payment.Table, payment.Columns, sqlgraph.NewFieldSpec(payment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entpayment.Table, entpayment.Columns, sqlgraph.NewFieldSpec(entpayment.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -454,14 +454,14 @@ func (_q *PaymentQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, payment.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpayment.FieldId)
 		for i := range fields {
-			if fields[i] != payment.FieldId {
+			if fields[i] != entpayment.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withCard != nil {
-			_spec.Node.AddColumnOnce(payment.FieldCardId)
+			_spec.Node.AddColumnOnce(entpayment.FieldCardId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -489,10 +489,10 @@ func (_q *PaymentQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *PaymentQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(payment.Table)
+	t1 := builder.Table(entpayment.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = payment.Columns
+		columns = entpayment.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

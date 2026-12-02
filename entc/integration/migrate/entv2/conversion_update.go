@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
+	entv2conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -244,7 +244,7 @@ func (_u *ConversionUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *ConversionUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(conversion.Table, conversion.Columns, sqlgraph.NewFieldSpec(conversion.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2conversion.Table, entv2conversion.Columns, sqlgraph.NewFieldSpec(entv2conversion.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -253,89 +253,89 @@ func (_u *ConversionUpdate) sqlSave(ctx context.Context) (_node int, err error) 
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(conversion.FieldName, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldName); ok {
-		_spec.SetField(conversion.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldName); ok {
+		_spec.SetField(entv2conversion.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.NameCleared() {
-		_spec.ClearField(conversion.FieldName, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldName, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int8ToString(); ok {
-		_spec.SetField(conversion.FieldInt8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt8ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt8ToString); ok {
-		_spec.SetField(conversion.FieldInt8ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt8ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt8ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int8ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt8ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt8ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint8ToString(); ok {
-		_spec.SetField(conversion.FieldUint8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint8ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint8ToString); ok {
-		_spec.SetField(conversion.FieldUint8ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint8ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint8ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint8ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint8ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint8ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int16ToString(); ok {
-		_spec.SetField(conversion.FieldInt16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt16ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt16ToString); ok {
-		_spec.SetField(conversion.FieldInt16ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt16ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt16ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int16ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt16ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt16ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint16ToString(); ok {
-		_spec.SetField(conversion.FieldUint16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint16ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint16ToString); ok {
-		_spec.SetField(conversion.FieldUint16ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint16ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint16ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint16ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint16ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint16ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int32ToString(); ok {
-		_spec.SetField(conversion.FieldInt32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt32ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt32ToString); ok {
-		_spec.SetField(conversion.FieldInt32ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt32ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt32ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int32ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt32ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt32ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint32ToString(); ok {
-		_spec.SetField(conversion.FieldUint32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint32ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint32ToString); ok {
-		_spec.SetField(conversion.FieldUint32ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint32ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint32ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint32ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint32ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint32ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int64ToString(); ok {
-		_spec.SetField(conversion.FieldInt64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt64ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt64ToString); ok {
-		_spec.SetField(conversion.FieldInt64ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt64ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt64ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int64ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt64ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt64ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint64ToString(); ok {
-		_spec.SetField(conversion.FieldUint64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint64ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint64ToString); ok {
-		_spec.SetField(conversion.FieldUint64ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint64ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint64ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint64ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint64ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint64ToString, field.TypeString)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{conversion.Label}
+			err = &NotFoundError{entv2conversion.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -579,7 +579,7 @@ func (_u *ConversionUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *ConversionUpdateOne) sqlSave(ctx context.Context) (_node *Conversion, err error) {
-	_spec := sqlgraph.NewUpdateSpec(conversion.Table, conversion.Columns, sqlgraph.NewFieldSpec(conversion.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2conversion.Table, entv2conversion.Columns, sqlgraph.NewFieldSpec(entv2conversion.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`entv2: missing "Conversion.id" for update`)}
@@ -587,12 +587,12 @@ func (_u *ConversionUpdateOne) sqlSave(ctx context.Context) (_node *Conversion, 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, conversion.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2conversion.FieldId)
 		for _, f := range fields {
-			if !conversion.ValidColumn(f) {
+			if !entv2conversion.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 			}
-			if f != conversion.FieldId {
+			if f != entv2conversion.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -605,92 +605,92 @@ func (_u *ConversionUpdateOne) sqlSave(ctx context.Context) (_node *Conversion, 
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(conversion.FieldName, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldName); ok {
-		_spec.SetField(conversion.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldName); ok {
+		_spec.SetField(entv2conversion.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.NameCleared() {
-		_spec.ClearField(conversion.FieldName, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldName, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int8ToString(); ok {
-		_spec.SetField(conversion.FieldInt8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt8ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt8ToString); ok {
-		_spec.SetField(conversion.FieldInt8ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt8ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt8ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int8ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt8ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt8ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint8ToString(); ok {
-		_spec.SetField(conversion.FieldUint8ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint8ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint8ToString); ok {
-		_spec.SetField(conversion.FieldUint8ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint8ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint8ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint8ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint8ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint8ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int16ToString(); ok {
-		_spec.SetField(conversion.FieldInt16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt16ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt16ToString); ok {
-		_spec.SetField(conversion.FieldInt16ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt16ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt16ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int16ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt16ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt16ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint16ToString(); ok {
-		_spec.SetField(conversion.FieldUint16ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint16ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint16ToString); ok {
-		_spec.SetField(conversion.FieldUint16ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint16ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint16ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint16ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint16ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint16ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int32ToString(); ok {
-		_spec.SetField(conversion.FieldInt32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt32ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt32ToString); ok {
-		_spec.SetField(conversion.FieldInt32ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt32ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt32ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int32ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt32ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt32ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint32ToString(); ok {
-		_spec.SetField(conversion.FieldUint32ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint32ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint32ToString); ok {
-		_spec.SetField(conversion.FieldUint32ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint32ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint32ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint32ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint32ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint32ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Int64ToString(); ok {
-		_spec.SetField(conversion.FieldInt64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldInt64ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldInt64ToString); ok {
-		_spec.SetField(conversion.FieldInt64ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldInt64ToString); ok {
+		_spec.SetField(entv2conversion.FieldInt64ToString, field.TypeString, e)
 	}
 	if _u.mutation.Int64ToStringCleared() {
-		_spec.ClearField(conversion.FieldInt64ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldInt64ToString, field.TypeString)
 	}
 	if value, ok := _u.mutation.Uint64ToString(); ok {
-		_spec.SetField(conversion.FieldUint64ToString, field.TypeString, value)
+		_spec.SetField(entv2conversion.FieldUint64ToString, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(conversion.FieldUint64ToString); ok {
-		_spec.SetField(conversion.FieldUint64ToString, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2conversion.FieldUint64ToString); ok {
+		_spec.SetField(entv2conversion.FieldUint64ToString, field.TypeString, e)
 	}
 	if _u.mutation.Uint64ToStringCleared() {
-		_spec.ClearField(conversion.FieldUint64ToString, field.TypeString)
+		_spec.ClearField(entv2conversion.FieldUint64ToString, field.TypeString)
 	}
 	_node = &Conversion{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{conversion.Label}
+			err = &NotFoundError{entv2conversion.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

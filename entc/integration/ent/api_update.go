@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/api"
+	entapi "github.com/protobuf-orm/ent/entc/integration/ent/api"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -71,7 +71,7 @@ func (_u *ApiUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *ApiUpdate 
 }
 
 func (_u *ApiUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(api.Table, api.Columns, sqlgraph.NewFieldSpec(api.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entapi.Table, entapi.Columns, sqlgraph.NewFieldSpec(entapi.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -82,7 +82,7 @@ func (_u *ApiUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{api.Label}
+			err = &NotFoundError{entapi.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -153,7 +153,7 @@ func (_u *ApiUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *ApiUpda
 }
 
 func (_u *ApiUpdateOne) sqlSave(ctx context.Context) (_node *Api, err error) {
-	_spec := sqlgraph.NewUpdateSpec(api.Table, api.Columns, sqlgraph.NewFieldSpec(api.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entapi.Table, entapi.Columns, sqlgraph.NewFieldSpec(entapi.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Api.id" for update`)}
@@ -161,12 +161,12 @@ func (_u *ApiUpdateOne) sqlSave(ctx context.Context) (_node *Api, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, api.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entapi.FieldId)
 		for _, f := range fields {
-			if !api.ValidColumn(f) {
+			if !entapi.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != api.FieldId {
+			if f != entapi.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -184,7 +184,7 @@ func (_u *ApiUpdateOne) sqlSave(ctx context.Context) (_node *Api, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{api.Label}
+			err = &NotFoundError{entapi.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

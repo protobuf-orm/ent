@@ -13,8 +13,8 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
 )
 
 const (
@@ -32,7 +32,7 @@ const (
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	versionedgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -47,7 +47,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *versionedgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -157,7 +157,7 @@ func (m *GroupMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case group.FieldName:
+	case versionedgroup.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Group field %s", name)
@@ -165,7 +165,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	versioneduser.Mutation
 	config
 	id       *int
 	done     bool
@@ -180,7 +180,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *versioneduser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -324,11 +324,11 @@ func (m *UserMutation) OldAddress(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case versioneduser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case versioneduser.FieldName:
 		return m.OldName(ctx)
-	case user.FieldAddress:
+	case versioneduser.FieldAddress:
 		return m.OldAddress(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

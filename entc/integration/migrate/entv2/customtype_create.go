@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
+	entv2customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -126,18 +126,18 @@ func (_c *CustomTypeCreate) sqlSave(ctx context.Context) (*CustomType, error) {
 func (_c *CustomTypeCreate) createSpec() (*CustomType, *sqlgraph.CreateSpec) {
 	var (
 		_node = &CustomType{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(customtype.Table, sqlgraph.NewFieldSpec(customtype.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2customtype.Table, sqlgraph.NewFieldSpec(entv2customtype.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Custom(); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, value)
+		_spec.SetField(entv2customtype.FieldCustom, field.TypeString, value)
 		_node.Custom = value
 	}
 	if value, ok := _c.mutation.Tz0(); ok {
-		_spec.SetField(customtype.FieldTz0, field.TypeTime, value)
+		_spec.SetField(entv2customtype.FieldTz0, field.TypeTime, value)
 		_node.Tz0 = value
 	}
 	if value, ok := _c.mutation.Tz3(); ok {
-		_spec.SetField(customtype.FieldTz3, field.TypeTime, value)
+		_spec.SetField(entv2customtype.FieldTz3, field.TypeTime, value)
 		_node.Tz3 = value
 	}
 	return _node, _spec

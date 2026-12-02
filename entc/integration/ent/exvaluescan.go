@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 )
 
 // ExValueScan is the model entity for the ExValueScan schema.
@@ -46,24 +46,24 @@ func (*ExValueScan) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case exvaluescan.FieldId:
+		case entexvaluescan.FieldId:
 			values[i] = new(sql.NullInt64)
-		case exvaluescan.FieldBinary:
-			values[i] = exvaluescan.ValueScanner.Binary.ScanValue()
-		case exvaluescan.FieldBinaryBytes:
-			values[i] = exvaluescan.ValueScanner.BinaryBytes.ScanValue()
-		case exvaluescan.FieldBinaryOptional:
-			values[i] = exvaluescan.ValueScanner.BinaryOptional.ScanValue()
-		case exvaluescan.FieldText:
-			values[i] = exvaluescan.ValueScanner.Text.ScanValue()
-		case exvaluescan.FieldTextOptional:
-			values[i] = exvaluescan.ValueScanner.TextOptional.ScanValue()
-		case exvaluescan.FieldBase64:
-			values[i] = exvaluescan.ValueScanner.Base64.ScanValue()
-		case exvaluescan.FieldCustom:
-			values[i] = exvaluescan.ValueScanner.Custom.ScanValue()
-		case exvaluescan.FieldCustomOptional:
-			values[i] = exvaluescan.ValueScanner.CustomOptional.ScanValue()
+		case entexvaluescan.FieldBinary:
+			values[i] = entexvaluescan.ValueScanner.Binary.ScanValue()
+		case entexvaluescan.FieldBinaryBytes:
+			values[i] = entexvaluescan.ValueScanner.BinaryBytes.ScanValue()
+		case entexvaluescan.FieldBinaryOptional:
+			values[i] = entexvaluescan.ValueScanner.BinaryOptional.ScanValue()
+		case entexvaluescan.FieldText:
+			values[i] = entexvaluescan.ValueScanner.Text.ScanValue()
+		case entexvaluescan.FieldTextOptional:
+			values[i] = entexvaluescan.ValueScanner.TextOptional.ScanValue()
+		case entexvaluescan.FieldBase64:
+			values[i] = entexvaluescan.ValueScanner.Base64.ScanValue()
+		case entexvaluescan.FieldCustom:
+			values[i] = entexvaluescan.ValueScanner.Custom.ScanValue()
+		case entexvaluescan.FieldCustomOptional:
+			values[i] = entexvaluescan.ValueScanner.CustomOptional.ScanValue()
 		default:
 			values[i] = new(sql.UnknownType)
 		}
@@ -79,56 +79,56 @@ func (_m *ExValueScan) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case exvaluescan.FieldId:
+		case entexvaluescan.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case exvaluescan.FieldBinary:
-			if value, err := exvaluescan.ValueScanner.Binary.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldBinary:
+			if value, err := entexvaluescan.ValueScanner.Binary.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.Binary = value
 			}
-		case exvaluescan.FieldBinaryBytes:
-			if value, err := exvaluescan.ValueScanner.BinaryBytes.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldBinaryBytes:
+			if value, err := entexvaluescan.ValueScanner.BinaryBytes.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.BinaryBytes = value
 			}
-		case exvaluescan.FieldBinaryOptional:
-			if value, err := exvaluescan.ValueScanner.BinaryOptional.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldBinaryOptional:
+			if value, err := entexvaluescan.ValueScanner.BinaryOptional.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.BinaryOptional = value
 			}
-		case exvaluescan.FieldText:
-			if value, err := exvaluescan.ValueScanner.Text.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldText:
+			if value, err := entexvaluescan.ValueScanner.Text.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.Text = value
 			}
-		case exvaluescan.FieldTextOptional:
-			if value, err := exvaluescan.ValueScanner.TextOptional.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldTextOptional:
+			if value, err := entexvaluescan.ValueScanner.TextOptional.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.TextOptional = value
 			}
-		case exvaluescan.FieldBase64:
-			if value, err := exvaluescan.ValueScanner.Base64.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldBase64:
+			if value, err := entexvaluescan.ValueScanner.Base64.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.Base64 = value
 			}
-		case exvaluescan.FieldCustom:
-			if value, err := exvaluescan.ValueScanner.Custom.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldCustom:
+			if value, err := entexvaluescan.ValueScanner.Custom.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.Custom = value
 			}
-		case exvaluescan.FieldCustomOptional:
-			if value, err := exvaluescan.ValueScanner.CustomOptional.FromValue(values[i]); err != nil {
+		case entexvaluescan.FieldCustomOptional:
+			if value, err := entexvaluescan.ValueScanner.CustomOptional.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.CustomOptional = value

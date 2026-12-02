@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+	entuser "github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
 )
 
 // Parent is the model entity for the Parent schema.
@@ -50,7 +50,7 @@ func (e ParentEdges) ChildOrErr() (*User, error) {
 	if e.Child != nil {
 		return e.Child, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "child"}
 }
@@ -61,7 +61,7 @@ func (e ParentEdges) ParentOrErr() (*User, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -71,9 +71,9 @@ func (*Parent) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case parent.FieldByAdoption:
+		case entparent.FieldByAdoption:
 			values[i] = new(sql.NullBool)
-		case parent.FieldId, parent.FieldUserId, parent.FieldParentsId:
+		case entparent.FieldId, entparent.FieldUserId, entparent.FieldParentsId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -90,25 +90,25 @@ func (_m *Parent) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case parent.FieldId:
+		case entparent.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case parent.FieldByAdoption:
+		case entparent.FieldByAdoption:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field by_adoption", values[i])
 			} else if value.Valid {
 				_m.ByAdoption = value.Bool
 			}
-		case parent.FieldUserId:
+		case entparent.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case parent.FieldParentsId:
+		case entparent.FieldParentsId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field parents_id", values[i])
 			} else if value.Valid {

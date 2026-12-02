@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,10 +93,10 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versionedgroup.Table, sqlgraph.NewFieldSpec(versionedgroup.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(group.FieldName, field.TypeString, value)
+		_spec.SetField(versionedgroup.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	return _node, _spec

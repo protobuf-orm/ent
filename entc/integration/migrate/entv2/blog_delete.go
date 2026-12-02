@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
 )
 
 // BlogDelete is the builder for deleting a Blog entity.
@@ -44,7 +45,7 @@ func (_d *BlogDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *BlogDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(blog.Table, sqlgraph.NewFieldSpec(blog.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entv2blog.Table, sqlgraph.NewFieldSpec(entv2blog.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *BlogDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{blog.Label}
+		return &NotFoundError{entv2blog.Label}
 	default:
 		return nil
 	}

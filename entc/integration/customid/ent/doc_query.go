@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -25,7 +25,7 @@ import (
 type DocQuery struct {
 	config
 	ctx          *QueryContext
-	order        []doc.OrderOption
+	order        []entdoc.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.Doc
 	withParent   *DocQuery
@@ -63,7 +63,7 @@ func (_q *DocQuery) Unique(unique bool) *DocQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *DocQuery) Order(o ...doc.OrderOption) *DocQuery {
+func (_q *DocQuery) Order(o ...entdoc.OrderOption) *DocQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *DocQuery) QueryParent() *DocQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(doc.Table, doc.FieldId, selector),
-			sqlgraph.To(doc.Table, doc.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, doc.ParentTable, doc.ParentColumn),
+			sqlgraph.From(entdoc.Table, entdoc.FieldId, selector),
+			sqlgraph.To(entdoc.Table, entdoc.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entdoc.ParentTable, entdoc.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -102,9 +102,9 @@ func (_q *DocQuery) QueryChildren() *DocQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(doc.Table, doc.FieldId, selector),
-			sqlgraph.To(doc.Table, doc.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, doc.ChildrenTable, doc.ChildrenColumn),
+			sqlgraph.From(entdoc.Table, entdoc.FieldId, selector),
+			sqlgraph.To(entdoc.Table, entdoc.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entdoc.ChildrenTable, entdoc.ChildrenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -124,9 +124,9 @@ func (_q *DocQuery) QueryRelated() *DocQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(doc.Table, doc.FieldId, selector),
-			sqlgraph.To(doc.Table, doc.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, doc.RelatedTable, doc.RelatedPrimaryKey...),
+			sqlgraph.From(entdoc.Table, entdoc.FieldId, selector),
+			sqlgraph.To(entdoc.Table, entdoc.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entdoc.RelatedTable, entdoc.RelatedPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -142,7 +142,7 @@ func (_q *DocQuery) First(ctx context.Context) (*Doc, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{doc.Label}
+		return nil, &NotFoundError{entdoc.Label}
 	}
 	return nodes[0], nil
 }
@@ -164,7 +164,7 @@ func (_q *DocQuery) FirstId(ctx context.Context) (id schema.DocId, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{doc.Label}
+		err = &NotFoundError{entdoc.Label}
 		return
 	}
 	return ids[0], nil
@@ -191,9 +191,9 @@ func (_q *DocQuery) Only(ctx context.Context) (*Doc, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{doc.Label}
+		return nil, &NotFoundError{entdoc.Label}
 	default:
-		return nil, &NotSingularError{doc.Label}
+		return nil, &NotSingularError{entdoc.Label}
 	}
 }
 
@@ -218,9 +218,9 @@ func (_q *DocQuery) OnlyId(ctx context.Context) (id schema.DocId, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{doc.Label}
+		err = &NotFoundError{entdoc.Label}
 	default:
-		err = &NotSingularError{doc.Label}
+		err = &NotSingularError{entdoc.Label}
 	}
 	return
 }
@@ -259,7 +259,7 @@ func (_q *DocQuery) Ids(ctx context.Context) (ids []schema.DocId, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(doc.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entdoc.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -323,7 +323,7 @@ func (_q *DocQuery) Clone() *DocQuery {
 	return &DocQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]doc.OrderOption{}, _q.order...),
+		order:        append([]entdoc.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.Doc{}, _q.predicates...),
 		withParent:   _q.withParent.Clone(),
@@ -379,14 +379,14 @@ func (_q *DocQuery) WithRelated(opts ...func(*DocQuery)) *DocQuery {
 //	}
 //
 //	client.Doc.Query().
-//		GroupBy(doc.FieldText).
+//		GroupBy(entdoc.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *DocQuery) GroupBy(field string, fields ...string) *DocGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &DocGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = doc.Label
+	grbuild.label = entdoc.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -401,12 +401,12 @@ func (_q *DocQuery) GroupBy(field string, fields ...string) *DocGroupBy {
 //	}
 //
 //	client.Doc.Query().
-//		Select(doc.FieldText).
+//		Select(entdoc.FieldText).
 //		Scan(ctx, &v)
 func (_q *DocQuery) Select(fields ...string) *DocSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &DocSelect{DocQuery: _q}
-	sbuild.label = doc.Label
+	sbuild.label = entdoc.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -428,7 +428,7 @@ func (_q *DocQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !doc.ValidColumn(f) {
+		if !entdoc.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -457,7 +457,7 @@ func (_q *DocQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Doc, err
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, doc.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entdoc.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Doc).scanValues(nil, columns)
@@ -516,7 +516,7 @@ func (_q *DocQuery) loadParent(ctx context.Context, query *DocQuery, nodes []*Do
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(doc.IdIn(ids...))
+	query.Where(entdoc.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -544,7 +544,7 @@ func (_q *DocQuery) loadChildren(ctx context.Context, query *DocQuery, nodes []*
 	}
 	query.withFKs = true
 	query.Where(predicate.Doc(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(doc.ChildrenColumn), fks...))
+		s.Where(sql.InValues(s.C(entdoc.ChildrenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -575,11 +575,11 @@ func (_q *DocQuery) loadRelated(ctx context.Context, query *DocQuery, nodes []*D
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(doc.RelatedTable)
-		s.Join(joinT).On(s.C(doc.FieldId), joinT.C(doc.RelatedPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(doc.RelatedPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entdoc.RelatedTable)
+		s.Join(joinT).On(s.C(entdoc.FieldId), joinT.C(entdoc.RelatedPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entdoc.RelatedPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(doc.RelatedPrimaryKey[0]))
+		s.Select(joinT.C(entdoc.RelatedPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -635,7 +635,7 @@ func (_q *DocQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *DocQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(doc.Table, doc.Columns, sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString))
+	_spec := sqlgraph.NewQuerySpec(entdoc.Table, entdoc.Columns, sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -644,9 +644,9 @@ func (_q *DocQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, doc.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entdoc.FieldId)
 		for i := range fields {
-			if fields[i] != doc.FieldId {
+			if fields[i] != entdoc.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -676,10 +676,10 @@ func (_q *DocQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *DocQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(doc.Table)
+	t1 := builder.Table(entdoc.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = doc.Columns
+		columns = entdoc.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

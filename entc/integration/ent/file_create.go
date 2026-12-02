@@ -14,10 +14,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -222,7 +222,7 @@ func (_c *FileCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FileCreate) defaults() {
 	if _, ok := _c.mutation.Size(); !ok {
-		v := file.DefaultSize
+		v := entfile.DefaultSize
 		_c.mutation.SetSize(v)
 	}
 }
@@ -233,7 +233,7 @@ func (_c *FileCreate) check() error {
 		return &ValidationError{Name: fs[0], err: fmt.Errorf(`ent: field "File.%s" was assigned an expression, which only an update writes`, fs[0])}
 	}
 	if v, ok := _c.mutation.SetId(); ok {
-		if err := file.SetIdValidator(v); err != nil {
+		if err := entfile.SetIdValidator(v); err != nil {
 			return &ValidationError{Name: "set_id", err: fmt.Errorf(`ent: validator failed for field "File.set_id": %w`, err)}
 		}
 	}
@@ -241,7 +241,7 @@ func (_c *FileCreate) check() error {
 		return &ValidationError{Name: "size", err: errors.New(`ent: missing required field "File.size"`)}
 	}
 	if v, ok := _c.mutation.Size(); ok {
-		if err := file.SizeValidator(v); err != nil {
+		if err := entfile.SizeValidator(v); err != nil {
 			return &ValidationError{Name: "size", err: fmt.Errorf(`ent: validator failed for field "File.size": %w`, err)}
 		}
 	}
@@ -272,50 +272,50 @@ func (_c *FileCreate) sqlSave(ctx context.Context) (*File, error) {
 func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 	var (
 		_node = &File{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(file.Table, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfile.Table, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.SetId(); ok {
-		_spec.SetField(file.FieldSetId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSetId, field.TypeInt, value)
 		_node.SetId = value
 	}
 	if value, ok := _c.mutation.Size(); ok {
-		_spec.SetField(file.FieldSize, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSize, field.TypeInt, value)
 		_node.Size = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.User(); ok {
-		_spec.SetField(file.FieldUser, field.TypeString, value)
+		_spec.SetField(entfile.FieldUser, field.TypeString, value)
 		_node.User = &value
 	}
 	if value, ok := _c.mutation.Group(); ok {
-		_spec.SetField(file.FieldGroup, field.TypeString, value)
+		_spec.SetField(entfile.FieldGroup, field.TypeString, value)
 		_node.Group = value
 	}
 	if value, ok := _c.mutation.GetOp(); ok {
-		_spec.SetField(file.FieldOp, field.TypeBool, value)
+		_spec.SetField(entfile.FieldOp, field.TypeBool, value)
 		_node.Op = value
 	}
 	if value, ok := _c.mutation.FieldId(); ok {
-		_spec.SetField(file.FieldFieldId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldFieldId, field.TypeInt, value)
 		_node.FieldId = value
 	}
 	if value, ok := _c.mutation.CreateTime(); ok {
-		_spec.SetField(file.FieldCreateTime, field.TypeTime, value)
+		_spec.SetField(entfile.FieldCreateTime, field.TypeTime, value)
 		_node.CreateTime = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -328,11 +328,11 @@ func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -345,11 +345,11 @@ func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -411,151 +411,151 @@ type (
 
 // SetSetId sets the "set_id" field.
 func (u *FileUpsert) SetSetId(v int) *FileUpsert {
-	u.Set(file.FieldSetId, v)
+	u.Set(entfile.FieldSetId, v)
 	return u
 }
 
 // UpdateSetId sets the "set_id" field to the value that was provided on create.
 func (u *FileUpsert) UpdateSetId() *FileUpsert {
-	u.SetExcluded(file.FieldSetId)
+	u.SetExcluded(entfile.FieldSetId)
 	return u
 }
 
 // AddSetId adds v to the "set_id" field.
 func (u *FileUpsert) AddSetId(v int) *FileUpsert {
-	u.Add(file.FieldSetId, v)
+	u.Add(entfile.FieldSetId, v)
 	return u
 }
 
 // ClearSetId clears the value of the "set_id" field.
 func (u *FileUpsert) ClearSetId() *FileUpsert {
-	u.SetNull(file.FieldSetId)
+	u.SetNull(entfile.FieldSetId)
 	return u
 }
 
 // SetSize sets the "size" field.
 func (u *FileUpsert) SetSize(v int) *FileUpsert {
-	u.Set(file.FieldSize, v)
+	u.Set(entfile.FieldSize, v)
 	return u
 }
 
 // UpdateSize sets the "size" field to the value that was provided on create.
 func (u *FileUpsert) UpdateSize() *FileUpsert {
-	u.SetExcluded(file.FieldSize)
+	u.SetExcluded(entfile.FieldSize)
 	return u
 }
 
 // AddSize adds v to the "size" field.
 func (u *FileUpsert) AddSize(v int) *FileUpsert {
-	u.Add(file.FieldSize, v)
+	u.Add(entfile.FieldSize, v)
 	return u
 }
 
 // SetName sets the "name" field.
 func (u *FileUpsert) SetName(v string) *FileUpsert {
-	u.Set(file.FieldName, v)
+	u.Set(entfile.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *FileUpsert) UpdateName() *FileUpsert {
-	u.SetExcluded(file.FieldName)
+	u.SetExcluded(entfile.FieldName)
 	return u
 }
 
 // SetUser sets the "user" field.
 func (u *FileUpsert) SetUser(v string) *FileUpsert {
-	u.Set(file.FieldUser, v)
+	u.Set(entfile.FieldUser, v)
 	return u
 }
 
 // UpdateUser sets the "user" field to the value that was provided on create.
 func (u *FileUpsert) UpdateUser() *FileUpsert {
-	u.SetExcluded(file.FieldUser)
+	u.SetExcluded(entfile.FieldUser)
 	return u
 }
 
 // ClearUser clears the value of the "user" field.
 func (u *FileUpsert) ClearUser() *FileUpsert {
-	u.SetNull(file.FieldUser)
+	u.SetNull(entfile.FieldUser)
 	return u
 }
 
 // SetGroup sets the "group" field.
 func (u *FileUpsert) SetGroup(v string) *FileUpsert {
-	u.Set(file.FieldGroup, v)
+	u.Set(entfile.FieldGroup, v)
 	return u
 }
 
 // UpdateGroup sets the "group" field to the value that was provided on create.
 func (u *FileUpsert) UpdateGroup() *FileUpsert {
-	u.SetExcluded(file.FieldGroup)
+	u.SetExcluded(entfile.FieldGroup)
 	return u
 }
 
 // ClearGroup clears the value of the "group" field.
 func (u *FileUpsert) ClearGroup() *FileUpsert {
-	u.SetNull(file.FieldGroup)
+	u.SetNull(entfile.FieldGroup)
 	return u
 }
 
 // SetOp sets the "op" field.
 func (u *FileUpsert) SetOp(v bool) *FileUpsert {
-	u.Set(file.FieldOp, v)
+	u.Set(entfile.FieldOp, v)
 	return u
 }
 
 // UpdateOp sets the "op" field to the value that was provided on create.
 func (u *FileUpsert) UpdateOp() *FileUpsert {
-	u.SetExcluded(file.FieldOp)
+	u.SetExcluded(entfile.FieldOp)
 	return u
 }
 
 // ClearOp clears the value of the "op" field.
 func (u *FileUpsert) ClearOp() *FileUpsert {
-	u.SetNull(file.FieldOp)
+	u.SetNull(entfile.FieldOp)
 	return u
 }
 
 // SetFieldId sets the "field_id" field.
 func (u *FileUpsert) SetFieldId(v int) *FileUpsert {
-	u.Set(file.FieldFieldId, v)
+	u.Set(entfile.FieldFieldId, v)
 	return u
 }
 
 // UpdateFieldId sets the "field_id" field to the value that was provided on create.
 func (u *FileUpsert) UpdateFieldId() *FileUpsert {
-	u.SetExcluded(file.FieldFieldId)
+	u.SetExcluded(entfile.FieldFieldId)
 	return u
 }
 
 // AddFieldId adds v to the "field_id" field.
 func (u *FileUpsert) AddFieldId(v int) *FileUpsert {
-	u.Add(file.FieldFieldId, v)
+	u.Add(entfile.FieldFieldId, v)
 	return u
 }
 
 // ClearFieldId clears the value of the "field_id" field.
 func (u *FileUpsert) ClearFieldId() *FileUpsert {
-	u.SetNull(file.FieldFieldId)
+	u.SetNull(entfile.FieldFieldId)
 	return u
 }
 
 // SetCreateTime sets the "create_time" field.
 func (u *FileUpsert) SetCreateTime(v time.Time) *FileUpsert {
-	u.Set(file.FieldCreateTime, v)
+	u.Set(entfile.FieldCreateTime, v)
 	return u
 }
 
 // UpdateCreateTime sets the "create_time" field to the value that was provided on create.
 func (u *FileUpsert) UpdateCreateTime() *FileUpsert {
-	u.SetExcluded(file.FieldCreateTime)
+	u.SetExcluded(entfile.FieldCreateTime)
 	return u
 }
 
 // ClearCreateTime clears the value of the "create_time" field.
 func (u *FileUpsert) ClearCreateTime() *FileUpsert {
-	u.SetNull(file.FieldCreateTime)
+	u.SetNull(entfile.FieldCreateTime)
 	return u
 }
 

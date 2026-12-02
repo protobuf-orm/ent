@@ -21,9 +21,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 )
 
 // Client is the client that holds all ent builders.
@@ -356,7 +356,7 @@ func (c *TaskClient) DeleteOne(_m *Task) *TaskDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TaskClient) DeleteOneId(id int) *TaskDeleteOne {
-	builder := c.Delete().Where(task.Id(id))
+	builder := c.Delete().Where(enttask.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TaskDeleteOne{builder}
@@ -373,7 +373,7 @@ func (c *TaskClient) Query() *TaskQuery {
 
 // Get returns a Task entity by its id.
 func (c *TaskClient) Get(ctx context.Context, id int) (*Task, error) {
-	return c.Query().Where(task.Id(id)).Only(ctx)
+	return c.Query().Where(enttask.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -391,9 +391,9 @@ func (c *TaskClient) QueryTeams(_m *Task) *TeamQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(task.Table, task.FieldId, id),
-			sqlgraph.To(team.Table, team.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, task.TeamsTable, task.TeamsPrimaryKey...),
+			sqlgraph.From(enttask.Table, enttask.FieldId, id),
+			sqlgraph.To(entteam.Table, entteam.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, enttask.TeamsTable, enttask.TeamsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -407,9 +407,9 @@ func (c *TaskClient) QueryOwner(_m *Task) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(task.Table, task.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, task.OwnerTable, task.OwnerColumn),
+			sqlgraph.From(enttask.Table, enttask.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, enttask.OwnerTable, enttask.OwnerColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -420,7 +420,7 @@ func (c *TaskClient) QueryOwner(_m *Task) *UserQuery {
 // Hooks returns the client hooks.
 func (c *TaskClient) Hooks() []Hook {
 	hooks := c.hooks.Task
-	return append(hooks[:len(hooks):len(hooks)], task.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], enttask.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.
@@ -522,7 +522,7 @@ func (c *TeamClient) DeleteOne(_m *Team) *TeamDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TeamClient) DeleteOneId(id int) *TeamDeleteOne {
-	builder := c.Delete().Where(team.Id(id))
+	builder := c.Delete().Where(entteam.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TeamDeleteOne{builder}
@@ -539,7 +539,7 @@ func (c *TeamClient) Query() *TeamQuery {
 
 // Get returns a Team entity by its id.
 func (c *TeamClient) Get(ctx context.Context, id int) (*Team, error) {
-	return c.Query().Where(team.Id(id)).Only(ctx)
+	return c.Query().Where(entteam.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -557,9 +557,9 @@ func (c *TeamClient) QueryTasks(_m *Team) *TaskQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(team.Table, team.FieldId, id),
-			sqlgraph.To(task.Table, task.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, team.TasksTable, team.TasksPrimaryKey...),
+			sqlgraph.From(entteam.Table, entteam.FieldId, id),
+			sqlgraph.To(enttask.Table, enttask.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entteam.TasksTable, entteam.TasksPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -573,9 +573,9 @@ func (c *TeamClient) QueryUsers(_m *Team) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(team.Table, team.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, team.UsersTable, team.UsersPrimaryKey...),
+			sqlgraph.From(entteam.Table, entteam.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entteam.UsersTable, entteam.UsersPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -586,7 +586,7 @@ func (c *TeamClient) QueryUsers(_m *Team) *UserQuery {
 // Hooks returns the client hooks.
 func (c *TeamClient) Hooks() []Hook {
 	hooks := c.hooks.Team
-	return append(hooks[:len(hooks):len(hooks)], team.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], entteam.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.
@@ -688,7 +688,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(entuser.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -705,7 +705,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(entuser.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -723,9 +723,9 @@ func (c *UserClient) QueryTeams(_m *User) *TeamQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(team.Table, team.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.TeamsTable, user.TeamsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entteam.Table, entteam.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.TeamsTable, entuser.TeamsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -739,9 +739,9 @@ func (c *UserClient) QueryTasks(_m *User) *TaskQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(task.Table, task.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.TasksTable, user.TasksColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(enttask.Table, enttask.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entuser.TasksTable, entuser.TasksColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -752,7 +752,7 @@ func (c *UserClient) QueryTasks(_m *User) *TaskQuery {
 // Hooks returns the client hooks.
 func (c *UserClient) Hooks() []Hook {
 	hooks := c.hooks.User
-	return append(hooks[:len(hooks):len(hooks)], user.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], entuser.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.

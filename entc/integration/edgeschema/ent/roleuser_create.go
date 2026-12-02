@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -100,8 +100,8 @@ func (_c *RoleUserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *RoleUserCreate) defaults() {
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(roleuser.FieldCreatedAt); !ok {
-			v := roleuser.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(entroleuser.FieldCreatedAt); !ok {
+			v := entroleuser.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -147,22 +147,22 @@ func (_c *RoleUserCreate) sqlSave(ctx context.Context) (*RoleUser, error) {
 func (_c *RoleUserCreate) createSpec() (*RoleUser, *sqlgraph.CreateSpec) {
 	var (
 		_node = &RoleUser{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(roleuser.Table, nil)
+		_spec = sqlgraph.NewCreateSpec(entroleuser.Table, nil)
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(roleuser.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entroleuser.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.RoleIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.RoleTable,
-			Columns: []string{roleuser.RoleColumn},
+			Table:   entroleuser.RoleTable,
+			Columns: []string{entroleuser.RoleColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -175,11 +175,11 @@ func (_c *RoleUserCreate) createSpec() (*RoleUser, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   roleuser.UserTable,
-			Columns: []string{roleuser.UserColumn},
+			Table:   entroleuser.UserTable,
+			Columns: []string{entroleuser.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -242,37 +242,37 @@ type (
 
 // SetCreatedAt sets the "created_at" field.
 func (u *RoleUserUpsert) SetCreatedAt(v time.Time) *RoleUserUpsert {
-	u.Set(roleuser.FieldCreatedAt, v)
+	u.Set(entroleuser.FieldCreatedAt, v)
 	return u
 }
 
 // UpdateCreatedAt sets the "created_at" field to the value that was provided on create.
 func (u *RoleUserUpsert) UpdateCreatedAt() *RoleUserUpsert {
-	u.SetExcluded(roleuser.FieldCreatedAt)
+	u.SetExcluded(entroleuser.FieldCreatedAt)
 	return u
 }
 
 // SetRoleId sets the "role_id" field.
 func (u *RoleUserUpsert) SetRoleId(v int) *RoleUserUpsert {
-	u.Set(roleuser.FieldRoleId, v)
+	u.Set(entroleuser.FieldRoleId, v)
 	return u
 }
 
 // UpdateRoleId sets the "role_id" field to the value that was provided on create.
 func (u *RoleUserUpsert) UpdateRoleId() *RoleUserUpsert {
-	u.SetExcluded(roleuser.FieldRoleId)
+	u.SetExcluded(entroleuser.FieldRoleId)
 	return u
 }
 
 // SetUserId sets the "user_id" field.
 func (u *RoleUserUpsert) SetUserId(v int) *RoleUserUpsert {
-	u.Set(roleuser.FieldUserId, v)
+	u.Set(entroleuser.FieldUserId, v)
 	return u
 }
 
 // UpdateUserId sets the "user_id" field to the value that was provided on create.
 func (u *RoleUserUpsert) UpdateUserId() *RoleUserUpsert {
-	u.SetExcluded(roleuser.FieldUserId)
+	u.SetExcluded(entroleuser.FieldUserId)
 	return u
 }
 

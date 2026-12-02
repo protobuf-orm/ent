@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 )
 
 // BlobDelete is the builder for deleting a Blob entity.
@@ -44,7 +45,7 @@ func (_d *BlobDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *BlobDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(blob.Table, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entblob.Table, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *BlobDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{blob.Label}
+		return &NotFoundError{entblob.Label}
 	default:
 		return nil
 	}

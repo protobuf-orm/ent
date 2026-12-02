@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -106,8 +106,8 @@ func (_c *BlobLinkCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *BlobLinkCreate) defaults() {
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(bloblink.FieldCreatedAt); !ok {
-			v := bloblink.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(entbloblink.FieldCreatedAt); !ok {
+			v := entbloblink.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -153,22 +153,22 @@ func (_c *BlobLinkCreate) sqlSave(ctx context.Context) (*BlobLink, error) {
 func (_c *BlobLinkCreate) createSpec() (*BlobLink, *sqlgraph.CreateSpec) {
 	var (
 		_node = &BlobLink{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(bloblink.Table, nil)
+		_spec = sqlgraph.NewCreateSpec(entbloblink.Table, nil)
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(bloblink.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entbloblink.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.BlobIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -181,11 +181,11 @@ func (_c *BlobLinkCreate) createSpec() (*BlobLink, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -248,37 +248,37 @@ type (
 
 // SetCreatedAt sets the "created_at" field.
 func (u *BlobLinkUpsert) SetCreatedAt(v time.Time) *BlobLinkUpsert {
-	u.Set(bloblink.FieldCreatedAt, v)
+	u.Set(entbloblink.FieldCreatedAt, v)
 	return u
 }
 
 // UpdateCreatedAt sets the "created_at" field to the value that was provided on create.
 func (u *BlobLinkUpsert) UpdateCreatedAt() *BlobLinkUpsert {
-	u.SetExcluded(bloblink.FieldCreatedAt)
+	u.SetExcluded(entbloblink.FieldCreatedAt)
 	return u
 }
 
 // SetBlobId sets the "blob_id" field.
 func (u *BlobLinkUpsert) SetBlobId(v uuid.UUID) *BlobLinkUpsert {
-	u.Set(bloblink.FieldBlobId, v)
+	u.Set(entbloblink.FieldBlobId, v)
 	return u
 }
 
 // UpdateBlobId sets the "blob_id" field to the value that was provided on create.
 func (u *BlobLinkUpsert) UpdateBlobId() *BlobLinkUpsert {
-	u.SetExcluded(bloblink.FieldBlobId)
+	u.SetExcluded(entbloblink.FieldBlobId)
 	return u
 }
 
 // SetLinksId sets the "links_id" field.
 func (u *BlobLinkUpsert) SetLinksId(v uuid.UUID) *BlobLinkUpsert {
-	u.Set(bloblink.FieldLinksId, v)
+	u.Set(entbloblink.FieldLinksId, v)
 	return u
 }
 
 // UpdateLinksId sets the "links_id" field to the value that was provided on create.
 func (u *BlobLinkUpsert) UpdateLinksId() *BlobLinkUpsert {
-	u.SetExcluded(bloblink.FieldLinksId)
+	u.SetExcluded(entbloblink.FieldLinksId)
 	return u
 }
 

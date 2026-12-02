@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -106,8 +106,8 @@ func (_c *AttachedFileCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *AttachedFileCreate) defaults() {
 	if _, ok := _c.mutation.AttachTime(); !ok {
-		if _, ok := _c.mutation.FieldExpr(attachedfile.FieldAttachTime); !ok {
-			v := attachedfile.DefaultAttachTime()
+		if _, ok := _c.mutation.FieldExpr(entattachedfile.FieldAttachTime); !ok {
+			v := entattachedfile.DefaultAttachTime()
 			_c.mutation.SetAttachTime(v)
 		}
 	}
@@ -157,22 +157,22 @@ func (_c *AttachedFileCreate) sqlSave(ctx context.Context) (*AttachedFile, error
 func (_c *AttachedFileCreate) createSpec() (*AttachedFile, *sqlgraph.CreateSpec) {
 	var (
 		_node = &AttachedFile{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(attachedfile.Table, sqlgraph.NewFieldSpec(attachedfile.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entattachedfile.Table, sqlgraph.NewFieldSpec(entattachedfile.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.AttachTime(); ok {
-		_spec.SetField(attachedfile.FieldAttachTime, field.TypeTime, value)
+		_spec.SetField(entattachedfile.FieldAttachTime, field.TypeTime, value)
 		_node.AttachTime = value
 	}
 	if nodes := _c.mutation.FiIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   attachedfile.FiTable,
-			Columns: []string{attachedfile.FiColumn},
+			Table:   entattachedfile.FiTable,
+			Columns: []string{entattachedfile.FiColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -185,11 +185,11 @@ func (_c *AttachedFileCreate) createSpec() (*AttachedFile, *sqlgraph.CreateSpec)
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   attachedfile.ProcTable,
-			Columns: []string{attachedfile.ProcColumn},
+			Table:   entattachedfile.ProcTable,
+			Columns: []string{entattachedfile.ProcColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -252,37 +252,37 @@ type (
 
 // SetAttachTime sets the "attach_time" field.
 func (u *AttachedFileUpsert) SetAttachTime(v time.Time) *AttachedFileUpsert {
-	u.Set(attachedfile.FieldAttachTime, v)
+	u.Set(entattachedfile.FieldAttachTime, v)
 	return u
 }
 
 // UpdateAttachTime sets the "attach_time" field to the value that was provided on create.
 func (u *AttachedFileUpsert) UpdateAttachTime() *AttachedFileUpsert {
-	u.SetExcluded(attachedfile.FieldAttachTime)
+	u.SetExcluded(entattachedfile.FieldAttachTime)
 	return u
 }
 
 // SetFId sets the "f_id" field.
 func (u *AttachedFileUpsert) SetFId(v int) *AttachedFileUpsert {
-	u.Set(attachedfile.FieldFId, v)
+	u.Set(entattachedfile.FieldFId, v)
 	return u
 }
 
 // UpdateFId sets the "f_id" field to the value that was provided on create.
 func (u *AttachedFileUpsert) UpdateFId() *AttachedFileUpsert {
-	u.SetExcluded(attachedfile.FieldFId)
+	u.SetExcluded(entattachedfile.FieldFId)
 	return u
 }
 
 // SetProcId sets the "proc_id" field.
 func (u *AttachedFileUpsert) SetProcId(v int) *AttachedFileUpsert {
-	u.Set(attachedfile.FieldProcId, v)
+	u.Set(entattachedfile.FieldProcId, v)
 	return u
 }
 
 // UpdateProcId sets the "proc_id" field to the value that was provided on create.
 func (u *AttachedFileUpsert) UpdateProcId() *AttachedFileUpsert {
-	u.SetExcluded(attachedfile.FieldProcId)
+	u.SetExcluded(entattachedfile.FieldProcId)
 	return u
 }
 

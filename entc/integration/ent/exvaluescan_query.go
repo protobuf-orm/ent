@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type ExValueScanQuery struct {
 	config
 	ctx        *QueryContext
-	order      []exvaluescan.OrderOption
+	order      []entexvaluescan.OrderOption
 	inters     []Interceptor
 	predicates []predicate.ExValueScan
 	modifiers  []func(*sql.Selector)
@@ -59,7 +59,7 @@ func (_q *ExValueScanQuery) Unique(unique bool) *ExValueScanQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ExValueScanQuery) Order(o ...exvaluescan.OrderOption) *ExValueScanQuery {
+func (_q *ExValueScanQuery) Order(o ...entexvaluescan.OrderOption) *ExValueScanQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -72,7 +72,7 @@ func (_q *ExValueScanQuery) First(ctx context.Context) (*ExValueScan, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{exvaluescan.Label}
+		return nil, &NotFoundError{entexvaluescan.Label}
 	}
 	return nodes[0], nil
 }
@@ -94,7 +94,7 @@ func (_q *ExValueScanQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{exvaluescan.Label}
+		err = &NotFoundError{entexvaluescan.Label}
 		return
 	}
 	return ids[0], nil
@@ -121,9 +121,9 @@ func (_q *ExValueScanQuery) Only(ctx context.Context) (*ExValueScan, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{exvaluescan.Label}
+		return nil, &NotFoundError{entexvaluescan.Label}
 	default:
-		return nil, &NotSingularError{exvaluescan.Label}
+		return nil, &NotSingularError{entexvaluescan.Label}
 	}
 }
 
@@ -148,9 +148,9 @@ func (_q *ExValueScanQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{exvaluescan.Label}
+		err = &NotFoundError{entexvaluescan.Label}
 	default:
-		err = &NotSingularError{exvaluescan.Label}
+		err = &NotSingularError{entexvaluescan.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *ExValueScanQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(exvaluescan.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entexvaluescan.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -253,7 +253,7 @@ func (_q *ExValueScanQuery) Clone() *ExValueScanQuery {
 	return &ExValueScanQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]exvaluescan.OrderOption{}, _q.order...),
+		order:      append([]entexvaluescan.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.ExValueScan{}, _q.predicates...),
 		// clone intermediate query.
@@ -274,14 +274,14 @@ func (_q *ExValueScanQuery) Clone() *ExValueScanQuery {
 //	}
 //
 //	client.ExValueScan.Query().
-//		GroupBy(exvaluescan.FieldBinary).
+//		GroupBy(entexvaluescan.FieldBinary).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ExValueScanQuery) GroupBy(field string, fields ...string) *ExValueScanGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ExValueScanGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = exvaluescan.Label
+	grbuild.label = entexvaluescan.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -296,12 +296,12 @@ func (_q *ExValueScanQuery) GroupBy(field string, fields ...string) *ExValueScan
 //	}
 //
 //	client.ExValueScan.Query().
-//		Select(exvaluescan.FieldBinary).
+//		Select(entexvaluescan.FieldBinary).
 //		Scan(ctx, &v)
 func (_q *ExValueScanQuery) Select(fields ...string) *ExValueScanSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ExValueScanSelect{ExValueScanQuery: _q}
-	sbuild.label = exvaluescan.Label
+	sbuild.label = entexvaluescan.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -323,7 +323,7 @@ func (_q *ExValueScanQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !exvaluescan.ValidColumn(f) {
+		if !entexvaluescan.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -378,7 +378,7 @@ func (_q *ExValueScanQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ExValueScanQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(exvaluescan.Table, exvaluescan.Columns, sqlgraph.NewFieldSpec(exvaluescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entexvaluescan.Table, entexvaluescan.Columns, sqlgraph.NewFieldSpec(entexvaluescan.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -387,9 +387,9 @@ func (_q *ExValueScanQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, exvaluescan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entexvaluescan.FieldId)
 		for i := range fields {
-			if fields[i] != exvaluescan.FieldId {
+			if fields[i] != entexvaluescan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -419,10 +419,10 @@ func (_q *ExValueScanQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ExValueScanQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(exvaluescan.Table)
+	t1 := builder.Table(entexvaluescan.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = exvaluescan.Columns
+		columns = entexvaluescan.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

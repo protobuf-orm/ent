@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	uuidc "github.com/protobuf-orm/ent/entc/integration/customid/uuidcompatible"
 )
@@ -33,9 +33,9 @@ func (*Link) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case link.FieldLinkInformation:
+		case entlink.FieldLinkInformation:
 			values[i] = new([]byte)
-		case link.FieldId:
+		case entlink.FieldId:
 			values[i] = new(uuidc.UuidC)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -52,13 +52,13 @@ func (_m *Link) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case link.FieldId:
+		case entlink.FieldId:
 			if value, ok := values[i].(*uuidc.UuidC); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case link.FieldLinkInformation:
+		case entlink.FieldLinkInformation:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field link_information", values[i])
 			} else if value != nil && len(*value) > 0 {

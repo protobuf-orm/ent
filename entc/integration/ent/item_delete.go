@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entitem "github.com/protobuf-orm/ent/entc/integration/ent/item"
 )
 
 // ItemDelete is the builder for deleting a Item entity.
@@ -44,7 +45,7 @@ func (_d *ItemDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ItemDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(item.Table, sqlgraph.NewFieldSpec(item.FieldId, field.TypeString))
+	_spec := sqlgraph.NewDeleteSpec(entitem.Table, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeString))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *ItemDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{item.Label}
+		return &NotFoundError{entitem.Label}
 	default:
 		return nil
 	}

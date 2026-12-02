@@ -12,9 +12,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -39,9 +39,9 @@ type User struct {
 	// Password holds the value of the "password" field.
 	Password string `graphql:"-" json:"-"`
 	// Role holds the value of the "role" field.
-	Role user.Role `json:"role,omitempty"`
+	Role entuser.Role `json:"role,omitempty"`
 	// Employment holds the value of the "employment" field.
-	Employment user.Employment `json:"employment,omitempty"`
+	Employment entuser.Employment `json:"employment,omitempty"`
 	// SsoCert holds the value of the "SsoCert" field.
 	SsoCert string `json:"SsoCert,omitempty"`
 	// FilesCount holds the value of the "files_count" field.
@@ -97,7 +97,7 @@ func (e UserEdges) CardOrErr() (*Card, error) {
 	if e.Card != nil {
 		return e.Card, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: card.Label}
+		return nil, &NotFoundError{label: entcard.Label}
 	}
 	return nil, &NotLoadedError{edge: "card"}
 }
@@ -162,7 +162,7 @@ func (e UserEdges) TeamOrErr() (*Pet, error) {
 	if e.Team != nil {
 		return e.Team, nil
 	} else if e.loadedTypes[7] {
-		return nil, &NotFoundError{label: pet.Label}
+		return nil, &NotFoundError{label: entpet.Label}
 	}
 	return nil, &NotLoadedError{edge: "team"}
 }
@@ -173,7 +173,7 @@ func (e UserEdges) SpouseOrErr() (*User, error) {
 	if e.Spouse != nil {
 		return e.Spouse, nil
 	} else if e.loadedTypes[8] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "spouse"}
 }
@@ -193,7 +193,7 @@ func (e UserEdges) ParentOrErr() (*User, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[10] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -203,15 +203,15 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId, user.FieldOptionalInt, user.FieldAge, user.FieldFilesCount:
+		case entuser.FieldId, entuser.FieldOptionalInt, entuser.FieldAge, entuser.FieldFilesCount:
 			values[i] = new(sql.NullInt64)
-		case user.FieldName, user.FieldLast, user.FieldNickname, user.FieldAddress, user.FieldPhone, user.FieldPassword, user.FieldRole, user.FieldEmployment, user.FieldSsoCert:
+		case entuser.FieldName, entuser.FieldLast, entuser.FieldNickname, entuser.FieldAddress, entuser.FieldPhone, entuser.FieldPassword, entuser.FieldRole, entuser.FieldEmployment, entuser.FieldSsoCert:
 			values[i] = new(sql.NullString)
-		case user.ForeignKeys[0]: // group_blocked
+		case entuser.ForeignKeys[0]: // group_blocked
 			values[i] = new(sql.NullInt64)
-		case user.ForeignKeys[1]: // user_spouse
+		case entuser.ForeignKeys[1]: // user_spouse
 			values[i] = new(sql.NullInt64)
-		case user.ForeignKeys[2]: // user_parent
+		case entuser.ForeignKeys[2]: // user_parent
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -228,99 +228,99 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldOptionalInt:
+		case entuser.FieldOptionalInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int", values[i])
 			} else if value.Valid {
 				_m.OptionalInt = int(value.Int64)
 			}
-		case user.FieldAge:
+		case entuser.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int(value.Int64)
 			}
-		case user.FieldName:
+		case entuser.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case user.FieldLast:
+		case entuser.FieldLast:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field last", values[i])
 			} else if value.Valid {
 				_m.Last = value.String
 			}
-		case user.FieldNickname:
+		case entuser.FieldNickname:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field nickname", values[i])
 			} else if value.Valid {
 				_m.Nickname = value.String
 			}
-		case user.FieldAddress:
+		case entuser.FieldAddress:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field address", values[i])
 			} else if value.Valid {
 				_m.Address = value.String
 			}
-		case user.FieldPhone:
+		case entuser.FieldPhone:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field phone", values[i])
 			} else if value.Valid {
 				_m.Phone = value.String
 			}
-		case user.FieldPassword:
+		case entuser.FieldPassword:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field password", values[i])
 			} else if value.Valid {
 				_m.Password = value.String
 			}
-		case user.FieldRole:
+		case entuser.FieldRole:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field role", values[i])
 			} else if value.Valid {
-				_m.Role = user.Role(value.String)
+				_m.Role = entuser.Role(value.String)
 			}
-		case user.FieldEmployment:
+		case entuser.FieldEmployment:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field employment", values[i])
 			} else if value.Valid {
-				_m.Employment = user.Employment(value.String)
+				_m.Employment = entuser.Employment(value.String)
 			}
-		case user.FieldSsoCert:
+		case entuser.FieldSsoCert:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field SsoCert", values[i])
 			} else if value.Valid {
 				_m.SsoCert = value.String
 			}
-		case user.FieldFilesCount:
+		case entuser.FieldFilesCount:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field files_count", values[i])
 			} else if value.Valid {
 				_m.FilesCount = int(value.Int64)
 			}
-		case user.ForeignKeys[0]:
+		case entuser.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field group_blocked", value)
 			} else if value.Valid {
 				_m.group_blocked = new(int)
 				*_m.group_blocked = int(value.Int64)
 			}
-		case user.ForeignKeys[1]:
+		case entuser.ForeignKeys[1]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_spouse", value)
 			} else if value.Valid {
 				_m.user_spouse = new(int)
 				*_m.user_spouse = int(value.Int64)
 			}
-		case user.ForeignKeys[2]:
+		case entuser.ForeignKeys[2]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_parent", value)
 			} else if value.Valid {

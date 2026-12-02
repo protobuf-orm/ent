@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -144,15 +144,15 @@ func (_c *CardCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *CardCreate) defaults() error {
 	if _, ok := _c.mutation.Number(); !ok {
-		v := card.DefaultNumber
+		v := entcard.DefaultNumber
 		_c.mutation.SetNumber(v)
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(card.FieldCreatedAt); !ok {
-			if card.DefaultCreatedAt == nil {
-				return fmt.Errorf("ent: uninitialized card.DefaultCreatedAt (forgotten import ent/runtime?)")
+		if _, ok := _c.mutation.FieldExpr(entcard.FieldCreatedAt); !ok {
+			if entcard.DefaultCreatedAt == nil {
+				return fmt.Errorf("ent: uninitialized entcard.DefaultCreatedAt (forgotten import ent/runtime?)")
 			}
-			v := card.DefaultCreatedAt()
+			v := entcard.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -168,7 +168,7 @@ func (_c *CardCreate) check() error {
 		return &ValidationError{Name: "number", err: errors.New(`ent: missing required field "Card.number"`)}
 	}
 	if v, ok := _c.mutation.Number(); ok {
-		if err := card.NumberValidator(v); err != nil {
+		if err := entcard.NumberValidator(v); err != nil {
 			return &ValidationError{Name: "number", err: fmt.Errorf(`ent: validator failed for field "Card.number": %w`, err)}
 		}
 	}
@@ -202,37 +202,37 @@ func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Card{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Number(); ok {
-		_spec.SetField(card.FieldNumber, field.TypeString, value)
+		_spec.SetField(entcard.FieldNumber, field.TypeString, value)
 		_node.Number = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(card.FieldName, field.TypeString, value)
+		_spec.SetField(entcard.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(card.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entcard.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if value, ok := _c.mutation.InHook(); ok {
-		_spec.SetField(card.FieldInHook, field.TypeString, value)
+		_spec.SetField(entcard.FieldInHook, field.TypeString, value)
 		_node.InHook = value
 	}
 	if value, ok := _c.mutation.ExpiredAt(); ok {
-		_spec.SetField(card.FieldExpiredAt, field.TypeTime, value)
+		_spec.SetField(entcard.FieldExpiredAt, field.TypeTime, value)
 		_node.ExpiredAt = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

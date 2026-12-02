@@ -12,9 +12,9 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/start/ent/car"
-	"github.com/protobuf-orm/ent/examples/start/ent/group"
-	"github.com/protobuf-orm/ent/examples/start/ent/user"
+	entcar "github.com/protobuf-orm/ent/examples/start/ent/car"
+	entgroup "github.com/protobuf-orm/ent/examples/start/ent/group"
+	entuser "github.com/protobuf-orm/ent/examples/start/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -111,8 +111,8 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldName); !ok {
-			v := user.DefaultName
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldName); !ok {
+			v := entuser.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -127,7 +127,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "age", err: errors.New(`ent: missing required field "User.age"`)}
 	}
 	if v, ok := _c.mutation.Age(); ok {
-		if err := user.AgeValidator(v); err != nil {
+		if err := entuser.AgeValidator(v); err != nil {
 			return &ValidationError{Name: "age", err: fmt.Errorf(`ent: validator failed for field "User.age": %w`, err)}
 		}
 	}
@@ -158,25 +158,25 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entuser.FieldAge, field.TypeInt, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.CarsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CarsTable,
-			Columns: []string{user.CarsColumn},
+			Table:   entuser.CarsTable,
+			Columns: []string{entuser.CarsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -188,11 +188,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

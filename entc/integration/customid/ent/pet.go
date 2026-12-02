@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
 )
 
 // Pet is the model entity for the Pet schema.
@@ -50,7 +50,7 @@ func (e PetEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -79,7 +79,7 @@ func (e PetEdges) BestFriendOrErr() (*Pet, error) {
 	if e.BestFriend != nil {
 		return e.BestFriend, nil
 	} else if e.loadedTypes[3] {
-		return nil, &NotFoundError{label: pet.Label}
+		return nil, &NotFoundError{label: entpet.Label}
 	}
 	return nil, &NotLoadedError{edge: "best_friend"}
 }
@@ -89,11 +89,11 @@ func (*Pet) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case entpet.FieldId:
 			values[i] = new(sql.NullString)
-		case pet.ForeignKeys[0]: // pet_best_friend
+		case entpet.ForeignKeys[0]: // pet_best_friend
 			values[i] = new(sql.NullString)
-		case pet.ForeignKeys[1]: // user_pets
+		case entpet.ForeignKeys[1]: // user_pets
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -110,20 +110,20 @@ func (_m *Pet) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case entpet.FieldId:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value.Valid {
 				_m.Id = value.String
 			}
-		case pet.ForeignKeys[0]:
+		case entpet.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field pet_best_friend", values[i])
 			} else if value.Valid {
 				_m.pet_best_friend = new(string)
 				*_m.pet_best_friend = value.String
 			}
-		case pet.ForeignKeys[1]:
+		case entpet.ForeignKeys[1]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_pets", value)
 			} else if value.Valid {

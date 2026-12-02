@@ -14,11 +14,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -160,22 +160,22 @@ func (_c *TagCreate) sqlSave(ctx context.Context) (*Tag, error) {
 func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Tag{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tag.Table, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(enttag.Table, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Value(); ok {
-		_spec.SetField(tag.FieldValue, field.TypeString, value)
+		_spec.SetField(enttag.FieldValue, field.TypeString, value)
 		_node.Value = value
 	}
 	if nodes := _c.mutation.TweetsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   tag.TweetsTable,
-			Columns: tag.TweetsPrimaryKey,
+			Table:   enttag.TweetsTable,
+			Columns: enttag.TweetsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -194,11 +194,11 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   tag.GroupsTable,
-			Columns: tag.GroupsPrimaryKey,
+			Table:   enttag.GroupsTable,
+			Columns: enttag.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -210,11 +210,11 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tag.TweetTagsTable,
-			Columns: []string{tag.TweetTagsColumn},
+			Table:   enttag.TweetTagsTable,
+			Columns: []string{enttag.TweetTagsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweettag.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(enttweettag.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -226,11 +226,11 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   tag.GroupTagsTable,
-			Columns: []string{tag.GroupTagsColumn},
+			Table:   enttag.GroupTagsTable,
+			Columns: []string{enttag.GroupTagsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(grouptag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgrouptag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -292,13 +292,13 @@ type (
 
 // SetValue sets the "value" field.
 func (u *TagUpsert) SetValue(v string) *TagUpsert {
-	u.Set(tag.FieldValue, v)
+	u.Set(enttag.FieldValue, v)
 	return u
 }
 
 // UpdateValue sets the "value" field to the value that was provided on create.
 func (u *TagUpsert) UpdateValue() *TagUpsert {
-	u.SetExcluded(tag.FieldValue)
+	u.SetExcluded(enttag.FieldValue)
 	return u
 }
 

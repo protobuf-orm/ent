@@ -9,12 +9,12 @@ package ent
 import (
 	"time"
 
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/pet"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/multischema/ent/group"
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+	entpet "github.com/protobuf-orm/ent/entc/integration/multischema/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -25,34 +25,34 @@ func init() {
 	_ = friendshipFields
 	// friendshipDescWeight is the schema descriptor for weight field.
 	friendshipDescWeight := friendshipFields[0].Descriptor()
-	// friendship.DefaultWeight holds the default value on creation for the weight field.
-	friendship.DefaultWeight = friendshipDescWeight.Default.(int)
+	// entfriendship.DefaultWeight holds the default value on creation for the weight field.
+	entfriendship.DefaultWeight = friendshipDescWeight.Default.(int)
 	// friendshipDescCreatedAt is the schema descriptor for created_at field.
 	friendshipDescCreatedAt := friendshipFields[1].Descriptor()
-	// friendship.DefaultCreatedAt holds the default value on creation for the created_at field.
-	friendship.DefaultCreatedAt = friendshipDescCreatedAt.Default.(func() time.Time)
+	// entfriendship.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entfriendship.DefaultCreatedAt = friendshipDescCreatedAt.Default.(func() time.Time)
 	groupFields := schema.Group{}.Fields()
 	_ = groupFields
 	// groupDescName is the schema descriptor for name field.
 	groupDescName := groupFields[0].Descriptor()
-	// group.DefaultName holds the default value on creation for the name field.
-	group.DefaultName = groupDescName.Default.(string)
+	// entgroup.DefaultName holds the default value on creation for the name field.
+	entgroup.DefaultName = groupDescName.Default.(string)
 	parentFields := schema.Parent{}.Fields()
 	_ = parentFields
 	// parentDescByAdoption is the schema descriptor for by_adoption field.
 	parentDescByAdoption := parentFields[0].Descriptor()
-	// parent.DefaultByAdoption holds the default value on creation for the by_adoption field.
-	parent.DefaultByAdoption = parentDescByAdoption.Default.(bool)
+	// entparent.DefaultByAdoption holds the default value on creation for the by_adoption field.
+	entparent.DefaultByAdoption = parentDescByAdoption.Default.(bool)
 	petFields := schema.Pet{}.Fields()
 	_ = petFields
 	// petDescName is the schema descriptor for name field.
 	petDescName := petFields[0].Descriptor()
-	// pet.DefaultName holds the default value on creation for the name field.
-	pet.DefaultName = petDescName.Default.(string)
+	// entpet.DefaultName holds the default value on creation for the name field.
+	entpet.DefaultName = petDescName.Default.(string)
 	userFields := schema.User{}.Fields()
 	_ = userFields
 	// userDescName is the schema descriptor for name field.
 	userDescName := userFields[0].Descriptor()
-	// user.DefaultName holds the default value on creation for the name field.
-	user.DefaultName = userDescName.Default.(string)
+	// entuser.DefaultName holds the default value on creation for the name field.
+	entuser.DefaultName = userDescName.Default.(string)
 }

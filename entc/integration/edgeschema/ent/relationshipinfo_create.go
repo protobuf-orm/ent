@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -95,11 +95,11 @@ func (_c *RelationshipInfoCreate) sqlSave(ctx context.Context) (*RelationshipInf
 func (_c *RelationshipInfoCreate) createSpec() (*RelationshipInfo, *sqlgraph.CreateSpec) {
 	var (
 		_node = &RelationshipInfo{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(relationshipinfo.Table, sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entrelationshipinfo.Table, sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(relationshipinfo.FieldText, field.TypeString, value)
+		_spec.SetField(entrelationshipinfo.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	return _node, _spec
@@ -156,13 +156,13 @@ type (
 
 // SetText sets the "text" field.
 func (u *RelationshipInfoUpsert) SetText(v string) *RelationshipInfoUpsert {
-	u.Set(relationshipinfo.FieldText, v)
+	u.Set(entrelationshipinfo.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *RelationshipInfoUpsert) UpdateText() *RelationshipInfoUpsert {
-	u.SetExcluded(relationshipinfo.FieldText)
+	u.SetExcluded(entrelationshipinfo.FieldText)
 	return u
 }
 

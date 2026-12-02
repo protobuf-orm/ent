@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
 	"github.com/protobuf-orm/ent/examples/o2o2types/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entcard "github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
 )
 
 // CardDelete is the builder for deleting a Card entity.
@@ -44,7 +45,7 @@ func (_d *CardDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *CardDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *CardDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{card.Label}
+		return &NotFoundError{entcard.Label}
 	default:
 		return nil
 	}

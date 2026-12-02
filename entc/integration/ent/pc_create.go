@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pc"
+	entpc "github.com/protobuf-orm/ent/entc/integration/ent/pc"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -83,7 +83,7 @@ func (_c *PCCreate) sqlSave(ctx context.Context) (*PC, error) {
 func (_c *PCCreate) createSpec() (*PC, *sqlgraph.CreateSpec) {
 	var (
 		_node = &PC{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pc.Table, sqlgraph.NewFieldSpec(pc.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entpc.Table, sqlgraph.NewFieldSpec(entpc.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	return _node, _spec

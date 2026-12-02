@@ -20,7 +20,8 @@ func TestType(t *testing.T) {
 	require.NotNil(typ)
 	require.Equal("T1", typ.Name)
 	require.Equal("t1", typ.Label())
-	require.Equal("t1", typ.Package())
+	require.Equal("gent1", typ.Package())
+	require.Equal("t1", typ.PackageName())
 	require.Equal("_m", typ.Receiver())
 
 	_, err = NewType(&Config{Package: "entc/gen"}, &load.Schema{

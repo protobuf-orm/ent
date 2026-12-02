@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
 )
 
 // CustomType is the model entity for the CustomType schema.
@@ -30,9 +30,9 @@ func (*CustomType) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case customtype.FieldId:
+		case entv1customtype.FieldId:
 			values[i] = new(sql.NullInt64)
-		case customtype.FieldCustom:
+		case entv1customtype.FieldCustom:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -49,13 +49,13 @@ func (_m *CustomType) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case customtype.FieldId:
+		case entv1customtype.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case customtype.FieldCustom:
+		case entv1customtype.FieldCustom:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field custom", values[i])
 			} else if value.Valid {

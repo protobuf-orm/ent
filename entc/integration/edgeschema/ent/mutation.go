@@ -15,23 +15,23 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 )
 
 const (
@@ -64,7 +64,7 @@ const (
 
 // AttachedFileMutation represents an operation that mutates the AttachedFile nodes in the graph.
 type AttachedFileMutation struct {
-	attachedfile.Mutation
+	entattachedfile.Mutation
 	config
 	id       *int
 	done     bool
@@ -79,7 +79,7 @@ type attachedfileOption func(*AttachedFileMutation)
 // newAttachedFileMutation creates new mutation for the AttachedFile entity.
 func newAttachedFileMutation(c config, op Op, opts ...attachedfileOption) *AttachedFileMutation {
 	m := &AttachedFileMutation{
-		Mutation: *attachedfile.NewMutation(op),
+		Mutation: *entattachedfile.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -223,11 +223,11 @@ func (m *AttachedFileMutation) OldProcId(ctx context.Context) (v int, err error)
 // database failed.
 func (m *AttachedFileMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case attachedfile.FieldAttachTime:
+	case entattachedfile.FieldAttachTime:
 		return m.OldAttachTime(ctx)
-	case attachedfile.FieldFId:
+	case entattachedfile.FieldFId:
 		return m.OldFId(ctx)
-	case attachedfile.FieldProcId:
+	case entattachedfile.FieldProcId:
 		return m.OldProcId(ctx)
 	}
 	return nil, fmt.Errorf("unknown AttachedFile field %s", name)
@@ -235,7 +235,7 @@ func (m *AttachedFileMutation) OldField(ctx context.Context, name string) (ent.V
 
 // FileMutation represents an operation that mutates the File nodes in the graph.
 type FileMutation struct {
-	file.Mutation
+	entfile.Mutation
 	config
 	id       *int
 	done     bool
@@ -250,7 +250,7 @@ type fileOption func(*FileMutation)
 // newFileMutation creates new mutation for the File entity.
 func newFileMutation(c config, op Op, opts ...fileOption) *FileMutation {
 	m := &FileMutation{
-		Mutation: *file.NewMutation(op),
+		Mutation: *entfile.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -360,7 +360,7 @@ func (m *FileMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *FileMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case file.FieldName:
+	case entfile.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown File field %s", name)
@@ -368,7 +368,7 @@ func (m *FileMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // FriendshipMutation represents an operation that mutates the Friendship nodes in the graph.
 type FriendshipMutation struct {
-	friendship.Mutation
+	entfriendship.Mutation
 	config
 	id       *int
 	done     bool
@@ -383,7 +383,7 @@ type friendshipOption func(*FriendshipMutation)
 // newFriendshipMutation creates new mutation for the Friendship entity.
 func newFriendshipMutation(c config, op Op, opts ...friendshipOption) *FriendshipMutation {
 	m := &FriendshipMutation{
-		Mutation: *friendship.NewMutation(op),
+		Mutation: *entfriendship.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -544,13 +544,13 @@ func (m *FriendshipMutation) OldFriendsId(ctx context.Context) (v int, err error
 // database failed.
 func (m *FriendshipMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case friendship.FieldWeight:
+	case entfriendship.FieldWeight:
 		return m.OldWeight(ctx)
-	case friendship.FieldCreatedAt:
+	case entfriendship.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case friendship.FieldUserId:
+	case entfriendship.FieldUserId:
 		return m.OldUserId(ctx)
-	case friendship.FieldFriendsId:
+	case entfriendship.FieldFriendsId:
 		return m.OldFriendsId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Friendship field %s", name)
@@ -558,7 +558,7 @@ func (m *FriendshipMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	entgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -573,7 +573,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *entgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -683,7 +683,7 @@ func (m *GroupMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case group.FieldName:
+	case entgroup.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Group field %s", name)
@@ -691,7 +691,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // GroupTagMutation represents an operation that mutates the GroupTag nodes in the graph.
 type GroupTagMutation struct {
-	grouptag.Mutation
+	entgrouptag.Mutation
 	config
 	id       *int
 	done     bool
@@ -706,7 +706,7 @@ type grouptagOption func(*GroupTagMutation)
 // newGroupTagMutation creates new mutation for the GroupTag entity.
 func newGroupTagMutation(c config, op Op, opts ...grouptagOption) *GroupTagMutation {
 	m := &GroupTagMutation{
-		Mutation: *grouptag.NewMutation(op),
+		Mutation: *entgrouptag.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -833,9 +833,9 @@ func (m *GroupTagMutation) OldGroupId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *GroupTagMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case grouptag.FieldTagId:
+	case entgrouptag.FieldTagId:
 		return m.OldTagId(ctx)
-	case grouptag.FieldGroupId:
+	case entgrouptag.FieldGroupId:
 		return m.OldGroupId(ctx)
 	}
 	return nil, fmt.Errorf("unknown GroupTag field %s", name)
@@ -843,7 +843,7 @@ func (m *GroupTagMutation) OldField(ctx context.Context, name string) (ent.Value
 
 // ProcessMutation represents an operation that mutates the Process nodes in the graph.
 type ProcessMutation struct {
-	process.Mutation
+	entprocess.Mutation
 	config
 	id       *int
 	done     bool
@@ -858,7 +858,7 @@ type processOption func(*ProcessMutation)
 // newProcessMutation creates new mutation for the Process entity.
 func newProcessMutation(c config, op Op, opts ...processOption) *ProcessMutation {
 	m := &ProcessMutation{
-		Mutation: *process.NewMutation(op),
+		Mutation: *entprocess.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -955,7 +955,7 @@ func (m *ProcessMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // RelationshipMutation represents an operation that mutates the Relationship nodes in the graph.
 type RelationshipMutation struct {
-	relationship.Mutation
+	entrelationship.Mutation
 	config
 	done     bool
 	oldValue func(context.Context) (*Relationship, error)
@@ -969,7 +969,7 @@ type relationshipOption func(*RelationshipMutation)
 // newRelationshipMutation creates new mutation for the Relationship entity.
 func newRelationshipMutation(c config, op Op, opts ...relationshipOption) *RelationshipMutation {
 	m := &RelationshipMutation{
-		Mutation: *relationship.NewMutation(op),
+		Mutation: *entrelationship.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1006,7 +1006,7 @@ func (m *RelationshipMutation) OldField(ctx context.Context, name string) (ent.V
 
 // RelationshipInfoMutation represents an operation that mutates the RelationshipInfo nodes in the graph.
 type RelationshipInfoMutation struct {
-	relationshipinfo.Mutation
+	entrelationshipinfo.Mutation
 	config
 	id       *int
 	done     bool
@@ -1021,7 +1021,7 @@ type relationshipinfoOption func(*RelationshipInfoMutation)
 // newRelationshipInfoMutation creates new mutation for the RelationshipInfo entity.
 func newRelationshipInfoMutation(c config, op Op, opts ...relationshipinfoOption) *RelationshipInfoMutation {
 	m := &RelationshipInfoMutation{
-		Mutation: *relationshipinfo.NewMutation(op),
+		Mutation: *entrelationshipinfo.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1131,7 +1131,7 @@ func (m *RelationshipInfoMutation) OldText(ctx context.Context) (v string, err e
 // database failed.
 func (m *RelationshipInfoMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case relationshipinfo.FieldText:
+	case entrelationshipinfo.FieldText:
 		return m.OldText(ctx)
 	}
 	return nil, fmt.Errorf("unknown RelationshipInfo field %s", name)
@@ -1139,7 +1139,7 @@ func (m *RelationshipInfoMutation) OldField(ctx context.Context, name string) (e
 
 // RoleMutation represents an operation that mutates the Role nodes in the graph.
 type RoleMutation struct {
-	role.Mutation
+	entrole.Mutation
 	config
 	id       *int
 	done     bool
@@ -1154,7 +1154,7 @@ type roleOption func(*RoleMutation)
 // newRoleMutation creates new mutation for the Role entity.
 func newRoleMutation(c config, op Op, opts ...roleOption) *RoleMutation {
 	m := &RoleMutation{
-		Mutation: *role.NewMutation(op),
+		Mutation: *entrole.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1281,9 +1281,9 @@ func (m *RoleMutation) OldCreatedAt(ctx context.Context) (v time.Time, err error
 // database failed.
 func (m *RoleMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case role.FieldName:
+	case entrole.FieldName:
 		return m.OldName(ctx)
-	case role.FieldCreatedAt:
+	case entrole.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown Role field %s", name)
@@ -1291,7 +1291,7 @@ func (m *RoleMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // RoleUserMutation represents an operation that mutates the RoleUser nodes in the graph.
 type RoleUserMutation struct {
-	roleuser.Mutation
+	entroleuser.Mutation
 	config
 	done     bool
 	oldValue func(context.Context) (*RoleUser, error)
@@ -1305,7 +1305,7 @@ type roleuserOption func(*RoleUserMutation)
 // newRoleUserMutation creates new mutation for the RoleUser entity.
 func newRoleUserMutation(c config, op Op, opts ...roleuserOption) *RoleUserMutation {
 	m := &RoleUserMutation{
-		Mutation: *roleuser.NewMutation(op),
+		Mutation: *entroleuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1342,7 +1342,7 @@ func (m *RoleUserMutation) OldField(ctx context.Context, name string) (ent.Value
 
 // TagMutation represents an operation that mutates the Tag nodes in the graph.
 type TagMutation struct {
-	tag.Mutation
+	enttag.Mutation
 	config
 	id       *int
 	done     bool
@@ -1357,7 +1357,7 @@ type tagOption func(*TagMutation)
 // newTagMutation creates new mutation for the Tag entity.
 func newTagMutation(c config, op Op, opts ...tagOption) *TagMutation {
 	m := &TagMutation{
-		Mutation: *tag.NewMutation(op),
+		Mutation: *enttag.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1467,7 +1467,7 @@ func (m *TagMutation) OldValue(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *TagMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case tag.FieldValue:
+	case enttag.FieldValue:
 		return m.OldValue(ctx)
 	}
 	return nil, fmt.Errorf("unknown Tag field %s", name)
@@ -1475,7 +1475,7 @@ func (m *TagMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // TweetMutation represents an operation that mutates the Tweet nodes in the graph.
 type TweetMutation struct {
-	tweet.Mutation
+	enttweet.Mutation
 	config
 	id       *int
 	done     bool
@@ -1490,7 +1490,7 @@ type tweetOption func(*TweetMutation)
 // newTweetMutation creates new mutation for the Tweet entity.
 func newTweetMutation(c config, op Op, opts ...tweetOption) *TweetMutation {
 	m := &TweetMutation{
-		Mutation: *tweet.NewMutation(op),
+		Mutation: *enttweet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1600,7 +1600,7 @@ func (m *TweetMutation) OldText(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *TweetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case tweet.FieldText:
+	case enttweet.FieldText:
 		return m.OldText(ctx)
 	}
 	return nil, fmt.Errorf("unknown Tweet field %s", name)
@@ -1608,7 +1608,7 @@ func (m *TweetMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // TweetLikeMutation represents an operation that mutates the TweetLike nodes in the graph.
 type TweetLikeMutation struct {
-	tweetlike.Mutation
+	enttweetlike.Mutation
 	config
 	done     bool
 	oldValue func(context.Context) (*TweetLike, error)
@@ -1622,7 +1622,7 @@ type tweetlikeOption func(*TweetLikeMutation)
 // newTweetLikeMutation creates new mutation for the TweetLike entity.
 func newTweetLikeMutation(c config, op Op, opts ...tweetlikeOption) *TweetLikeMutation {
 	m := &TweetLikeMutation{
-		Mutation: *tweetlike.NewMutation(op),
+		Mutation: *enttweetlike.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1659,7 +1659,7 @@ func (m *TweetLikeMutation) OldField(ctx context.Context, name string) (ent.Valu
 
 // TweetTagMutation represents an operation that mutates the TweetTag nodes in the graph.
 type TweetTagMutation struct {
-	tweettag.Mutation
+	enttweettag.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -1674,7 +1674,7 @@ type tweettagOption func(*TweetTagMutation)
 // newTweetTagMutation creates new mutation for the TweetTag entity.
 func newTweetTagMutation(c config, op Op, opts ...tweettagOption) *TweetTagMutation {
 	m := &TweetTagMutation{
-		Mutation: *tweettag.NewMutation(op),
+		Mutation: *enttweettag.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1824,11 +1824,11 @@ func (m *TweetTagMutation) OldTweetId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *TweetTagMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case tweettag.FieldAddedAt:
+	case enttweettag.FieldAddedAt:
 		return m.OldAddedAt(ctx)
-	case tweettag.FieldTagId:
+	case enttweettag.FieldTagId:
 		return m.OldTagId(ctx)
-	case tweettag.FieldTweetId:
+	case enttweettag.FieldTweetId:
 		return m.OldTweetId(ctx)
 	}
 	return nil, fmt.Errorf("unknown TweetTag field %s", name)
@@ -1836,7 +1836,7 @@ func (m *TweetTagMutation) OldField(ctx context.Context, name string) (ent.Value
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -1851,7 +1851,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1961,7 +1961,7 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)
@@ -1969,7 +1969,7 @@ func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // UserGroupMutation represents an operation that mutates the UserGroup nodes in the graph.
 type UserGroupMutation struct {
-	usergroup.Mutation
+	entusergroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -1984,7 +1984,7 @@ type usergroupOption func(*UserGroupMutation)
 // newUserGroupMutation creates new mutation for the UserGroup entity.
 func newUserGroupMutation(c config, op Op, opts ...usergroupOption) *UserGroupMutation {
 	m := &UserGroupMutation{
-		Mutation: *usergroup.NewMutation(op),
+		Mutation: *entusergroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -2128,11 +2128,11 @@ func (m *UserGroupMutation) OldGroupId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *UserGroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case usergroup.FieldJoinedAt:
+	case entusergroup.FieldJoinedAt:
 		return m.OldJoinedAt(ctx)
-	case usergroup.FieldUserId:
+	case entusergroup.FieldUserId:
 		return m.OldUserId(ctx)
-	case usergroup.FieldGroupId:
+	case entusergroup.FieldGroupId:
 		return m.OldGroupId(ctx)
 	}
 	return nil, fmt.Errorf("unknown UserGroup field %s", name)
@@ -2140,7 +2140,7 @@ func (m *UserGroupMutation) OldField(ctx context.Context, name string) (ent.Valu
 
 // UserTweetMutation represents an operation that mutates the UserTweet nodes in the graph.
 type UserTweetMutation struct {
-	usertweet.Mutation
+	entusertweet.Mutation
 	config
 	id       *int
 	done     bool
@@ -2155,7 +2155,7 @@ type usertweetOption func(*UserTweetMutation)
 // newUserTweetMutation creates new mutation for the UserTweet entity.
 func newUserTweetMutation(c config, op Op, opts ...usertweetOption) *UserTweetMutation {
 	m := &UserTweetMutation{
-		Mutation: *usertweet.NewMutation(op),
+		Mutation: *entusertweet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -2299,11 +2299,11 @@ func (m *UserTweetMutation) OldTweetId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *UserTweetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case usertweet.FieldCreatedAt:
+	case entusertweet.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case usertweet.FieldUserId:
+	case entusertweet.FieldUserId:
 		return m.OldUserId(ctx)
-	case usertweet.FieldTweetId:
+	case entusertweet.FieldTweetId:
 		return m.OldTweetId(ctx)
 	}
 	return nil, fmt.Errorf("unknown UserTweet field %s", name)

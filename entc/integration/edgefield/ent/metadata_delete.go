@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
 )
 
 // MetadataDelete is the builder for deleting a Metadata entity.
@@ -44,7 +45,7 @@ func (_d *MetadataDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *MetadataDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(metadata.Table, sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entmetadata.Table, sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *MetadataDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{metadata.Label}
+		return &NotFoundError{entmetadata.Label}
 	default:
 		return nil
 	}

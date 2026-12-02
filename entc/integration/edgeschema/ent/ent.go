@@ -16,23 +16,40 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -93,23 +110,23 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			attachedfile.Table:     attachedfile.ValidColumn,
-			file.Table:             file.ValidColumn,
-			friendship.Table:       friendship.ValidColumn,
-			group.Table:            group.ValidColumn,
-			grouptag.Table:         grouptag.ValidColumn,
-			process.Table:          process.ValidColumn,
-			relationship.Table:     relationship.ValidColumn,
-			relationshipinfo.Table: relationshipinfo.ValidColumn,
-			role.Table:             role.ValidColumn,
-			roleuser.Table:         roleuser.ValidColumn,
-			tag.Table:              tag.ValidColumn,
-			tweet.Table:            tweet.ValidColumn,
-			tweetlike.Table:        tweetlike.ValidColumn,
-			tweettag.Table:         tweettag.ValidColumn,
-			user.Table:             user.ValidColumn,
-			usergroup.Table:        usergroup.ValidColumn,
-			usertweet.Table:        usertweet.ValidColumn,
+			entattachedfile.Table:     entattachedfile.ValidColumn,
+			entfile.Table:             entfile.ValidColumn,
+			entfriendship.Table:       entfriendship.ValidColumn,
+			entgroup.Table:            entgroup.ValidColumn,
+			entgrouptag.Table:         entgrouptag.ValidColumn,
+			entprocess.Table:          entprocess.ValidColumn,
+			entrelationship.Table:     entrelationship.ValidColumn,
+			entrelationshipinfo.Table: entrelationshipinfo.ValidColumn,
+			entrole.Table:             entrole.ValidColumn,
+			entroleuser.Table:         entroleuser.ValidColumn,
+			enttag.Table:              enttag.ValidColumn,
+			enttweet.Table:            enttweet.ValidColumn,
+			enttweetlike.Table:        enttweetlike.ValidColumn,
+			enttweettag.Table:         enttweettag.ValidColumn,
+			entuser.Table:             entuser.ValidColumn,
+			entusergroup.Table:        entusergroup.ValidColumn,
+			entusertweet.Table:        entusertweet.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

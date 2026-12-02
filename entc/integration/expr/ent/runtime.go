@@ -7,7 +7,7 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/expr/ent/schema"
 )
 
@@ -19,16 +19,16 @@ func init() {
 	_ = itemFields
 	// itemDescName is the schema descriptor for name field.
 	itemDescName := itemFields[0].Descriptor()
-	// item.NameValidator is a validator for the "name" field. It is called by the builders before save.
-	item.NameValidator = itemDescName.Validators[0].(func(string) error)
+	// entitem.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	entitem.NameValidator = itemDescName.Validators[0].(func(string) error)
 	// itemDescLabel is the schema descriptor for label field.
 	itemDescLabel := itemFields[2].Descriptor()
-	// item.DefaultLabel holds the default value on creation for the label field.
-	item.DefaultLabel = itemDescLabel.Default.(string)
+	// entitem.DefaultLabel holds the default value on creation for the label field.
+	entitem.DefaultLabel = itemDescLabel.Default.(string)
 	// itemDescRevision is the schema descriptor for revision field.
 	itemDescRevision := itemFields[5].Descriptor()
-	// item.DefaultRevision holds the default value on creation for the revision field.
-	item.DefaultRevision = itemDescRevision.Default.(int)
-	// item.UpdateDefaultRevision holds the default value on update for the revision field.
-	item.UpdateDefaultRevision = itemDescRevision.UpdateDefault.(func() int)
+	// entitem.DefaultRevision holds the default value on creation for the revision field.
+	entitem.DefaultRevision = itemDescRevision.Default.(int)
+	// entitem.UpdateDefaultRevision holds the default value on update for the revision field.
+	entitem.UpdateDefaultRevision = itemDescRevision.UpdateDefault.(func() int)
 }

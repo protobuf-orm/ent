@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -113,21 +113,21 @@ func (_c *StreetCreate) sqlSave(ctx context.Context) (*Street, error) {
 func (_c *StreetCreate) createSpec() (*Street, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Street{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(street.Table, sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entstreet.Table, sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(street.FieldName, field.TypeString, value)
+		_spec.SetField(entstreet.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.CityIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   street.CityTable,
-			Columns: []string{street.CityColumn},
+			Table:   entstreet.CityTable,
+			Columns: []string{entstreet.CityColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(city.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcity.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

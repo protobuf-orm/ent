@@ -19,10 +19,10 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 // Client is the client that holds all ent builders.
@@ -356,7 +356,7 @@ func (c *CarClient) DeleteOne(_m *Car) *CarDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *CarClient) DeleteOneId(id int) *CarDeleteOne {
-	builder := c.Delete().Where(car.Id(id))
+	builder := c.Delete().Where(entv1car.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &CarDeleteOne{builder}
@@ -373,7 +373,7 @@ func (c *CarClient) Query() *CarQuery {
 
 // Get returns a Car entity by its id.
 func (c *CarClient) Get(ctx context.Context, id int) (*Car, error) {
-	return c.Query().Where(car.Id(id)).Only(ctx)
+	return c.Query().Where(entv1car.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -391,9 +391,9 @@ func (c *CarClient) QueryOwner(_m *Car) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(car.Table, car.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, true, car.OwnerTable, car.OwnerColumn),
+			sqlgraph.From(entv1car.Table, entv1car.FieldId, id),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, true, entv1car.OwnerTable, entv1car.OwnerColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -505,7 +505,7 @@ func (c *ConversionClient) DeleteOne(_m *Conversion) *ConversionDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ConversionClient) DeleteOneId(id int) *ConversionDeleteOne {
-	builder := c.Delete().Where(conversion.Id(id))
+	builder := c.Delete().Where(entv1conversion.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ConversionDeleteOne{builder}
@@ -522,7 +522,7 @@ func (c *ConversionClient) Query() *ConversionQuery {
 
 // Get returns a Conversion entity by its id.
 func (c *ConversionClient) Get(ctx context.Context, id int) (*Conversion, error) {
-	return c.Query().Where(conversion.Id(id)).Only(ctx)
+	return c.Query().Where(entv1conversion.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -638,7 +638,7 @@ func (c *CustomTypeClient) DeleteOne(_m *CustomType) *CustomTypeDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *CustomTypeClient) DeleteOneId(id int) *CustomTypeDeleteOne {
-	builder := c.Delete().Where(customtype.Id(id))
+	builder := c.Delete().Where(entv1customtype.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &CustomTypeDeleteOne{builder}
@@ -655,7 +655,7 @@ func (c *CustomTypeClient) Query() *CustomTypeQuery {
 
 // Get returns a CustomType entity by its id.
 func (c *CustomTypeClient) Get(ctx context.Context, id int) (*CustomType, error) {
-	return c.Query().Where(customtype.Id(id)).Only(ctx)
+	return c.Query().Where(entv1customtype.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -771,7 +771,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(entv1user.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -788,7 +788,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(entv1user.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -806,9 +806,9 @@ func (c *UserClient) QueryParent(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, user.ParentTable, user.ParentColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, id),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entv1user.ParentTable, entv1user.ParentColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -822,9 +822,9 @@ func (c *UserClient) QueryChildren(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.ChildrenTable, user.ChildrenColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, id),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entv1user.ChildrenTable, entv1user.ChildrenColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -838,9 +838,9 @@ func (c *UserClient) QuerySpouse(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, false, user.SpouseTable, user.SpouseColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, id),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, false, entv1user.SpouseTable, entv1user.SpouseColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -854,9 +854,9 @@ func (c *UserClient) QueryCar(_m *User) *CarQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(car.Table, car.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, false, user.CarTable, user.CarColumn),
+			sqlgraph.From(entv1user.Table, entv1user.FieldId, id),
+			sqlgraph.To(entv1car.Table, entv1car.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, false, entv1user.CarTable, entv1user.CarColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

@@ -14,15 +14,15 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/group"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+	entv2car "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
+	entv2conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/conversion"
+	entv2customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/customtype"
+	entv2group "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/group"
+	entv2media "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
+	entv2pet "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/pet"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2zoo "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/zoo"
 )
 
 const (
@@ -47,7 +47,7 @@ const (
 
 // BlogMutation represents an operation that mutates the Blog nodes in the graph.
 type BlogMutation struct {
-	blog.Mutation
+	entv2blog.Mutation
 	config
 	id       *int
 	done     bool
@@ -62,7 +62,7 @@ type blogOption func(*BlogMutation)
 // newBlogMutation creates new mutation for the Blog entity.
 func newBlogMutation(c config, op Op, opts ...blogOption) *BlogMutation {
 	m := &BlogMutation{
-		Mutation: *blog.NewMutation(op),
+		Mutation: *entv2blog.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -178,7 +178,7 @@ func (m *BlogMutation) OldOid(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *BlogMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case blog.FieldOid:
+	case entv2blog.FieldOid:
 		return m.OldOid(ctx)
 	}
 	return nil, fmt.Errorf("unknown Blog field %s", name)
@@ -186,7 +186,7 @@ func (m *BlogMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // CarMutation represents an operation that mutates the Car nodes in the graph.
 type CarMutation struct {
-	car.Mutation
+	entv2car.Mutation
 	config
 	id       *int
 	done     bool
@@ -201,7 +201,7 @@ type carOption func(*CarMutation)
 // newCarMutation creates new mutation for the Car entity.
 func newCarMutation(c config, op Op, opts ...carOption) *CarMutation {
 	m := &CarMutation{
-		Mutation: *car.NewMutation(op),
+		Mutation: *entv2car.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -311,7 +311,7 @@ func (m *CarMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case car.FieldName:
+	case entv2car.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Car field %s", name)
@@ -319,7 +319,7 @@ func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // ConversionMutation represents an operation that mutates the Conversion nodes in the graph.
 type ConversionMutation struct {
-	conversion.Mutation
+	entv2conversion.Mutation
 	config
 	id       *int
 	done     bool
@@ -334,7 +334,7 @@ type conversionOption func(*ConversionMutation)
 // newConversionMutation creates new mutation for the Conversion entity.
 func newConversionMutation(c config, op Op, opts ...conversionOption) *ConversionMutation {
 	m := &ConversionMutation{
-		Mutation: *conversion.NewMutation(op),
+		Mutation: *entv2conversion.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -580,23 +580,23 @@ func (m *ConversionMutation) OldUint64ToString(ctx context.Context) (v string, e
 // database failed.
 func (m *ConversionMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case conversion.FieldName:
+	case entv2conversion.FieldName:
 		return m.OldName(ctx)
-	case conversion.FieldInt8ToString:
+	case entv2conversion.FieldInt8ToString:
 		return m.OldInt8ToString(ctx)
-	case conversion.FieldUint8ToString:
+	case entv2conversion.FieldUint8ToString:
 		return m.OldUint8ToString(ctx)
-	case conversion.FieldInt16ToString:
+	case entv2conversion.FieldInt16ToString:
 		return m.OldInt16ToString(ctx)
-	case conversion.FieldUint16ToString:
+	case entv2conversion.FieldUint16ToString:
 		return m.OldUint16ToString(ctx)
-	case conversion.FieldInt32ToString:
+	case entv2conversion.FieldInt32ToString:
 		return m.OldInt32ToString(ctx)
-	case conversion.FieldUint32ToString:
+	case entv2conversion.FieldUint32ToString:
 		return m.OldUint32ToString(ctx)
-	case conversion.FieldInt64ToString:
+	case entv2conversion.FieldInt64ToString:
 		return m.OldInt64ToString(ctx)
-	case conversion.FieldUint64ToString:
+	case entv2conversion.FieldUint64ToString:
 		return m.OldUint64ToString(ctx)
 	}
 	return nil, fmt.Errorf("unknown Conversion field %s", name)
@@ -604,7 +604,7 @@ func (m *ConversionMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // CustomTypeMutation represents an operation that mutates the CustomType nodes in the graph.
 type CustomTypeMutation struct {
-	customtype.Mutation
+	entv2customtype.Mutation
 	config
 	id       *int
 	done     bool
@@ -619,7 +619,7 @@ type customtypeOption func(*CustomTypeMutation)
 // newCustomTypeMutation creates new mutation for the CustomType entity.
 func newCustomTypeMutation(c config, op Op, opts ...customtypeOption) *CustomTypeMutation {
 	m := &CustomTypeMutation{
-		Mutation: *customtype.NewMutation(op),
+		Mutation: *entv2customtype.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -763,11 +763,11 @@ func (m *CustomTypeMutation) OldTz3(ctx context.Context) (v time.Time, err error
 // database failed.
 func (m *CustomTypeMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case customtype.FieldCustom:
+	case entv2customtype.FieldCustom:
 		return m.OldCustom(ctx)
-	case customtype.FieldTz0:
+	case entv2customtype.FieldTz0:
 		return m.OldTz0(ctx)
-	case customtype.FieldTz3:
+	case entv2customtype.FieldTz3:
 		return m.OldTz3(ctx)
 	}
 	return nil, fmt.Errorf("unknown CustomType field %s", name)
@@ -775,7 +775,7 @@ func (m *CustomTypeMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	entv2group.Mutation
 	config
 	id       *int
 	done     bool
@@ -790,7 +790,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *entv2group.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -887,7 +887,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // MediaMutation represents an operation that mutates the Media nodes in the graph.
 type MediaMutation struct {
-	media.Mutation
+	entv2media.Mutation
 	config
 	id       *int
 	done     bool
@@ -902,7 +902,7 @@ type mediaOption func(*MediaMutation)
 // newMediaMutation creates new mutation for the Media entity.
 func newMediaMutation(c config, op Op, opts ...mediaOption) *MediaMutation {
 	m := &MediaMutation{
-		Mutation: *media.NewMutation(op),
+		Mutation: *entv2media.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1046,11 +1046,11 @@ func (m *MediaMutation) OldText(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *MediaMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case media.FieldSource:
+	case entv2media.FieldSource:
 		return m.OldSource(ctx)
-	case media.FieldSourceUri:
+	case entv2media.FieldSourceUri:
 		return m.OldSourceUri(ctx)
-	case media.FieldText:
+	case entv2media.FieldText:
 		return m.OldText(ctx)
 	}
 	return nil, fmt.Errorf("unknown Media field %s", name)
@@ -1058,7 +1058,7 @@ func (m *MediaMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entv2pet.Mutation
 	config
 	id       *int
 	done     bool
@@ -1073,7 +1073,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entv2pet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1183,7 +1183,7 @@ func (m *PetMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldName:
+	case entv2pet.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -1191,7 +1191,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entv2user.Mutation
 	config
 	id       *int
 	done     bool
@@ -1206,7 +1206,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entv2user.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1320,7 +1320,7 @@ func (m *UserMutation) OldMixedString(ctx context.Context) (v string, err error)
 // OldMixedEnum returns the old "mixed_enum" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldMixedEnum(ctx context.Context) (v user.MixedEnum, err error) {
+func (m *UserMutation) OldMixedEnum(ctx context.Context) (v entv2user.MixedEnum, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldMixedEnum is only allowed on UpdateOne operations")
 	}
@@ -1524,7 +1524,7 @@ func (m *UserMutation) OldBlob(ctx context.Context) (v []byte, err error) {
 // OldState returns the old "state" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldState(ctx context.Context) (v user.State, err error) {
+func (m *UserMutation) OldState(ctx context.Context) (v entv2user.State, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldState is only allowed on UpdateOne operations")
 	}
@@ -1541,7 +1541,7 @@ func (m *UserMutation) OldState(ctx context.Context) (v user.State, err error) {
 // OldStatus returns the old "status" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldStatus(ctx context.Context) (v user.Status, err error) {
+func (m *UserMutation) OldStatus(ctx context.Context) (v entv2user.Status, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldStatus is only allowed on UpdateOne operations")
 	}
@@ -1662,47 +1662,47 @@ func (m *UserMutation) OldDropOptional(ctx context.Context) (v string, err error
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldMixedString:
+	case entv2user.FieldMixedString:
 		return m.OldMixedString(ctx)
-	case user.FieldMixedEnum:
+	case entv2user.FieldMixedEnum:
 		return m.OldMixedEnum(ctx)
-	case user.FieldActive:
+	case entv2user.FieldActive:
 		return m.OldActive(ctx)
-	case user.FieldAge:
+	case entv2user.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entv2user.FieldName:
 		return m.OldName(ctx)
-	case user.FieldDescription:
+	case entv2user.FieldDescription:
 		return m.OldDescription(ctx)
-	case user.FieldNickname:
+	case entv2user.FieldNickname:
 		return m.OldNickname(ctx)
-	case user.FieldPhone:
+	case entv2user.FieldPhone:
 		return m.OldPhone(ctx)
-	case user.FieldBuffer:
+	case entv2user.FieldBuffer:
 		return m.OldBuffer(ctx)
-	case user.FieldTitle:
+	case entv2user.FieldTitle:
 		return m.OldTitle(ctx)
-	case user.FieldNewName:
+	case entv2user.FieldNewName:
 		return m.OldNewName(ctx)
-	case user.FieldNewToken:
+	case entv2user.FieldNewToken:
 		return m.OldNewToken(ctx)
-	case user.FieldBlob:
+	case entv2user.FieldBlob:
 		return m.OldBlob(ctx)
-	case user.FieldState:
+	case entv2user.FieldState:
 		return m.OldState(ctx)
-	case user.FieldStatus:
+	case entv2user.FieldStatus:
 		return m.OldStatus(ctx)
-	case user.FieldWorkplace:
+	case entv2user.FieldWorkplace:
 		return m.OldWorkplace(ctx)
-	case user.FieldRoles:
+	case entv2user.FieldRoles:
 		return m.OldRoles(ctx)
-	case user.FieldDefaultExpr:
+	case entv2user.FieldDefaultExpr:
 		return m.OldDefaultExpr(ctx)
-	case user.FieldDefaultExprs:
+	case entv2user.FieldDefaultExprs:
 		return m.OldDefaultExprs(ctx)
-	case user.FieldCreatedAt:
+	case entv2user.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case user.FieldDropOptional:
+	case entv2user.FieldDropOptional:
 		return m.OldDropOptional(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)
@@ -1710,7 +1710,7 @@ func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // ZooMutation represents an operation that mutates the Zoo nodes in the graph.
 type ZooMutation struct {
-	zoo.Mutation
+	entv2zoo.Mutation
 	config
 	id       *int
 	done     bool
@@ -1725,7 +1725,7 @@ type zooOption func(*ZooMutation)
 // newZooMutation creates new mutation for the Zoo entity.
 func newZooMutation(c config, op Op, opts ...zooOption) *ZooMutation {
 	m := &ZooMutation{
-		Mutation: *zoo.NewMutation(op),
+		Mutation: *entv2zoo.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {

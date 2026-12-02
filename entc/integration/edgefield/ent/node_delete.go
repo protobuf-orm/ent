@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entnode "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
 )
 
 // NodeDelete is the builder for deleting a Node entity.
@@ -44,7 +45,7 @@ func (_d *NodeDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *NodeDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(node.Table, sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entnode.Table, sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *NodeDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{node.Label}
+		return &NotFoundError{entnode.Label}
 	default:
 		return nil
 	}

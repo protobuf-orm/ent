@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -112,7 +112,7 @@ func (_c *DeviceCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *DeviceCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := device.DefaultId()
+		v := entdevice.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -120,7 +120,7 @@ func (_c *DeviceCreate) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_c *DeviceCreate) check() error {
 	if v, ok := _c.mutation.Id(); ok {
-		if err := device.IdValidator(v[:]); err != nil {
+		if err := entdevice.IdValidator(v[:]); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Device.id": %w`, err)}
 		}
 	}
@@ -153,7 +153,7 @@ func (_c *DeviceCreate) sqlSave(ctx context.Context) (*Device, error) {
 func (_c *DeviceCreate) createSpec() (*Device, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Device{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(device.Table, sqlgraph.NewFieldSpec(device.FieldId, field.TypeBytes))
+		_spec = sqlgraph.NewCreateSpec(entdevice.Table, sqlgraph.NewFieldSpec(entdevice.FieldId, field.TypeBytes))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -164,11 +164,11 @@ func (_c *DeviceCreate) createSpec() (*Device, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   device.ActiveSessionTable,
-			Columns: []string{device.ActiveSessionColumn},
+			Table:   entdevice.ActiveSessionTable,
+			Columns: []string{entdevice.ActiveSessionColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeBytes),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeBytes),
 			},
 		}
 		for _, k := range nodes {
@@ -181,11 +181,11 @@ func (_c *DeviceCreate) createSpec() (*Device, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   device.SessionsTable,
-			Columns: []string{device.SessionsColumn},
+			Table:   entdevice.SessionsTable,
+			Columns: []string{entdevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeBytes),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeBytes),
 			},
 		}
 		for _, k := range nodes {
@@ -246,7 +246,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(device.FieldId)
+//				u.SetIgnore(entdevice.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -254,7 +254,7 @@ func (u *DeviceUpsertOne) UpdateNewValues() *DeviceUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(device.FieldId)
+			s.SetIgnore(entdevice.FieldId)
 		}
 	}))
 	return u
@@ -454,7 +454,7 @@ type DeviceUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(device.FieldId)
+//				u.SetIgnore(entdevice.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -463,7 +463,7 @@ func (u *DeviceUpsertBulk) UpdateNewValues() *DeviceUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(device.FieldId)
+				s.SetIgnore(entdevice.FieldId)
 			}
 		}
 	}))

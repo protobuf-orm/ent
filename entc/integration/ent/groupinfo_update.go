@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -143,7 +143,7 @@ func (_u *GroupInfoUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Grou
 }
 
 func (_u *GroupInfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(groupinfo.Table, groupinfo.Columns, sqlgraph.NewFieldSpec(groupinfo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entgroupinfo.Table, entgroupinfo.Columns, sqlgraph.NewFieldSpec(entgroupinfo.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -152,29 +152,29 @@ func (_u *GroupInfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Desc(); ok {
-		_spec.SetField(groupinfo.FieldDesc, field.TypeString, value)
+		_spec.SetField(entgroupinfo.FieldDesc, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(groupinfo.FieldDesc); ok {
-		_spec.SetField(groupinfo.FieldDesc, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entgroupinfo.FieldDesc); ok {
+		_spec.SetField(entgroupinfo.FieldDesc, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MaxUsers(); ok {
-		_spec.SetField(groupinfo.FieldMaxUsers, field.TypeInt, value)
+		_spec.SetField(entgroupinfo.FieldMaxUsers, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(groupinfo.FieldMaxUsers); ok {
-		_spec.SetField(groupinfo.FieldMaxUsers, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entgroupinfo.FieldMaxUsers); ok {
+		_spec.SetField(entgroupinfo.FieldMaxUsers, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedMaxUsers(); ok {
-		_spec.AddField(groupinfo.FieldMaxUsers, field.TypeInt, value)
+		_spec.AddField(entgroupinfo.FieldMaxUsers, field.TypeInt, value)
 	}
 	if _u.mutation.GroupsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -183,11 +183,11 @@ func (_u *GroupInfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -199,11 +199,11 @@ func (_u *GroupInfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -214,7 +214,7 @@ func (_u *GroupInfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{groupinfo.Label}
+			err = &NotFoundError{entgroupinfo.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -356,7 +356,7 @@ func (_u *GroupInfoUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *G
 }
 
 func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, err error) {
-	_spec := sqlgraph.NewUpdateSpec(groupinfo.Table, groupinfo.Columns, sqlgraph.NewFieldSpec(groupinfo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entgroupinfo.Table, entgroupinfo.Columns, sqlgraph.NewFieldSpec(entgroupinfo.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "GroupInfo.id" for update`)}
@@ -364,12 +364,12 @@ func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, groupinfo.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgroupinfo.FieldId)
 		for _, f := range fields {
-			if !groupinfo.ValidColumn(f) {
+			if !entgroupinfo.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != groupinfo.FieldId {
+			if f != entgroupinfo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -382,29 +382,29 @@ func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, er
 		}
 	}
 	if value, ok := _u.mutation.Desc(); ok {
-		_spec.SetField(groupinfo.FieldDesc, field.TypeString, value)
+		_spec.SetField(entgroupinfo.FieldDesc, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(groupinfo.FieldDesc); ok {
-		_spec.SetField(groupinfo.FieldDesc, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entgroupinfo.FieldDesc); ok {
+		_spec.SetField(entgroupinfo.FieldDesc, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MaxUsers(); ok {
-		_spec.SetField(groupinfo.FieldMaxUsers, field.TypeInt, value)
+		_spec.SetField(entgroupinfo.FieldMaxUsers, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(groupinfo.FieldMaxUsers); ok {
-		_spec.SetField(groupinfo.FieldMaxUsers, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entgroupinfo.FieldMaxUsers); ok {
+		_spec.SetField(entgroupinfo.FieldMaxUsers, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedMaxUsers(); ok {
-		_spec.AddField(groupinfo.FieldMaxUsers, field.TypeInt, value)
+		_spec.AddField(entgroupinfo.FieldMaxUsers, field.TypeInt, value)
 	}
 	if _u.mutation.GroupsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -413,11 +413,11 @@ func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -429,11 +429,11 @@ func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -447,7 +447,7 @@ func (_u *GroupInfoUpdateOne) sqlSave(ctx context.Context) (_node *GroupInfo, er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{groupinfo.Label}
+			err = &NotFoundError{entgroupinfo.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

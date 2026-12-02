@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/group"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/template/ent/group"
 	"github.com/protobuf-orm/ent/entc/integration/template/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -23,7 +23,7 @@ import (
 type GroupQuery struct {
 	config
 	ctx        *QueryContext
-	order      []group.OrderOption
+	order      []entgroup.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Group
 	// additional query fields.
@@ -60,7 +60,7 @@ func (_q *GroupQuery) Unique(unique bool) *GroupQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *GroupQuery) Order(o ...group.OrderOption) *GroupQuery {
+func (_q *GroupQuery) Order(o ...entgroup.OrderOption) *GroupQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -73,7 +73,7 @@ func (_q *GroupQuery) First(ctx context.Context) (*Group, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{group.Label}
+		return nil, &NotFoundError{entgroup.Label}
 	}
 	return nodes[0], nil
 }
@@ -95,7 +95,7 @@ func (_q *GroupQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{group.Label}
+		err = &NotFoundError{entgroup.Label}
 		return
 	}
 	return ids[0], nil
@@ -122,9 +122,9 @@ func (_q *GroupQuery) Only(ctx context.Context) (*Group, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{group.Label}
+		return nil, &NotFoundError{entgroup.Label}
 	default:
-		return nil, &NotSingularError{group.Label}
+		return nil, &NotSingularError{entgroup.Label}
 	}
 }
 
@@ -149,9 +149,9 @@ func (_q *GroupQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{group.Label}
+		err = &NotFoundError{entgroup.Label}
 	default:
-		err = &NotSingularError{group.Label}
+		err = &NotSingularError{entgroup.Label}
 	}
 	return
 }
@@ -190,7 +190,7 @@ func (_q *GroupQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(group.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entgroup.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -254,7 +254,7 @@ func (_q *GroupQuery) Clone() *GroupQuery {
 	return &GroupQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]group.OrderOption{}, _q.order...),
+		order:      append([]entgroup.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Group{}, _q.predicates...),
 		// clone intermediate query.
@@ -274,14 +274,14 @@ func (_q *GroupQuery) Clone() *GroupQuery {
 //	}
 //
 //	client.Group.Query().
-//		GroupBy(group.FieldMaxUsers).
+//		GroupBy(entgroup.FieldMaxUsers).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *GroupQuery) GroupBy(field string, fields ...string) *GroupGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &GroupGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = group.Label
+	grbuild.label = entgroup.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -296,12 +296,12 @@ func (_q *GroupQuery) GroupBy(field string, fields ...string) *GroupGroupBy {
 //	}
 //
 //	client.Group.Query().
-//		Select(group.FieldMaxUsers).
+//		Select(entgroup.FieldMaxUsers).
 //		Scan(ctx, &v)
 func (_q *GroupQuery) Select(fields ...string) *GroupSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &GroupSelect{GroupQuery: _q}
-	sbuild.label = group.Label
+	sbuild.label = entgroup.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -323,7 +323,7 @@ func (_q *GroupQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !group.ValidColumn(f) {
+		if !entgroup.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -378,7 +378,7 @@ func (_q *GroupQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *GroupQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(group.Table, group.Columns, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entgroup.Table, entgroup.Columns, sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -387,9 +387,9 @@ func (_q *GroupQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, group.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgroup.FieldId)
 		for i := range fields {
-			if fields[i] != group.FieldId {
+			if fields[i] != entgroup.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -419,10 +419,10 @@ func (_q *GroupQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *GroupQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(group.Table)
+	t1 := builder.Table(entgroup.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = group.Columns
+		columns = entgroup.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

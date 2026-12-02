@@ -12,7 +12,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
 )
 
 // TweetLikeDelete is the builder for deleting a TweetLike entity.
@@ -43,7 +44,7 @@ func (_d *TweetLikeDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *TweetLikeDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(tweetlike.Table, nil)
+	_spec := sqlgraph.NewDeleteSpec(enttweetlike.Table, nil)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -77,7 +78,7 @@ func (_d *TweetLikeDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{tweetlike.Label}
+		return &NotFoundError{enttweetlike.Label}
 	default:
 		return nil
 	}

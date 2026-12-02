@@ -16,11 +16,16 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
+
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/ent/friendship"
+
+	entgroup "github.com/protobuf-orm/ent/entc/integration/multischema/ent/group"
+
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+
+	entpet "github.com/protobuf-orm/ent/entc/integration/multischema/ent/pet"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -81,11 +86,11 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			friendship.Table: friendship.ValidColumn,
-			group.Table:      group.ValidColumn,
-			parent.Table:     parent.ValidColumn,
-			pet.Table:        pet.ValidColumn,
-			user.Table:       user.ValidColumn,
+			entfriendship.Table: entfriendship.ValidColumn,
+			entgroup.Table:      entgroup.ValidColumn,
+			entparent.Table:     entparent.ValidColumn,
+			entpet.Table:        entpet.ValidColumn,
+			entuser.Table:       entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

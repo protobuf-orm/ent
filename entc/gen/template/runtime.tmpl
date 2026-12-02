@@ -92,13 +92,15 @@ import (
 func init() {
 {{- range $n := $.Nodes }}
 	{{- $pkg := $n.Package }}
+	{{- /* The locals are named as the package was before it had an alias. */}}
+	{{- $local := $n.PackageName }}
 	{{- $schema := base $.Config.Schema }}
 	{{- with $n.RuntimeMixin }}
-		{{ $pkg }}Mixin := {{ $schema }}.{{ $n.Name }}{}.Mixin()
+		{{ $local }}Mixin := {{ $schema }}.{{ $n.Name }}{}.Mixin()
 	{{- end }}
 	{{- with $policies := $n.PolicyPositions }}
 		{{- /* Policies defined in schema and mixins. */}}
-		{{ $pkg }}.Policy = privacy.NewPolicies({{ range $idx := $n.MixedInPolicies }}{{ $pkg }}Mixin[{{ $idx }}],{{ end }}{{ $schema }}.{{ $n.Name }}{})
+		{{ $pkg }}.Policy = privacy.NewPolicies({{ range $idx := $n.MixedInPolicies }}{{ $local }}Mixin[{{ $idx }}],{{ end }}{{ $schema }}.{{ $n.Name }}{})
 		{{ $pkg }}.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 			return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
 				if err := {{ $pkg }}.Policy.EvalMutation(ctx, m); err != nil {
@@ -112,22 +114,22 @@ func init() {
 		{{- /* Hooks defined in schema mixins. */}}
 		{{- with $idx := $n.MixedInHooks }}
 			{{- range $i := $idx }}
-				{{ print $pkg "MixinHooks" $i }} := {{ $pkg }}Mixin[{{ $i }}].Hooks()
+				{{ print $local "MixinHooks" $i }} := {{ $local }}Mixin[{{ $i }}].Hooks()
 			{{- end }}
 		{{- end }}
 		{{- /* If there are hooks defined in the schema. */}}
 		{{- $schemaHooks := false }}{{ range $p := $hooks }}{{ if not $p.MixedIn }}{{ $schemaHooks = true }}{{ end }}{{ end }}
 		{{- if $schemaHooks }}
-			{{ print $pkg "Hooks" }} := {{ $schema }}.{{ $n.Name }}{}.Hooks()
+			{{ print $local "Hooks" }} := {{ $schema }}.{{ $n.Name }}{}.Hooks()
 		{{- end }}
 		{{- range $i, $p := $hooks }}
 			{{- if $n.NumPolicy }}
 				{{ $i = add $i 1 }}
 			{{- end }}
 			{{- if $p.MixedIn }}
-				{{ print $pkg ".Hooks" }}[{{ $i }}] =  {{ print $pkg "MixinHooks" $p.MixinIndex }}[{{ $p.Index }}]
+				{{ print $pkg ".Hooks" }}[{{ $i }}] =  {{ print $local "MixinHooks" $p.MixinIndex }}[{{ $p.Index }}]
 			{{- else }}
-				{{ print $pkg ".Hooks" }}[{{ $i }}] = {{ print $pkg "Hooks" }}[{{ $p.Index }}]
+				{{ print $pkg ".Hooks" }}[{{ $i }}] = {{ print $local "Hooks" }}[{{ $p.Index }}]
 			{{- end }}
 		{{- end }}
 	{{- end }}
@@ -135,45 +137,45 @@ func init() {
 		{{- /* Interceptors defined in schema mixins. */}}
 		{{- with $idx := $n.MixedInInterceptors }}
 			{{- range $i := $idx }}
-				{{ print $pkg "MixinInters" $i }} := {{ $pkg }}Mixin[{{ $i }}].Interceptors()
+				{{ print $local "MixinInters" $i }} := {{ $local }}Mixin[{{ $i }}].Interceptors()
 			{{- end }}
 		{{- end }}
 		{{- /* If there are interceptors defined in the schema. */}}
 		{{- $schemaInters := false }}{{ range $p := $inters }}{{ if not $p.MixedIn }}{{ $schemaInters = true }}{{ end }}{{ end }}
 		{{- if $schemaInters }}
-			{{ print $pkg "Inters" }} := {{ $schema }}.{{ $n.Name }}{}.Interceptors()
+			{{ print $local "Inters" }} := {{ $schema }}.{{ $n.Name }}{}.Interceptors()
 		{{- end }}
 		{{- range $i, $p := $inters }}
 			{{- if $p.MixedIn }}
-				{{ print $pkg ".Interceptors" }}[{{ $i }}] =  {{ print $pkg "MixinInters" $p.MixinIndex }}[{{ $p.Index }}]
+				{{ print $pkg ".Interceptors" }}[{{ $i }}] =  {{ print $local "MixinInters" $p.MixinIndex }}[{{ $p.Index }}]
 			{{- else }}
-				{{ print $pkg ".Interceptors" }}[{{ $i }}] = {{ print $pkg "Inters" }}[{{ $p.Index }}]
+				{{ print $pkg ".Interceptors" }}[{{ $i }}] = {{ print $local "Inters" }}[{{ $p.Index }}]
 			{{- end }}
 		{{- end }}
 	{{- end }}
 	{{- if or $n.HasDefault $n.HasUpdateDefault $n.HasValidators $n.HasValueScanner }}
 		{{- with $idx := $n.MixedInFields }}
 			{{- range $i := $idx }}
-				{{ print $pkg "MixinFields" $i }} := {{ $pkg }}Mixin[{{ $i }}].Fields()
-				_ = {{ $pkg }}MixinFields{{ $i }}
+				{{ print $local "MixinFields" $i }} := {{ $local }}Mixin[{{ $i }}].Fields()
+				_ = {{ $local }}MixinFields{{ $i }}
 			{{- end }}
 		{{- end }}
 		{{- $fields := $n.Fields }}{{ if $n.HasOneFieldId }}{{ if $n.Id.UserDefined }}{{ $fields = append $fields $n.Id }}{{ end }}{{ end }}
 		{{- with $fields }}
-			{{ $pkg }}Fields := {{ $schema }}.{{ $n.Name }}{}.Fields()
-			_ = {{ $pkg }}Fields
+			{{ $local }}Fields := {{ $schema }}.{{ $n.Name }}{}.Fields()
+			_ = {{ $local }}Fields
 		{{- end }}
 		{{- range $i, $f := $fields }}
-			{{- $desc := print $pkg "Desc" $f.StructField }}
+			{{- $desc := print $local "Desc" $f.StructField }}
 			{{- $idscan := and $n.HasOneFieldId (eq $f.Name $n.Id.Name) }}
 			{{- /* enum default values handled near their declarations (in type package). */}}
 			{{- $descscan := and $f.HasValueScanner (or (not $idscan) (eq $n.Storage.Name "sql")) }}
 			{{- if or (and $f.Default (not $f.IsEnum)) $f.UpdateDefault $f.Validators $descscan }}
 				// {{ $desc }} is the schema descriptor for {{ $f.Name }} field.
 				{{- if $f.Position.MixedIn }}
-					{{ $desc }} := {{ print $pkg "MixinFields" $f.Position.MixinIndex }}[{{ $f.Position.Index }}].Descriptor()
+					{{ $desc }} := {{ print $local "MixinFields" $f.Position.MixinIndex }}[{{ $f.Position.Index }}].Descriptor()
 				{{- else }}
-					{{ $desc }} := {{ $pkg }}Fields[{{ $f.Position.Index }}].Descriptor()
+					{{ $desc }} := {{ $local }}Fields[{{ $f.Position.Index }}].Descriptor()
 				{{- end }}
 			{{- end }}
 			{{- if and $f.Default (not $f.IsEnum) }}

@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/node"
+	entnode "github.com/protobuf-orm/ent/entc/integration/ent/node"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -153,26 +153,26 @@ func (_c *NodeCreate) sqlSave(ctx context.Context) (*Node, error) {
 func (_c *NodeCreate) createSpec() (*Node, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Node{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(node.Table, sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entnode.Table, sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Value(); ok {
-		_spec.SetField(node.FieldValue, field.TypeInt, value)
+		_spec.SetField(entnode.FieldValue, field.TypeInt, value)
 		_node.Value = value
 	}
 	if value, ok := _c.mutation.UpdatedAt(); ok {
-		_spec.SetField(node.FieldUpdatedAt, field.TypeTime, value)
+		_spec.SetField(entnode.FieldUpdatedAt, field.TypeTime, value)
 		_node.UpdatedAt = &value
 	}
 	if nodes := _c.mutation.PrevIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   node.PrevTable,
-			Columns: []string{node.PrevColumn},
+			Table:   entnode.PrevTable,
+			Columns: []string{entnode.PrevColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -185,11 +185,11 @@ func (_c *NodeCreate) createSpec() (*Node, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   node.NextTable,
-			Columns: []string{node.NextColumn},
+			Table:   entnode.NextTable,
+			Columns: []string{entnode.NextColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(node.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entnode.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -251,43 +251,43 @@ type (
 
 // SetValue sets the "value" field.
 func (u *NodeUpsert) SetValue(v int) *NodeUpsert {
-	u.Set(node.FieldValue, v)
+	u.Set(entnode.FieldValue, v)
 	return u
 }
 
 // UpdateValue sets the "value" field to the value that was provided on create.
 func (u *NodeUpsert) UpdateValue() *NodeUpsert {
-	u.SetExcluded(node.FieldValue)
+	u.SetExcluded(entnode.FieldValue)
 	return u
 }
 
 // AddValue adds v to the "value" field.
 func (u *NodeUpsert) AddValue(v int) *NodeUpsert {
-	u.Add(node.FieldValue, v)
+	u.Add(entnode.FieldValue, v)
 	return u
 }
 
 // ClearValue clears the value of the "value" field.
 func (u *NodeUpsert) ClearValue() *NodeUpsert {
-	u.SetNull(node.FieldValue)
+	u.SetNull(entnode.FieldValue)
 	return u
 }
 
 // SetUpdatedAt sets the "updated_at" field.
 func (u *NodeUpsert) SetUpdatedAt(v time.Time) *NodeUpsert {
-	u.Set(node.FieldUpdatedAt, v)
+	u.Set(entnode.FieldUpdatedAt, v)
 	return u
 }
 
 // UpdateUpdatedAt sets the "updated_at" field to the value that was provided on create.
 func (u *NodeUpsert) UpdateUpdatedAt() *NodeUpsert {
-	u.SetExcluded(node.FieldUpdatedAt)
+	u.SetExcluded(entnode.FieldUpdatedAt)
 	return u
 }
 
 // ClearUpdatedAt clears the value of the "updated_at" field.
 func (u *NodeUpsert) ClearUpdatedAt() *NodeUpsert {
-	u.SetNull(node.FieldUpdatedAt)
+	u.SetNull(entnode.FieldUpdatedAt)
 	return u
 }
 

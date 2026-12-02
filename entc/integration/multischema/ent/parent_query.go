@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/internal"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/multischema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type ParentQuery struct {
 	config
 	ctx        *QueryContext
-	order      []parent.OrderOption
+	order      []entparent.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Parent
 	withChild  *UserQuery
@@ -62,7 +62,7 @@ func (_q *ParentQuery) Unique(unique bool) *ParentQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ParentQuery) Order(o ...parent.OrderOption) *ParentQuery {
+func (_q *ParentQuery) Order(o ...entparent.OrderOption) *ParentQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *ParentQuery) QueryChild() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(parent.Table, parent.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, parent.ChildTable, parent.ChildColumn),
+			sqlgraph.From(entparent.Table, entparent.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entparent.ChildTable, entparent.ChildColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -104,9 +104,9 @@ func (_q *ParentQuery) QueryParent() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(parent.Table, parent.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, parent.ParentTable, parent.ParentColumn),
+			sqlgraph.From(entparent.Table, entparent.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entparent.ParentTable, entparent.ParentColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -125,7 +125,7 @@ func (_q *ParentQuery) First(ctx context.Context) (*Parent, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{parent.Label}
+		return nil, &NotFoundError{entparent.Label}
 	}
 	return nodes[0], nil
 }
@@ -147,7 +147,7 @@ func (_q *ParentQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{parent.Label}
+		err = &NotFoundError{entparent.Label}
 		return
 	}
 	return ids[0], nil
@@ -174,9 +174,9 @@ func (_q *ParentQuery) Only(ctx context.Context) (*Parent, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{parent.Label}
+		return nil, &NotFoundError{entparent.Label}
 	default:
-		return nil, &NotSingularError{parent.Label}
+		return nil, &NotSingularError{entparent.Label}
 	}
 }
 
@@ -201,9 +201,9 @@ func (_q *ParentQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{parent.Label}
+		err = &NotFoundError{entparent.Label}
 	default:
-		err = &NotSingularError{parent.Label}
+		err = &NotSingularError{entparent.Label}
 	}
 	return
 }
@@ -242,7 +242,7 @@ func (_q *ParentQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(parent.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entparent.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -306,7 +306,7 @@ func (_q *ParentQuery) Clone() *ParentQuery {
 	return &ParentQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]parent.OrderOption{}, _q.order...),
+		order:      append([]entparent.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Parent{}, _q.predicates...),
 		withChild:  _q.withChild.Clone(),
@@ -351,14 +351,14 @@ func (_q *ParentQuery) WithParent(opts ...func(*UserQuery)) *ParentQuery {
 //	}
 //
 //	client.Parent.Query().
-//		GroupBy(parent.FieldByAdoption).
+//		GroupBy(entparent.FieldByAdoption).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ParentQuery) GroupBy(field string, fields ...string) *ParentGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ParentGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = parent.Label
+	grbuild.label = entparent.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -373,12 +373,12 @@ func (_q *ParentQuery) GroupBy(field string, fields ...string) *ParentGroupBy {
 //	}
 //
 //	client.Parent.Query().
-//		Select(parent.FieldByAdoption).
+//		Select(entparent.FieldByAdoption).
 //		Scan(ctx, &v)
 func (_q *ParentQuery) Select(fields ...string) *ParentSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ParentSelect{ParentQuery: _q}
-	sbuild.label = parent.Label
+	sbuild.label = entparent.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -400,7 +400,7 @@ func (_q *ParentQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !parent.ValidColumn(f) {
+		if !entparent.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -474,7 +474,7 @@ func (_q *ParentQuery) loadChild(ctx context.Context, query *UserQuery, nodes []
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -503,7 +503,7 @@ func (_q *ParentQuery) loadParent(ctx context.Context, query *UserQuery, nodes [
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -535,7 +535,7 @@ func (_q *ParentQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ParentQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(parent.Table, parent.Columns, sqlgraph.NewFieldSpec(parent.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entparent.Table, entparent.Columns, sqlgraph.NewFieldSpec(entparent.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -544,17 +544,17 @@ func (_q *ParentQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, parent.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entparent.FieldId)
 		for i := range fields {
-			if fields[i] != parent.FieldId {
+			if fields[i] != entparent.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withChild != nil {
-			_spec.Node.AddColumnOnce(parent.FieldUserId)
+			_spec.Node.AddColumnOnce(entparent.FieldUserId)
 		}
 		if _q.withParent != nil {
-			_spec.Node.AddColumnOnce(parent.FieldParentsId)
+			_spec.Node.AddColumnOnce(entparent.FieldParentsId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -582,10 +582,10 @@ func (_q *ParentQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ParentQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(parent.Table)
+	t1 := builder.Table(entparent.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = parent.Columns
+		columns = entparent.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

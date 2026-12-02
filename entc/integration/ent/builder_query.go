@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/builder"
+	entbuilder "github.com/protobuf-orm/ent/entc/integration/ent/builder"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type BuilderQuery struct {
 	config
 	ctx        *QueryContext
-	order      []builder.OrderOption
+	order      []entbuilder.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Builder
 	modifiers  []func(*sql.Selector)
@@ -59,7 +59,7 @@ func (_q *BuilderQuery) Unique(unique bool) *BuilderQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *BuilderQuery) Order(o ...builder.OrderOption) *BuilderQuery {
+func (_q *BuilderQuery) Order(o ...entbuilder.OrderOption) *BuilderQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -72,7 +72,7 @@ func (_q *BuilderQuery) First(ctx context.Context) (*Builder, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{builder.Label}
+		return nil, &NotFoundError{entbuilder.Label}
 	}
 	return nodes[0], nil
 }
@@ -94,7 +94,7 @@ func (_q *BuilderQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{builder.Label}
+		err = &NotFoundError{entbuilder.Label}
 		return
 	}
 	return ids[0], nil
@@ -121,9 +121,9 @@ func (_q *BuilderQuery) Only(ctx context.Context) (*Builder, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{builder.Label}
+		return nil, &NotFoundError{entbuilder.Label}
 	default:
-		return nil, &NotSingularError{builder.Label}
+		return nil, &NotSingularError{entbuilder.Label}
 	}
 }
 
@@ -148,9 +148,9 @@ func (_q *BuilderQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{builder.Label}
+		err = &NotFoundError{entbuilder.Label}
 	default:
-		err = &NotSingularError{builder.Label}
+		err = &NotSingularError{entbuilder.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *BuilderQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(builder.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entbuilder.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -253,7 +253,7 @@ func (_q *BuilderQuery) Clone() *BuilderQuery {
 	return &BuilderQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]builder.OrderOption{}, _q.order...),
+		order:      append([]entbuilder.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Builder{}, _q.predicates...),
 		// clone intermediate query.
@@ -269,7 +269,7 @@ func (_q *BuilderQuery) GroupBy(field string, fields ...string) *BuilderGroupBy 
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &BuilderGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = builder.Label
+	grbuild.label = entbuilder.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -279,7 +279,7 @@ func (_q *BuilderQuery) GroupBy(field string, fields ...string) *BuilderGroupBy 
 func (_q *BuilderQuery) Select(fields ...string) *BuilderSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &BuilderSelect{BuilderQuery: _q}
-	sbuild.label = builder.Label
+	sbuild.label = entbuilder.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -301,7 +301,7 @@ func (_q *BuilderQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !builder.ValidColumn(f) {
+		if !entbuilder.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -356,7 +356,7 @@ func (_q *BuilderQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *BuilderQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(builder.Table, builder.Columns, sqlgraph.NewFieldSpec(builder.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entbuilder.Table, entbuilder.Columns, sqlgraph.NewFieldSpec(entbuilder.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -365,9 +365,9 @@ func (_q *BuilderQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, builder.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entbuilder.FieldId)
 		for i := range fields {
-			if fields[i] != builder.FieldId {
+			if fields[i] != entbuilder.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -397,10 +397,10 @@ func (_q *BuilderQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *BuilderQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builderC := sql.Dialect(_q.driver.Dialect())
-	t1 := builderC.Table(builder.Table)
+	t1 := builderC.Table(entbuilder.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = builder.Columns
+		columns = entbuilder.Columns
 	}
 	selector := builderC.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

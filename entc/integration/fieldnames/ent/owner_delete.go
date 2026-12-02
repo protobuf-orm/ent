@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 )
 
 // OwnerDelete is the builder for deleting a Owner entity.
@@ -44,7 +45,7 @@ func (_d *OwnerDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *OwnerDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(owner.Table, sqlgraph.NewFieldSpec(owner.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entowner.Table, sqlgraph.NewFieldSpec(entowner.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *OwnerDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{owner.Label}
+		return &NotFoundError{entowner.Label}
 	default:
 		return nil
 	}

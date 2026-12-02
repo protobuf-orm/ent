@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,7 +93,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`versioned: missing required field "User.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := user.NameValidator(v); err != nil {
+		if err := versioneduser.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`versioned: validator failed for field "User.name": %w`, err)}
 		}
 	}
@@ -121,18 +121,18 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versioneduser.Table, sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt32, value)
+		_spec.SetField(versioneduser.FieldAge, field.TypeInt32, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(versioneduser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Address(); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, value)
+		_spec.SetField(versioneduser.FieldAddress, field.TypeString, value)
 		_node.Address = value
 	}
 	return _node, _spec

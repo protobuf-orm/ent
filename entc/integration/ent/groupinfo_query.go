@@ -16,8 +16,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -26,7 +26,7 @@ import (
 type GroupInfoQuery struct {
 	config
 	ctx             *QueryContext
-	order           []groupinfo.OrderOption
+	order           []entgroupinfo.OrderOption
 	inters          []Interceptor
 	predicates      []predicate.GroupInfo
 	withGroups      *GroupQuery
@@ -63,7 +63,7 @@ func (_q *GroupInfoQuery) Unique(unique bool) *GroupInfoQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *GroupInfoQuery) Order(o ...groupinfo.OrderOption) *GroupInfoQuery {
+func (_q *GroupInfoQuery) Order(o ...entgroupinfo.OrderOption) *GroupInfoQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *GroupInfoQuery) QueryGroups() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(groupinfo.Table, groupinfo.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, groupinfo.GroupsTable, groupinfo.GroupsColumn),
+			sqlgraph.From(entgroupinfo.Table, entgroupinfo.FieldId, selector),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entgroupinfo.GroupsTable, entgroupinfo.GroupsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -98,7 +98,7 @@ func (_q *GroupInfoQuery) First(ctx context.Context) (*GroupInfo, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{groupinfo.Label}
+		return nil, &NotFoundError{entgroupinfo.Label}
 	}
 	return nodes[0], nil
 }
@@ -120,7 +120,7 @@ func (_q *GroupInfoQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{groupinfo.Label}
+		err = &NotFoundError{entgroupinfo.Label}
 		return
 	}
 	return ids[0], nil
@@ -147,9 +147,9 @@ func (_q *GroupInfoQuery) Only(ctx context.Context) (*GroupInfo, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{groupinfo.Label}
+		return nil, &NotFoundError{entgroupinfo.Label}
 	default:
-		return nil, &NotSingularError{groupinfo.Label}
+		return nil, &NotSingularError{entgroupinfo.Label}
 	}
 }
 
@@ -174,9 +174,9 @@ func (_q *GroupInfoQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{groupinfo.Label}
+		err = &NotFoundError{entgroupinfo.Label}
 	default:
-		err = &NotSingularError{groupinfo.Label}
+		err = &NotSingularError{entgroupinfo.Label}
 	}
 	return
 }
@@ -215,7 +215,7 @@ func (_q *GroupInfoQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(groupinfo.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entgroupinfo.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -279,7 +279,7 @@ func (_q *GroupInfoQuery) Clone() *GroupInfoQuery {
 	return &GroupInfoQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]groupinfo.OrderOption{}, _q.order...),
+		order:      append([]entgroupinfo.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.GroupInfo{}, _q.predicates...),
 		withGroups: _q.withGroups.Clone(),
@@ -312,14 +312,14 @@ func (_q *GroupInfoQuery) WithGroups(opts ...func(*GroupQuery)) *GroupInfoQuery 
 //	}
 //
 //	client.GroupInfo.Query().
-//		GroupBy(groupinfo.FieldDesc).
+//		GroupBy(entgroupinfo.FieldDesc).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *GroupInfoQuery) GroupBy(field string, fields ...string) *GroupInfoGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &GroupInfoGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = groupinfo.Label
+	grbuild.label = entgroupinfo.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -334,12 +334,12 @@ func (_q *GroupInfoQuery) GroupBy(field string, fields ...string) *GroupInfoGrou
 //	}
 //
 //	client.GroupInfo.Query().
-//		Select(groupinfo.FieldDesc).
+//		Select(entgroupinfo.FieldDesc).
 //		Scan(ctx, &v)
 func (_q *GroupInfoQuery) Select(fields ...string) *GroupInfoSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &GroupInfoSelect{GroupInfoQuery: _q}
-	sbuild.label = groupinfo.Label
+	sbuild.label = entgroupinfo.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -361,7 +361,7 @@ func (_q *GroupInfoQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !groupinfo.ValidColumn(f) {
+		if !entgroupinfo.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -443,7 +443,7 @@ func (_q *GroupInfoQuery) loadGroups(ctx context.Context, query *GroupQuery, nod
 	}
 	query.withFKs = true
 	query.Where(predicate.Group(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(groupinfo.GroupsColumn), fks...))
+		s.Where(sql.InValues(s.C(entgroupinfo.GroupsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -476,7 +476,7 @@ func (_q *GroupInfoQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *GroupInfoQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(groupinfo.Table, groupinfo.Columns, sqlgraph.NewFieldSpec(groupinfo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entgroupinfo.Table, entgroupinfo.Columns, sqlgraph.NewFieldSpec(entgroupinfo.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -485,9 +485,9 @@ func (_q *GroupInfoQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, groupinfo.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgroupinfo.FieldId)
 		for i := range fields {
-			if fields[i] != groupinfo.FieldId {
+			if fields[i] != entgroupinfo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -517,10 +517,10 @@ func (_q *GroupInfoQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *GroupInfoQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(groupinfo.Table)
+	t1 := builder.Table(entgroupinfo.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = groupinfo.Columns
+		columns = entgroupinfo.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

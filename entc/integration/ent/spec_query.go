@@ -16,9 +16,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -26,7 +26,7 @@ import (
 type SpecQuery struct {
 	config
 	ctx           *QueryContext
-	order         []spec.OrderOption
+	order         []entspec.OrderOption
 	inters        []Interceptor
 	predicates    []predicate.Spec
 	withCard      *CardQuery
@@ -63,7 +63,7 @@ func (_q *SpecQuery) Unique(unique bool) *SpecQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *SpecQuery) Order(o ...spec.OrderOption) *SpecQuery {
+func (_q *SpecQuery) Order(o ...entspec.OrderOption) *SpecQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *SpecQuery) QueryCard() *CardQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(spec.Table, spec.FieldId, selector),
-			sqlgraph.To(card.Table, card.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, spec.CardTable, spec.CardPrimaryKey...),
+			sqlgraph.From(entspec.Table, entspec.FieldId, selector),
+			sqlgraph.To(entcard.Table, entcard.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entspec.CardTable, entspec.CardPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -98,7 +98,7 @@ func (_q *SpecQuery) First(ctx context.Context) (*Spec, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{spec.Label}
+		return nil, &NotFoundError{entspec.Label}
 	}
 	return nodes[0], nil
 }
@@ -120,7 +120,7 @@ func (_q *SpecQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{spec.Label}
+		err = &NotFoundError{entspec.Label}
 		return
 	}
 	return ids[0], nil
@@ -147,9 +147,9 @@ func (_q *SpecQuery) Only(ctx context.Context) (*Spec, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{spec.Label}
+		return nil, &NotFoundError{entspec.Label}
 	default:
-		return nil, &NotSingularError{spec.Label}
+		return nil, &NotSingularError{entspec.Label}
 	}
 }
 
@@ -174,9 +174,9 @@ func (_q *SpecQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{spec.Label}
+		err = &NotFoundError{entspec.Label}
 	default:
-		err = &NotSingularError{spec.Label}
+		err = &NotSingularError{entspec.Label}
 	}
 	return
 }
@@ -215,7 +215,7 @@ func (_q *SpecQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(spec.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entspec.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -279,7 +279,7 @@ func (_q *SpecQuery) Clone() *SpecQuery {
 	return &SpecQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]spec.OrderOption{}, _q.order...),
+		order:      append([]entspec.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Spec{}, _q.predicates...),
 		withCard:   _q.withCard.Clone(),
@@ -307,7 +307,7 @@ func (_q *SpecQuery) GroupBy(field string, fields ...string) *SpecGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &SpecGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = spec.Label
+	grbuild.label = entspec.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -317,7 +317,7 @@ func (_q *SpecQuery) GroupBy(field string, fields ...string) *SpecGroupBy {
 func (_q *SpecQuery) Select(fields ...string) *SpecSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &SpecSelect{SpecQuery: _q}
-	sbuild.label = spec.Label
+	sbuild.label = entspec.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -339,7 +339,7 @@ func (_q *SpecQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !spec.ValidColumn(f) {
+		if !entspec.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -411,11 +411,11 @@ func (_q *SpecQuery) loadCard(ctx context.Context, query *CardQuery, nodes []*Sp
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(spec.CardTable)
-		s.Join(joinT).On(s.C(card.FieldId), joinT.C(spec.CardPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(spec.CardPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entspec.CardTable)
+		s.Join(joinT).On(s.C(entcard.FieldId), joinT.C(entspec.CardPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entspec.CardPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(spec.CardPrimaryKey[0]))
+		s.Select(joinT.C(entspec.CardPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -474,7 +474,7 @@ func (_q *SpecQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *SpecQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(spec.Table, spec.Columns, sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entspec.Table, entspec.Columns, sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -483,9 +483,9 @@ func (_q *SpecQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, spec.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entspec.FieldId)
 		for i := range fields {
-			if fields[i] != spec.FieldId {
+			if fields[i] != entspec.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -515,10 +515,10 @@ func (_q *SpecQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *SpecQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(spec.Table)
+	t1 := builder.Table(entspec.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = spec.Columns
+		columns = entspec.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

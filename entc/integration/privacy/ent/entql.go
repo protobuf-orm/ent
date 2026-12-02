@@ -8,9 +8,9 @@ package ent
 
 import (
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -23,48 +23,48 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 3)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   task.Table,
-			Columns: task.Columns,
+			Table:   enttask.Table,
+			Columns: enttask.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: task.FieldId,
+				Column: enttask.FieldId,
 			},
 		},
 		Type: "Task",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			task.FieldTitle:       {Type: field.TypeString, Column: task.FieldTitle},
-			task.FieldDescription: {Type: field.TypeString, Column: task.FieldDescription},
-			task.FieldStatus:      {Type: field.TypeEnum, Column: task.FieldStatus},
-			task.FieldUuid:        {Type: field.TypeUuid, Column: task.FieldUuid},
+			enttask.FieldTitle:       {Type: field.TypeString, Column: enttask.FieldTitle},
+			enttask.FieldDescription: {Type: field.TypeString, Column: enttask.FieldDescription},
+			enttask.FieldStatus:      {Type: field.TypeEnum, Column: enttask.FieldStatus},
+			enttask.FieldUuid:        {Type: field.TypeUuid, Column: enttask.FieldUuid},
 		},
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   team.Table,
-			Columns: team.Columns,
+			Table:   entteam.Table,
+			Columns: entteam.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: team.FieldId,
+				Column: entteam.FieldId,
 			},
 		},
 		Type: "Team",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			team.FieldName: {Type: field.TypeString, Column: team.FieldName},
+			entteam.FieldName: {Type: field.TypeString, Column: entteam.FieldName},
 		},
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   user.Table,
-			Columns: user.Columns,
+			Table:   entuser.Table,
+			Columns: entuser.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: user.FieldId,
+				Column: entuser.FieldId,
 			},
 		},
 		Type: "User",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			user.FieldName: {Type: field.TypeString, Column: user.FieldName},
-			user.FieldAge:  {Type: field.TypeUint, Column: user.FieldAge},
+			entuser.FieldName: {Type: field.TypeString, Column: entuser.FieldName},
+			entuser.FieldAge:  {Type: field.TypeUint, Column: entuser.FieldAge},
 		},
 	}
 	graph.MustAddE(
@@ -72,8 +72,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 		},
 		"Task",
@@ -84,8 +84,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 		},
 		"Task",
@@ -96,8 +96,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   team.TasksTable,
-			Columns: team.TasksPrimaryKey,
+			Table:   entteam.TasksTable,
+			Columns: entteam.TasksPrimaryKey,
 			Bidi:    false,
 		},
 		"Team",
@@ -108,8 +108,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   team.UsersTable,
-			Columns: team.UsersPrimaryKey,
+			Table:   entteam.UsersTable,
+			Columns: entteam.UsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Team",
@@ -120,8 +120,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.TeamsTable,
-			Columns: user.TeamsPrimaryKey,
+			Table:   entuser.TeamsTable,
+			Columns: entuser.TeamsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -132,8 +132,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.TasksTable,
-			Columns: []string{user.TasksColumn},
+			Table:   entuser.TasksTable,
+			Columns: []string{entuser.TasksColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -185,27 +185,27 @@ func (f *TaskFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *TaskFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(task.FieldId))
+	f.Where(p.Field(enttask.FieldId))
 }
 
 // WhereTitle applies the entql string predicate on the title field.
 func (f *TaskFilter) WhereTitle(p entql.StringP) {
-	f.Where(p.Field(task.FieldTitle))
+	f.Where(p.Field(enttask.FieldTitle))
 }
 
 // WhereDescription applies the entql string predicate on the description field.
 func (f *TaskFilter) WhereDescription(p entql.StringP) {
-	f.Where(p.Field(task.FieldDescription))
+	f.Where(p.Field(enttask.FieldDescription))
 }
 
 // WhereStatus applies the entql string predicate on the status field.
 func (f *TaskFilter) WhereStatus(p entql.StringP) {
-	f.Where(p.Field(task.FieldStatus))
+	f.Where(p.Field(enttask.FieldStatus))
 }
 
 // WhereUuid applies the entql [16]byte predicate on the uuid field.
 func (f *TaskFilter) WhereUuid(p entql.ValueP) {
-	f.Where(p.Field(task.FieldUuid))
+	f.Where(p.Field(enttask.FieldUuid))
 }
 
 // WhereHasTeams applies a predicate to check if query has an edge teams.
@@ -273,12 +273,12 @@ func (f *TeamFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *TeamFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(team.FieldId))
+	f.Where(p.Field(entteam.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *TeamFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(team.FieldName))
+	f.Where(p.Field(entteam.FieldName))
 }
 
 // WhereHasTasks applies a predicate to check if query has an edge tasks.
@@ -346,17 +346,17 @@ func (f *UserFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(user.FieldId))
+	f.Where(p.Field(entuser.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *UserFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(user.FieldName))
+	f.Where(p.Field(entuser.FieldName))
 }
 
 // WhereAge applies the entql uint predicate on the age field.
 func (f *UserFilter) WhereAge(p entql.UintP) {
-	f.Where(p.Field(user.FieldAge))
+	f.Where(p.Field(entuser.FieldAge))
 }
 
 // WhereHasTeams applies a predicate to check if query has an edge teams.

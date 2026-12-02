@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 )
 
 // Owner is the model entity for the Owner schema.
@@ -45,7 +45,7 @@ func (e OwnerEdges) EdgeOrErr() (*Item, error) {
 	if e.Edge != nil {
 		return e.Edge, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: item.Label}
+		return nil, &NotFoundError{label: entitem.Label}
 	}
 	return nil, &NotLoadedError{edge: "edge"}
 }
@@ -55,9 +55,9 @@ func (*Owner) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case owner.FieldId, owner.FieldField:
+		case entowner.FieldId, entowner.FieldField:
 			values[i] = new(sql.NullInt64)
-		case owner.ForeignKeys[0]: // owner_edge
+		case entowner.ForeignKeys[0]: // owner_edge
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -74,20 +74,20 @@ func (_m *Owner) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case owner.FieldId:
+		case entowner.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case owner.FieldField:
+		case entowner.FieldField:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field field", values[i])
 			} else if value.Valid {
 				_m.Field = new(int)
 				*_m.Field = int(value.Int64)
 			}
-		case owner.ForeignKeys[0]:
+		case entowner.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field owner_edge", value)
 			} else if value.Valid {

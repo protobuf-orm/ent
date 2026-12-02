@@ -9,7 +9,7 @@ package ent
 import (
 	"uuid"
 
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/returning/ent/schema"
 )
 
@@ -21,6 +21,6 @@ func init() {
 	_ = itemFields
 	// itemDescId is the schema descriptor for id field.
 	itemDescId := itemFields[0].Descriptor()
-	// item.DefaultId holds the default value on creation for the id field.
-	item.DefaultId = itemDescId.Default.(func() uuid.UUID)
+	// entitem.DefaultId holds the default value on creation for the id field.
+	entitem.DefaultId = itemDescId.Default.(func() uuid.UUID)
 }

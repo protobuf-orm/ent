@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -58,13 +58,13 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldTags:
+		case entuser.FieldTags:
 			values[i] = new([]byte)
-		case user.FieldAge:
+		case entuser.FieldAge:
 			values[i] = new(sql.NullFloat64)
-		case user.FieldId:
+		case entuser.FieldId:
 			values[i] = new(sql.NullInt64)
-		case user.FieldFirstName, user.FieldLastName:
+		case entuser.FieldFirstName, entuser.FieldLastName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -81,31 +81,31 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldAge:
+		case entuser.FieldAge:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = value.Float64
 			}
-		case user.FieldFirstName:
+		case entuser.FieldFirstName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field first_name", values[i])
 			} else if value.Valid {
 				_m.FirstName = value.String
 			}
-		case user.FieldLastName:
+		case entuser.FieldLastName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field last_name", values[i])
 			} else if value.Valid {
 				_m.LastName = value.String
 			}
-		case user.FieldTags:
+		case entuser.FieldTags:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field tags", values[i])
 			} else if value != nil && len(*value) > 0 {

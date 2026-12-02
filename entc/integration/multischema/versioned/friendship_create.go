@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -117,14 +117,14 @@ func (_c *FriendshipCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FriendshipCreate) defaults() {
 	if _, ok := _c.mutation.Weight(); !ok {
-		if _, ok := _c.mutation.FieldExpr(friendship.FieldWeight); !ok {
-			v := friendship.DefaultWeight
+		if _, ok := _c.mutation.FieldExpr(versionedfriendship.FieldWeight); !ok {
+			v := versionedfriendship.DefaultWeight
 			_c.mutation.SetWeight(v)
 		}
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(friendship.FieldCreatedAt); !ok {
-			v := friendship.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(versionedfriendship.FieldCreatedAt); !ok {
+			v := versionedfriendship.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -177,26 +177,26 @@ func (_c *FriendshipCreate) sqlSave(ctx context.Context) (*Friendship, error) {
 func (_c *FriendshipCreate) createSpec() (*Friendship, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Friendship{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(friendship.Table, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versionedfriendship.Table, sqlgraph.NewFieldSpec(versionedfriendship.FieldId, field.TypeInt))
 	)
 	_spec.Schema = _c.schemaConfig.Friendship
 	if value, ok := _c.mutation.Weight(); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(versionedfriendship.FieldWeight, field.TypeInt, value)
 		_node.Weight = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(versionedfriendship.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.UserTable,
-			Columns: []string{friendship.UserColumn},
+			Table:   versionedfriendship.UserTable,
+			Columns: []string{versionedfriendship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Friendship
@@ -210,11 +210,11 @@ func (_c *FriendshipCreate) createSpec() (*Friendship, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.FriendTable,
-			Columns: []string{friendship.FriendColumn},
+			Table:   versionedfriendship.FriendTable,
+			Columns: []string{versionedfriendship.FriendColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Friendship

@@ -12,9 +12,9 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -99,7 +99,7 @@ func (_c *TeamCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Team.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := team.NameValidator(v); err != nil {
+		if err := entteam.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Team.name": %w`, err)}
 		}
 	}
@@ -127,21 +127,21 @@ func (_c *TeamCreate) sqlSave(ctx context.Context) (*Team, error) {
 func (_c *TeamCreate) createSpec() (*Team, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Team{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(team.Table, sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entteam.Table, sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(team.FieldName, field.TypeString, value)
+		_spec.SetField(entteam.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.TasksIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   team.TasksTable,
-			Columns: team.TasksPrimaryKey,
+			Table:   entteam.TasksTable,
+			Columns: entteam.TasksPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(task.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttask.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -153,11 +153,11 @@ func (_c *TeamCreate) createSpec() (*Team, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   team.UsersTable,
-			Columns: team.UsersPrimaryKey,
+			Table:   entteam.UsersTable,
+			Columns: entteam.UsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

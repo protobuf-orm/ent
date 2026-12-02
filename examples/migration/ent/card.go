@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 )
 
 // Card is the model entity for the Card schema.
@@ -55,7 +55,7 @@ func (e CardEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -74,11 +74,11 @@ func (*Card) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId, card.FieldOwnerId:
+		case entcard.FieldId, entcard.FieldOwnerId:
 			values[i] = new(sql.NullInt64)
-		case card.FieldType, card.FieldNumberHash, card.FieldCvvHash:
+		case entcard.FieldType, entcard.FieldNumberHash, entcard.FieldCvvHash:
 			values[i] = new(sql.NullString)
-		case card.FieldExpiresAt:
+		case entcard.FieldExpiresAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -95,37 +95,37 @@ func (_m *Card) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId:
+		case entcard.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case card.FieldType:
+		case entcard.FieldType:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field type", values[i])
 			} else if value.Valid {
 				_m.Type = value.String
 			}
-		case card.FieldNumberHash:
+		case entcard.FieldNumberHash:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field number_hash", values[i])
 			} else if value.Valid {
 				_m.NumberHash = value.String
 			}
-		case card.FieldCvvHash:
+		case entcard.FieldCvvHash:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field cvv_hash", values[i])
 			} else if value.Valid {
 				_m.CvvHash = value.String
 			}
-		case card.FieldExpiresAt:
+		case entcard.FieldExpiresAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field expires_at", values[i])
 			} else if value.Valid {
 				_m.ExpiresAt = value.Time
 			}
-		case card.FieldOwnerId:
+		case entcard.FieldOwnerId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field owner_id", values[i])
 			} else if value.Valid {

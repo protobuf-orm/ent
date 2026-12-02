@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/api"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entapi "github.com/protobuf-orm/ent/entc/integration/ent/api"
 )
 
 // ApiDelete is the builder for deleting a Api entity.
@@ -44,7 +45,7 @@ func (_d *ApiDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ApiDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(api.Table, sqlgraph.NewFieldSpec(api.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entapi.Table, sqlgraph.NewFieldSpec(entapi.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *ApiDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{api.Label}
+		return &NotFoundError{entapi.Label}
 	default:
 		return nil
 	}

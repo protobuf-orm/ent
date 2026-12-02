@@ -7,8 +7,8 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -22,36 +22,36 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 2)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   item.Table,
-			Columns: item.Columns,
+			Table:   entitem.Table,
+			Columns: entitem.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: item.FieldId,
+				Column: entitem.FieldId,
 			},
 		},
 		Type: "Item",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			item.FieldField:  {Type: field.TypeInt, Column: item.FieldField},
-			item.FieldFields: {Type: field.TypeInt, Column: item.FieldFields},
-			item.FieldEdge:   {Type: field.TypeInt, Column: item.FieldEdge},
-			item.FieldIds:    {Type: field.TypeInt, Column: item.FieldIds},
-			item.FieldWhere:  {Type: field.TypeInt, Column: item.FieldWhere},
-			item.FieldOp:     {Type: field.TypeInt, Column: item.FieldOp},
-			item.FieldType:   {Type: field.TypeInt, Column: item.FieldType},
+			entitem.FieldField:  {Type: field.TypeInt, Column: entitem.FieldField},
+			entitem.FieldFields: {Type: field.TypeInt, Column: entitem.FieldFields},
+			entitem.FieldEdge:   {Type: field.TypeInt, Column: entitem.FieldEdge},
+			entitem.FieldIds:    {Type: field.TypeInt, Column: entitem.FieldIds},
+			entitem.FieldWhere:  {Type: field.TypeInt, Column: entitem.FieldWhere},
+			entitem.FieldOp:     {Type: field.TypeInt, Column: entitem.FieldOp},
+			entitem.FieldType:   {Type: field.TypeInt, Column: entitem.FieldType},
 		},
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   owner.Table,
-			Columns: owner.Columns,
+			Table:   entowner.Table,
+			Columns: entowner.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: owner.FieldId,
+				Column: entowner.FieldId,
 			},
 		},
 		Type: "Owner",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			owner.FieldField: {Type: field.TypeInt, Column: owner.FieldField},
+			entowner.FieldField: {Type: field.TypeInt, Column: entowner.FieldField},
 		},
 	}
 	graph.MustAddE(
@@ -59,8 +59,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 		},
 		"Owner",
@@ -112,42 +112,42 @@ func (f *ItemFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *ItemFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(item.FieldId))
+	f.Where(p.Field(entitem.FieldId))
 }
 
 // WhereField applies the entql int predicate on the field field.
 func (f *ItemFilter) WhereField(p entql.IntP) {
-	f.Where(p.Field(item.FieldField))
+	f.Where(p.Field(entitem.FieldField))
 }
 
 // WhereFields applies the entql int predicate on the fields field.
 func (f *ItemFilter) WhereFields(p entql.IntP) {
-	f.Where(p.Field(item.FieldFields))
+	f.Where(p.Field(entitem.FieldFields))
 }
 
 // WhereEdge applies the entql int predicate on the edge field.
 func (f *ItemFilter) WhereEdge(p entql.IntP) {
-	f.Where(p.Field(item.FieldEdge))
+	f.Where(p.Field(entitem.FieldEdge))
 }
 
 // WhereIds applies the entql int predicate on the ids field.
 func (f *ItemFilter) WhereIds(p entql.IntP) {
-	f.Where(p.Field(item.FieldIds))
+	f.Where(p.Field(entitem.FieldIds))
 }
 
 // WhereWhere applies the entql int predicate on the where field.
 func (f *ItemFilter) WhereWhere(p entql.IntP) {
-	f.Where(p.Field(item.FieldWhere))
+	f.Where(p.Field(entitem.FieldWhere))
 }
 
 // WhereOp applies the entql int predicate on the op field.
 func (f *ItemFilter) WhereOp(p entql.IntP) {
-	f.Where(p.Field(item.FieldOp))
+	f.Where(p.Field(entitem.FieldOp))
 }
 
 // WhereType applies the entql int predicate on the type field.
 func (f *ItemFilter) WhereType(p entql.IntP) {
-	f.Where(p.Field(item.FieldType))
+	f.Where(p.Field(entitem.FieldType))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -187,12 +187,12 @@ func (f *OwnerFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *OwnerFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(owner.FieldId))
+	f.Where(p.Field(entowner.FieldId))
 }
 
 // WhereField applies the entql int predicate on the field field.
 func (f *OwnerFilter) WhereField(p entql.IntP) {
-	f.Where(p.Field(owner.FieldField))
+	f.Where(p.Field(entowner.FieldField))
 }
 
 // WhereHasEdge applies a predicate to check if query has an edge edge.

@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type FileQuery struct {
 	config
 	ctx           *QueryContext
-	order         []file.OrderOption
+	order         []entfile.OrderOption
 	inters        []Interceptor
 	predicates    []predicate.File
 	withProcesses *ProcessQuery
@@ -60,7 +60,7 @@ func (_q *FileQuery) Unique(unique bool) *FileQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *FileQuery) Order(o ...file.OrderOption) *FileQuery {
+func (_q *FileQuery) Order(o ...entfile.OrderOption) *FileQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *FileQuery) QueryProcesses() *ProcessQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, selector),
-			sqlgraph.To(process.Table, process.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, file.ProcessesTable, file.ProcessesPrimaryKey...),
+			sqlgraph.From(entfile.Table, entfile.FieldId, selector),
+			sqlgraph.To(entprocess.Table, entprocess.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entfile.ProcessesTable, entfile.ProcessesPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -95,7 +95,7 @@ func (_q *FileQuery) First(ctx context.Context) (*File, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{file.Label}
+		return nil, &NotFoundError{entfile.Label}
 	}
 	return nodes[0], nil
 }
@@ -117,7 +117,7 @@ func (_q *FileQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{file.Label}
+		err = &NotFoundError{entfile.Label}
 		return
 	}
 	return ids[0], nil
@@ -144,9 +144,9 @@ func (_q *FileQuery) Only(ctx context.Context) (*File, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{file.Label}
+		return nil, &NotFoundError{entfile.Label}
 	default:
-		return nil, &NotSingularError{file.Label}
+		return nil, &NotSingularError{entfile.Label}
 	}
 }
 
@@ -171,9 +171,9 @@ func (_q *FileQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{file.Label}
+		err = &NotFoundError{entfile.Label}
 	default:
-		err = &NotSingularError{file.Label}
+		err = &NotSingularError{entfile.Label}
 	}
 	return
 }
@@ -212,7 +212,7 @@ func (_q *FileQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(file.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entfile.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -276,7 +276,7 @@ func (_q *FileQuery) Clone() *FileQuery {
 	return &FileQuery{
 		config:        _q.config,
 		ctx:           _q.ctx.Clone(),
-		order:         append([]file.OrderOption{}, _q.order...),
+		order:         append([]entfile.OrderOption{}, _q.order...),
 		inters:        append([]Interceptor{}, _q.inters...),
 		predicates:    append([]predicate.File{}, _q.predicates...),
 		withProcesses: _q.withProcesses.Clone(),
@@ -308,14 +308,14 @@ func (_q *FileQuery) WithProcesses(opts ...func(*ProcessQuery)) *FileQuery {
 //	}
 //
 //	client.File.Query().
-//		GroupBy(file.FieldName).
+//		GroupBy(entfile.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *FileQuery) GroupBy(field string, fields ...string) *FileGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &FileGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = file.Label
+	grbuild.label = entfile.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -330,12 +330,12 @@ func (_q *FileQuery) GroupBy(field string, fields ...string) *FileGroupBy {
 //	}
 //
 //	client.File.Query().
-//		Select(file.FieldName).
+//		Select(entfile.FieldName).
 //		Scan(ctx, &v)
 func (_q *FileQuery) Select(fields ...string) *FileSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &FileSelect{FileQuery: _q}
-	sbuild.label = file.Label
+	sbuild.label = entfile.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -357,7 +357,7 @@ func (_q *FileQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !file.ValidColumn(f) {
+		if !entfile.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -419,11 +419,11 @@ func (_q *FileQuery) loadProcesses(ctx context.Context, query *ProcessQuery, nod
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(file.ProcessesTable)
-		s.Join(joinT).On(s.C(process.FieldId), joinT.C(file.ProcessesPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(file.ProcessesPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(entfile.ProcessesTable)
+		s.Join(joinT).On(s.C(entprocess.FieldId), joinT.C(entfile.ProcessesPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(entfile.ProcessesPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(file.ProcessesPrimaryKey[1]))
+		s.Select(joinT.C(entfile.ProcessesPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -479,7 +479,7 @@ func (_q *FileQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -488,9 +488,9 @@ func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, file.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfile.FieldId)
 		for i := range fields {
-			if fields[i] != file.FieldId {
+			if fields[i] != entfile.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -520,10 +520,10 @@ func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *FileQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(file.Table)
+	t1 := builder.Table(entfile.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = file.Columns
+		columns = entfile.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

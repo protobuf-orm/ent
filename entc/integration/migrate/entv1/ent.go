@@ -16,10 +16,14 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+
+	entv1conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
+
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -80,10 +84,10 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			car.Table:        car.ValidColumn,
-			conversion.Table: conversion.ValidColumn,
-			customtype.Table: customtype.ValidColumn,
-			user.Table:       user.ValidColumn,
+			entv1car.Table:        entv1car.ValidColumn,
+			entv1conversion.Table: entv1conversion.ValidColumn,
+			entv1customtype.Table: entv1customtype.ValidColumn,
+			entv1user.Table:       entv1user.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

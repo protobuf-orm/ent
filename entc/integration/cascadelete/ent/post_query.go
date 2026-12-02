@@ -15,10 +15,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
 	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -26,7 +26,7 @@ import (
 type PostQuery struct {
 	config
 	ctx          *QueryContext
-	order        []post.OrderOption
+	order        []entpost.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.Post
 	withAuthor   *UserQuery
@@ -62,7 +62,7 @@ func (_q *PostQuery) Unique(unique bool) *PostQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *PostQuery) Order(o ...post.OrderOption) *PostQuery {
+func (_q *PostQuery) Order(o ...entpost.OrderOption) *PostQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *PostQuery) QueryAuthor() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(post.Table, post.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, post.AuthorTable, post.AuthorColumn),
+			sqlgraph.From(entpost.Table, entpost.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entpost.AuthorTable, entpost.AuthorColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *PostQuery) QueryComments() *CommentQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(post.Table, post.FieldId, selector),
-			sqlgraph.To(comment.Table, comment.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, post.CommentsTable, post.CommentsColumn),
+			sqlgraph.From(entpost.Table, entpost.FieldId, selector),
+			sqlgraph.To(entcomment.Table, entcomment.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entpost.CommentsTable, entpost.CommentsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,7 +119,7 @@ func (_q *PostQuery) First(ctx context.Context) (*Post, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{post.Label}
+		return nil, &NotFoundError{entpost.Label}
 	}
 	return nodes[0], nil
 }
@@ -141,7 +141,7 @@ func (_q *PostQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{post.Label}
+		err = &NotFoundError{entpost.Label}
 		return
 	}
 	return ids[0], nil
@@ -168,9 +168,9 @@ func (_q *PostQuery) Only(ctx context.Context) (*Post, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{post.Label}
+		return nil, &NotFoundError{entpost.Label}
 	default:
-		return nil, &NotSingularError{post.Label}
+		return nil, &NotSingularError{entpost.Label}
 	}
 }
 
@@ -195,9 +195,9 @@ func (_q *PostQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{post.Label}
+		err = &NotFoundError{entpost.Label}
 	default:
-		err = &NotSingularError{post.Label}
+		err = &NotSingularError{entpost.Label}
 	}
 	return
 }
@@ -236,7 +236,7 @@ func (_q *PostQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(post.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entpost.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -300,7 +300,7 @@ func (_q *PostQuery) Clone() *PostQuery {
 	return &PostQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]post.OrderOption{}, _q.order...),
+		order:        append([]entpost.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.Post{}, _q.predicates...),
 		withAuthor:   _q.withAuthor.Clone(),
@@ -344,14 +344,14 @@ func (_q *PostQuery) WithComments(opts ...func(*CommentQuery)) *PostQuery {
 //	}
 //
 //	client.Post.Query().
-//		GroupBy(post.FieldText).
+//		GroupBy(entpost.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *PostQuery) GroupBy(field string, fields ...string) *PostGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &PostGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = post.Label
+	grbuild.label = entpost.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -366,12 +366,12 @@ func (_q *PostQuery) GroupBy(field string, fields ...string) *PostGroupBy {
 //	}
 //
 //	client.Post.Query().
-//		Select(post.FieldText).
+//		Select(entpost.FieldText).
 //		Scan(ctx, &v)
 func (_q *PostQuery) Select(fields ...string) *PostSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &PostSelect{PostQuery: _q}
-	sbuild.label = post.Label
+	sbuild.label = entpost.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -393,7 +393,7 @@ func (_q *PostQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !post.ValidColumn(f) {
+		if !entpost.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -463,7 +463,7 @@ func (_q *PostQuery) loadAuthor(ctx context.Context, query *UserQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -490,10 +490,10 @@ func (_q *PostQuery) loadComments(ctx context.Context, query *CommentQuery, node
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(comment.FieldPostId)
+		query.ctx.AppendFieldOnce(entcomment.FieldPostId)
 	}
 	query.Where(predicate.Comment(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(post.CommentsColumn), fks...))
+		s.Where(sql.InValues(s.C(entpost.CommentsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -520,7 +520,7 @@ func (_q *PostQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *PostQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(post.Table, post.Columns, sqlgraph.NewFieldSpec(post.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entpost.Table, entpost.Columns, sqlgraph.NewFieldSpec(entpost.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -529,14 +529,14 @@ func (_q *PostQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, post.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpost.FieldId)
 		for i := range fields {
-			if fields[i] != post.FieldId {
+			if fields[i] != entpost.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withAuthor != nil {
-			_spec.Node.AddColumnOnce(post.FieldAuthorId)
+			_spec.Node.AddColumnOnce(entpost.FieldAuthorId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -564,10 +564,10 @@ func (_q *PostQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *PostQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(post.Table)
+	t1 := builder.Table(entpost.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = post.Columns
+		columns = entpost.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

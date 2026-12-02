@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
+	enttenant "github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -67,7 +67,7 @@ func (_c *TenantCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Tenant.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := tenant.NameValidator(v); err != nil {
+		if err := enttenant.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Tenant.name": %w`, err)}
 		}
 	}
@@ -95,10 +95,10 @@ func (_c *TenantCreate) sqlSave(ctx context.Context) (*Tenant, error) {
 func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Tenant{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tenant.Table, sqlgraph.NewFieldSpec(tenant.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(enttenant.Table, sqlgraph.NewFieldSpec(enttenant.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(tenant.FieldName, field.TypeString, value)
+		_spec.SetField(enttenant.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	return _node, _spec

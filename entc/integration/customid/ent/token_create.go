@@ -14,8 +14,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -95,7 +95,7 @@ func (_c *TokenCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *TokenCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := token.DefaultId()
+		v := enttoken.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -106,7 +106,7 @@ func (_c *TokenCreate) check() error {
 		return &ValidationError{Name: "body", err: errors.New(`ent: missing required field "Token.body"`)}
 	}
 	if v, ok := _c.mutation.Body(); ok {
-		if err := token.BodyValidator(v); err != nil {
+		if err := enttoken.BodyValidator(v); err != nil {
 			return &ValidationError{Name: "body", err: fmt.Errorf(`ent: validator failed for field "Token.body": %w`, err)}
 		}
 	}
@@ -142,7 +142,7 @@ func (_c *TokenCreate) sqlSave(ctx context.Context) (*Token, error) {
 func (_c *TokenCreate) createSpec() (*Token, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Token{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(token.Table, sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther))
+		_spec = sqlgraph.NewCreateSpec(enttoken.Table, sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -150,18 +150,18 @@ func (_c *TokenCreate) createSpec() (*Token, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Body(); ok {
-		_spec.SetField(token.FieldBody, field.TypeString, value)
+		_spec.SetField(enttoken.FieldBody, field.TypeString, value)
 		_node.Body = value
 	}
 	if nodes := _c.mutation.AccountIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   token.AccountTable,
-			Columns: []string{token.AccountColumn},
+			Table:   enttoken.AccountTable,
+			Columns: []string{enttoken.AccountColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(account.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(entaccount.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -224,13 +224,13 @@ type (
 
 // SetBody sets the "body" field.
 func (u *TokenUpsert) SetBody(v string) *TokenUpsert {
-	u.Set(token.FieldBody, v)
+	u.Set(enttoken.FieldBody, v)
 	return u
 }
 
 // UpdateBody sets the "body" field to the value that was provided on create.
 func (u *TokenUpsert) UpdateBody() *TokenUpsert {
-	u.SetExcluded(token.FieldBody)
+	u.SetExcluded(enttoken.FieldBody)
 	return u
 }
 
@@ -241,7 +241,7 @@ func (u *TokenUpsert) UpdateBody() *TokenUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(token.FieldId)
+//				u.SetIgnore(enttoken.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -249,7 +249,7 @@ func (u *TokenUpsertOne) UpdateNewValues() *TokenUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(token.FieldId)
+			s.SetIgnore(enttoken.FieldId)
 		}
 	}))
 	return u
@@ -468,7 +468,7 @@ type TokenUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(token.FieldId)
+//				u.SetIgnore(enttoken.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -477,7 +477,7 @@ func (u *TokenUpsertBulk) UpdateNewValues() *TokenUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(token.FieldId)
+				s.SetIgnore(enttoken.FieldId)
 			}
 		}
 	}))

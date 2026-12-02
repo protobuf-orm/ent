@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -100,8 +100,8 @@ func (_c *UserTweetCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserTweetCreate) defaults() {
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(usertweet.FieldCreatedAt); !ok {
-			v := usertweet.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(entusertweet.FieldCreatedAt); !ok {
+			v := entusertweet.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -151,22 +151,22 @@ func (_c *UserTweetCreate) sqlSave(ctx context.Context) (*UserTweet, error) {
 func (_c *UserTweetCreate) createSpec() (*UserTweet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &UserTweet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(usertweet.Table, sqlgraph.NewFieldSpec(usertweet.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entusertweet.Table, sqlgraph.NewFieldSpec(entusertweet.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(usertweet.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entusertweet.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usertweet.UserTable,
-			Columns: []string{usertweet.UserColumn},
+			Table:   entusertweet.UserTable,
+			Columns: []string{entusertweet.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -179,11 +179,11 @@ func (_c *UserTweetCreate) createSpec() (*UserTweet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usertweet.TweetTable,
-			Columns: []string{usertweet.TweetColumn},
+			Table:   entusertweet.TweetTable,
+			Columns: []string{entusertweet.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -246,37 +246,37 @@ type (
 
 // SetCreatedAt sets the "created_at" field.
 func (u *UserTweetUpsert) SetCreatedAt(v time.Time) *UserTweetUpsert {
-	u.Set(usertweet.FieldCreatedAt, v)
+	u.Set(entusertweet.FieldCreatedAt, v)
 	return u
 }
 
 // UpdateCreatedAt sets the "created_at" field to the value that was provided on create.
 func (u *UserTweetUpsert) UpdateCreatedAt() *UserTweetUpsert {
-	u.SetExcluded(usertweet.FieldCreatedAt)
+	u.SetExcluded(entusertweet.FieldCreatedAt)
 	return u
 }
 
 // SetUserId sets the "user_id" field.
 func (u *UserTweetUpsert) SetUserId(v int) *UserTweetUpsert {
-	u.Set(usertweet.FieldUserId, v)
+	u.Set(entusertweet.FieldUserId, v)
 	return u
 }
 
 // UpdateUserId sets the "user_id" field to the value that was provided on create.
 func (u *UserTweetUpsert) UpdateUserId() *UserTweetUpsert {
-	u.SetExcluded(usertweet.FieldUserId)
+	u.SetExcluded(entusertweet.FieldUserId)
 	return u
 }
 
 // SetTweetId sets the "tweet_id" field.
 func (u *UserTweetUpsert) SetTweetId(v int) *UserTweetUpsert {
-	u.Set(usertweet.FieldTweetId, v)
+	u.Set(entusertweet.FieldTweetId, v)
 	return u
 }
 
 // UpdateTweetId sets the "tweet_id" field to the value that was provided on create.
 func (u *UserTweetUpsert) UpdateTweetId() *UserTweetUpsert {
-	u.SetExcluded(usertweet.FieldTweetId)
+	u.SetExcluded(entusertweet.FieldTweetId)
 	return u
 }
 

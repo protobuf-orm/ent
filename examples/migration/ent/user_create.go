@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -133,33 +133,33 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeFloat64, value)
+		_spec.SetField(entuser.FieldAge, field.TypeFloat64, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.FirstName(); ok {
-		_spec.SetField(user.FieldFirstName, field.TypeString, value)
+		_spec.SetField(entuser.FieldFirstName, field.TypeString, value)
 		_node.FirstName = value
 	}
 	if value, ok := _c.mutation.LastName(); ok {
-		_spec.SetField(user.FieldLastName, field.TypeString, value)
+		_spec.SetField(entuser.FieldLastName, field.TypeString, value)
 		_node.LastName = value
 	}
 	if value, ok := _c.mutation.Tags(); ok {
-		_spec.SetField(user.FieldTags, field.TypeJson, value)
+		_spec.SetField(entuser.FieldTags, field.TypeJson, value)
 		_node.Tags = value
 	}
 	if nodes := _c.mutation.CardsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.CardsTable,
-			Columns: []string{user.CardsColumn},
+			Table:   entuser.CardsTable,
+			Columns: []string{entuser.CardsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

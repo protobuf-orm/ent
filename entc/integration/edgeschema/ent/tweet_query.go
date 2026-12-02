@@ -16,12 +16,12 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -29,7 +29,7 @@ import (
 type TweetQuery struct {
 	config
 	ctx            *QueryContext
-	order          []tweet.OrderOption
+	order          []enttweet.OrderOption
 	inters         []Interceptor
 	predicates     []predicate.Tweet
 	withLikedUsers *UserQuery
@@ -69,7 +69,7 @@ func (_q *TweetQuery) Unique(unique bool) *TweetQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TweetQuery) Order(o ...tweet.OrderOption) *TweetQuery {
+func (_q *TweetQuery) Order(o ...enttweet.OrderOption) *TweetQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -86,9 +86,9 @@ func (_q *TweetQuery) QueryLikedUsers() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.LikedUsersTable, tweet.LikedUsersPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.LikedUsersTable, enttweet.LikedUsersPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -108,9 +108,9 @@ func (_q *TweetQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.UserTable, tweet.UserPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.UserTable, enttweet.UserPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -130,9 +130,9 @@ func (_q *TweetQuery) QueryTags() *TagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.TagsTable, tweet.TagsPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.TagsTable, enttweet.TagsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -152,9 +152,9 @@ func (_q *TweetQuery) QueryLikes() *TweetLikeQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(tweetlike.Table, tweetlike.TweetColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.LikesTable, tweet.LikesColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(enttweetlike.Table, enttweetlike.TweetColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.LikesTable, enttweet.LikesColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -174,9 +174,9 @@ func (_q *TweetQuery) QueryTweetUser() *UserTweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(usertweet.Table, usertweet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.TweetUserTable, tweet.TweetUserColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(entusertweet.Table, entusertweet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.TweetUserTable, enttweet.TweetUserColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -196,9 +196,9 @@ func (_q *TweetQuery) QueryTweetTags() *TweetTagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, selector),
-			sqlgraph.To(tweettag.Table, tweettag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.TweetTagsTable, tweet.TweetTagsColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, selector),
+			sqlgraph.To(enttweettag.Table, enttweettag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.TweetTagsTable, enttweet.TweetTagsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -214,7 +214,7 @@ func (_q *TweetQuery) First(ctx context.Context) (*Tweet, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tweet.Label}
+		return nil, &NotFoundError{enttweet.Label}
 	}
 	return nodes[0], nil
 }
@@ -236,7 +236,7 @@ func (_q *TweetQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tweet.Label}
+		err = &NotFoundError{enttweet.Label}
 		return
 	}
 	return ids[0], nil
@@ -263,9 +263,9 @@ func (_q *TweetQuery) Only(ctx context.Context) (*Tweet, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tweet.Label}
+		return nil, &NotFoundError{enttweet.Label}
 	default:
-		return nil, &NotSingularError{tweet.Label}
+		return nil, &NotSingularError{enttweet.Label}
 	}
 }
 
@@ -290,9 +290,9 @@ func (_q *TweetQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tweet.Label}
+		err = &NotFoundError{enttweet.Label}
 	default:
-		err = &NotSingularError{tweet.Label}
+		err = &NotSingularError{enttweet.Label}
 	}
 	return
 }
@@ -331,7 +331,7 @@ func (_q *TweetQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tweet.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttweet.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -395,7 +395,7 @@ func (_q *TweetQuery) Clone() *TweetQuery {
 	return &TweetQuery{
 		config:         _q.config,
 		ctx:            _q.ctx.Clone(),
-		order:          append([]tweet.OrderOption{}, _q.order...),
+		order:          append([]enttweet.OrderOption{}, _q.order...),
 		inters:         append([]Interceptor{}, _q.inters...),
 		predicates:     append([]predicate.Tweet{}, _q.predicates...),
 		withLikedUsers: _q.withLikedUsers.Clone(),
@@ -487,14 +487,14 @@ func (_q *TweetQuery) WithTweetTags(opts ...func(*TweetTagQuery)) *TweetQuery {
 //	}
 //
 //	client.Tweet.Query().
-//		GroupBy(tweet.FieldText).
+//		GroupBy(enttweet.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TweetQuery) GroupBy(field string, fields ...string) *TweetGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TweetGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tweet.Label
+	grbuild.label = enttweet.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -509,12 +509,12 @@ func (_q *TweetQuery) GroupBy(field string, fields ...string) *TweetGroupBy {
 //	}
 //
 //	client.Tweet.Query().
-//		Select(tweet.FieldText).
+//		Select(enttweet.FieldText).
 //		Scan(ctx, &v)
 func (_q *TweetQuery) Select(fields ...string) *TweetSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TweetSelect{TweetQuery: _q}
-	sbuild.label = tweet.Label
+	sbuild.label = enttweet.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -536,7 +536,7 @@ func (_q *TweetQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tweet.ValidColumn(f) {
+		if !enttweet.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -638,11 +638,11 @@ func (_q *TweetQuery) loadLikedUsers(ctx context.Context, query *UserQuery, node
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(tweet.LikedUsersTable)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(tweet.LikedUsersPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(tweet.LikedUsersPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(enttweet.LikedUsersTable)
+		s.Join(joinT).On(s.C(entuser.FieldId), joinT.C(enttweet.LikedUsersPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(enttweet.LikedUsersPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(tweet.LikedUsersPrimaryKey[1]))
+		s.Select(joinT.C(enttweet.LikedUsersPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -699,11 +699,11 @@ func (_q *TweetQuery) loadUser(ctx context.Context, query *UserQuery, nodes []*T
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(tweet.UserTable)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(tweet.UserPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(tweet.UserPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(enttweet.UserTable)
+		s.Join(joinT).On(s.C(entuser.FieldId), joinT.C(enttweet.UserPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(enttweet.UserPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(tweet.UserPrimaryKey[1]))
+		s.Select(joinT.C(enttweet.UserPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -760,11 +760,11 @@ func (_q *TweetQuery) loadTags(ctx context.Context, query *TagQuery, nodes []*Tw
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(tweet.TagsTable)
-		s.Join(joinT).On(s.C(tag.FieldId), joinT.C(tweet.TagsPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(tweet.TagsPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(enttweet.TagsTable)
+		s.Join(joinT).On(s.C(enttag.FieldId), joinT.C(enttweet.TagsPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(enttweet.TagsPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(tweet.TagsPrimaryKey[1]))
+		s.Select(joinT.C(enttweet.TagsPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -820,10 +820,10 @@ func (_q *TweetQuery) loadLikes(ctx context.Context, query *TweetLikeQuery, node
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(tweetlike.FieldTweetId)
+		query.ctx.AppendFieldOnce(enttweetlike.FieldTweetId)
 	}
 	query.Where(predicate.TweetLike(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(tweet.LikesColumn), fks...))
+		s.Where(sql.InValues(s.C(enttweet.LikesColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -850,10 +850,10 @@ func (_q *TweetQuery) loadTweetUser(ctx context.Context, query *UserTweetQuery, 
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(usertweet.FieldTweetId)
+		query.ctx.AppendFieldOnce(entusertweet.FieldTweetId)
 	}
 	query.Where(predicate.UserTweet(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(tweet.TweetUserColumn), fks...))
+		s.Where(sql.InValues(s.C(enttweet.TweetUserColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -880,10 +880,10 @@ func (_q *TweetQuery) loadTweetTags(ctx context.Context, query *TweetTagQuery, n
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(tweettag.FieldTweetId)
+		query.ctx.AppendFieldOnce(enttweettag.FieldTweetId)
 	}
 	query.Where(predicate.TweetTag(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(tweet.TweetTagsColumn), fks...))
+		s.Where(sql.InValues(s.C(enttweet.TweetTagsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -910,7 +910,7 @@ func (_q *TweetQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TweetQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tweet.Table, tweet.Columns, sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(enttweet.Table, enttweet.Columns, sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -919,9 +919,9 @@ func (_q *TweetQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tweet.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttweet.FieldId)
 		for i := range fields {
-			if fields[i] != tweet.FieldId {
+			if fields[i] != enttweet.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -951,10 +951,10 @@ func (_q *TweetQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TweetQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tweet.Table)
+	t1 := builder.Table(enttweet.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tweet.Columns
+		columns = enttweet.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

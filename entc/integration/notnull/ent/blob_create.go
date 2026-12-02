@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -99,14 +99,14 @@ func (_c *BlobCreate) sqlSave(ctx context.Context) (*Blob, error) {
 func (_c *BlobCreate) createSpec() (*Blob, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Blob{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(blob.Table, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entblob.Table, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Data(); ok {
-		_spec.SetField(blob.FieldData, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldData, field.TypeBytes, value)
 		_node.Data = value
 	}
 	if value, ok := _c.mutation.Note(); ok {
-		_spec.SetField(blob.FieldNote, field.TypeBytes, value)
+		_spec.SetField(entblob.FieldNote, field.TypeBytes, value)
 		_node.Note = value
 	}
 	return _node, _spec

@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -111,21 +111,21 @@ func (_c *CommentCreate) sqlSave(ctx context.Context) (*Comment, error) {
 func (_c *CommentCreate) createSpec() (*Comment, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Comment{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(comment.Table, sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcomment.Table, sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(comment.FieldText, field.TypeString, value)
+		_spec.SetField(entcomment.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if nodes := _c.mutation.PostIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   comment.PostTable,
-			Columns: []string{comment.PostColumn},
+			Table:   entcomment.PostTable,
+			Columns: []string{entcomment.PostColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(post.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpost.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

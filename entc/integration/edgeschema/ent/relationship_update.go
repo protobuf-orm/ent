@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -188,7 +188,7 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(relationship.Table, relationship.Columns, sqlgraph.NewFieldSpec(relationship.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(relationship.FieldRelativesId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entrelationship.Table, entrelationship.Columns, sqlgraph.NewFieldSpec(entrelationship.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(entrelationship.FieldRelativesId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -197,23 +197,23 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		}
 	}
 	if value, ok := _u.mutation.Weight(); ok {
-		_spec.SetField(relationship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(entrelationship.FieldWeight, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(relationship.FieldWeight); ok {
-		_spec.SetField(relationship.FieldWeight, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entrelationship.FieldWeight); ok {
+		_spec.SetField(entrelationship.FieldWeight, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWeight(); ok {
-		_spec.AddField(relationship.FieldWeight, field.TypeInt, value)
+		_spec.AddField(entrelationship.FieldWeight, field.TypeInt, value)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -222,11 +222,11 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -238,11 +238,11 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -251,11 +251,11 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -267,11 +267,11 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -280,11 +280,11 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -294,7 +294,7 @@ func (_u *RelationshipUpdate) sqlSave(ctx context.Context) (_node int, err error
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{relationship.Label}
+			err = &NotFoundError{entrelationship.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -480,7 +480,7 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(relationship.Table, relationship.Columns, sqlgraph.NewFieldSpec(relationship.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(relationship.FieldRelativesId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entrelationship.Table, entrelationship.Columns, sqlgraph.NewFieldSpec(entrelationship.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(entrelationship.FieldRelativesId, field.TypeInt))
 	if id, ok := _u.mutation.UserId(); !ok {
 		return nil, &ValidationError{Name: "user_id", err: errors.New(`ent: missing "Relationship.user_id" for update`)}
 	} else {
@@ -494,7 +494,7 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, len(fields))
 		for i, f := range fields {
-			if !relationship.ValidColumn(f) {
+			if !entrelationship.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
 			_spec.Node.Columns[i] = f
@@ -508,23 +508,23 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		}
 	}
 	if value, ok := _u.mutation.Weight(); ok {
-		_spec.SetField(relationship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(entrelationship.FieldWeight, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(relationship.FieldWeight); ok {
-		_spec.SetField(relationship.FieldWeight, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entrelationship.FieldWeight); ok {
+		_spec.SetField(entrelationship.FieldWeight, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWeight(); ok {
-		_spec.AddField(relationship.FieldWeight, field.TypeInt, value)
+		_spec.AddField(entrelationship.FieldWeight, field.TypeInt, value)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -533,11 +533,11 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -549,11 +549,11 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -562,11 +562,11 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -578,11 +578,11 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -591,11 +591,11 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -608,7 +608,7 @@ func (_u *RelationshipUpdateOne) sqlSave(ctx context.Context) (_node *Relationsh
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{relationship.Label}
+			err = &NotFoundError{entrelationship.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

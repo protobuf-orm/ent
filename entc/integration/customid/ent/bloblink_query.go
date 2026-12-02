@@ -15,8 +15,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 )
 
@@ -24,7 +24,7 @@ import (
 type BlobLinkQuery struct {
 	config
 	ctx        *QueryContext
-	order      []bloblink.OrderOption
+	order      []entbloblink.OrderOption
 	inters     []Interceptor
 	predicates []predicate.BlobLink
 	withBlob   *BlobQuery
@@ -60,7 +60,7 @@ func (_q *BlobLinkQuery) Unique(unique bool) *BlobLinkQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *BlobLinkQuery) Order(o ...bloblink.OrderOption) *BlobLinkQuery {
+func (_q *BlobLinkQuery) Order(o ...entbloblink.OrderOption) *BlobLinkQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *BlobLinkQuery) QueryBlob() *BlobQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(bloblink.Table, bloblink.BlobColumn, selector),
-			sqlgraph.To(blob.Table, blob.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, bloblink.BlobTable, bloblink.BlobColumn),
+			sqlgraph.From(entbloblink.Table, entbloblink.BlobColumn, selector),
+			sqlgraph.To(entblob.Table, entblob.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entbloblink.BlobTable, entbloblink.BlobColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -99,9 +99,9 @@ func (_q *BlobLinkQuery) QueryLink() *BlobQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(bloblink.Table, bloblink.LinkColumn, selector),
-			sqlgraph.To(blob.Table, blob.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, bloblink.LinkTable, bloblink.LinkColumn),
+			sqlgraph.From(entbloblink.Table, entbloblink.LinkColumn, selector),
+			sqlgraph.To(entblob.Table, entblob.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entbloblink.LinkTable, entbloblink.LinkColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -117,7 +117,7 @@ func (_q *BlobLinkQuery) First(ctx context.Context) (*BlobLink, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{bloblink.Label}
+		return nil, &NotFoundError{entbloblink.Label}
 	}
 	return nodes[0], nil
 }
@@ -143,9 +143,9 @@ func (_q *BlobLinkQuery) Only(ctx context.Context) (*BlobLink, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{bloblink.Label}
+		return nil, &NotFoundError{entbloblink.Label}
 	default:
-		return nil, &NotSingularError{bloblink.Label}
+		return nil, &NotSingularError{entbloblink.Label}
 	}
 }
 
@@ -226,7 +226,7 @@ func (_q *BlobLinkQuery) Clone() *BlobLinkQuery {
 	return &BlobLinkQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]bloblink.OrderOption{}, _q.order...),
+		order:      append([]entbloblink.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.BlobLink{}, _q.predicates...),
 		withBlob:   _q.withBlob.Clone(),
@@ -270,14 +270,14 @@ func (_q *BlobLinkQuery) WithLink(opts ...func(*BlobQuery)) *BlobLinkQuery {
 //	}
 //
 //	client.BlobLink.Query().
-//		GroupBy(bloblink.FieldCreatedAt).
+//		GroupBy(entbloblink.FieldCreatedAt).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *BlobLinkQuery) GroupBy(field string, fields ...string) *BlobLinkGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &BlobLinkGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = bloblink.Label
+	grbuild.label = entbloblink.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *BlobLinkQuery) GroupBy(field string, fields ...string) *BlobLinkGroupB
 //	}
 //
 //	client.BlobLink.Query().
-//		Select(bloblink.FieldCreatedAt).
+//		Select(entbloblink.FieldCreatedAt).
 //		Scan(ctx, &v)
 func (_q *BlobLinkQuery) Select(fields ...string) *BlobLinkSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &BlobLinkSelect{BlobLinkQuery: _q}
-	sbuild.label = bloblink.Label
+	sbuild.label = entbloblink.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *BlobLinkQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !bloblink.ValidColumn(f) {
+		if !entbloblink.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -388,7 +388,7 @@ func (_q *BlobLinkQuery) loadBlob(ctx context.Context, query *BlobQuery, nodes [
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(blob.IdIn(ids...))
+	query.Where(entblob.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -417,7 +417,7 @@ func (_q *BlobLinkQuery) loadLink(ctx context.Context, query *BlobQuery, nodes [
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(blob.IdIn(ids...))
+	query.Where(entblob.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -442,7 +442,7 @@ func (_q *BlobLinkQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *BlobLinkQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(bloblink.Table, bloblink.Columns, nil)
+	_spec := sqlgraph.NewQuerySpec(entbloblink.Table, entbloblink.Columns, nil)
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -455,10 +455,10 @@ func (_q *BlobLinkQuery) querySpec() *sqlgraph.QuerySpec {
 			_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 		}
 		if _q.withBlob != nil {
-			_spec.Node.AddColumnOnce(bloblink.FieldBlobId)
+			_spec.Node.AddColumnOnce(entbloblink.FieldBlobId)
 		}
 		if _q.withLink != nil {
-			_spec.Node.AddColumnOnce(bloblink.FieldLinksId)
+			_spec.Node.AddColumnOnce(entbloblink.FieldLinksId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -486,10 +486,10 @@ func (_q *BlobLinkQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *BlobLinkQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(bloblink.Table)
+	t1 := builder.Table(entbloblink.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = bloblink.Columns
+		columns = entbloblink.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

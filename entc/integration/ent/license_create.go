@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -96,12 +96,12 @@ func (_c *LicenseCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *LicenseCreate) defaults() {
 	if _, ok := _c.mutation.CreateTime(); !ok {
-		v := license.DefaultCreateTime()
+		v := entlicense.DefaultCreateTime()
 		_c.mutation.SetCreateTime(v)
 	}
 	if _, ok := _c.mutation.UpdateTime(); !ok {
-		if _, ok := _c.mutation.FieldExpr(license.FieldUpdateTime); !ok {
-			v := license.DefaultUpdateTime()
+		if _, ok := _c.mutation.FieldExpr(entlicense.FieldUpdateTime); !ok {
+			v := entlicense.DefaultUpdateTime()
 			_c.mutation.SetUpdateTime(v)
 		}
 	}
@@ -144,7 +144,7 @@ func (_c *LicenseCreate) sqlSave(ctx context.Context) (*License, error) {
 func (_c *LicenseCreate) createSpec() (*License, *sqlgraph.CreateSpec) {
 	var (
 		_node = &License{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(license.Table, sqlgraph.NewFieldSpec(license.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entlicense.Table, sqlgraph.NewFieldSpec(entlicense.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -152,11 +152,11 @@ func (_c *LicenseCreate) createSpec() (*License, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.CreateTime(); ok {
-		_spec.SetField(license.FieldCreateTime, field.TypeTime, value)
+		_spec.SetField(entlicense.FieldCreateTime, field.TypeTime, value)
 		_node.CreateTime = value
 	}
 	if value, ok := _c.mutation.UpdateTime(); ok {
-		_spec.SetField(license.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entlicense.FieldUpdateTime, field.TypeTime, value)
 		_node.UpdateTime = value
 	}
 	return _node, _spec
@@ -213,13 +213,13 @@ type (
 
 // SetUpdateTime sets the "update_time" field.
 func (u *LicenseUpsert) SetUpdateTime(v time.Time) *LicenseUpsert {
-	u.Set(license.FieldUpdateTime, v)
+	u.Set(entlicense.FieldUpdateTime, v)
 	return u
 }
 
 // UpdateUpdateTime sets the "update_time" field to the value that was provided on create.
 func (u *LicenseUpsert) UpdateUpdateTime() *LicenseUpsert {
-	u.SetExcluded(license.FieldUpdateTime)
+	u.SetExcluded(entlicense.FieldUpdateTime)
 	return u
 }
 
@@ -230,7 +230,7 @@ func (u *LicenseUpsert) UpdateUpdateTime() *LicenseUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(license.FieldId)
+//				u.SetIgnore(entlicense.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -238,10 +238,10 @@ func (u *LicenseUpsertOne) UpdateNewValues() *LicenseUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(license.FieldId)
+			s.SetIgnore(entlicense.FieldId)
 		}
 		if _, exists := u.create.mutation.CreateTime(); exists {
-			s.SetIgnore(license.FieldCreateTime)
+			s.SetIgnore(entlicense.FieldCreateTime)
 		}
 	}))
 	return u
@@ -459,7 +459,7 @@ type LicenseUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(license.FieldId)
+//				u.SetIgnore(entlicense.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -468,10 +468,10 @@ func (u *LicenseUpsertBulk) UpdateNewValues() *LicenseUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(license.FieldId)
+				s.SetIgnore(entlicense.FieldId)
 			}
 			if _, exists := b.mutation.CreateTime(); exists {
-				s.SetIgnore(license.FieldCreateTime)
+				s.SetIgnore(entlicense.FieldCreateTime)
 			}
 		}
 	}))

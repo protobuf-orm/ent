@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
 )
 
 // GroupTagDelete is the builder for deleting a GroupTag entity.
@@ -44,7 +45,7 @@ func (_d *GroupTagDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *GroupTagDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(grouptag.Table, sqlgraph.NewFieldSpec(grouptag.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entgrouptag.Table, sqlgraph.NewFieldSpec(entgrouptag.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *GroupTagDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{grouptag.Label}
+		return &NotFoundError{entgrouptag.Label}
 	default:
 		return nil
 	}

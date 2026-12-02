@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -111,22 +111,22 @@ func (_c *FileCreate) sqlSave(ctx context.Context) (*File, error) {
 func (_c *FileCreate) createSpec() (*File, *sqlgraph.CreateSpec) {
 	var (
 		_node = &File{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(file.Table, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfile.Table, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.ProcessesIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -188,13 +188,13 @@ type (
 
 // SetName sets the "name" field.
 func (u *FileUpsert) SetName(v string) *FileUpsert {
-	u.Set(file.FieldName, v)
+	u.Set(entfile.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *FileUpsert) UpdateName() *FileUpsert {
-	u.SetExcluded(file.FieldName)
+	u.SetExcluded(entfile.FieldName)
 	return u
 }
 

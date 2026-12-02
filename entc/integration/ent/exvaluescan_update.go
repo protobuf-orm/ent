@@ -15,7 +15,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -163,7 +163,7 @@ func (_u *ExValueScanUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Ex
 }
 
 func (_u *ExValueScanUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(exvaluescan.Table, exvaluescan.Columns, sqlgraph.NewFieldSpec(exvaluescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entexvaluescan.Table, entexvaluescan.Columns, sqlgraph.NewFieldSpec(entexvaluescan.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -172,98 +172,98 @@ func (_u *ExValueScanUpdate) sqlSave(ctx context.Context) (_node int, err error)
 		}
 	}
 	if value, ok := _u.mutation.Binary(); ok {
-		vv, err := exvaluescan.ValueScanner.Binary.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Binary.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldBinary, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinary, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinary); ok {
-		_spec.SetField(exvaluescan.FieldBinary, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinary); ok {
+		_spec.SetField(entexvaluescan.FieldBinary, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.BinaryBytes(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryBytes.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryBytes.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinaryBytes); ok {
-		_spec.SetField(exvaluescan.FieldBinaryBytes, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinaryBytes); ok {
+		_spec.SetField(entexvaluescan.FieldBinaryBytes, field.TypeBytes, e)
 	}
 	if value, ok := _u.mutation.BinaryOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryOptional.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinaryOptional); ok {
-		_spec.SetField(exvaluescan.FieldBinaryOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinaryOptional); ok {
+		_spec.SetField(entexvaluescan.FieldBinaryOptional, field.TypeString, e)
 	}
 	if _u.mutation.BinaryOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldBinaryOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldBinaryOptional, field.TypeString)
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		vv, err := exvaluescan.ValueScanner.Text.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Text.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldText, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldText, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldText); ok {
-		_spec.SetField(exvaluescan.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldText); ok {
+		_spec.SetField(entexvaluescan.FieldText, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.TextOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.TextOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.TextOptional.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldTextOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldTextOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldTextOptional); ok {
-		_spec.SetField(exvaluescan.FieldTextOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldTextOptional); ok {
+		_spec.SetField(entexvaluescan.FieldTextOptional, field.TypeString, e)
 	}
 	if _u.mutation.TextOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldTextOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldTextOptional, field.TypeString)
 	}
 	if value, ok := _u.mutation.Base64(); ok {
-		vv, err := exvaluescan.ValueScanner.Base64.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Base64.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldBase64, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBase64, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBase64); ok {
-		_spec.SetField(exvaluescan.FieldBase64, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBase64); ok {
+		_spec.SetField(entexvaluescan.FieldBase64, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Custom(); ok {
-		vv, err := exvaluescan.ValueScanner.Custom.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Custom.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldCustom, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustom, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldCustom); ok {
-		_spec.SetField(exvaluescan.FieldCustom, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldCustom); ok {
+		_spec.SetField(entexvaluescan.FieldCustom, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.CustomOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.CustomOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.CustomOptional.Value(value)
 		if err != nil {
 			return 0, err
 		}
-		_spec.SetField(exvaluescan.FieldCustomOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustomOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldCustomOptional); ok {
-		_spec.SetField(exvaluescan.FieldCustomOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldCustomOptional); ok {
+		_spec.SetField(entexvaluescan.FieldCustomOptional, field.TypeString, e)
 	}
 	if _u.mutation.CustomOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldCustomOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldCustomOptional, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{exvaluescan.Label}
+			err = &NotFoundError{entexvaluescan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -424,7 +424,7 @@ func (_u *ExValueScanUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) 
 }
 
 func (_u *ExValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ExValueScan, err error) {
-	_spec := sqlgraph.NewUpdateSpec(exvaluescan.Table, exvaluescan.Columns, sqlgraph.NewFieldSpec(exvaluescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entexvaluescan.Table, entexvaluescan.Columns, sqlgraph.NewFieldSpec(entexvaluescan.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "ExValueScan.id" for update`)}
@@ -432,12 +432,12 @@ func (_u *ExValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ExValueScan
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, exvaluescan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entexvaluescan.FieldId)
 		for _, f := range fields {
-			if !exvaluescan.ValidColumn(f) {
+			if !entexvaluescan.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != exvaluescan.FieldId {
+			if f != entexvaluescan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -450,93 +450,93 @@ func (_u *ExValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ExValueScan
 		}
 	}
 	if value, ok := _u.mutation.Binary(); ok {
-		vv, err := exvaluescan.ValueScanner.Binary.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Binary.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinary, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinary, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinary); ok {
-		_spec.SetField(exvaluescan.FieldBinary, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinary); ok {
+		_spec.SetField(entexvaluescan.FieldBinary, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.BinaryBytes(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryBytes.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryBytes.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinaryBytes); ok {
-		_spec.SetField(exvaluescan.FieldBinaryBytes, field.TypeBytes, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinaryBytes); ok {
+		_spec.SetField(entexvaluescan.FieldBinaryBytes, field.TypeBytes, e)
 	}
 	if value, ok := _u.mutation.BinaryOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryOptional.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBinaryOptional); ok {
-		_spec.SetField(exvaluescan.FieldBinaryOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBinaryOptional); ok {
+		_spec.SetField(entexvaluescan.FieldBinaryOptional, field.TypeString, e)
 	}
 	if _u.mutation.BinaryOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldBinaryOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldBinaryOptional, field.TypeString)
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		vv, err := exvaluescan.ValueScanner.Text.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Text.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldText, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldText, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldText); ok {
-		_spec.SetField(exvaluescan.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldText); ok {
+		_spec.SetField(entexvaluescan.FieldText, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.TextOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.TextOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.TextOptional.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldTextOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldTextOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldTextOptional); ok {
-		_spec.SetField(exvaluescan.FieldTextOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldTextOptional); ok {
+		_spec.SetField(entexvaluescan.FieldTextOptional, field.TypeString, e)
 	}
 	if _u.mutation.TextOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldTextOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldTextOptional, field.TypeString)
 	}
 	if value, ok := _u.mutation.Base64(); ok {
-		vv, err := exvaluescan.ValueScanner.Base64.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Base64.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBase64, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBase64, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldBase64); ok {
-		_spec.SetField(exvaluescan.FieldBase64, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldBase64); ok {
+		_spec.SetField(entexvaluescan.FieldBase64, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Custom(); ok {
-		vv, err := exvaluescan.ValueScanner.Custom.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Custom.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldCustom, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustom, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldCustom); ok {
-		_spec.SetField(exvaluescan.FieldCustom, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldCustom); ok {
+		_spec.SetField(entexvaluescan.FieldCustom, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.CustomOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.CustomOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.CustomOptional.Value(value)
 		if err != nil {
 			return nil, err
 		}
-		_spec.SetField(exvaluescan.FieldCustomOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustomOptional, field.TypeString, vv)
 	}
-	if e, ok := _u.mutation.FieldExpr(exvaluescan.FieldCustomOptional); ok {
-		_spec.SetField(exvaluescan.FieldCustomOptional, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entexvaluescan.FieldCustomOptional); ok {
+		_spec.SetField(entexvaluescan.FieldCustomOptional, field.TypeString, e)
 	}
 	if _u.mutation.CustomOptionalCleared() {
-		_spec.ClearField(exvaluescan.FieldCustomOptional, field.TypeString)
+		_spec.ClearField(entexvaluescan.FieldCustomOptional, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &ExValueScan{config: _u.config}
@@ -544,7 +544,7 @@ func (_u *ExValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ExValueScan
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{exvaluescan.Label}
+			err = &NotFoundError{entexvaluescan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

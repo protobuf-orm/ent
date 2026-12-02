@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -178,14 +178,14 @@ func (_c *PetCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *PetCreate) defaults() {
 	if _, ok := _c.mutation.Age(); !ok {
-		if _, ok := _c.mutation.FieldExpr(pet.FieldAge); !ok {
-			v := pet.DefaultAge
+		if _, ok := _c.mutation.FieldExpr(entpet.FieldAge); !ok {
+			v := entpet.DefaultAge
 			_c.mutation.SetAge(v)
 		}
 	}
 	if _, ok := _c.mutation.Trained(); !ok {
-		if _, ok := _c.mutation.FieldExpr(pet.FieldTrained); !ok {
-			v := pet.DefaultTrained
+		if _, ok := _c.mutation.FieldExpr(entpet.FieldTrained); !ok {
+			v := entpet.DefaultTrained
 			_c.mutation.SetTrained(v)
 		}
 	}
@@ -229,42 +229,42 @@ func (_c *PetCreate) sqlSave(ctx context.Context) (*Pet, error) {
 func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Pet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pet.Table, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entpet.Table, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(pet.FieldAge, field.TypeFloat64, value)
+		_spec.SetField(entpet.FieldAge, field.TypeFloat64, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(pet.FieldName, field.TypeString, value)
+		_spec.SetField(entpet.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Uuid(); ok {
-		_spec.SetField(pet.FieldUuid, field.TypeUuid, value)
+		_spec.SetField(entpet.FieldUuid, field.TypeUuid, value)
 		_node.Uuid = value
 	}
 	if value, ok := _c.mutation.Nickname(); ok {
-		_spec.SetField(pet.FieldNickname, field.TypeString, value)
+		_spec.SetField(entpet.FieldNickname, field.TypeString, value)
 		_node.Nickname = value
 	}
 	if value, ok := _c.mutation.Trained(); ok {
-		_spec.SetField(pet.FieldTrained, field.TypeBool, value)
+		_spec.SetField(entpet.FieldTrained, field.TypeBool, value)
 		_node.Trained = value
 	}
 	if value, ok := _c.mutation.OptionalTime(); ok {
-		_spec.SetField(pet.FieldOptionalTime, field.TypeTime, value)
+		_spec.SetField(entpet.FieldOptionalTime, field.TypeTime, value)
 		_node.OptionalTime = value
 	}
 	if nodes := _c.mutation.TeamIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   pet.TeamTable,
-			Columns: []string{pet.TeamColumn},
+			Table:   entpet.TeamTable,
+			Columns: []string{entpet.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -277,11 +277,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -344,97 +344,97 @@ type (
 
 // SetAge sets the "age" field.
 func (u *PetUpsert) SetAge(v float64) *PetUpsert {
-	u.Set(pet.FieldAge, v)
+	u.Set(entpet.FieldAge, v)
 	return u
 }
 
 // UpdateAge sets the "age" field to the value that was provided on create.
 func (u *PetUpsert) UpdateAge() *PetUpsert {
-	u.SetExcluded(pet.FieldAge)
+	u.SetExcluded(entpet.FieldAge)
 	return u
 }
 
 // AddAge adds v to the "age" field.
 func (u *PetUpsert) AddAge(v float64) *PetUpsert {
-	u.Add(pet.FieldAge, v)
+	u.Add(entpet.FieldAge, v)
 	return u
 }
 
 // SetName sets the "name" field.
 func (u *PetUpsert) SetName(v string) *PetUpsert {
-	u.Set(pet.FieldName, v)
+	u.Set(entpet.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *PetUpsert) UpdateName() *PetUpsert {
-	u.SetExcluded(pet.FieldName)
+	u.SetExcluded(entpet.FieldName)
 	return u
 }
 
 // SetUuid sets the "uuid" field.
 func (u *PetUpsert) SetUuid(v uuid.UUID) *PetUpsert {
-	u.Set(pet.FieldUuid, v)
+	u.Set(entpet.FieldUuid, v)
 	return u
 }
 
 // UpdateUuid sets the "uuid" field to the value that was provided on create.
 func (u *PetUpsert) UpdateUuid() *PetUpsert {
-	u.SetExcluded(pet.FieldUuid)
+	u.SetExcluded(entpet.FieldUuid)
 	return u
 }
 
 // ClearUuid clears the value of the "uuid" field.
 func (u *PetUpsert) ClearUuid() *PetUpsert {
-	u.SetNull(pet.FieldUuid)
+	u.SetNull(entpet.FieldUuid)
 	return u
 }
 
 // SetNickname sets the "nickname" field.
 func (u *PetUpsert) SetNickname(v string) *PetUpsert {
-	u.Set(pet.FieldNickname, v)
+	u.Set(entpet.FieldNickname, v)
 	return u
 }
 
 // UpdateNickname sets the "nickname" field to the value that was provided on create.
 func (u *PetUpsert) UpdateNickname() *PetUpsert {
-	u.SetExcluded(pet.FieldNickname)
+	u.SetExcluded(entpet.FieldNickname)
 	return u
 }
 
 // ClearNickname clears the value of the "nickname" field.
 func (u *PetUpsert) ClearNickname() *PetUpsert {
-	u.SetNull(pet.FieldNickname)
+	u.SetNull(entpet.FieldNickname)
 	return u
 }
 
 // SetTrained sets the "trained" field.
 func (u *PetUpsert) SetTrained(v bool) *PetUpsert {
-	u.Set(pet.FieldTrained, v)
+	u.Set(entpet.FieldTrained, v)
 	return u
 }
 
 // UpdateTrained sets the "trained" field to the value that was provided on create.
 func (u *PetUpsert) UpdateTrained() *PetUpsert {
-	u.SetExcluded(pet.FieldTrained)
+	u.SetExcluded(entpet.FieldTrained)
 	return u
 }
 
 // SetOptionalTime sets the "optional_time" field.
 func (u *PetUpsert) SetOptionalTime(v time.Time) *PetUpsert {
-	u.Set(pet.FieldOptionalTime, v)
+	u.Set(entpet.FieldOptionalTime, v)
 	return u
 }
 
 // UpdateOptionalTime sets the "optional_time" field to the value that was provided on create.
 func (u *PetUpsert) UpdateOptionalTime() *PetUpsert {
-	u.SetExcluded(pet.FieldOptionalTime)
+	u.SetExcluded(entpet.FieldOptionalTime)
 	return u
 }
 
 // ClearOptionalTime clears the value of the "optional_time" field.
 func (u *PetUpsert) ClearOptionalTime() *PetUpsert {
-	u.SetNull(pet.FieldOptionalTime)
+	u.SetNull(entpet.FieldOptionalTime)
 	return u
 }
 
