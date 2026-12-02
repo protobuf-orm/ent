@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -87,7 +87,7 @@ func (_u *ItemUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *ItemUpdate) check() error {
 	if v, ok := _u.mutation.Text(); ok {
-		if err := item.TextValidator(v); err != nil {
+		if err := entitem.TextValidator(v); err != nil {
 			return &ValidationError{Name: "text", err: fmt.Errorf(`ent: validator failed for field "Item.text": %w`, err)}
 		}
 	}
@@ -104,7 +104,7 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeString))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeString))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -113,15 +113,15 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(item.FieldText, field.TypeString, value)
+		_spec.SetField(entitem.FieldText, field.TypeString, value)
 	}
 	if _u.mutation.TextCleared() {
-		_spec.ClearField(item.FieldText, field.TypeString)
+		_spec.ClearField(entitem.FieldText, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -208,7 +208,7 @@ func (_u *ItemUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *ItemUpdateOne) check() error {
 	if v, ok := _u.mutation.Text(); ok {
-		if err := item.TextValidator(v); err != nil {
+		if err := entitem.TextValidator(v); err != nil {
 			return &ValidationError{Name: "text", err: fmt.Errorf(`ent: validator failed for field "Item.text": %w`, err)}
 		}
 	}
@@ -225,7 +225,7 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeString))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeString))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Item.id" for update`)}
@@ -233,12 +233,12 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, item.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entitem.FieldId)
 		for _, f := range fields {
-			if !item.ValidColumn(f) {
+			if !entitem.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != item.FieldId {
+			if f != entitem.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -251,10 +251,10 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(item.FieldText, field.TypeString, value)
+		_spec.SetField(entitem.FieldText, field.TypeString, value)
 	}
 	if _u.mutation.TextCleared() {
-		_spec.ClearField(item.FieldText, field.TypeString)
+		_spec.ClearField(entitem.FieldText, field.TypeString)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &Item{config: _u.config}
@@ -262,7 +262,7 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

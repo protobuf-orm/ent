@@ -14,8 +14,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
 	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type CommentQuery struct {
 	config
 	ctx        *QueryContext
-	order      []comment.OrderOption
+	order      []entcomment.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Comment
 	withPost   *PostQuery
@@ -59,7 +59,7 @@ func (_q *CommentQuery) Unique(unique bool) *CommentQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *CommentQuery) Order(o ...comment.OrderOption) *CommentQuery {
+func (_q *CommentQuery) Order(o ...entcomment.OrderOption) *CommentQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -76,9 +76,9 @@ func (_q *CommentQuery) QueryPost() *PostQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(comment.Table, comment.FieldId, selector),
-			sqlgraph.To(post.Table, post.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, comment.PostTable, comment.PostColumn),
+			sqlgraph.From(entcomment.Table, entcomment.FieldId, selector),
+			sqlgraph.To(entpost.Table, entpost.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entcomment.PostTable, entcomment.PostColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -94,7 +94,7 @@ func (_q *CommentQuery) First(ctx context.Context) (*Comment, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{comment.Label}
+		return nil, &NotFoundError{entcomment.Label}
 	}
 	return nodes[0], nil
 }
@@ -116,7 +116,7 @@ func (_q *CommentQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{comment.Label}
+		err = &NotFoundError{entcomment.Label}
 		return
 	}
 	return ids[0], nil
@@ -143,9 +143,9 @@ func (_q *CommentQuery) Only(ctx context.Context) (*Comment, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{comment.Label}
+		return nil, &NotFoundError{entcomment.Label}
 	default:
-		return nil, &NotSingularError{comment.Label}
+		return nil, &NotSingularError{entcomment.Label}
 	}
 }
 
@@ -170,9 +170,9 @@ func (_q *CommentQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{comment.Label}
+		err = &NotFoundError{entcomment.Label}
 	default:
-		err = &NotSingularError{comment.Label}
+		err = &NotSingularError{entcomment.Label}
 	}
 	return
 }
@@ -211,7 +211,7 @@ func (_q *CommentQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(comment.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entcomment.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -275,7 +275,7 @@ func (_q *CommentQuery) Clone() *CommentQuery {
 	return &CommentQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]comment.OrderOption{}, _q.order...),
+		order:      append([]entcomment.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Comment{}, _q.predicates...),
 		withPost:   _q.withPost.Clone(),
@@ -307,14 +307,14 @@ func (_q *CommentQuery) WithPost(opts ...func(*PostQuery)) *CommentQuery {
 //	}
 //
 //	client.Comment.Query().
-//		GroupBy(comment.FieldText).
+//		GroupBy(entcomment.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *CommentQuery) GroupBy(field string, fields ...string) *CommentGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &CommentGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = comment.Label
+	grbuild.label = entcomment.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -329,12 +329,12 @@ func (_q *CommentQuery) GroupBy(field string, fields ...string) *CommentGroupBy 
 //	}
 //
 //	client.Comment.Query().
-//		Select(comment.FieldText).
+//		Select(entcomment.FieldText).
 //		Scan(ctx, &v)
 func (_q *CommentQuery) Select(fields ...string) *CommentSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &CommentSelect{CommentQuery: _q}
-	sbuild.label = comment.Label
+	sbuild.label = entcomment.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -356,7 +356,7 @@ func (_q *CommentQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !comment.ValidColumn(f) {
+		if !entcomment.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -418,7 +418,7 @@ func (_q *CommentQuery) loadPost(ctx context.Context, query *PostQuery, nodes []
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(post.IdIn(ids...))
+	query.Where(entpost.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -445,7 +445,7 @@ func (_q *CommentQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *CommentQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(comment.Table, comment.Columns, sqlgraph.NewFieldSpec(comment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entcomment.Table, entcomment.Columns, sqlgraph.NewFieldSpec(entcomment.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -454,14 +454,14 @@ func (_q *CommentQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, comment.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcomment.FieldId)
 		for i := range fields {
-			if fields[i] != comment.FieldId {
+			if fields[i] != entcomment.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withPost != nil {
-			_spec.Node.AddColumnOnce(comment.FieldPostId)
+			_spec.Node.AddColumnOnce(entcomment.FieldPostId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -489,10 +489,10 @@ func (_q *CommentQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *CommentQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(comment.Table)
+	t1 := builder.Table(entcomment.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = comment.Columns
+		columns = entcomment.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

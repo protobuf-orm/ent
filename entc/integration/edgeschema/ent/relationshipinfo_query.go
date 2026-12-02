@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -23,7 +23,7 @@ import (
 type RelationshipInfoQuery struct {
 	config
 	ctx        *QueryContext
-	order      []relationshipinfo.OrderOption
+	order      []entrelationshipinfo.OrderOption
 	inters     []Interceptor
 	predicates []predicate.RelationshipInfo
 	// intermediate query (i.e. traversal path).
@@ -57,7 +57,7 @@ func (_q *RelationshipInfoQuery) Unique(unique bool) *RelationshipInfoQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *RelationshipInfoQuery) Order(o ...relationshipinfo.OrderOption) *RelationshipInfoQuery {
+func (_q *RelationshipInfoQuery) Order(o ...entrelationshipinfo.OrderOption) *RelationshipInfoQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -70,7 +70,7 @@ func (_q *RelationshipInfoQuery) First(ctx context.Context) (*RelationshipInfo, 
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{relationshipinfo.Label}
+		return nil, &NotFoundError{entrelationshipinfo.Label}
 	}
 	return nodes[0], nil
 }
@@ -92,7 +92,7 @@ func (_q *RelationshipInfoQuery) FirstId(ctx context.Context) (id int, err error
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{relationshipinfo.Label}
+		err = &NotFoundError{entrelationshipinfo.Label}
 		return
 	}
 	return ids[0], nil
@@ -119,9 +119,9 @@ func (_q *RelationshipInfoQuery) Only(ctx context.Context) (*RelationshipInfo, e
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{relationshipinfo.Label}
+		return nil, &NotFoundError{entrelationshipinfo.Label}
 	default:
-		return nil, &NotSingularError{relationshipinfo.Label}
+		return nil, &NotSingularError{entrelationshipinfo.Label}
 	}
 }
 
@@ -146,9 +146,9 @@ func (_q *RelationshipInfoQuery) OnlyId(ctx context.Context) (id int, err error)
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{relationshipinfo.Label}
+		err = &NotFoundError{entrelationshipinfo.Label}
 	default:
-		err = &NotSingularError{relationshipinfo.Label}
+		err = &NotSingularError{entrelationshipinfo.Label}
 	}
 	return
 }
@@ -187,7 +187,7 @@ func (_q *RelationshipInfoQuery) Ids(ctx context.Context) (ids []int, err error)
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(relationshipinfo.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entrelationshipinfo.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -251,7 +251,7 @@ func (_q *RelationshipInfoQuery) Clone() *RelationshipInfoQuery {
 	return &RelationshipInfoQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]relationshipinfo.OrderOption{}, _q.order...),
+		order:      append([]entrelationshipinfo.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.RelationshipInfo{}, _q.predicates...),
 		// clone intermediate query.
@@ -271,14 +271,14 @@ func (_q *RelationshipInfoQuery) Clone() *RelationshipInfoQuery {
 //	}
 //
 //	client.RelationshipInfo.Query().
-//		GroupBy(relationshipinfo.FieldText).
+//		GroupBy(entrelationshipinfo.FieldText).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *RelationshipInfoQuery) GroupBy(field string, fields ...string) *RelationshipInfoGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &RelationshipInfoGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = relationshipinfo.Label
+	grbuild.label = entrelationshipinfo.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -293,12 +293,12 @@ func (_q *RelationshipInfoQuery) GroupBy(field string, fields ...string) *Relati
 //	}
 //
 //	client.RelationshipInfo.Query().
-//		Select(relationshipinfo.FieldText).
+//		Select(entrelationshipinfo.FieldText).
 //		Scan(ctx, &v)
 func (_q *RelationshipInfoQuery) Select(fields ...string) *RelationshipInfoSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &RelationshipInfoSelect{RelationshipInfoQuery: _q}
-	sbuild.label = relationshipinfo.Label
+	sbuild.label = entrelationshipinfo.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -320,7 +320,7 @@ func (_q *RelationshipInfoQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !relationshipinfo.ValidColumn(f) {
+		if !entrelationshipinfo.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -369,7 +369,7 @@ func (_q *RelationshipInfoQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *RelationshipInfoQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(relationshipinfo.Table, relationshipinfo.Columns, sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entrelationshipinfo.Table, entrelationshipinfo.Columns, sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -378,9 +378,9 @@ func (_q *RelationshipInfoQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, relationshipinfo.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entrelationshipinfo.FieldId)
 		for i := range fields {
-			if fields[i] != relationshipinfo.FieldId {
+			if fields[i] != entrelationshipinfo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -410,10 +410,10 @@ func (_q *RelationshipInfoQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *RelationshipInfoQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(relationshipinfo.Table)
+	t1 := builder.Table(entrelationshipinfo.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = relationshipinfo.Columns
+		columns = entrelationshipinfo.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

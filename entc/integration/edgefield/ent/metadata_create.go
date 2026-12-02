@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -133,8 +133,8 @@ func (_c *MetadataCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *MetadataCreate) defaults() {
 	if _, ok := _c.mutation.Age(); !ok {
-		if _, ok := _c.mutation.FieldExpr(metadata.FieldAge); !ok {
-			v := metadata.DefaultAge
+		if _, ok := _c.mutation.FieldExpr(entmetadata.FieldAge); !ok {
+			v := entmetadata.DefaultAge
 			_c.mutation.SetAge(v)
 		}
 	}
@@ -174,25 +174,25 @@ func (_c *MetadataCreate) sqlSave(ctx context.Context) (*Metadata, error) {
 func (_c *MetadataCreate) createSpec() (*Metadata, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Metadata{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(metadata.Table, sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entmetadata.Table, sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(metadata.FieldAge, field.TypeInt, value)
+		_spec.SetField(entmetadata.FieldAge, field.TypeInt, value)
 		_node.Age = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   metadata.UserTable,
-			Columns: []string{metadata.UserColumn},
+			Table:   entmetadata.UserTable,
+			Columns: []string{entmetadata.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -205,11 +205,11 @@ func (_c *MetadataCreate) createSpec() (*Metadata, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -221,11 +221,11 @@ func (_c *MetadataCreate) createSpec() (*Metadata, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   metadata.ParentTable,
-			Columns: []string{metadata.ParentColumn},
+			Table:   entmetadata.ParentTable,
+			Columns: []string{entmetadata.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

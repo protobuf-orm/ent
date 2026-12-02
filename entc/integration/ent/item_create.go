@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/ent/item"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -90,7 +90,7 @@ func (_c *ItemCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *ItemCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := item.DefaultId()
+		v := entitem.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -98,12 +98,12 @@ func (_c *ItemCreate) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_c *ItemCreate) check() error {
 	if v, ok := _c.mutation.Text(); ok {
-		if err := item.TextValidator(v); err != nil {
+		if err := entitem.TextValidator(v); err != nil {
 			return &ValidationError{Name: "text", err: fmt.Errorf(`ent: validator failed for field "Item.text": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Id(); ok {
-		if err := item.IdValidator(v); err != nil {
+		if err := entitem.IdValidator(v); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Item.id": %w`, err)}
 		}
 	}
@@ -136,7 +136,7 @@ func (_c *ItemCreate) sqlSave(ctx context.Context) (*Item, error) {
 func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Item{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(item.Table, sqlgraph.NewFieldSpec(item.FieldId, field.TypeString))
+		_spec = sqlgraph.NewCreateSpec(entitem.Table, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -144,7 +144,7 @@ func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(item.FieldText, field.TypeString, value)
+		_spec.SetField(entitem.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	return _node, _spec
@@ -201,19 +201,19 @@ type (
 
 // SetText sets the "text" field.
 func (u *ItemUpsert) SetText(v string) *ItemUpsert {
-	u.Set(item.FieldText, v)
+	u.Set(entitem.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateText() *ItemUpsert {
-	u.SetExcluded(item.FieldText)
+	u.SetExcluded(entitem.FieldText)
 	return u
 }
 
 // ClearText clears the value of the "text" field.
 func (u *ItemUpsert) ClearText() *ItemUpsert {
-	u.SetNull(item.FieldText)
+	u.SetNull(entitem.FieldText)
 	return u
 }
 
@@ -224,7 +224,7 @@ func (u *ItemUpsert) ClearText() *ItemUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(item.FieldId)
+//				u.SetIgnore(entitem.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -232,7 +232,7 @@ func (u *ItemUpsertOne) UpdateNewValues() *ItemUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(item.FieldId)
+			s.SetIgnore(entitem.FieldId)
 		}
 	}))
 	return u
@@ -458,7 +458,7 @@ type ItemUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(item.FieldId)
+//				u.SetIgnore(entitem.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -467,7 +467,7 @@ func (u *ItemUpsertBulk) UpdateNewValues() *ItemUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(item.FieldId)
+				s.SetIgnore(entitem.FieldId)
 			}
 		}
 	}))

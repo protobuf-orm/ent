@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -260,7 +260,7 @@ func (_u *ItemUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *ItemUpdat
 }
 
 func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -269,93 +269,93 @@ func (_u *ItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.GetField(); ok {
-		_spec.SetField(item.FieldField, field.TypeInt, value)
+		_spec.SetField(entitem.FieldField, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldField); ok {
-		_spec.SetField(item.FieldField, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldField); ok {
+		_spec.SetField(entitem.FieldField, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldField(); ok {
-		_spec.AddField(item.FieldField, field.TypeInt, value)
+		_spec.AddField(entitem.FieldField, field.TypeInt, value)
 	}
 	if _u.mutation.FieldFieldCleared() {
-		_spec.ClearField(item.FieldField, field.TypeInt)
+		_spec.ClearField(entitem.FieldField, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetFields(); ok {
-		_spec.SetField(item.FieldFields, field.TypeInt, value)
+		_spec.SetField(entitem.FieldFields, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldFields); ok {
-		_spec.SetField(item.FieldFields, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldFields); ok {
+		_spec.SetField(entitem.FieldFields, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldsField(); ok {
-		_spec.AddField(item.FieldFields, field.TypeInt, value)
+		_spec.AddField(entitem.FieldFields, field.TypeInt, value)
 	}
 	if _u.mutation.FieldsCleared() {
-		_spec.ClearField(item.FieldFields, field.TypeInt)
+		_spec.ClearField(entitem.FieldFields, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Edge(); ok {
-		_spec.SetField(item.FieldEdge, field.TypeInt, value)
+		_spec.SetField(entitem.FieldEdge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldEdge); ok {
-		_spec.SetField(item.FieldEdge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldEdge); ok {
+		_spec.SetField(entitem.FieldEdge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedEdge(); ok {
-		_spec.AddField(item.FieldEdge, field.TypeInt, value)
+		_spec.AddField(entitem.FieldEdge, field.TypeInt, value)
 	}
 	if _u.mutation.EdgeFieldCleared() {
-		_spec.ClearField(item.FieldEdge, field.TypeInt)
+		_spec.ClearField(entitem.FieldEdge, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetIds(); ok {
-		_spec.SetField(item.FieldIds, field.TypeInt, value)
+		_spec.SetField(entitem.FieldIds, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldIds); ok {
-		_spec.SetField(item.FieldIds, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldIds); ok {
+		_spec.SetField(entitem.FieldIds, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedIdsField(); ok {
-		_spec.AddField(item.FieldIds, field.TypeInt, value)
+		_spec.AddField(entitem.FieldIds, field.TypeInt, value)
 	}
 	if _u.mutation.IdsCleared() {
-		_spec.ClearField(item.FieldIds, field.TypeInt)
+		_spec.ClearField(entitem.FieldIds, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetWhere(); ok {
-		_spec.SetField(item.FieldWhere, field.TypeInt, value)
+		_spec.SetField(entitem.FieldWhere, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldWhere); ok {
-		_spec.SetField(item.FieldWhere, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldWhere); ok {
+		_spec.SetField(entitem.FieldWhere, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWhere(); ok {
-		_spec.AddField(item.FieldWhere, field.TypeInt, value)
+		_spec.AddField(entitem.FieldWhere, field.TypeInt, value)
 	}
 	if _u.mutation.WhereCleared() {
-		_spec.ClearField(item.FieldWhere, field.TypeInt)
+		_spec.ClearField(entitem.FieldWhere, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetOp(); ok {
-		_spec.SetField(item.FieldOp, field.TypeInt, value)
+		_spec.SetField(entitem.FieldOp, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldOp); ok {
-		_spec.SetField(item.FieldOp, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldOp); ok {
+		_spec.SetField(entitem.FieldOp, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedOp(); ok {
-		_spec.AddField(item.FieldOp, field.TypeInt, value)
+		_spec.AddField(entitem.FieldOp, field.TypeInt, value)
 	}
 	if _u.mutation.OpCleared() {
-		_spec.ClearField(item.FieldOp, field.TypeInt)
+		_spec.ClearField(entitem.FieldOp, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
-		_spec.SetField(item.FieldType, field.TypeInt, value)
+		_spec.SetField(entitem.FieldType, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldType); ok {
-		_spec.SetField(item.FieldType, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldType); ok {
+		_spec.SetField(entitem.FieldType, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedType(); ok {
-		_spec.AddField(item.FieldType, field.TypeInt, value)
+		_spec.AddField(entitem.FieldType, field.TypeInt, value)
 	}
 	if _u.mutation.TypeCleared() {
-		_spec.ClearField(item.FieldType, field.TypeInt)
+		_spec.ClearField(entitem.FieldType, field.TypeInt)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -615,7 +615,7 @@ func (_u *ItemUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *ItemUp
 }
 
 func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
-	_spec := sqlgraph.NewUpdateSpec(item.Table, item.Columns, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entitem.Table, entitem.Columns, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Item.id" for update`)}
@@ -623,12 +623,12 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, item.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entitem.FieldId)
 		for _, f := range fields {
-			if !item.ValidColumn(f) {
+			if !entitem.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != item.FieldId {
+			if f != entitem.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -641,88 +641,88 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 		}
 	}
 	if value, ok := _u.mutation.GetField(); ok {
-		_spec.SetField(item.FieldField, field.TypeInt, value)
+		_spec.SetField(entitem.FieldField, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldField); ok {
-		_spec.SetField(item.FieldField, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldField); ok {
+		_spec.SetField(entitem.FieldField, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldField(); ok {
-		_spec.AddField(item.FieldField, field.TypeInt, value)
+		_spec.AddField(entitem.FieldField, field.TypeInt, value)
 	}
 	if _u.mutation.FieldFieldCleared() {
-		_spec.ClearField(item.FieldField, field.TypeInt)
+		_spec.ClearField(entitem.FieldField, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetFields(); ok {
-		_spec.SetField(item.FieldFields, field.TypeInt, value)
+		_spec.SetField(entitem.FieldFields, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldFields); ok {
-		_spec.SetField(item.FieldFields, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldFields); ok {
+		_spec.SetField(entitem.FieldFields, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldsField(); ok {
-		_spec.AddField(item.FieldFields, field.TypeInt, value)
+		_spec.AddField(entitem.FieldFields, field.TypeInt, value)
 	}
 	if _u.mutation.FieldsCleared() {
-		_spec.ClearField(item.FieldFields, field.TypeInt)
+		_spec.ClearField(entitem.FieldFields, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Edge(); ok {
-		_spec.SetField(item.FieldEdge, field.TypeInt, value)
+		_spec.SetField(entitem.FieldEdge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldEdge); ok {
-		_spec.SetField(item.FieldEdge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldEdge); ok {
+		_spec.SetField(entitem.FieldEdge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedEdge(); ok {
-		_spec.AddField(item.FieldEdge, field.TypeInt, value)
+		_spec.AddField(entitem.FieldEdge, field.TypeInt, value)
 	}
 	if _u.mutation.EdgeFieldCleared() {
-		_spec.ClearField(item.FieldEdge, field.TypeInt)
+		_spec.ClearField(entitem.FieldEdge, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetIds(); ok {
-		_spec.SetField(item.FieldIds, field.TypeInt, value)
+		_spec.SetField(entitem.FieldIds, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldIds); ok {
-		_spec.SetField(item.FieldIds, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldIds); ok {
+		_spec.SetField(entitem.FieldIds, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedIdsField(); ok {
-		_spec.AddField(item.FieldIds, field.TypeInt, value)
+		_spec.AddField(entitem.FieldIds, field.TypeInt, value)
 	}
 	if _u.mutation.IdsCleared() {
-		_spec.ClearField(item.FieldIds, field.TypeInt)
+		_spec.ClearField(entitem.FieldIds, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetWhere(); ok {
-		_spec.SetField(item.FieldWhere, field.TypeInt, value)
+		_spec.SetField(entitem.FieldWhere, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldWhere); ok {
-		_spec.SetField(item.FieldWhere, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldWhere); ok {
+		_spec.SetField(entitem.FieldWhere, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedWhere(); ok {
-		_spec.AddField(item.FieldWhere, field.TypeInt, value)
+		_spec.AddField(entitem.FieldWhere, field.TypeInt, value)
 	}
 	if _u.mutation.WhereCleared() {
-		_spec.ClearField(item.FieldWhere, field.TypeInt)
+		_spec.ClearField(entitem.FieldWhere, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetOp(); ok {
-		_spec.SetField(item.FieldOp, field.TypeInt, value)
+		_spec.SetField(entitem.FieldOp, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldOp); ok {
-		_spec.SetField(item.FieldOp, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldOp); ok {
+		_spec.SetField(entitem.FieldOp, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedOp(); ok {
-		_spec.AddField(item.FieldOp, field.TypeInt, value)
+		_spec.AddField(entitem.FieldOp, field.TypeInt, value)
 	}
 	if _u.mutation.OpCleared() {
-		_spec.ClearField(item.FieldOp, field.TypeInt)
+		_spec.ClearField(entitem.FieldOp, field.TypeInt)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
-		_spec.SetField(item.FieldType, field.TypeInt, value)
+		_spec.SetField(entitem.FieldType, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(item.FieldType); ok {
-		_spec.SetField(item.FieldType, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entitem.FieldType); ok {
+		_spec.SetField(entitem.FieldType, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedType(); ok {
-		_spec.AddField(item.FieldType, field.TypeInt, value)
+		_spec.AddField(entitem.FieldType, field.TypeInt, value)
 	}
 	if _u.mutation.TypeCleared() {
-		_spec.ClearField(item.FieldType, field.TypeInt)
+		_spec.ClearField(entitem.FieldType, field.TypeInt)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &Item{config: _u.config}
@@ -730,7 +730,7 @@ func (_u *ItemUpdateOne) sqlSave(ctx context.Context) (_node *Item, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{item.Label}
+			err = &NotFoundError{entitem.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

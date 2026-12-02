@@ -16,9 +16,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -26,7 +26,7 @@ import (
 type CarQuery struct {
 	config
 	ctx              *QueryContext
-	order            []car.OrderOption
+	order            []entcar.OrderOption
 	inters           []Interceptor
 	predicates       []predicate.Car
 	withRentals      *RentalQuery
@@ -62,7 +62,7 @@ func (_q *CarQuery) Unique(unique bool) *CarQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *CarQuery) Order(o ...car.OrderOption) *CarQuery {
+func (_q *CarQuery) Order(o ...entcar.OrderOption) *CarQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *CarQuery) QueryRentals() *RentalQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(car.Table, car.FieldId, selector),
-			sqlgraph.To(rental.Table, rental.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, car.RentalsTable, car.RentalsColumn),
+			sqlgraph.From(entcar.Table, entcar.FieldId, selector),
+			sqlgraph.To(entrental.Table, entrental.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entcar.RentalsTable, entcar.RentalsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -97,7 +97,7 @@ func (_q *CarQuery) First(ctx context.Context) (*Car, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{car.Label}
+		return nil, &NotFoundError{entcar.Label}
 	}
 	return nodes[0], nil
 }
@@ -119,7 +119,7 @@ func (_q *CarQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{car.Label}
+		err = &NotFoundError{entcar.Label}
 		return
 	}
 	return ids[0], nil
@@ -146,9 +146,9 @@ func (_q *CarQuery) Only(ctx context.Context) (*Car, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{car.Label}
+		return nil, &NotFoundError{entcar.Label}
 	default:
-		return nil, &NotSingularError{car.Label}
+		return nil, &NotSingularError{entcar.Label}
 	}
 }
 
@@ -173,9 +173,9 @@ func (_q *CarQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{car.Label}
+		err = &NotFoundError{entcar.Label}
 	default:
-		err = &NotSingularError{car.Label}
+		err = &NotSingularError{entcar.Label}
 	}
 	return
 }
@@ -214,7 +214,7 @@ func (_q *CarQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(car.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entcar.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -278,7 +278,7 @@ func (_q *CarQuery) Clone() *CarQuery {
 	return &CarQuery{
 		config:      _q.config,
 		ctx:         _q.ctx.Clone(),
-		order:       append([]car.OrderOption{}, _q.order...),
+		order:       append([]entcar.OrderOption{}, _q.order...),
 		inters:      append([]Interceptor{}, _q.inters...),
 		predicates:  append([]predicate.Car{}, _q.predicates...),
 		withRentals: _q.withRentals.Clone(),
@@ -310,14 +310,14 @@ func (_q *CarQuery) WithRentals(opts ...func(*RentalQuery)) *CarQuery {
 //	}
 //
 //	client.Car.Query().
-//		GroupBy(car.FieldNumber).
+//		GroupBy(entcar.FieldNumber).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *CarQuery) GroupBy(field string, fields ...string) *CarGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &CarGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = car.Label
+	grbuild.label = entcar.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -332,12 +332,12 @@ func (_q *CarQuery) GroupBy(field string, fields ...string) *CarGroupBy {
 //	}
 //
 //	client.Car.Query().
-//		Select(car.FieldNumber).
+//		Select(entcar.FieldNumber).
 //		Scan(ctx, &v)
 func (_q *CarQuery) Select(fields ...string) *CarSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &CarSelect{CarQuery: _q}
-	sbuild.label = car.Label
+	sbuild.label = entcar.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -359,7 +359,7 @@ func (_q *CarQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !car.ValidColumn(f) {
+		if !entcar.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -427,10 +427,10 @@ func (_q *CarQuery) loadRentals(ctx context.Context, query *RentalQuery, nodes [
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(rental.FieldCarId)
+		query.ctx.AppendFieldOnce(entrental.FieldCarId)
 	}
 	query.Where(predicate.Rental(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(car.RentalsColumn), fks...))
+		s.Where(sql.InValues(s.C(entcar.RentalsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -457,7 +457,7 @@ func (_q *CarQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entcar.Table, entcar.Columns, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -466,9 +466,9 @@ func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, car.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcar.FieldId)
 		for i := range fields {
-			if fields[i] != car.FieldId {
+			if fields[i] != entcar.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -498,10 +498,10 @@ func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *CarQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(car.Table)
+	t1 := builder.Table(entcar.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = car.Columns
+		columns = entcar.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

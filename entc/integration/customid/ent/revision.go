@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 )
 
 // Revision is the model entity for the Revision schema.
@@ -28,7 +28,7 @@ func (*Revision) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case revision.FieldId:
+		case entrevision.FieldId:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -45,7 +45,7 @@ func (_m *Revision) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case revision.FieldId:
+		case entrevision.FieldId:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value.Valid {

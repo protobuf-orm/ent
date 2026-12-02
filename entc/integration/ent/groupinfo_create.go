@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -97,8 +97,8 @@ func (_c *GroupInfoCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *GroupInfoCreate) defaults() {
 	if _, ok := _c.mutation.MaxUsers(); !ok {
-		if _, ok := _c.mutation.FieldExpr(groupinfo.FieldMaxUsers); !ok {
-			v := groupinfo.DefaultMaxUsers
+		if _, ok := _c.mutation.FieldExpr(entgroupinfo.FieldMaxUsers); !ok {
+			v := entgroupinfo.DefaultMaxUsers
 			_c.mutation.SetMaxUsers(v)
 		}
 	}
@@ -139,26 +139,26 @@ func (_c *GroupInfoCreate) sqlSave(ctx context.Context) (*GroupInfo, error) {
 func (_c *GroupInfoCreate) createSpec() (*GroupInfo, *sqlgraph.CreateSpec) {
 	var (
 		_node = &GroupInfo{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(groupinfo.Table, sqlgraph.NewFieldSpec(groupinfo.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgroupinfo.Table, sqlgraph.NewFieldSpec(entgroupinfo.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Desc(); ok {
-		_spec.SetField(groupinfo.FieldDesc, field.TypeString, value)
+		_spec.SetField(entgroupinfo.FieldDesc, field.TypeString, value)
 		_node.Desc = value
 	}
 	if value, ok := _c.mutation.MaxUsers(); ok {
-		_spec.SetField(groupinfo.FieldMaxUsers, field.TypeInt, value)
+		_spec.SetField(entgroupinfo.FieldMaxUsers, field.TypeInt, value)
 		_node.MaxUsers = value
 	}
 	if nodes := _c.mutation.GroupsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -220,31 +220,31 @@ type (
 
 // SetDesc sets the "desc" field.
 func (u *GroupInfoUpsert) SetDesc(v string) *GroupInfoUpsert {
-	u.Set(groupinfo.FieldDesc, v)
+	u.Set(entgroupinfo.FieldDesc, v)
 	return u
 }
 
 // UpdateDesc sets the "desc" field to the value that was provided on create.
 func (u *GroupInfoUpsert) UpdateDesc() *GroupInfoUpsert {
-	u.SetExcluded(groupinfo.FieldDesc)
+	u.SetExcluded(entgroupinfo.FieldDesc)
 	return u
 }
 
 // SetMaxUsers sets the "max_users" field.
 func (u *GroupInfoUpsert) SetMaxUsers(v int) *GroupInfoUpsert {
-	u.Set(groupinfo.FieldMaxUsers, v)
+	u.Set(entgroupinfo.FieldMaxUsers, v)
 	return u
 }
 
 // UpdateMaxUsers sets the "max_users" field to the value that was provided on create.
 func (u *GroupInfoUpsert) UpdateMaxUsers() *GroupInfoUpsert {
-	u.SetExcluded(groupinfo.FieldMaxUsers)
+	u.SetExcluded(entgroupinfo.FieldMaxUsers)
 	return u
 }
 
 // AddMaxUsers adds v to the "max_users" field.
 func (u *GroupInfoUpsert) AddMaxUsers(v int) *GroupInfoUpsert {
-	u.Add(groupinfo.FieldMaxUsers, v)
+	u.Add(entgroupinfo.FieldMaxUsers, v)
 	return u
 }
 

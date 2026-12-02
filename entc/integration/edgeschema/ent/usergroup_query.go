@@ -14,10 +14,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type UserGroupQuery struct {
 	config
 	ctx        *QueryContext
-	order      []usergroup.OrderOption
+	order      []entusergroup.OrderOption
 	inters     []Interceptor
 	predicates []predicate.UserGroup
 	withUser   *UserQuery
@@ -61,7 +61,7 @@ func (_q *UserGroupQuery) Unique(unique bool) *UserGroupQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *UserGroupQuery) Order(o ...usergroup.OrderOption) *UserGroupQuery {
+func (_q *UserGroupQuery) Order(o ...entusergroup.OrderOption) *UserGroupQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -78,9 +78,9 @@ func (_q *UserGroupQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usergroup.Table, usergroup.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usergroup.UserTable, usergroup.UserColumn),
+			sqlgraph.From(entusergroup.Table, entusergroup.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusergroup.UserTable, entusergroup.UserColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -100,9 +100,9 @@ func (_q *UserGroupQuery) QueryGroup() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usergroup.Table, usergroup.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usergroup.GroupTable, usergroup.GroupColumn),
+			sqlgraph.From(entusergroup.Table, entusergroup.FieldId, selector),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusergroup.GroupTable, entusergroup.GroupColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -118,7 +118,7 @@ func (_q *UserGroupQuery) First(ctx context.Context) (*UserGroup, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{usergroup.Label}
+		return nil, &NotFoundError{entusergroup.Label}
 	}
 	return nodes[0], nil
 }
@@ -140,7 +140,7 @@ func (_q *UserGroupQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{usergroup.Label}
+		err = &NotFoundError{entusergroup.Label}
 		return
 	}
 	return ids[0], nil
@@ -167,9 +167,9 @@ func (_q *UserGroupQuery) Only(ctx context.Context) (*UserGroup, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{usergroup.Label}
+		return nil, &NotFoundError{entusergroup.Label}
 	default:
-		return nil, &NotSingularError{usergroup.Label}
+		return nil, &NotSingularError{entusergroup.Label}
 	}
 }
 
@@ -194,9 +194,9 @@ func (_q *UserGroupQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{usergroup.Label}
+		err = &NotFoundError{entusergroup.Label}
 	default:
-		err = &NotSingularError{usergroup.Label}
+		err = &NotSingularError{entusergroup.Label}
 	}
 	return
 }
@@ -235,7 +235,7 @@ func (_q *UserGroupQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(usergroup.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entusergroup.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -299,7 +299,7 @@ func (_q *UserGroupQuery) Clone() *UserGroupQuery {
 	return &UserGroupQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]usergroup.OrderOption{}, _q.order...),
+		order:      append([]entusergroup.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.UserGroup{}, _q.predicates...),
 		withUser:   _q.withUser.Clone(),
@@ -343,14 +343,14 @@ func (_q *UserGroupQuery) WithGroup(opts ...func(*GroupQuery)) *UserGroupQuery {
 //	}
 //
 //	client.UserGroup.Query().
-//		GroupBy(usergroup.FieldJoinedAt).
+//		GroupBy(entusergroup.FieldJoinedAt).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *UserGroupQuery) GroupBy(field string, fields ...string) *UserGroupGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &UserGroupGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = usergroup.Label
+	grbuild.label = entusergroup.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -365,12 +365,12 @@ func (_q *UserGroupQuery) GroupBy(field string, fields ...string) *UserGroupGrou
 //	}
 //
 //	client.UserGroup.Query().
-//		Select(usergroup.FieldJoinedAt).
+//		Select(entusergroup.FieldJoinedAt).
 //		Scan(ctx, &v)
 func (_q *UserGroupQuery) Select(fields ...string) *UserGroupSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &UserGroupSelect{UserGroupQuery: _q}
-	sbuild.label = usergroup.Label
+	sbuild.label = entusergroup.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -392,7 +392,7 @@ func (_q *UserGroupQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !usergroup.ValidColumn(f) {
+		if !entusergroup.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -461,7 +461,7 @@ func (_q *UserGroupQuery) loadUser(ctx context.Context, query *UserQuery, nodes 
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -490,7 +490,7 @@ func (_q *UserGroupQuery) loadGroup(ctx context.Context, query *GroupQuery, node
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(group.IdIn(ids...))
+	query.Where(entgroup.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -517,7 +517,7 @@ func (_q *UserGroupQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *UserGroupQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(usergroup.Table, usergroup.Columns, sqlgraph.NewFieldSpec(usergroup.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entusergroup.Table, entusergroup.Columns, sqlgraph.NewFieldSpec(entusergroup.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -526,17 +526,17 @@ func (_q *UserGroupQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, usergroup.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entusergroup.FieldId)
 		for i := range fields {
-			if fields[i] != usergroup.FieldId {
+			if fields[i] != entusergroup.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withUser != nil {
-			_spec.Node.AddColumnOnce(usergroup.FieldUserId)
+			_spec.Node.AddColumnOnce(entusergroup.FieldUserId)
 		}
 		if _q.withGroup != nil {
-			_spec.Node.AddColumnOnce(usergroup.FieldGroupId)
+			_spec.Node.AddColumnOnce(entusergroup.FieldGroupId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -564,10 +564,10 @@ func (_q *UserGroupQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *UserGroupQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(usergroup.Table)
+	t1 := builder.Table(entusergroup.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = usergroup.Columns
+		columns = entusergroup.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

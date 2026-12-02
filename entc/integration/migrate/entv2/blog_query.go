@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type BlogQuery struct {
 	config
 	ctx        *QueryContext
-	order      []blog.OrderOption
+	order      []entv2blog.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Blog
 	withAdmins *UserQuery
@@ -60,7 +60,7 @@ func (_q *BlogQuery) Unique(unique bool) *BlogQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *BlogQuery) Order(o ...blog.OrderOption) *BlogQuery {
+func (_q *BlogQuery) Order(o ...entv2blog.OrderOption) *BlogQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *BlogQuery) QueryAdmins() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(blog.Table, blog.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, blog.AdminsTable, blog.AdminsColumn),
+			sqlgraph.From(entv2blog.Table, entv2blog.FieldId, selector),
+			sqlgraph.To(entv2user.Table, entv2user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entv2blog.AdminsTable, entv2blog.AdminsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -95,7 +95,7 @@ func (_q *BlogQuery) First(ctx context.Context) (*Blog, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{blog.Label}
+		return nil, &NotFoundError{entv2blog.Label}
 	}
 	return nodes[0], nil
 }
@@ -117,7 +117,7 @@ func (_q *BlogQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{blog.Label}
+		err = &NotFoundError{entv2blog.Label}
 		return
 	}
 	return ids[0], nil
@@ -144,9 +144,9 @@ func (_q *BlogQuery) Only(ctx context.Context) (*Blog, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{blog.Label}
+		return nil, &NotFoundError{entv2blog.Label}
 	default:
-		return nil, &NotSingularError{blog.Label}
+		return nil, &NotSingularError{entv2blog.Label}
 	}
 }
 
@@ -171,9 +171,9 @@ func (_q *BlogQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{blog.Label}
+		err = &NotFoundError{entv2blog.Label}
 	default:
-		err = &NotSingularError{blog.Label}
+		err = &NotSingularError{entv2blog.Label}
 	}
 	return
 }
@@ -212,7 +212,7 @@ func (_q *BlogQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(blog.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entv2blog.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -276,7 +276,7 @@ func (_q *BlogQuery) Clone() *BlogQuery {
 	return &BlogQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]blog.OrderOption{}, _q.order...),
+		order:      append([]entv2blog.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Blog{}, _q.predicates...),
 		withAdmins: _q.withAdmins.Clone(),
@@ -308,14 +308,14 @@ func (_q *BlogQuery) WithAdmins(opts ...func(*UserQuery)) *BlogQuery {
 //	}
 //
 //	client.Blog.Query().
-//		GroupBy(blog.FieldOid).
+//		GroupBy(entv2blog.FieldOid).
 //		Aggregate(entv2.Count()).
 //		Scan(ctx, &v)
 func (_q *BlogQuery) GroupBy(field string, fields ...string) *BlogGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &BlogGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = blog.Label
+	grbuild.label = entv2blog.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -330,12 +330,12 @@ func (_q *BlogQuery) GroupBy(field string, fields ...string) *BlogGroupBy {
 //	}
 //
 //	client.Blog.Query().
-//		Select(blog.FieldOid).
+//		Select(entv2blog.FieldOid).
 //		Scan(ctx, &v)
 func (_q *BlogQuery) Select(fields ...string) *BlogSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &BlogSelect{BlogQuery: _q}
-	sbuild.label = blog.Label
+	sbuild.label = entv2blog.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -357,7 +357,7 @@ func (_q *BlogQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !blog.ValidColumn(f) {
+		if !entv2blog.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 		}
 	}
@@ -419,7 +419,7 @@ func (_q *BlogQuery) loadAdmins(ctx context.Context, query *UserQuery, nodes []*
 	}
 	query.withFKs = true
 	query.Where(predicate.User(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(blog.AdminsColumn), fks...))
+		s.Where(sql.InValues(s.C(entv2blog.AdminsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -449,7 +449,7 @@ func (_q *BlogQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *BlogQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(blog.Table, blog.Columns, sqlgraph.NewFieldSpec(blog.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entv2blog.Table, entv2blog.Columns, sqlgraph.NewFieldSpec(entv2blog.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -458,9 +458,9 @@ func (_q *BlogQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, blog.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2blog.FieldId)
 		for i := range fields {
-			if fields[i] != blog.FieldId {
+			if fields[i] != entv2blog.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -490,10 +490,10 @@ func (_q *BlogQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *BlogQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(blog.Table)
+	t1 := builder.Table(entv2blog.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = blog.Columns
+		columns = entv2blog.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -7,7 +7,7 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/schema"
 )
 
@@ -19,6 +19,6 @@ func init() {
 	_ = ownerFields
 	// ownerDescField is the schema descriptor for field field.
 	ownerDescField := ownerFields[0].Descriptor()
-	// owner.UpdateDefaultField holds the default value on update for the field field.
-	owner.UpdateDefaultField = ownerDescField.UpdateDefault.(func() int)
+	// entowner.UpdateDefaultField holds the default value on update for the field field.
+	entowner.UpdateDefaultField = ownerDescField.UpdateDefault.(func() int)
 }

@@ -13,11 +13,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -126,13 +126,13 @@ func (_c *UserCreate) SetNillablePassword(v *string) *UserCreate {
 }
 
 // SetRole sets the "role" field.
-func (_c *UserCreate) SetRole(v user.Role) *UserCreate {
+func (_c *UserCreate) SetRole(v entuser.Role) *UserCreate {
 	_c.mutation.SetRole(v)
 	return _c
 }
 
 // SetNillableRole sets the "role" field if the given value is not nil.
-func (_c *UserCreate) SetNillableRole(v *user.Role) *UserCreate {
+func (_c *UserCreate) SetNillableRole(v *entuser.Role) *UserCreate {
 	if v != nil {
 		_c.SetRole(*v)
 	}
@@ -140,13 +140,13 @@ func (_c *UserCreate) SetNillableRole(v *user.Role) *UserCreate {
 }
 
 // SetEmployment sets the "employment" field.
-func (_c *UserCreate) SetEmployment(v user.Employment) *UserCreate {
+func (_c *UserCreate) SetEmployment(v entuser.Employment) *UserCreate {
 	_c.mutation.SetEmployment(v)
 	return _c
 }
 
 // SetNillableEmployment sets the "employment" field if the given value is not nil.
-func (_c *UserCreate) SetNillableEmployment(v *user.Employment) *UserCreate {
+func (_c *UserCreate) SetNillableEmployment(v *entuser.Employment) *UserCreate {
 	if v != nil {
 		_c.SetEmployment(*v)
 	}
@@ -398,23 +398,23 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Last(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldLast); !ok {
-			v := user.DefaultLast
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldLast); !ok {
+			v := entuser.DefaultLast
 			_c.mutation.SetLast(v)
 		}
 	}
 	if _, ok := _c.mutation.Address(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldAddress); !ok {
-			v := user.DefaultAddress()
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldAddress); !ok {
+			v := entuser.DefaultAddress()
 			_c.mutation.SetAddress(v)
 		}
 	}
 	if _, ok := _c.mutation.Role(); !ok {
-		v := user.DefaultRole
+		v := entuser.DefaultRole
 		_c.mutation.SetRole(v)
 	}
 	if _, ok := _c.mutation.Employment(); !ok {
-		v := user.DefaultEmployment
+		v := entuser.DefaultEmployment
 		_c.mutation.SetEmployment(v)
 	}
 }
@@ -425,7 +425,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: fs[0], err: fmt.Errorf(`ent: field "User.%s" was assigned an expression, which only an update writes`, fs[0])}
 	}
 	if v, ok := _c.mutation.OptionalInt(); ok {
-		if err := user.OptionalIntValidator(v); err != nil {
+		if err := entuser.OptionalIntValidator(v); err != nil {
 			return &ValidationError{Name: "optional_int", err: fmt.Errorf(`ent: validator failed for field "User.optional_int": %w`, err)}
 		}
 	}
@@ -442,7 +442,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "role", err: errors.New(`ent: missing required field "User.role"`)}
 	}
 	if v, ok := _c.mutation.Role(); ok {
-		if err := user.RoleValidator(v); err != nil {
+		if err := entuser.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
 		}
 	}
@@ -450,7 +450,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "employment", err: errors.New(`ent: missing required field "User.employment"`)}
 	}
 	if v, ok := _c.mutation.Employment(); ok {
-		if err := user.EmploymentValidator(v); err != nil {
+		if err := entuser.EmploymentValidator(v); err != nil {
 			return &ValidationError{Name: "employment", err: fmt.Errorf(`ent: validator failed for field "User.employment": %w`, err)}
 		}
 	}
@@ -478,66 +478,66 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.OptionalInt(); ok {
-		_spec.SetField(user.FieldOptionalInt, field.TypeInt, value)
+		_spec.SetField(entuser.FieldOptionalInt, field.TypeInt, value)
 		_node.OptionalInt = value
 	}
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(user.FieldAge, field.TypeInt, value)
+		_spec.SetField(entuser.FieldAge, field.TypeInt, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Last(); ok {
-		_spec.SetField(user.FieldLast, field.TypeString, value)
+		_spec.SetField(entuser.FieldLast, field.TypeString, value)
 		_node.Last = value
 	}
 	if value, ok := _c.mutation.Nickname(); ok {
-		_spec.SetField(user.FieldNickname, field.TypeString, value)
+		_spec.SetField(entuser.FieldNickname, field.TypeString, value)
 		_node.Nickname = value
 	}
 	if value, ok := _c.mutation.Address(); ok {
-		_spec.SetField(user.FieldAddress, field.TypeString, value)
+		_spec.SetField(entuser.FieldAddress, field.TypeString, value)
 		_node.Address = value
 	}
 	if value, ok := _c.mutation.Phone(); ok {
-		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_spec.SetField(entuser.FieldPhone, field.TypeString, value)
 		_node.Phone = value
 	}
 	if value, ok := _c.mutation.Password(); ok {
-		_spec.SetField(user.FieldPassword, field.TypeString, value)
+		_spec.SetField(entuser.FieldPassword, field.TypeString, value)
 		_node.Password = value
 	}
 	if value, ok := _c.mutation.Role(); ok {
-		_spec.SetField(user.FieldRole, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldRole, field.TypeEnum, value)
 		_node.Role = value
 	}
 	if value, ok := _c.mutation.Employment(); ok {
-		_spec.SetField(user.FieldEmployment, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldEmployment, field.TypeEnum, value)
 		_node.Employment = value
 	}
 	if value, ok := _c.mutation.SsoCert(); ok {
-		_spec.SetField(user.FieldSsoCert, field.TypeString, value)
+		_spec.SetField(entuser.FieldSsoCert, field.TypeString, value)
 		_node.SsoCert = value
 	}
 	if value, ok := _c.mutation.FilesCount(); ok {
-		_spec.SetField(user.FieldFilesCount, field.TypeInt, value)
+		_spec.SetField(entuser.FieldFilesCount, field.TypeInt, value)
 		_node.FilesCount = value
 	}
 	if nodes := _c.mutation.CardIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -549,11 +549,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -565,11 +565,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -581,11 +581,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -597,11 +597,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -613,11 +613,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -629,11 +629,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -645,11 +645,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -661,11 +661,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -678,11 +678,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -694,11 +694,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -761,205 +761,205 @@ type (
 
 // SetOptionalInt sets the "optional_int" field.
 func (u *UserUpsert) SetOptionalInt(v int) *UserUpsert {
-	u.Set(user.FieldOptionalInt, v)
+	u.Set(entuser.FieldOptionalInt, v)
 	return u
 }
 
 // UpdateOptionalInt sets the "optional_int" field to the value that was provided on create.
 func (u *UserUpsert) UpdateOptionalInt() *UserUpsert {
-	u.SetExcluded(user.FieldOptionalInt)
+	u.SetExcluded(entuser.FieldOptionalInt)
 	return u
 }
 
 // AddOptionalInt adds v to the "optional_int" field.
 func (u *UserUpsert) AddOptionalInt(v int) *UserUpsert {
-	u.Add(user.FieldOptionalInt, v)
+	u.Add(entuser.FieldOptionalInt, v)
 	return u
 }
 
 // ClearOptionalInt clears the value of the "optional_int" field.
 func (u *UserUpsert) ClearOptionalInt() *UserUpsert {
-	u.SetNull(user.FieldOptionalInt)
+	u.SetNull(entuser.FieldOptionalInt)
 	return u
 }
 
 // SetAge sets the "age" field.
 func (u *UserUpsert) SetAge(v int) *UserUpsert {
-	u.Set(user.FieldAge, v)
+	u.Set(entuser.FieldAge, v)
 	return u
 }
 
 // UpdateAge sets the "age" field to the value that was provided on create.
 func (u *UserUpsert) UpdateAge() *UserUpsert {
-	u.SetExcluded(user.FieldAge)
+	u.SetExcluded(entuser.FieldAge)
 	return u
 }
 
 // AddAge adds v to the "age" field.
 func (u *UserUpsert) AddAge(v int) *UserUpsert {
-	u.Add(user.FieldAge, v)
+	u.Add(entuser.FieldAge, v)
 	return u
 }
 
 // SetName sets the "name" field.
 func (u *UserUpsert) SetName(v string) *UserUpsert {
-	u.Set(user.FieldName, v)
+	u.Set(entuser.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *UserUpsert) UpdateName() *UserUpsert {
-	u.SetExcluded(user.FieldName)
+	u.SetExcluded(entuser.FieldName)
 	return u
 }
 
 // SetLast sets the "last" field.
 func (u *UserUpsert) SetLast(v string) *UserUpsert {
-	u.Set(user.FieldLast, v)
+	u.Set(entuser.FieldLast, v)
 	return u
 }
 
 // UpdateLast sets the "last" field to the value that was provided on create.
 func (u *UserUpsert) UpdateLast() *UserUpsert {
-	u.SetExcluded(user.FieldLast)
+	u.SetExcluded(entuser.FieldLast)
 	return u
 }
 
 // SetNickname sets the "nickname" field.
 func (u *UserUpsert) SetNickname(v string) *UserUpsert {
-	u.Set(user.FieldNickname, v)
+	u.Set(entuser.FieldNickname, v)
 	return u
 }
 
 // UpdateNickname sets the "nickname" field to the value that was provided on create.
 func (u *UserUpsert) UpdateNickname() *UserUpsert {
-	u.SetExcluded(user.FieldNickname)
+	u.SetExcluded(entuser.FieldNickname)
 	return u
 }
 
 // ClearNickname clears the value of the "nickname" field.
 func (u *UserUpsert) ClearNickname() *UserUpsert {
-	u.SetNull(user.FieldNickname)
+	u.SetNull(entuser.FieldNickname)
 	return u
 }
 
 // SetAddress sets the "address" field.
 func (u *UserUpsert) SetAddress(v string) *UserUpsert {
-	u.Set(user.FieldAddress, v)
+	u.Set(entuser.FieldAddress, v)
 	return u
 }
 
 // UpdateAddress sets the "address" field to the value that was provided on create.
 func (u *UserUpsert) UpdateAddress() *UserUpsert {
-	u.SetExcluded(user.FieldAddress)
+	u.SetExcluded(entuser.FieldAddress)
 	return u
 }
 
 // ClearAddress clears the value of the "address" field.
 func (u *UserUpsert) ClearAddress() *UserUpsert {
-	u.SetNull(user.FieldAddress)
+	u.SetNull(entuser.FieldAddress)
 	return u
 }
 
 // SetPhone sets the "phone" field.
 func (u *UserUpsert) SetPhone(v string) *UserUpsert {
-	u.Set(user.FieldPhone, v)
+	u.Set(entuser.FieldPhone, v)
 	return u
 }
 
 // UpdatePhone sets the "phone" field to the value that was provided on create.
 func (u *UserUpsert) UpdatePhone() *UserUpsert {
-	u.SetExcluded(user.FieldPhone)
+	u.SetExcluded(entuser.FieldPhone)
 	return u
 }
 
 // ClearPhone clears the value of the "phone" field.
 func (u *UserUpsert) ClearPhone() *UserUpsert {
-	u.SetNull(user.FieldPhone)
+	u.SetNull(entuser.FieldPhone)
 	return u
 }
 
 // SetPassword sets the "password" field.
 func (u *UserUpsert) SetPassword(v string) *UserUpsert {
-	u.Set(user.FieldPassword, v)
+	u.Set(entuser.FieldPassword, v)
 	return u
 }
 
 // UpdatePassword sets the "password" field to the value that was provided on create.
 func (u *UserUpsert) UpdatePassword() *UserUpsert {
-	u.SetExcluded(user.FieldPassword)
+	u.SetExcluded(entuser.FieldPassword)
 	return u
 }
 
 // ClearPassword clears the value of the "password" field.
 func (u *UserUpsert) ClearPassword() *UserUpsert {
-	u.SetNull(user.FieldPassword)
+	u.SetNull(entuser.FieldPassword)
 	return u
 }
 
 // SetRole sets the "role" field.
-func (u *UserUpsert) SetRole(v user.Role) *UserUpsert {
-	u.Set(user.FieldRole, v)
+func (u *UserUpsert) SetRole(v entuser.Role) *UserUpsert {
+	u.Set(entuser.FieldRole, v)
 	return u
 }
 
 // UpdateRole sets the "role" field to the value that was provided on create.
 func (u *UserUpsert) UpdateRole() *UserUpsert {
-	u.SetExcluded(user.FieldRole)
+	u.SetExcluded(entuser.FieldRole)
 	return u
 }
 
 // SetEmployment sets the "employment" field.
-func (u *UserUpsert) SetEmployment(v user.Employment) *UserUpsert {
-	u.Set(user.FieldEmployment, v)
+func (u *UserUpsert) SetEmployment(v entuser.Employment) *UserUpsert {
+	u.Set(entuser.FieldEmployment, v)
 	return u
 }
 
 // UpdateEmployment sets the "employment" field to the value that was provided on create.
 func (u *UserUpsert) UpdateEmployment() *UserUpsert {
-	u.SetExcluded(user.FieldEmployment)
+	u.SetExcluded(entuser.FieldEmployment)
 	return u
 }
 
 // SetSsoCert sets the "SsoCert" field.
 func (u *UserUpsert) SetSsoCert(v string) *UserUpsert {
-	u.Set(user.FieldSsoCert, v)
+	u.Set(entuser.FieldSsoCert, v)
 	return u
 }
 
 // UpdateSsoCert sets the "SsoCert" field to the value that was provided on create.
 func (u *UserUpsert) UpdateSsoCert() *UserUpsert {
-	u.SetExcluded(user.FieldSsoCert)
+	u.SetExcluded(entuser.FieldSsoCert)
 	return u
 }
 
 // ClearSsoCert clears the value of the "SsoCert" field.
 func (u *UserUpsert) ClearSsoCert() *UserUpsert {
-	u.SetNull(user.FieldSsoCert)
+	u.SetNull(entuser.FieldSsoCert)
 	return u
 }
 
 // SetFilesCount sets the "files_count" field.
 func (u *UserUpsert) SetFilesCount(v int) *UserUpsert {
-	u.Set(user.FieldFilesCount, v)
+	u.Set(entuser.FieldFilesCount, v)
 	return u
 }
 
 // UpdateFilesCount sets the "files_count" field to the value that was provided on create.
 func (u *UserUpsert) UpdateFilesCount() *UserUpsert {
-	u.SetExcluded(user.FieldFilesCount)
+	u.SetExcluded(entuser.FieldFilesCount)
 	return u
 }
 
 // AddFilesCount adds v to the "files_count" field.
 func (u *UserUpsert) AddFilesCount(v int) *UserUpsert {
-	u.Add(user.FieldFilesCount, v)
+	u.Add(entuser.FieldFilesCount, v)
 	return u
 }
 
 // ClearFilesCount clears the value of the "files_count" field.
 func (u *UserUpsert) ClearFilesCount() *UserUpsert {
-	u.SetNull(user.FieldFilesCount)
+	u.SetNull(entuser.FieldFilesCount)
 	return u
 }
 
@@ -1165,7 +1165,7 @@ func (u *UserUpsertOne) ClearPassword() *UserUpsertOne {
 }
 
 // SetRole sets the "role" field.
-func (u *UserUpsertOne) SetRole(v user.Role) *UserUpsertOne {
+func (u *UserUpsertOne) SetRole(v entuser.Role) *UserUpsertOne {
 	return u.Update(func(s *UserUpsert) {
 		s.SetRole(v)
 	})
@@ -1179,7 +1179,7 @@ func (u *UserUpsertOne) UpdateRole() *UserUpsertOne {
 }
 
 // SetEmployment sets the "employment" field.
-func (u *UserUpsertOne) SetEmployment(v user.Employment) *UserUpsertOne {
+func (u *UserUpsertOne) SetEmployment(v entuser.Employment) *UserUpsertOne {
 	return u.Update(func(s *UserUpsert) {
 		s.SetEmployment(v)
 	})
@@ -1607,7 +1607,7 @@ func (u *UserUpsertBulk) ClearPassword() *UserUpsertBulk {
 }
 
 // SetRole sets the "role" field.
-func (u *UserUpsertBulk) SetRole(v user.Role) *UserUpsertBulk {
+func (u *UserUpsertBulk) SetRole(v entuser.Role) *UserUpsertBulk {
 	return u.Update(func(s *UserUpsert) {
 		s.SetRole(v)
 	})
@@ -1621,7 +1621,7 @@ func (u *UserUpsertBulk) UpdateRole() *UserUpsertBulk {
 }
 
 // SetEmployment sets the "employment" field.
-func (u *UserUpsertBulk) SetEmployment(v user.Employment) *UserUpsertBulk {
+func (u *UserUpsertBulk) SetEmployment(v entuser.Employment) *UserUpsertBulk {
 	return u.Update(func(s *UserUpsert) {
 		s.SetEmployment(v)
 	})

@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2car "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/car"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -113,21 +113,21 @@ func (_c *CarCreate) sqlSave(ctx context.Context) (*Car, error) {
 func (_c *CarCreate) createSpec() (*Car, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Car{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(car.Table, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2car.Table, sqlgraph.NewFieldSpec(entv2car.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(car.FieldName, field.TypeString, value)
+		_spec.SetField(entv2car.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entv2car.OwnerTable,
+			Columns: []string{entv2car.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

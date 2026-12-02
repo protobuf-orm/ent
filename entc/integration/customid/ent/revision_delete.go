@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 )
 
 // RevisionDelete is the builder for deleting a Revision entity.
@@ -44,7 +45,7 @@ func (_d *RevisionDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *RevisionDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(revision.Table, sqlgraph.NewFieldSpec(revision.FieldId, field.TypeString))
+	_spec := sqlgraph.NewDeleteSpec(entrevision.Table, sqlgraph.NewFieldSpec(entrevision.FieldId, field.TypeString))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *RevisionDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{revision.Label}
+		return &NotFoundError{entrevision.Label}
 	default:
 		return nil
 	}

@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -185,11 +185,11 @@ func (_c *ItemCreate) sqlSave(ctx context.Context) (*Item, error) {
 func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Item{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(item.Table, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entitem.Table, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	)
 	if _c.stored != nil {
 		_stored := &Item{config: _c.config}
-		_spec.Returning = item.Columns
+		_spec.Returning = entitem.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -201,31 +201,31 @@ func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 	}
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.GetField(); ok {
-		_spec.SetField(item.FieldField, field.TypeInt, value)
+		_spec.SetField(entitem.FieldField, field.TypeInt, value)
 		_node.Field = &value
 	}
 	if value, ok := _c.mutation.GetFields(); ok {
-		_spec.SetField(item.FieldFields, field.TypeInt, value)
+		_spec.SetField(entitem.FieldFields, field.TypeInt, value)
 		_node.Fields = &value
 	}
 	if value, ok := _c.mutation.Edge(); ok {
-		_spec.SetField(item.FieldEdge, field.TypeInt, value)
+		_spec.SetField(entitem.FieldEdge, field.TypeInt, value)
 		_node.Edge = &value
 	}
 	if value, ok := _c.mutation.GetIds(); ok {
-		_spec.SetField(item.FieldIds, field.TypeInt, value)
+		_spec.SetField(entitem.FieldIds, field.TypeInt, value)
 		_node.Ids = &value
 	}
 	if value, ok := _c.mutation.GetWhere(); ok {
-		_spec.SetField(item.FieldWhere, field.TypeInt, value)
+		_spec.SetField(entitem.FieldWhere, field.TypeInt, value)
 		_node.Where = &value
 	}
 	if value, ok := _c.mutation.GetOp(); ok {
-		_spec.SetField(item.FieldOp, field.TypeInt, value)
+		_spec.SetField(entitem.FieldOp, field.TypeInt, value)
 		_node.Op = &value
 	}
 	if value, ok := _c.mutation.GetType(); ok {
-		_spec.SetField(item.FieldType, field.TypeInt, value)
+		_spec.SetField(entitem.FieldType, field.TypeInt, value)
 		_node.Type = &value
 	}
 	return _node, _spec
@@ -308,169 +308,169 @@ type (
 
 // SetField sets the "field" field.
 func (u *ItemUpsert) SetField(v int) *ItemUpsert {
-	u.Set(item.FieldField, v)
+	u.Set(entitem.FieldField, v)
 	return u
 }
 
 // UpdateField sets the "field" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateField() *ItemUpsert {
-	u.SetExcluded(item.FieldField)
+	u.SetExcluded(entitem.FieldField)
 	return u
 }
 
 // AddField adds v to the "field" field.
 func (u *ItemUpsert) AddField(v int) *ItemUpsert {
-	u.Add(item.FieldField, v)
+	u.Add(entitem.FieldField, v)
 	return u
 }
 
 // ClearField clears the value of the "field" field.
 func (u *ItemUpsert) ClearField() *ItemUpsert {
-	u.SetNull(item.FieldField)
+	u.SetNull(entitem.FieldField)
 	return u
 }
 
 // SetFields sets the "fields" field.
 func (u *ItemUpsert) SetFields(v int) *ItemUpsert {
-	u.Set(item.FieldFields, v)
+	u.Set(entitem.FieldFields, v)
 	return u
 }
 
 // UpdateFields sets the "fields" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateFields() *ItemUpsert {
-	u.SetExcluded(item.FieldFields)
+	u.SetExcluded(entitem.FieldFields)
 	return u
 }
 
 // AddFields adds v to the "fields" field.
 func (u *ItemUpsert) AddFields(v int) *ItemUpsert {
-	u.Add(item.FieldFields, v)
+	u.Add(entitem.FieldFields, v)
 	return u
 }
 
 // ClearFields clears the value of the "fields" field.
 func (u *ItemUpsert) ClearFields() *ItemUpsert {
-	u.SetNull(item.FieldFields)
+	u.SetNull(entitem.FieldFields)
 	return u
 }
 
 // SetEdge sets the "edge" field.
 func (u *ItemUpsert) SetEdge(v int) *ItemUpsert {
-	u.Set(item.FieldEdge, v)
+	u.Set(entitem.FieldEdge, v)
 	return u
 }
 
 // UpdateEdge sets the "edge" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateEdge() *ItemUpsert {
-	u.SetExcluded(item.FieldEdge)
+	u.SetExcluded(entitem.FieldEdge)
 	return u
 }
 
 // AddEdge adds v to the "edge" field.
 func (u *ItemUpsert) AddEdge(v int) *ItemUpsert {
-	u.Add(item.FieldEdge, v)
+	u.Add(entitem.FieldEdge, v)
 	return u
 }
 
 // ClearEdge clears the value of the "edge" field.
 func (u *ItemUpsert) ClearEdge() *ItemUpsert {
-	u.SetNull(item.FieldEdge)
+	u.SetNull(entitem.FieldEdge)
 	return u
 }
 
 // SetIds sets the "ids" field.
 func (u *ItemUpsert) SetIds(v int) *ItemUpsert {
-	u.Set(item.FieldIds, v)
+	u.Set(entitem.FieldIds, v)
 	return u
 }
 
 // UpdateIds sets the "ids" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateIds() *ItemUpsert {
-	u.SetExcluded(item.FieldIds)
+	u.SetExcluded(entitem.FieldIds)
 	return u
 }
 
 // AddIds adds v to the "ids" field.
 func (u *ItemUpsert) AddIds(v int) *ItemUpsert {
-	u.Add(item.FieldIds, v)
+	u.Add(entitem.FieldIds, v)
 	return u
 }
 
 // ClearIds clears the value of the "ids" field.
 func (u *ItemUpsert) ClearIds() *ItemUpsert {
-	u.SetNull(item.FieldIds)
+	u.SetNull(entitem.FieldIds)
 	return u
 }
 
 // SetWhere sets the "where" field.
 func (u *ItemUpsert) SetWhere(v int) *ItemUpsert {
-	u.Set(item.FieldWhere, v)
+	u.Set(entitem.FieldWhere, v)
 	return u
 }
 
 // UpdateWhere sets the "where" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateWhere() *ItemUpsert {
-	u.SetExcluded(item.FieldWhere)
+	u.SetExcluded(entitem.FieldWhere)
 	return u
 }
 
 // AddWhere adds v to the "where" field.
 func (u *ItemUpsert) AddWhere(v int) *ItemUpsert {
-	u.Add(item.FieldWhere, v)
+	u.Add(entitem.FieldWhere, v)
 	return u
 }
 
 // ClearWhere clears the value of the "where" field.
 func (u *ItemUpsert) ClearWhere() *ItemUpsert {
-	u.SetNull(item.FieldWhere)
+	u.SetNull(entitem.FieldWhere)
 	return u
 }
 
 // SetOp sets the "op" field.
 func (u *ItemUpsert) SetOp(v int) *ItemUpsert {
-	u.Set(item.FieldOp, v)
+	u.Set(entitem.FieldOp, v)
 	return u
 }
 
 // UpdateOp sets the "op" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateOp() *ItemUpsert {
-	u.SetExcluded(item.FieldOp)
+	u.SetExcluded(entitem.FieldOp)
 	return u
 }
 
 // AddOp adds v to the "op" field.
 func (u *ItemUpsert) AddOp(v int) *ItemUpsert {
-	u.Add(item.FieldOp, v)
+	u.Add(entitem.FieldOp, v)
 	return u
 }
 
 // ClearOp clears the value of the "op" field.
 func (u *ItemUpsert) ClearOp() *ItemUpsert {
-	u.SetNull(item.FieldOp)
+	u.SetNull(entitem.FieldOp)
 	return u
 }
 
 // SetType sets the "type" field.
 func (u *ItemUpsert) SetType(v int) *ItemUpsert {
-	u.Set(item.FieldType, v)
+	u.Set(entitem.FieldType, v)
 	return u
 }
 
 // UpdateType sets the "type" field to the value that was provided on create.
 func (u *ItemUpsert) UpdateType() *ItemUpsert {
-	u.SetExcluded(item.FieldType)
+	u.SetExcluded(entitem.FieldType)
 	return u
 }
 
 // AddType adds v to the "type" field.
 func (u *ItemUpsert) AddType(v int) *ItemUpsert {
-	u.Add(item.FieldType, v)
+	u.Add(entitem.FieldType, v)
 	return u
 }
 
 // ClearType clears the value of the "type" field.
 func (u *ItemUpsert) ClearType() *ItemUpsert {
-	u.SetNull(item.FieldType)
+	u.SetNull(entitem.FieldType)
 	return u
 }
 

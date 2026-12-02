@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 )
 
 // MixinIdDelete is the builder for deleting a MixinId entity.
@@ -44,7 +45,7 @@ func (_d *MixinIdDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *MixinIdDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(mixinid.Table, sqlgraph.NewFieldSpec(mixinid.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entmixinid.Table, sqlgraph.NewFieldSpec(entmixinid.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *MixinIdDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{mixinid.Label}
+		return &NotFoundError{entmixinid.Label}
 	default:
 		return nil
 	}

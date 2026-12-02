@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
 )
 
 // Blob is the model entity for the Blob schema.
@@ -51,7 +51,7 @@ func (e BlobEdges) ParentOrErr() (*Blob, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: blob.Label}
+		return nil, &NotFoundError{label: entblob.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -79,11 +79,11 @@ func (*Blob) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case blob.FieldCount:
+		case entblob.FieldCount:
 			values[i] = new(sql.NullInt64)
-		case blob.FieldId, blob.FieldUuid:
+		case entblob.FieldId, entblob.FieldUuid:
 			values[i] = new(uuid.UUID)
-		case blob.ForeignKeys[0]: // blob_parent
+		case entblob.ForeignKeys[0]: // blob_parent
 			values[i] = new(sql.Null[uuid.UUID])
 		default:
 			values[i] = new(sql.UnknownType)
@@ -100,25 +100,25 @@ func (_m *Blob) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case blob.FieldId:
+		case entblob.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case blob.FieldUuid:
+		case entblob.FieldUuid:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field uuid", values[i])
 			} else if value != nil {
 				_m.Uuid = *value
 			}
-		case blob.FieldCount:
+		case entblob.FieldCount:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field count", values[i])
 			} else if value.Valid {
 				_m.Count = int(value.Int64)
 			}
-		case blob.ForeignKeys[0]:
+		case entblob.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field blob_parent", values[i])
 			} else if value.Valid {

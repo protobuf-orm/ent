@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/pet"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+	entpet "github.com/protobuf-orm/ent/examples/migration/ent/pet"
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 )
 
 // Pet is the model entity for the Pet schema.
@@ -55,7 +55,7 @@ func (e PetEdges) BestFriendOrErr() (*Pet, error) {
 	if e.BestFriend != nil {
 		return e.BestFriend, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: pet.Label}
+		return nil, &NotFoundError{label: entpet.Label}
 	}
 	return nil, &NotLoadedError{edge: "best_friend"}
 }
@@ -66,7 +66,7 @@ func (e PetEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -76,13 +76,13 @@ func (*Pet) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldAge, pet.FieldWeight:
+		case entpet.FieldAge, entpet.FieldWeight:
 			values[i] = new(sql.NullFloat64)
-		case pet.FieldOwnerId:
+		case entpet.FieldOwnerId:
 			values[i] = new(sql.NullInt64)
-		case pet.FieldName:
+		case entpet.FieldName:
 			values[i] = new(sql.NullString)
-		case pet.FieldId, pet.FieldBestFriendId:
+		case entpet.FieldId, entpet.FieldBestFriendId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -99,37 +99,37 @@ func (_m *Pet) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case entpet.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case pet.FieldName:
+		case entpet.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case pet.FieldAge:
+		case entpet.FieldAge:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = value.Float64
 			}
-		case pet.FieldWeight:
+		case entpet.FieldWeight:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field weight", values[i])
 			} else if value.Valid {
 				_m.Weight = value.Float64
 			}
-		case pet.FieldBestFriendId:
+		case entpet.FieldBestFriendId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field best_friend_id", values[i])
 			} else if value != nil {
 				_m.BestFriendId = *value
 			}
-		case pet.FieldOwnerId:
+		case entpet.FieldOwnerId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field owner_id", values[i])
 			} else if value.Valid {

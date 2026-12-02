@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
+	entpet "github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
+	entuser "github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
 )
 
 // Pet is the model entity for the Pet schema.
@@ -49,7 +49,7 @@ func (e PetEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -59,9 +59,9 @@ func (*Pet) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId, pet.FieldAge, pet.FieldOwnerId:
+		case entpet.FieldId, entpet.FieldAge, entpet.FieldOwnerId:
 			values[i] = new(sql.NullInt64)
-		case pet.FieldName:
+		case entpet.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -78,25 +78,25 @@ func (_m *Pet) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case entpet.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case pet.FieldAge:
+		case entpet.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int(value.Int64)
 			}
-		case pet.FieldName:
+		case entpet.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case pet.FieldOwnerId:
+		case entpet.FieldOwnerId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field owner_id", values[i])
 			} else if value.Valid {

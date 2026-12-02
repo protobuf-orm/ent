@@ -12,9 +12,10 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/internal"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
 )
 
 // ParentDelete is the builder for deleting a Parent entity.
@@ -45,7 +46,7 @@ func (_d *ParentDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ParentDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(parent.Table, sqlgraph.NewFieldSpec(parent.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entparent.Table, sqlgraph.NewFieldSpec(entparent.FieldId, field.TypeInt))
 	_spec.Node.Schema = _d.schemaConfig.Parent
 	ctx = internal.NewSchemaConfigContext(ctx, _d.schemaConfig)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
@@ -81,7 +82,7 @@ func (_d *ParentDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{parent.Label}
+		return &NotFoundError{entparent.Label}
 	default:
 		return nil
 	}

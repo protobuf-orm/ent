@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,8 +93,8 @@ func (_c *PetCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *PetCreate) defaults() {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(pet.FieldName); !ok {
-			v := pet.DefaultName
+		if _, ok := _c.mutation.FieldExpr(versionedpet.FieldName); !ok {
+			v := versionedpet.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -132,22 +132,22 @@ func (_c *PetCreate) sqlSave(ctx context.Context) (*Pet, error) {
 func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Pet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pet.Table, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versionedpet.Table, sqlgraph.NewFieldSpec(versionedpet.FieldId, field.TypeInt))
 	)
 	_spec.Schema = _c.schemaConfig.Pet
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(pet.FieldName, field.TypeString, value)
+		_spec.SetField(versionedpet.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   versionedpet.OwnerTable,
+			Columns: []string{versionedpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.Pet

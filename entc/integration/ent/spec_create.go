@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -99,18 +99,18 @@ func (_c *SpecCreate) sqlSave(ctx context.Context) (*Spec, error) {
 func (_c *SpecCreate) createSpec() (*Spec, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Spec{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(spec.Table, sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entspec.Table, sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if nodes := _c.mutation.CardIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

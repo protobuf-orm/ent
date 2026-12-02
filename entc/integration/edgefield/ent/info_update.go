@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/dialect/sql/sqljson"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -104,7 +104,7 @@ func (_u *InfoUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *InfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(info.Table, info.Columns, sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entinfo.Table, entinfo.Columns, sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -113,25 +113,25 @@ func (_u *InfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Content(); ok {
-		_spec.SetField(info.FieldContent, field.TypeJson, value)
+		_spec.SetField(entinfo.FieldContent, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(info.FieldContent); ok {
-		_spec.SetField(info.FieldContent, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entinfo.FieldContent); ok {
+		_spec.SetField(entinfo.FieldContent, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedContent(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, info.FieldContent, value)
+			sqljson.Append(u, entinfo.FieldContent, value)
 		})
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   info.UserTable,
-			Columns: []string{info.UserColumn},
+			Table:   entinfo.UserTable,
+			Columns: []string{entinfo.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -140,11 +140,11 @@ func (_u *InfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   info.UserTable,
-			Columns: []string{info.UserColumn},
+			Table:   entinfo.UserTable,
+			Columns: []string{entinfo.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -154,7 +154,7 @@ func (_u *InfoUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{info.Label}
+			err = &NotFoundError{entinfo.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -255,7 +255,7 @@ func (_u *InfoUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *InfoUpdateOne) sqlSave(ctx context.Context) (_node *Info, err error) {
-	_spec := sqlgraph.NewUpdateSpec(info.Table, info.Columns, sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entinfo.Table, entinfo.Columns, sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Info.id" for update`)}
@@ -263,12 +263,12 @@ func (_u *InfoUpdateOne) sqlSave(ctx context.Context) (_node *Info, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, info.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entinfo.FieldId)
 		for _, f := range fields {
-			if !info.ValidColumn(f) {
+			if !entinfo.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != info.FieldId {
+			if f != entinfo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -281,25 +281,25 @@ func (_u *InfoUpdateOne) sqlSave(ctx context.Context) (_node *Info, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Content(); ok {
-		_spec.SetField(info.FieldContent, field.TypeJson, value)
+		_spec.SetField(entinfo.FieldContent, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(info.FieldContent); ok {
-		_spec.SetField(info.FieldContent, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entinfo.FieldContent); ok {
+		_spec.SetField(entinfo.FieldContent, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedContent(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, info.FieldContent, value)
+			sqljson.Append(u, entinfo.FieldContent, value)
 		})
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   info.UserTable,
-			Columns: []string{info.UserColumn},
+			Table:   entinfo.UserTable,
+			Columns: []string{entinfo.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -308,11 +308,11 @@ func (_u *InfoUpdateOne) sqlSave(ctx context.Context) (_node *Info, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   info.UserTable,
-			Columns: []string{info.UserColumn},
+			Table:   entinfo.UserTable,
+			Columns: []string{entinfo.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -325,7 +325,7 @@ func (_u *InfoUpdateOne) sqlSave(ctx context.Context) (_node *Info, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{info.Label}
+			err = &NotFoundError{entinfo.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

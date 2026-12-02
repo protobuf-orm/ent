@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 )
 
@@ -131,9 +131,9 @@ func (f TraverseOwner) Traverse(ctx context.Context, q ent.Query) error {
 func NewQuery(q ent.Query) (Query, error) {
 	switch q := q.(type) {
 	case *ent.ItemQuery:
-		return &query[*ent.ItemQuery, predicate.Item, item.OrderOption]{typ: ent.TypeItem, tq: q}, nil
+		return &query[*ent.ItemQuery, predicate.Item, entitem.OrderOption]{typ: ent.TypeItem, tq: q}, nil
 	case *ent.OwnerQuery:
-		return &query[*ent.OwnerQuery, predicate.Owner, owner.OrderOption]{typ: ent.TypeOwner, tq: q}, nil
+		return &query[*ent.OwnerQuery, predicate.Owner, entowner.OrderOption]{typ: ent.TypeOwner, tq: q}, nil
 	default:
 		return nil, fmt.Errorf("unknown query type %T", q)
 	}

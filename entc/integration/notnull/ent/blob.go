@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 )
 
 // Blob is the model entity for the Blob schema.
@@ -32,9 +32,9 @@ func (*Blob) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case blob.FieldData, blob.FieldNote:
+		case entblob.FieldData, entblob.FieldNote:
 			values[i] = new([]byte)
-		case blob.FieldId:
+		case entblob.FieldId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -51,13 +51,13 @@ func (_m *Blob) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case blob.FieldId:
+		case entblob.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case blob.FieldData:
+		case entblob.FieldData:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field data", values[i])
 			} else if value != nil {
@@ -66,7 +66,7 @@ func (_m *Blob) assignValues(columns []string, values []any) error {
 					_m.Data = []byte{}
 				}
 			}
-		case blob.FieldNote:
+		case entblob.FieldNote:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field note", values[i])
 			} else if value != nil {

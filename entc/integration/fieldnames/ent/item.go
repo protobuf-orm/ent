@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
 )
 
 // Item is the model entity for the Item schema.
@@ -42,7 +42,7 @@ func (*Item) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldId, item.FieldField, item.FieldFields, item.FieldEdge, item.FieldIds, item.FieldWhere, item.FieldOp, item.FieldType:
+		case entitem.FieldId, entitem.FieldField, entitem.FieldFields, entitem.FieldEdge, entitem.FieldIds, entitem.FieldWhere, entitem.FieldOp, entitem.FieldType:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -59,55 +59,55 @@ func (_m *Item) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldId:
+		case entitem.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case item.FieldField:
+		case entitem.FieldField:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field field", values[i])
 			} else if value.Valid {
 				_m.Field = new(int)
 				*_m.Field = int(value.Int64)
 			}
-		case item.FieldFields:
+		case entitem.FieldFields:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field fields", values[i])
 			} else if value.Valid {
 				_m.Fields = new(int)
 				*_m.Fields = int(value.Int64)
 			}
-		case item.FieldEdge:
+		case entitem.FieldEdge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field edge", values[i])
 			} else if value.Valid {
 				_m.Edge = new(int)
 				*_m.Edge = int(value.Int64)
 			}
-		case item.FieldIds:
+		case entitem.FieldIds:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field ids", values[i])
 			} else if value.Valid {
 				_m.Ids = new(int)
 				*_m.Ids = int(value.Int64)
 			}
-		case item.FieldWhere:
+		case entitem.FieldWhere:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field where", values[i])
 			} else if value.Valid {
 				_m.Where = new(int)
 				*_m.Where = int(value.Int64)
 			}
-		case item.FieldOp:
+		case entitem.FieldOp:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field op", values[i])
 			} else if value.Valid {
 				_m.Op = new(int)
 				*_m.Op = int(value.Int64)
 			}
-		case item.FieldType:
+		case entitem.FieldType:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field type", values[i])
 			} else if value.Valid {

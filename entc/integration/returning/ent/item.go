@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/returning/ent/item"
 )
 
 // Item is the model entity for the Item schema.
@@ -33,9 +33,9 @@ func (*Item) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldName, item.FieldMotto:
+		case entitem.FieldName, entitem.FieldMotto:
 			values[i] = new(sql.NullString)
-		case item.FieldId:
+		case entitem.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -52,19 +52,19 @@ func (_m *Item) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case item.FieldId:
+		case entitem.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case item.FieldName:
+		case entitem.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case item.FieldMotto:
+		case entitem.FieldMotto:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field motto", values[i])
 			} else if value.Valid {

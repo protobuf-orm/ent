@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -157,7 +157,7 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -168,11 +168,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -184,11 +184,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -201,11 +201,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -217,11 +217,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -282,7 +282,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(user.FieldId)
+//				u.SetIgnore(entuser.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -290,7 +290,7 @@ func (u *UserUpsertOne) UpdateNewValues() *UserUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(user.FieldId)
+			s.SetIgnore(entuser.FieldId)
 		}
 	}))
 	return u
@@ -488,7 +488,7 @@ type UserUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(user.FieldId)
+//				u.SetIgnore(entuser.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -497,7 +497,7 @@ func (u *UserUpsertBulk) UpdateNewValues() *UserUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(user.FieldId)
+				s.SetIgnore(entuser.FieldId)
 			}
 		}
 	}))

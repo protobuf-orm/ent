@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/goods"
+	entgoods "github.com/protobuf-orm/ent/entc/integration/ent/goods"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type GoodsQuery struct {
 	config
 	ctx        *QueryContext
-	order      []goods.OrderOption
+	order      []entgoods.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Goods
 	modifiers  []func(*sql.Selector)
@@ -59,7 +59,7 @@ func (_q *GoodsQuery) Unique(unique bool) *GoodsQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *GoodsQuery) Order(o ...goods.OrderOption) *GoodsQuery {
+func (_q *GoodsQuery) Order(o ...entgoods.OrderOption) *GoodsQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -72,7 +72,7 @@ func (_q *GoodsQuery) First(ctx context.Context) (*Goods, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{goods.Label}
+		return nil, &NotFoundError{entgoods.Label}
 	}
 	return nodes[0], nil
 }
@@ -94,7 +94,7 @@ func (_q *GoodsQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{goods.Label}
+		err = &NotFoundError{entgoods.Label}
 		return
 	}
 	return ids[0], nil
@@ -121,9 +121,9 @@ func (_q *GoodsQuery) Only(ctx context.Context) (*Goods, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{goods.Label}
+		return nil, &NotFoundError{entgoods.Label}
 	default:
-		return nil, &NotSingularError{goods.Label}
+		return nil, &NotSingularError{entgoods.Label}
 	}
 }
 
@@ -148,9 +148,9 @@ func (_q *GoodsQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{goods.Label}
+		err = &NotFoundError{entgoods.Label}
 	default:
-		err = &NotSingularError{goods.Label}
+		err = &NotSingularError{entgoods.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *GoodsQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(goods.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entgoods.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -253,7 +253,7 @@ func (_q *GoodsQuery) Clone() *GoodsQuery {
 	return &GoodsQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]goods.OrderOption{}, _q.order...),
+		order:      append([]entgoods.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Goods{}, _q.predicates...),
 		// clone intermediate query.
@@ -269,7 +269,7 @@ func (_q *GoodsQuery) GroupBy(field string, fields ...string) *GoodsGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &GoodsGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = goods.Label
+	grbuild.label = entgoods.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -279,7 +279,7 @@ func (_q *GoodsQuery) GroupBy(field string, fields ...string) *GoodsGroupBy {
 func (_q *GoodsQuery) Select(fields ...string) *GoodsSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &GoodsSelect{GoodsQuery: _q}
-	sbuild.label = goods.Label
+	sbuild.label = entgoods.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -301,7 +301,7 @@ func (_q *GoodsQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !goods.ValidColumn(f) {
+		if !entgoods.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -356,7 +356,7 @@ func (_q *GoodsQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *GoodsQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(goods.Table, goods.Columns, sqlgraph.NewFieldSpec(goods.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entgoods.Table, entgoods.Columns, sqlgraph.NewFieldSpec(entgoods.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -365,9 +365,9 @@ func (_q *GoodsQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, goods.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgoods.FieldId)
 		for i := range fields {
-			if fields[i] != goods.FieldId {
+			if fields[i] != entgoods.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -397,10 +397,10 @@ func (_q *GoodsQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *GoodsQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(goods.Table)
+	t1 := builder.Table(entgoods.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = goods.Columns
+		columns = entgoods.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

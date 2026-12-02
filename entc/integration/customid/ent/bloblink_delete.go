@@ -11,8 +11,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
+
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 )
 
 // BlobLinkDelete is the builder for deleting a BlobLink entity.
@@ -43,7 +44,7 @@ func (_d *BlobLinkDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *BlobLinkDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(bloblink.Table, nil)
+	_spec := sqlgraph.NewDeleteSpec(entbloblink.Table, nil)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -77,7 +78,7 @@ func (_d *BlobLinkDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{bloblink.Label}
+		return &NotFoundError{entbloblink.Label}
 	default:
 		return nil
 	}

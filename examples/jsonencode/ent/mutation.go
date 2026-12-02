@@ -13,9 +13,9 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/jsonencode/ent/card"
+	entpet "github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
+	entuser "github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
 )
 
 const (
@@ -34,7 +34,7 @@ const (
 
 // CardMutation represents an operation that mutates the Card nodes in the graph.
 type CardMutation struct {
-	card.Mutation
+	entcard.Mutation
 	config
 	id       *int
 	done     bool
@@ -49,7 +49,7 @@ type cardOption func(*CardMutation)
 // newCardMutation creates new mutation for the Card entity.
 func newCardMutation(c config, op Op, opts ...cardOption) *CardMutation {
 	m := &CardMutation{
-		Mutation: *card.NewMutation(op),
+		Mutation: *entcard.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -159,7 +159,7 @@ func (m *CardMutation) OldNumber(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case card.FieldNumber:
+	case entcard.FieldNumber:
 		return m.OldNumber(ctx)
 	}
 	return nil, fmt.Errorf("unknown Card field %s", name)
@@ -167,7 +167,7 @@ func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entpet.Mutation
 	config
 	id       *int
 	done     bool
@@ -182,7 +182,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -326,11 +326,11 @@ func (m *PetMutation) OldOwnerId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldAge:
+	case entpet.FieldAge:
 		return m.OldAge(ctx)
-	case pet.FieldName:
+	case entpet.FieldName:
 		return m.OldName(ctx)
-	case pet.FieldOwnerId:
+	case entpet.FieldOwnerId:
 		return m.OldOwnerId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -338,7 +338,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -353,7 +353,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -480,9 +480,9 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

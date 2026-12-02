@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
 )
 
 // UserGroup is the model entity for the UserGroup schema.
@@ -52,7 +52,7 @@ func (e UserGroupEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -63,7 +63,7 @@ func (e UserGroupEdges) GroupOrErr() (*Group, error) {
 	if e.Group != nil {
 		return e.Group, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: group.Label}
+		return nil, &NotFoundError{label: entgroup.Label}
 	}
 	return nil, &NotLoadedError{edge: "group"}
 }
@@ -73,9 +73,9 @@ func (*UserGroup) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case usergroup.FieldId, usergroup.FieldUserId, usergroup.FieldGroupId:
+		case entusergroup.FieldId, entusergroup.FieldUserId, entusergroup.FieldGroupId:
 			values[i] = new(sql.NullInt64)
-		case usergroup.FieldJoinedAt:
+		case entusergroup.FieldJoinedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -92,25 +92,25 @@ func (_m *UserGroup) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case usergroup.FieldId:
+		case entusergroup.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case usergroup.FieldJoinedAt:
+		case entusergroup.FieldJoinedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field joined_at", values[i])
 			} else if value.Valid {
 				_m.JoinedAt = value.Time
 			}
-		case usergroup.FieldUserId:
+		case entusergroup.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case usergroup.FieldGroupId:
+		case entusergroup.FieldGroupId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field group_id", values[i])
 			} else if value.Valid {

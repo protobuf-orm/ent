@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
 )
 
 // License is the model entity for the License schema.
@@ -33,9 +33,9 @@ func (*License) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case license.FieldId:
+		case entlicense.FieldId:
 			values[i] = new(sql.NullInt64)
-		case license.FieldCreateTime, license.FieldUpdateTime:
+		case entlicense.FieldCreateTime, entlicense.FieldUpdateTime:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -52,19 +52,19 @@ func (_m *License) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case license.FieldId:
+		case entlicense.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case license.FieldCreateTime:
+		case entlicense.FieldCreateTime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field create_time", values[i])
 			} else if value.Valid {
 				_m.CreateTime = value.Time
 			}
-		case license.FieldUpdateTime:
+		case entlicense.FieldUpdateTime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field update_time", values[i])
 			} else if value.Valid {

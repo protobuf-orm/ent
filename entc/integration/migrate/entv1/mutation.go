@@ -13,10 +13,10 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 const (
@@ -36,7 +36,7 @@ const (
 
 // CarMutation represents an operation that mutates the Car nodes in the graph.
 type CarMutation struct {
-	car.Mutation
+	entv1car.Mutation
 	config
 	id       *int
 	done     bool
@@ -51,7 +51,7 @@ type carOption func(*CarMutation)
 // newCarMutation creates new mutation for the Car entity.
 func newCarMutation(c config, op Op, opts ...carOption) *CarMutation {
 	m := &CarMutation{
-		Mutation: *car.NewMutation(op),
+		Mutation: *entv1car.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -148,7 +148,7 @@ func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // ConversionMutation represents an operation that mutates the Conversion nodes in the graph.
 type ConversionMutation struct {
-	conversion.Mutation
+	entv1conversion.Mutation
 	config
 	id       *int
 	done     bool
@@ -163,7 +163,7 @@ type conversionOption func(*ConversionMutation)
 // newConversionMutation creates new mutation for the Conversion entity.
 func newConversionMutation(c config, op Op, opts ...conversionOption) *ConversionMutation {
 	m := &ConversionMutation{
-		Mutation: *conversion.NewMutation(op),
+		Mutation: *entv1conversion.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -409,23 +409,23 @@ func (m *ConversionMutation) OldUint64ToString(ctx context.Context) (v uint64, e
 // database failed.
 func (m *ConversionMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case conversion.FieldName:
+	case entv1conversion.FieldName:
 		return m.OldName(ctx)
-	case conversion.FieldInt8ToString:
+	case entv1conversion.FieldInt8ToString:
 		return m.OldInt8ToString(ctx)
-	case conversion.FieldUint8ToString:
+	case entv1conversion.FieldUint8ToString:
 		return m.OldUint8ToString(ctx)
-	case conversion.FieldInt16ToString:
+	case entv1conversion.FieldInt16ToString:
 		return m.OldInt16ToString(ctx)
-	case conversion.FieldUint16ToString:
+	case entv1conversion.FieldUint16ToString:
 		return m.OldUint16ToString(ctx)
-	case conversion.FieldInt32ToString:
+	case entv1conversion.FieldInt32ToString:
 		return m.OldInt32ToString(ctx)
-	case conversion.FieldUint32ToString:
+	case entv1conversion.FieldUint32ToString:
 		return m.OldUint32ToString(ctx)
-	case conversion.FieldInt64ToString:
+	case entv1conversion.FieldInt64ToString:
 		return m.OldInt64ToString(ctx)
-	case conversion.FieldUint64ToString:
+	case entv1conversion.FieldUint64ToString:
 		return m.OldUint64ToString(ctx)
 	}
 	return nil, fmt.Errorf("unknown Conversion field %s", name)
@@ -433,7 +433,7 @@ func (m *ConversionMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // CustomTypeMutation represents an operation that mutates the CustomType nodes in the graph.
 type CustomTypeMutation struct {
-	customtype.Mutation
+	entv1customtype.Mutation
 	config
 	id       *int
 	done     bool
@@ -448,7 +448,7 @@ type customtypeOption func(*CustomTypeMutation)
 // newCustomTypeMutation creates new mutation for the CustomType entity.
 func newCustomTypeMutation(c config, op Op, opts ...customtypeOption) *CustomTypeMutation {
 	m := &CustomTypeMutation{
-		Mutation: *customtype.NewMutation(op),
+		Mutation: *entv1customtype.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -558,7 +558,7 @@ func (m *CustomTypeMutation) OldCustom(ctx context.Context) (v string, err error
 // database failed.
 func (m *CustomTypeMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case customtype.FieldCustom:
+	case entv1customtype.FieldCustom:
 		return m.OldCustom(ctx)
 	}
 	return nil, fmt.Errorf("unknown CustomType field %s", name)
@@ -566,7 +566,7 @@ func (m *CustomTypeMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entv1user.Mutation
 	config
 	id       *int
 	done     bool
@@ -581,7 +581,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entv1user.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -814,7 +814,7 @@ func (m *UserMutation) OldBlob(ctx context.Context) (v []byte, err error) {
 // OldState returns the old "state" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldState(ctx context.Context) (v user.State, err error) {
+func (m *UserMutation) OldState(ctx context.Context) (v entv1user.State, err error) {
 	if !m.Op().Is(OpUpdateOne) {
 		return v, errors.New("OldState is only allowed on UpdateOne operations")
 	}
@@ -884,29 +884,29 @@ func (m *UserMutation) OldDropOptional(ctx context.Context) (v string, err error
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entv1user.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entv1user.FieldName:
 		return m.OldName(ctx)
-	case user.FieldDescription:
+	case entv1user.FieldDescription:
 		return m.OldDescription(ctx)
-	case user.FieldNickname:
+	case entv1user.FieldNickname:
 		return m.OldNickname(ctx)
-	case user.FieldAddress:
+	case entv1user.FieldAddress:
 		return m.OldAddress(ctx)
-	case user.FieldRenamed:
+	case entv1user.FieldRenamed:
 		return m.OldRenamed(ctx)
-	case user.FieldOldToken:
+	case entv1user.FieldOldToken:
 		return m.OldOldToken(ctx)
-	case user.FieldBlob:
+	case entv1user.FieldBlob:
 		return m.OldBlob(ctx)
-	case user.FieldState:
+	case entv1user.FieldState:
 		return m.OldState(ctx)
-	case user.FieldStatus:
+	case entv1user.FieldStatus:
 		return m.OldStatus(ctx)
-	case user.FieldWorkplace:
+	case entv1user.FieldWorkplace:
 		return m.OldWorkplace(ctx)
-	case user.FieldDropOptional:
+	case entv1user.FieldDropOptional:
 		return m.OldDropOptional(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

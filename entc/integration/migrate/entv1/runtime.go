@@ -8,7 +8,7 @@ package entv1
 
 import (
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/schema"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -19,18 +19,18 @@ func init() {
 	_ = userFields
 	// userDescName is the schema descriptor for name field.
 	userDescName := userFields[2].Descriptor()
-	// user.NameValidator is a validator for the "name" field. It is called by the builders before save.
-	user.NameValidator = userDescName.Validators[0].(func(string) error)
+	// entv1user.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	entv1user.NameValidator = userDescName.Validators[0].(func(string) error)
 	// userDescOldToken is the schema descriptor for old_token field.
 	userDescOldToken := userFields[7].Descriptor()
-	// user.DefaultOldToken holds the default value on creation for the old_token field.
-	user.DefaultOldToken = userDescOldToken.Default.(func() string)
+	// entv1user.DefaultOldToken holds the default value on creation for the old_token field.
+	entv1user.DefaultOldToken = userDescOldToken.Default.(func() string)
 	// userDescBlob is the schema descriptor for blob field.
 	userDescBlob := userFields[8].Descriptor()
-	// user.BlobValidator is a validator for the "blob" field. It is called by the builders before save.
-	user.BlobValidator = userDescBlob.Validators[0].(func([]byte) error)
+	// entv1user.BlobValidator is a validator for the "blob" field. It is called by the builders before save.
+	entv1user.BlobValidator = userDescBlob.Validators[0].(func([]byte) error)
 	// userDescWorkplace is the schema descriptor for workplace field.
 	userDescWorkplace := userFields[11].Descriptor()
-	// user.WorkplaceValidator is a validator for the "workplace" field. It is called by the builders before save.
-	user.WorkplaceValidator = userDescWorkplace.Validators[0].(func(string) error)
+	// entv1user.WorkplaceValidator is a validator for the "workplace" field. It is called by the builders before save.
+	entv1user.WorkplaceValidator = userDescWorkplace.Validators[0].(func(string) error)
 }

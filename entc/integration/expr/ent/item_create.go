@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -119,14 +119,14 @@ func (_c *ItemCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *ItemCreate) defaults() {
 	if _, ok := _c.mutation.Label(); !ok {
-		if _, ok := _c.mutation.FieldExpr(item.FieldLabel); !ok {
-			v := item.DefaultLabel
+		if _, ok := _c.mutation.FieldExpr(entitem.FieldLabel); !ok {
+			v := entitem.DefaultLabel
 			_c.mutation.SetLabel(v)
 		}
 	}
 	if _, ok := _c.mutation.Revision(); !ok {
-		if _, ok := _c.mutation.FieldExpr(item.FieldRevision); !ok {
-			v := item.DefaultRevision
+		if _, ok := _c.mutation.FieldExpr(entitem.FieldRevision); !ok {
+			v := entitem.DefaultRevision
 			_c.mutation.SetRevision(v)
 		}
 	}
@@ -141,7 +141,7 @@ func (_c *ItemCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Item.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := item.NameValidator(v); err != nil {
+		if err := entitem.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Item.name": %w`, err)}
 		}
 	}
@@ -178,30 +178,30 @@ func (_c *ItemCreate) sqlSave(ctx context.Context) (*Item, error) {
 func (_c *ItemCreate) createSpec() (*Item, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Item{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(item.Table, sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entitem.Table, sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(item.FieldName, field.TypeString, value)
+		_spec.SetField(entitem.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Code(); ok {
-		_spec.SetField(item.FieldCode, field.TypeString, value)
+		_spec.SetField(entitem.FieldCode, field.TypeString, value)
 		_node.Code = value
 	}
 	if value, ok := _c.mutation.Label(); ok {
-		_spec.SetField(item.FieldLabel, field.TypeString, value)
+		_spec.SetField(entitem.FieldLabel, field.TypeString, value)
 		_node.Label = value
 	}
 	if value, ok := _c.mutation.Note(); ok {
-		_spec.SetField(item.FieldNote, field.TypeString, value)
+		_spec.SetField(entitem.FieldNote, field.TypeString, value)
 		_node.Note = &value
 	}
 	if value, ok := _c.mutation.Tags(); ok {
-		_spec.SetField(item.FieldTags, field.TypeJson, value)
+		_spec.SetField(entitem.FieldTags, field.TypeJson, value)
 		_node.Tags = value
 	}
 	if value, ok := _c.mutation.Revision(); ok {
-		_spec.SetField(item.FieldRevision, field.TypeInt, value)
+		_spec.SetField(entitem.FieldRevision, field.TypeInt, value)
 		_node.Revision = value
 	}
 	return _node, _spec

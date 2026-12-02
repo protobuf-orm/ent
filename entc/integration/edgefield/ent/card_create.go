@@ -11,8 +11,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -117,21 +117,21 @@ func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Card{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Number(); ok {
-		_spec.SetField(card.FieldNumber, field.TypeString, value)
+		_spec.SetField(entcard.FieldNumber, field.TypeString, value)
 		_node.Number = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

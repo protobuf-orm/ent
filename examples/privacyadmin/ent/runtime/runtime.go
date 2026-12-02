@@ -10,7 +10,7 @@ import (
 	"context"
 
 	"github.com/protobuf-orm/ent/examples/privacyadmin/ent/schema"
-	"github.com/protobuf-orm/ent/examples/privacyadmin/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/privacyadmin/ent/user"
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/privacy"
@@ -20,10 +20,10 @@ import (
 // (default values, validators, hooks and policies) and stitches it
 // to their package variables.
 func init() {
-	user.Policy = privacy.NewPolicies(schema.User{})
-	user.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	entuser.Policy = privacy.NewPolicies(schema.User{})
+	entuser.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := user.Policy.EvalMutation(ctx, m); err != nil {
+			if err := entuser.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -33,8 +33,8 @@ func init() {
 	_ = userFields
 	// userDescName is the schema descriptor for name field.
 	userDescName := userFields[0].Descriptor()
-	// user.DefaultName holds the default value on creation for the name field.
-	user.DefaultName = userDescName.Default.(string)
+	// entuser.DefaultName holds the default value on creation for the name field.
+	entuser.DefaultName = userDescName.Default.(string)
 }
 
 const (

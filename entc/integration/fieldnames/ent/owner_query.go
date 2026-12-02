@@ -14,8 +14,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type OwnerQuery struct {
 	config
 	ctx        *QueryContext
-	order      []owner.OrderOption
+	order      []entowner.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Owner
 	withEdge   *ItemQuery
@@ -61,7 +61,7 @@ func (_q *OwnerQuery) Unique(unique bool) *OwnerQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *OwnerQuery) Order(o ...owner.OrderOption) *OwnerQuery {
+func (_q *OwnerQuery) Order(o ...entowner.OrderOption) *OwnerQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -78,9 +78,9 @@ func (_q *OwnerQuery) QueryEdge() *ItemQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(owner.Table, owner.FieldId, selector),
-			sqlgraph.To(item.Table, item.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, owner.EdgeTable, owner.EdgeColumn),
+			sqlgraph.From(entowner.Table, entowner.FieldId, selector),
+			sqlgraph.To(entitem.Table, entitem.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entowner.EdgeTable, entowner.EdgeColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -96,7 +96,7 @@ func (_q *OwnerQuery) First(ctx context.Context) (*Owner, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{owner.Label}
+		return nil, &NotFoundError{entowner.Label}
 	}
 	return nodes[0], nil
 }
@@ -118,7 +118,7 @@ func (_q *OwnerQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{owner.Label}
+		err = &NotFoundError{entowner.Label}
 		return
 	}
 	return ids[0], nil
@@ -145,9 +145,9 @@ func (_q *OwnerQuery) Only(ctx context.Context) (*Owner, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{owner.Label}
+		return nil, &NotFoundError{entowner.Label}
 	default:
-		return nil, &NotSingularError{owner.Label}
+		return nil, &NotSingularError{entowner.Label}
 	}
 }
 
@@ -172,9 +172,9 @@ func (_q *OwnerQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{owner.Label}
+		err = &NotFoundError{entowner.Label}
 	default:
-		err = &NotSingularError{owner.Label}
+		err = &NotSingularError{entowner.Label}
 	}
 	return
 }
@@ -213,7 +213,7 @@ func (_q *OwnerQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(owner.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entowner.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -277,7 +277,7 @@ func (_q *OwnerQuery) Clone() *OwnerQuery {
 	return &OwnerQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]owner.OrderOption{}, _q.order...),
+		order:      append([]entowner.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Owner{}, _q.predicates...),
 		withEdge:   _q.withEdge.Clone(),
@@ -310,14 +310,14 @@ func (_q *OwnerQuery) WithEdge(opts ...func(*ItemQuery)) *OwnerQuery {
 //	}
 //
 //	client.Owner.Query().
-//		GroupBy(owner.FieldField).
+//		GroupBy(entowner.FieldField).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *OwnerQuery) GroupBy(field string, fields ...string) *OwnerGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &OwnerGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = owner.Label
+	grbuild.label = entowner.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -332,12 +332,12 @@ func (_q *OwnerQuery) GroupBy(field string, fields ...string) *OwnerGroupBy {
 //	}
 //
 //	client.Owner.Query().
-//		Select(owner.FieldField).
+//		Select(entowner.FieldField).
 //		Scan(ctx, &v)
 func (_q *OwnerQuery) Select(fields ...string) *OwnerSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &OwnerSelect{OwnerQuery: _q}
-	sbuild.label = owner.Label
+	sbuild.label = entowner.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -359,7 +359,7 @@ func (_q *OwnerQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !owner.ValidColumn(f) {
+		if !entowner.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -386,7 +386,7 @@ func (_q *OwnerQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Owner,
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, owner.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entowner.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Owner).scanValues(nil, columns)
@@ -434,7 +434,7 @@ func (_q *OwnerQuery) loadEdge(ctx context.Context, query *ItemQuery, nodes []*O
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(item.IdIn(ids...))
+	query.Where(entitem.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -464,7 +464,7 @@ func (_q *OwnerQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *OwnerQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(owner.Table, owner.Columns, sqlgraph.NewFieldSpec(owner.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entowner.Table, entowner.Columns, sqlgraph.NewFieldSpec(entowner.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -473,9 +473,9 @@ func (_q *OwnerQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, owner.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entowner.FieldId)
 		for i := range fields {
-			if fields[i] != owner.FieldId {
+			if fields[i] != entowner.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -505,10 +505,10 @@ func (_q *OwnerQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *OwnerQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(owner.Table)
+	t1 := builder.Table(entowner.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = owner.Columns
+		columns = entowner.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

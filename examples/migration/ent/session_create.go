@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -150,13 +150,13 @@ func (_c *SessionCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *SessionCreate) defaults() {
 	if _, ok := _c.mutation.Active(); !ok {
-		if _, ok := _c.mutation.FieldExpr(session.FieldActive); !ok {
-			v := session.DefaultActive
+		if _, ok := _c.mutation.FieldExpr(entsession.FieldActive); !ok {
+			v := entsession.DefaultActive
 			_c.mutation.SetActive(v)
 		}
 	}
 	if _, ok := _c.mutation.Id(); !ok {
-		v := session.DefaultId()
+		v := entsession.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -205,41 +205,41 @@ func (_c *SessionCreate) sqlSave(ctx context.Context) (*Session, error) {
 func (_c *SessionCreate) createSpec() (*Session, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Session{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(session.Table, sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entsession.Table, sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Active(); ok {
-		_spec.SetField(session.FieldActive, field.TypeBool, value)
+		_spec.SetField(entsession.FieldActive, field.TypeBool, value)
 		_node.Active = value
 	}
 	if value, ok := _c.mutation.IssuedAt(); ok {
-		_spec.SetField(session.FieldIssuedAt, field.TypeTime, value)
+		_spec.SetField(entsession.FieldIssuedAt, field.TypeTime, value)
 		_node.IssuedAt = value
 	}
 	if value, ok := _c.mutation.ExpiresAt(); ok {
-		_spec.SetField(session.FieldExpiresAt, field.TypeTime, value)
+		_spec.SetField(entsession.FieldExpiresAt, field.TypeTime, value)
 		_node.ExpiresAt = value
 	}
 	if value, ok := _c.mutation.Token(); ok {
-		_spec.SetField(session.FieldToken, field.TypeString, value)
+		_spec.SetField(entsession.FieldToken, field.TypeString, value)
 		_node.Token = value
 	}
 	if value, ok := _c.mutation.Method(); ok {
-		_spec.SetField(session.FieldMethod, field.TypeJson, value)
+		_spec.SetField(entsession.FieldMethod, field.TypeJson, value)
 		_node.Method = value
 	}
 	if nodes := _c.mutation.DeviceIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   session.DeviceTable,
-			Columns: []string{session.DeviceColumn},
+			Table:   entsession.DeviceTable,
+			Columns: []string{entsession.DeviceColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(sessiondevice.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsessiondevice.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {

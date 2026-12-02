@@ -19,8 +19,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 )
 
 // Client is the client that holds all ent builders.
@@ -336,7 +336,7 @@ func (c *CityClient) DeleteOne(_m *City) *CityDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *CityClient) DeleteOneId(id int) *CityDeleteOne {
-	builder := c.Delete().Where(city.Id(id))
+	builder := c.Delete().Where(entcity.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &CityDeleteOne{builder}
@@ -353,7 +353,7 @@ func (c *CityClient) Query() *CityQuery {
 
 // Get returns a City entity by its id.
 func (c *CityClient) Get(ctx context.Context, id int) (*City, error) {
-	return c.Query().Where(city.Id(id)).Only(ctx)
+	return c.Query().Where(entcity.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -371,9 +371,9 @@ func (c *CityClient) QueryStreets(_m *City) *StreetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(city.Table, city.FieldId, id),
-			sqlgraph.To(street.Table, street.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, city.StreetsTable, city.StreetsColumn),
+			sqlgraph.From(entcity.Table, entcity.FieldId, id),
+			sqlgraph.To(entstreet.Table, entstreet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entcity.StreetsTable, entcity.StreetsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -485,7 +485,7 @@ func (c *StreetClient) DeleteOne(_m *Street) *StreetDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *StreetClient) DeleteOneId(id int) *StreetDeleteOne {
-	builder := c.Delete().Where(street.Id(id))
+	builder := c.Delete().Where(entstreet.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &StreetDeleteOne{builder}
@@ -502,7 +502,7 @@ func (c *StreetClient) Query() *StreetQuery {
 
 // Get returns a Street entity by its id.
 func (c *StreetClient) Get(ctx context.Context, id int) (*Street, error) {
-	return c.Query().Where(street.Id(id)).Only(ctx)
+	return c.Query().Where(entstreet.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -520,9 +520,9 @@ func (c *StreetClient) QueryCity(_m *Street) *CityQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(street.Table, street.FieldId, id),
-			sqlgraph.To(city.Table, city.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, street.CityTable, street.CityColumn),
+			sqlgraph.From(entstreet.Table, entstreet.FieldId, id),
+			sqlgraph.To(entcity.Table, entcity.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entstreet.CityTable, entstreet.CityColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

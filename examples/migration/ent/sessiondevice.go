@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 )
 
 // SessionDevice is the model entity for the SessionDevice schema.
@@ -61,11 +61,11 @@ func (*SessionDevice) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case sessiondevice.FieldIpAddress, sessiondevice.FieldUserAgent, sessiondevice.FieldLocation:
+		case entsessiondevice.FieldIpAddress, entsessiondevice.FieldUserAgent, entsessiondevice.FieldLocation:
 			values[i] = new(sql.NullString)
-		case sessiondevice.FieldCreatedAt, sessiondevice.FieldUpdatedAt:
+		case entsessiondevice.FieldCreatedAt, entsessiondevice.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
-		case sessiondevice.FieldId:
+		case entsessiondevice.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -82,37 +82,37 @@ func (_m *SessionDevice) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case sessiondevice.FieldId:
+		case entsessiondevice.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case sessiondevice.FieldIpAddress:
+		case entsessiondevice.FieldIpAddress:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field ip_address", values[i])
 			} else if value.Valid {
 				_m.IpAddress = value.String
 			}
-		case sessiondevice.FieldUserAgent:
+		case entsessiondevice.FieldUserAgent:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field user_agent", values[i])
 			} else if value.Valid {
 				_m.UserAgent = value.String
 			}
-		case sessiondevice.FieldLocation:
+		case entsessiondevice.FieldLocation:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field location", values[i])
 			} else if value.Valid {
 				_m.Location = value.String
 			}
-		case sessiondevice.FieldCreatedAt:
+		case entsessiondevice.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created_at", values[i])
 			} else if value.Valid {
 				_m.CreatedAt = value.Time
 			}
-		case sessiondevice.FieldUpdatedAt:
+		case entsessiondevice.FieldUpdatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field updated_at", values[i])
 			} else if value.Valid {

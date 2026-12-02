@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -145,7 +145,7 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(tweetlike.Table, tweetlike.Columns, sqlgraph.NewFieldSpec(tweetlike.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(tweetlike.FieldTweetId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(enttweetlike.Table, enttweetlike.Columns, sqlgraph.NewFieldSpec(enttweetlike.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(enttweetlike.FieldTweetId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -154,20 +154,20 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.LikedAt(); ok {
-		_spec.SetField(tweetlike.FieldLikedAt, field.TypeTime, value)
+		_spec.SetField(enttweetlike.FieldLikedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tweetlike.FieldLikedAt); ok {
-		_spec.SetField(tweetlike.FieldLikedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttweetlike.FieldLikedAt); ok {
+		_spec.SetField(enttweetlike.FieldLikedAt, field.TypeTime, e)
 	}
 	if _u.mutation.TweetCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -176,11 +176,11 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -192,11 +192,11 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -205,11 +205,11 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -219,7 +219,7 @@ func (_u *TweetLikeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tweetlike.Label}
+			err = &NotFoundError{enttweetlike.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -361,7 +361,7 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(tweetlike.Table, tweetlike.Columns, sqlgraph.NewFieldSpec(tweetlike.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(tweetlike.FieldTweetId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(enttweetlike.Table, enttweetlike.Columns, sqlgraph.NewFieldSpec(enttweetlike.FieldUserId, field.TypeInt), sqlgraph.NewFieldSpec(enttweetlike.FieldTweetId, field.TypeInt))
 	if id, ok := _u.mutation.UserId(); !ok {
 		return nil, &ValidationError{Name: "user_id", err: errors.New(`ent: missing "TweetLike.user_id" for update`)}
 	} else {
@@ -375,7 +375,7 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, len(fields))
 		for i, f := range fields {
-			if !tweetlike.ValidColumn(f) {
+			if !enttweetlike.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
 			_spec.Node.Columns[i] = f
@@ -389,20 +389,20 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 		}
 	}
 	if value, ok := _u.mutation.LikedAt(); ok {
-		_spec.SetField(tweetlike.FieldLikedAt, field.TypeTime, value)
+		_spec.SetField(enttweetlike.FieldLikedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tweetlike.FieldLikedAt); ok {
-		_spec.SetField(tweetlike.FieldLikedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttweetlike.FieldLikedAt); ok {
+		_spec.SetField(enttweetlike.FieldLikedAt, field.TypeTime, e)
 	}
 	if _u.mutation.TweetCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -411,11 +411,11 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.TweetTable,
-			Columns: []string{tweetlike.TweetColumn},
+			Table:   enttweetlike.TweetTable,
+			Columns: []string{enttweetlike.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -427,11 +427,11 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -440,11 +440,11 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweetlike.UserTable,
-			Columns: []string{tweetlike.UserColumn},
+			Table:   enttweetlike.UserTable,
+			Columns: []string{enttweetlike.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -457,7 +457,7 @@ func (_u *TweetLikeUpdateOne) sqlSave(ctx context.Context) (_node *TweetLike, er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tweetlike.Label}
+			err = &NotFoundError{enttweetlike.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/node"
+	entnode "github.com/protobuf-orm/ent/entc/integration/ent/node"
 )
 
 // Node is the model entity for the Node schema.
@@ -49,7 +49,7 @@ func (e NodeEdges) PrevOrErr() (*Node, error) {
 	if e.Prev != nil {
 		return e.Prev, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: node.Label}
+		return nil, &NotFoundError{label: entnode.Label}
 	}
 	return nil, &NotLoadedError{edge: "prev"}
 }
@@ -60,7 +60,7 @@ func (e NodeEdges) NextOrErr() (*Node, error) {
 	if e.Next != nil {
 		return e.Next, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: node.Label}
+		return nil, &NotFoundError{label: entnode.Label}
 	}
 	return nil, &NotLoadedError{edge: "next"}
 }
@@ -70,11 +70,11 @@ func (*Node) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case node.FieldId, node.FieldValue:
+		case entnode.FieldId, entnode.FieldValue:
 			values[i] = new(sql.NullInt64)
-		case node.FieldUpdatedAt:
+		case entnode.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
-		case node.ForeignKeys[0]: // node_next
+		case entnode.ForeignKeys[0]: // node_next
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -91,26 +91,26 @@ func (_m *Node) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case node.FieldId:
+		case entnode.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case node.FieldValue:
+		case entnode.FieldValue:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field value", values[i])
 			} else if value.Valid {
 				_m.Value = int(value.Int64)
 			}
-		case node.FieldUpdatedAt:
+		case entnode.FieldUpdatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field updated_at", values[i])
 			} else if value.Valid {
 				_m.UpdatedAt = new(time.Time)
 				*_m.UpdatedAt = value.Time
 			}
-		case node.ForeignKeys[0]:
+		case entnode.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field node_next", value)
 			} else if value.Valid {

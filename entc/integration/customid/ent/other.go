@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 )
 
@@ -29,7 +29,7 @@ func (*Other) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case other.FieldId:
+		case entother.FieldId:
 			values[i] = new(sid.Id)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -46,7 +46,7 @@ func (_m *Other) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case other.FieldId:
+		case entother.FieldId:
 			if value, ok := values[i].(*sid.Id); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {

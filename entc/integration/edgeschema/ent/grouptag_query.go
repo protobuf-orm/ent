@@ -14,10 +14,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type GroupTagQuery struct {
 	config
 	ctx        *QueryContext
-	order      []grouptag.OrderOption
+	order      []entgrouptag.OrderOption
 	inters     []Interceptor
 	predicates []predicate.GroupTag
 	withTag    *TagQuery
@@ -61,7 +61,7 @@ func (_q *GroupTagQuery) Unique(unique bool) *GroupTagQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *GroupTagQuery) Order(o ...grouptag.OrderOption) *GroupTagQuery {
+func (_q *GroupTagQuery) Order(o ...entgrouptag.OrderOption) *GroupTagQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -78,9 +78,9 @@ func (_q *GroupTagQuery) QueryTag() *TagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(grouptag.Table, grouptag.FieldId, selector),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, grouptag.TagTable, grouptag.TagColumn),
+			sqlgraph.From(entgrouptag.Table, entgrouptag.FieldId, selector),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entgrouptag.TagTable, entgrouptag.TagColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -100,9 +100,9 @@ func (_q *GroupTagQuery) QueryGroup() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(grouptag.Table, grouptag.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, grouptag.GroupTable, grouptag.GroupColumn),
+			sqlgraph.From(entgrouptag.Table, entgrouptag.FieldId, selector),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entgrouptag.GroupTable, entgrouptag.GroupColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -118,7 +118,7 @@ func (_q *GroupTagQuery) First(ctx context.Context) (*GroupTag, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{grouptag.Label}
+		return nil, &NotFoundError{entgrouptag.Label}
 	}
 	return nodes[0], nil
 }
@@ -140,7 +140,7 @@ func (_q *GroupTagQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{grouptag.Label}
+		err = &NotFoundError{entgrouptag.Label}
 		return
 	}
 	return ids[0], nil
@@ -167,9 +167,9 @@ func (_q *GroupTagQuery) Only(ctx context.Context) (*GroupTag, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{grouptag.Label}
+		return nil, &NotFoundError{entgrouptag.Label}
 	default:
-		return nil, &NotSingularError{grouptag.Label}
+		return nil, &NotSingularError{entgrouptag.Label}
 	}
 }
 
@@ -194,9 +194,9 @@ func (_q *GroupTagQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{grouptag.Label}
+		err = &NotFoundError{entgrouptag.Label}
 	default:
-		err = &NotSingularError{grouptag.Label}
+		err = &NotSingularError{entgrouptag.Label}
 	}
 	return
 }
@@ -235,7 +235,7 @@ func (_q *GroupTagQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(grouptag.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entgrouptag.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -299,7 +299,7 @@ func (_q *GroupTagQuery) Clone() *GroupTagQuery {
 	return &GroupTagQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]grouptag.OrderOption{}, _q.order...),
+		order:      append([]entgrouptag.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.GroupTag{}, _q.predicates...),
 		withTag:    _q.withTag.Clone(),
@@ -343,14 +343,14 @@ func (_q *GroupTagQuery) WithGroup(opts ...func(*GroupQuery)) *GroupTagQuery {
 //	}
 //
 //	client.GroupTag.Query().
-//		GroupBy(grouptag.FieldTagId).
+//		GroupBy(entgrouptag.FieldTagId).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *GroupTagQuery) GroupBy(field string, fields ...string) *GroupTagGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &GroupTagGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = grouptag.Label
+	grbuild.label = entgrouptag.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -365,12 +365,12 @@ func (_q *GroupTagQuery) GroupBy(field string, fields ...string) *GroupTagGroupB
 //	}
 //
 //	client.GroupTag.Query().
-//		Select(grouptag.FieldTagId).
+//		Select(entgrouptag.FieldTagId).
 //		Scan(ctx, &v)
 func (_q *GroupTagQuery) Select(fields ...string) *GroupTagSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &GroupTagSelect{GroupTagQuery: _q}
-	sbuild.label = grouptag.Label
+	sbuild.label = entgrouptag.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -392,7 +392,7 @@ func (_q *GroupTagQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !grouptag.ValidColumn(f) {
+		if !entgrouptag.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -461,7 +461,7 @@ func (_q *GroupTagQuery) loadTag(ctx context.Context, query *TagQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(tag.IdIn(ids...))
+	query.Where(enttag.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -490,7 +490,7 @@ func (_q *GroupTagQuery) loadGroup(ctx context.Context, query *GroupQuery, nodes
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(group.IdIn(ids...))
+	query.Where(entgroup.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -517,7 +517,7 @@ func (_q *GroupTagQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *GroupTagQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(grouptag.Table, grouptag.Columns, sqlgraph.NewFieldSpec(grouptag.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entgrouptag.Table, entgrouptag.Columns, sqlgraph.NewFieldSpec(entgrouptag.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -526,17 +526,17 @@ func (_q *GroupTagQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, grouptag.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgrouptag.FieldId)
 		for i := range fields {
-			if fields[i] != grouptag.FieldId {
+			if fields[i] != entgrouptag.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withTag != nil {
-			_spec.Node.AddColumnOnce(grouptag.FieldTagId)
+			_spec.Node.AddColumnOnce(entgrouptag.FieldTagId)
 		}
 		if _q.withGroup != nil {
-			_spec.Node.AddColumnOnce(grouptag.FieldGroupId)
+			_spec.Node.AddColumnOnce(entgrouptag.FieldGroupId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -564,10 +564,10 @@ func (_q *GroupTagQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *GroupTagQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(grouptag.Table)
+	t1 := builder.Table(entgrouptag.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = grouptag.Columns
+		columns = entgrouptag.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
 )
 
 // CarDelete is the builder for deleting a Car entity.
@@ -44,7 +45,7 @@ func (_d *CarDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *CarDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(car.Table, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entv1car.Table, sqlgraph.NewFieldSpec(entv1car.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *CarDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{car.Label}
+		return &NotFoundError{entv1car.Label}
 	default:
 		return nil
 	}

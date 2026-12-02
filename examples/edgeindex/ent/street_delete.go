@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/examples/edgeindex/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 )
 
 // StreetDelete is the builder for deleting a Street entity.
@@ -44,7 +45,7 @@ func (_d *StreetDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *StreetDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(street.Table, sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entstreet.Table, sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *StreetDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{street.Label}
+		return &NotFoundError{entstreet.Label}
 	default:
 		return nil
 	}

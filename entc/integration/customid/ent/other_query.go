@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -24,7 +24,7 @@ import (
 type OtherQuery struct {
 	config
 	ctx        *QueryContext
-	order      []other.OrderOption
+	order      []entother.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Other
 	// intermediate query (i.e. traversal path).
@@ -58,7 +58,7 @@ func (_q *OtherQuery) Unique(unique bool) *OtherQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *OtherQuery) Order(o ...other.OrderOption) *OtherQuery {
+func (_q *OtherQuery) Order(o ...entother.OrderOption) *OtherQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -71,7 +71,7 @@ func (_q *OtherQuery) First(ctx context.Context) (*Other, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{other.Label}
+		return nil, &NotFoundError{entother.Label}
 	}
 	return nodes[0], nil
 }
@@ -93,7 +93,7 @@ func (_q *OtherQuery) FirstId(ctx context.Context) (id sid.Id, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{other.Label}
+		err = &NotFoundError{entother.Label}
 		return
 	}
 	return ids[0], nil
@@ -120,9 +120,9 @@ func (_q *OtherQuery) Only(ctx context.Context) (*Other, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{other.Label}
+		return nil, &NotFoundError{entother.Label}
 	default:
-		return nil, &NotSingularError{other.Label}
+		return nil, &NotSingularError{entother.Label}
 	}
 }
 
@@ -147,9 +147,9 @@ func (_q *OtherQuery) OnlyId(ctx context.Context) (id sid.Id, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{other.Label}
+		err = &NotFoundError{entother.Label}
 	default:
-		err = &NotSingularError{other.Label}
+		err = &NotSingularError{entother.Label}
 	}
 	return
 }
@@ -188,7 +188,7 @@ func (_q *OtherQuery) Ids(ctx context.Context) (ids []sid.Id, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(other.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entother.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -252,7 +252,7 @@ func (_q *OtherQuery) Clone() *OtherQuery {
 	return &OtherQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]other.OrderOption{}, _q.order...),
+		order:      append([]entother.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Other{}, _q.predicates...),
 		// clone intermediate query.
@@ -267,7 +267,7 @@ func (_q *OtherQuery) GroupBy(field string, fields ...string) *OtherGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &OtherGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = other.Label
+	grbuild.label = entother.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -277,7 +277,7 @@ func (_q *OtherQuery) GroupBy(field string, fields ...string) *OtherGroupBy {
 func (_q *OtherQuery) Select(fields ...string) *OtherSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &OtherSelect{OtherQuery: _q}
-	sbuild.label = other.Label
+	sbuild.label = entother.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -299,7 +299,7 @@ func (_q *OtherQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !other.ValidColumn(f) {
+		if !entother.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -348,7 +348,7 @@ func (_q *OtherQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *OtherQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(other.Table, other.Columns, sqlgraph.NewFieldSpec(other.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewQuerySpec(entother.Table, entother.Columns, sqlgraph.NewFieldSpec(entother.FieldId, field.TypeOther))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -357,9 +357,9 @@ func (_q *OtherQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, other.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entother.FieldId)
 		for i := range fields {
-			if fields[i] != other.FieldId {
+			if fields[i] != entother.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -389,10 +389,10 @@ func (_q *OtherQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *OtherQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(other.Table)
+	t1 := builder.Table(entother.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = other.Columns
+		columns = entother.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

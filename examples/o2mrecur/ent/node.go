@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
+	entnode "github.com/protobuf-orm/ent/examples/o2mrecur/ent/node"
 )
 
 // Node is the model entity for the Node schema.
@@ -47,7 +47,7 @@ func (e NodeEdges) ParentOrErr() (*Node, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: node.Label}
+		return nil, &NotFoundError{label: entnode.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -66,7 +66,7 @@ func (*Node) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case node.FieldId, node.FieldValue, node.FieldParentId:
+		case entnode.FieldId, entnode.FieldValue, entnode.FieldParentId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -83,19 +83,19 @@ func (_m *Node) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case node.FieldId:
+		case entnode.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case node.FieldValue:
+		case entnode.FieldValue:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field value", values[i])
 			} else if value.Valid {
 				_m.Value = int(value.Int64)
 			}
-		case node.FieldParentId:
+		case entnode.FieldParentId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field parent_id", values[i])
 			} else if value.Valid {

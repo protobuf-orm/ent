@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 )
 
 const (
@@ -37,7 +37,7 @@ const (
 
 // FriendshipMutation represents an operation that mutates the Friendship nodes in the graph.
 type FriendshipMutation struct {
-	friendship.Mutation
+	versionedfriendship.Mutation
 	config
 	id       *int
 	done     bool
@@ -52,7 +52,7 @@ type friendshipOption func(*FriendshipMutation)
 // newFriendshipMutation creates new mutation for the Friendship entity.
 func newFriendshipMutation(c config, op Op, opts ...friendshipOption) *FriendshipMutation {
 	m := &FriendshipMutation{
-		Mutation: *friendship.NewMutation(op),
+		Mutation: *versionedfriendship.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -213,13 +213,13 @@ func (m *FriendshipMutation) OldFriendsId(ctx context.Context) (v int, err error
 // database failed.
 func (m *FriendshipMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case friendship.FieldWeight:
+	case versionedfriendship.FieldWeight:
 		return m.OldWeight(ctx)
-	case friendship.FieldCreatedAt:
+	case versionedfriendship.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case friendship.FieldUserId:
+	case versionedfriendship.FieldUserId:
 		return m.OldUserId(ctx)
-	case friendship.FieldFriendsId:
+	case versionedfriendship.FieldFriendsId:
 		return m.OldFriendsId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Friendship field %s", name)
@@ -227,7 +227,7 @@ func (m *FriendshipMutation) OldField(ctx context.Context, name string) (ent.Val
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	versionedgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -242,7 +242,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *versionedgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -352,7 +352,7 @@ func (m *GroupMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case group.FieldName:
+	case versionedgroup.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Group field %s", name)
@@ -360,7 +360,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	versionedpet.Mutation
 	config
 	id       *int
 	done     bool
@@ -375,7 +375,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *versionedpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -502,9 +502,9 @@ func (m *PetMutation) OldOwnerId(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldName:
+	case versionedpet.FieldName:
 		return m.OldName(ctx)
-	case pet.FieldOwnerId:
+	case versionedpet.FieldOwnerId:
 		return m.OldOwnerId(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -512,7 +512,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	versioneduser.Mutation
 	config
 	id       *int
 	done     bool
@@ -527,7 +527,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *versioneduser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -637,7 +637,7 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case versioneduser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

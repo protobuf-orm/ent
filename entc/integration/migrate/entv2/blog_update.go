@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -122,7 +122,7 @@ func (_u *BlogUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *BlogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(blog.Table, blog.Columns, sqlgraph.NewFieldSpec(blog.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2blog.Table, entv2blog.Columns, sqlgraph.NewFieldSpec(entv2blog.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -131,23 +131,23 @@ func (_u *BlogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Oid(); ok {
-		_spec.SetField(blog.FieldOid, field.TypeInt, value)
+		_spec.SetField(entv2blog.FieldOid, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blog.FieldOid); ok {
-		_spec.SetField(blog.FieldOid, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entv2blog.FieldOid); ok {
+		_spec.SetField(entv2blog.FieldOid, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedOid(); ok {
-		_spec.AddField(blog.FieldOid, field.TypeInt, value)
+		_spec.AddField(entv2blog.FieldOid, field.TypeInt, value)
 	}
 	if _u.mutation.AdminsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -156,11 +156,11 @@ func (_u *BlogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -172,11 +172,11 @@ func (_u *BlogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -186,7 +186,7 @@ func (_u *BlogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{blog.Label}
+			err = &NotFoundError{entv2blog.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -307,7 +307,7 @@ func (_u *BlogUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
-	_spec := sqlgraph.NewUpdateSpec(blog.Table, blog.Columns, sqlgraph.NewFieldSpec(blog.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2blog.Table, entv2blog.Columns, sqlgraph.NewFieldSpec(entv2blog.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`entv2: missing "Blog.id" for update`)}
@@ -315,12 +315,12 @@ func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, blog.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2blog.FieldId)
 		for _, f := range fields {
-			if !blog.ValidColumn(f) {
+			if !entv2blog.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 			}
-			if f != blog.FieldId {
+			if f != entv2blog.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -333,23 +333,23 @@ func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Oid(); ok {
-		_spec.SetField(blog.FieldOid, field.TypeInt, value)
+		_spec.SetField(entv2blog.FieldOid, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(blog.FieldOid); ok {
-		_spec.SetField(blog.FieldOid, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entv2blog.FieldOid); ok {
+		_spec.SetField(entv2blog.FieldOid, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedOid(); ok {
-		_spec.AddField(blog.FieldOid, field.TypeInt, value)
+		_spec.AddField(entv2blog.FieldOid, field.TypeInt, value)
 	}
 	if _u.mutation.AdminsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -358,11 +358,11 @@ func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -374,11 +374,11 @@ func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -391,7 +391,7 @@ func (_u *BlogUpdateOne) sqlSave(ctx context.Context) (_node *Blog, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{blog.Label}
+			err = &NotFoundError{entv2blog.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

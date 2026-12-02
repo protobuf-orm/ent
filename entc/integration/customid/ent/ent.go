@@ -16,24 +16,42 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+
+	entgroup "github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
+
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -94,24 +112,24 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			account.Table:   account.ValidColumn,
-			blob.Table:      blob.ValidColumn,
-			bloblink.Table:  bloblink.ValidColumn,
-			car.Table:       car.ValidColumn,
-			device.Table:    device.ValidColumn,
-			doc.Table:       doc.ValidColumn,
-			group.Table:     group.ValidColumn,
-			intsid.Table:    intsid.ValidColumn,
-			link.Table:      link.ValidColumn,
-			mixinid.Table:   mixinid.ValidColumn,
-			note.Table:      note.ValidColumn,
-			other.Table:     other.ValidColumn,
-			pet.Table:       pet.ValidColumn,
-			revision.Table:  revision.ValidColumn,
-			session.Table:   session.ValidColumn,
-			token.Table:     token.ValidColumn,
-			user.Table:      user.ValidColumn,
-			valuescan.Table: valuescan.ValidColumn,
+			entaccount.Table:   entaccount.ValidColumn,
+			entblob.Table:      entblob.ValidColumn,
+			entbloblink.Table:  entbloblink.ValidColumn,
+			entcar.Table:       entcar.ValidColumn,
+			entdevice.Table:    entdevice.ValidColumn,
+			entdoc.Table:       entdoc.ValidColumn,
+			entgroup.Table:     entgroup.ValidColumn,
+			entintsid.Table:    entintsid.ValidColumn,
+			entlink.Table:      entlink.ValidColumn,
+			entmixinid.Table:   entmixinid.ValidColumn,
+			entnote.Table:      entnote.ValidColumn,
+			entother.Table:     entother.ValidColumn,
+			entpet.Table:       entpet.ValidColumn,
+			entrevision.Table:  entrevision.ValidColumn,
+			entsession.Table:   entsession.ValidColumn,
+			enttoken.Table:     enttoken.ValidColumn,
+			entuser.Table:      entuser.ValidColumn,
+			entvaluescan.Table: entvaluescan.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

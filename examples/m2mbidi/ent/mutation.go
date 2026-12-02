@@ -13,7 +13,7 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/m2mbidi/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/m2mbidi/ent/user"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -45,7 +45,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -172,9 +172,9 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

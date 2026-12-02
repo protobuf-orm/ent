@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 )
 
 // FileType is the model entity for the FileType schema.
@@ -23,9 +23,9 @@ type FileType struct {
 	// Name holds the value of the "name" field.
 	Name string `json:"name,omitempty"`
 	// Type holds the value of the "type" field.
-	Type filetype.Type `json:"type,omitempty"`
+	Type entfiletype.Type `json:"type,omitempty"`
 	// State holds the value of the "state" field.
-	State filetype.State `json:"state,omitempty"`
+	State entfiletype.State `json:"state,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the FileTypeQuery when eager-loading is set.
 	Edges        FileTypeEdges `json:"edges"`
@@ -56,9 +56,9 @@ func (*FileType) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case filetype.FieldId:
+		case entfiletype.FieldId:
 			values[i] = new(sql.NullInt64)
-		case filetype.FieldName, filetype.FieldType, filetype.FieldState:
+		case entfiletype.FieldName, entfiletype.FieldType, entfiletype.FieldState:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,29 +75,29 @@ func (_m *FileType) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case filetype.FieldId:
+		case entfiletype.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case filetype.FieldName:
+		case entfiletype.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case filetype.FieldType:
+		case entfiletype.FieldType:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field type", values[i])
 			} else if value.Valid {
-				_m.Type = filetype.Type(value.String)
+				_m.Type = entfiletype.Type(value.String)
 			}
-		case filetype.FieldState:
+		case entfiletype.FieldState:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field state", values[i])
 			} else if value.Valid {
-				_m.State = filetype.State(value.String)
+				_m.State = entfiletype.State(value.String)
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])

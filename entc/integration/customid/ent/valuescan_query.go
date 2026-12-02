@@ -16,7 +16,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -24,7 +24,7 @@ import (
 type ValueScanQuery struct {
 	config
 	ctx        *QueryContext
-	order      []valuescan.OrderOption
+	order      []entvaluescan.OrderOption
 	inters     []Interceptor
 	predicates []predicate.ValueScan
 	// intermediate query (i.e. traversal path).
@@ -58,7 +58,7 @@ func (_q *ValueScanQuery) Unique(unique bool) *ValueScanQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ValueScanQuery) Order(o ...valuescan.OrderOption) *ValueScanQuery {
+func (_q *ValueScanQuery) Order(o ...entvaluescan.OrderOption) *ValueScanQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -71,7 +71,7 @@ func (_q *ValueScanQuery) First(ctx context.Context) (*ValueScan, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{valuescan.Label}
+		return nil, &NotFoundError{entvaluescan.Label}
 	}
 	return nodes[0], nil
 }
@@ -93,7 +93,7 @@ func (_q *ValueScanQuery) FirstId(ctx context.Context) (id schema.ValueScanId, e
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{valuescan.Label}
+		err = &NotFoundError{entvaluescan.Label}
 		return
 	}
 	return ids[0], nil
@@ -120,9 +120,9 @@ func (_q *ValueScanQuery) Only(ctx context.Context) (*ValueScan, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{valuescan.Label}
+		return nil, &NotFoundError{entvaluescan.Label}
 	default:
-		return nil, &NotSingularError{valuescan.Label}
+		return nil, &NotSingularError{entvaluescan.Label}
 	}
 }
 
@@ -147,9 +147,9 @@ func (_q *ValueScanQuery) OnlyId(ctx context.Context) (id schema.ValueScanId, er
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{valuescan.Label}
+		err = &NotFoundError{entvaluescan.Label}
 	default:
-		err = &NotSingularError{valuescan.Label}
+		err = &NotSingularError{entvaluescan.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *ValueScanQuery) Ids(ctx context.Context) (ids []schema.ValueScanId, er
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
 	var nodes []*ValueScan
-	if nodes, err = _q.Select(valuescan.FieldId).All(ctx); err != nil {
+	if nodes, err = _q.Select(entvaluescan.FieldId).All(ctx); err != nil {
 		return nil, err
 	}
 	ids = make([]schema.ValueScanId, len(nodes))
@@ -257,7 +257,7 @@ func (_q *ValueScanQuery) Clone() *ValueScanQuery {
 	return &ValueScanQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]valuescan.OrderOption{}, _q.order...),
+		order:      append([]entvaluescan.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.ValueScan{}, _q.predicates...),
 		// clone intermediate query.
@@ -277,14 +277,14 @@ func (_q *ValueScanQuery) Clone() *ValueScanQuery {
 //	}
 //
 //	client.ValueScan.Query().
-//		GroupBy(valuescan.FieldName).
+//		GroupBy(entvaluescan.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ValueScanQuery) GroupBy(field string, fields ...string) *ValueScanGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ValueScanGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = valuescan.Label
+	grbuild.label = entvaluescan.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -299,12 +299,12 @@ func (_q *ValueScanQuery) GroupBy(field string, fields ...string) *ValueScanGrou
 //	}
 //
 //	client.ValueScan.Query().
-//		Select(valuescan.FieldName).
+//		Select(entvaluescan.FieldName).
 //		Scan(ctx, &v)
 func (_q *ValueScanQuery) Select(fields ...string) *ValueScanSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ValueScanSelect{ValueScanQuery: _q}
-	sbuild.label = valuescan.Label
+	sbuild.label = entvaluescan.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -326,7 +326,7 @@ func (_q *ValueScanQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !valuescan.ValidColumn(f) {
+		if !entvaluescan.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -375,7 +375,7 @@ func (_q *ValueScanQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ValueScanQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(valuescan.Table, valuescan.Columns, sqlgraph.NewFieldSpec(valuescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entvaluescan.Table, entvaluescan.Columns, sqlgraph.NewFieldSpec(entvaluescan.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -384,9 +384,9 @@ func (_q *ValueScanQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, valuescan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entvaluescan.FieldId)
 		for i := range fields {
-			if fields[i] != valuescan.FieldId {
+			if fields[i] != entvaluescan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -416,10 +416,10 @@ func (_q *ValueScanQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ValueScanQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(valuescan.Table)
+	t1 := builder.Table(entvaluescan.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = valuescan.Columns
+		columns = entvaluescan.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

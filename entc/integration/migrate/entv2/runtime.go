@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/schema"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -24,42 +24,42 @@ func init() {
 	_ = userFields
 	// userDescMixedString is the schema descriptor for mixed_string field.
 	userDescMixedString := userMixinFields0[0].Descriptor()
-	// user.DefaultMixedString holds the default value on creation for the mixed_string field.
-	user.DefaultMixedString = userDescMixedString.Default.(string)
+	// entv2user.DefaultMixedString holds the default value on creation for the mixed_string field.
+	entv2user.DefaultMixedString = userDescMixedString.Default.(string)
 	// userDescActive is the schema descriptor for active field.
 	userDescActive := userFields[1].Descriptor()
-	// user.DefaultActive holds the default value on creation for the active field.
-	user.DefaultActive = userDescActive.Default.(bool)
+	// entv2user.DefaultActive holds the default value on creation for the active field.
+	entv2user.DefaultActive = userDescActive.Default.(bool)
 	// userDescNickname is the schema descriptor for nickname field.
 	userDescNickname := userFields[5].Descriptor()
-	// user.NicknameValidator is a validator for the "nickname" field. It is called by the builders before save.
-	user.NicknameValidator = userDescNickname.Validators[0].(func(string) error)
+	// entv2user.NicknameValidator is a validator for the "nickname" field. It is called by the builders before save.
+	entv2user.NicknameValidator = userDescNickname.Validators[0].(func(string) error)
 	// userDescPhone is the schema descriptor for phone field.
 	userDescPhone := userFields[6].Descriptor()
-	// user.DefaultPhone holds the default value on creation for the phone field.
-	user.DefaultPhone = userDescPhone.Default.(string)
+	// entv2user.DefaultPhone holds the default value on creation for the phone field.
+	entv2user.DefaultPhone = userDescPhone.Default.(string)
 	// userDescBuffer is the schema descriptor for buffer field.
 	userDescBuffer := userFields[7].Descriptor()
-	// user.DefaultBuffer holds the default value on creation for the buffer field.
-	user.DefaultBuffer = userDescBuffer.Default.(func() []byte)
+	// entv2user.DefaultBuffer holds the default value on creation for the buffer field.
+	entv2user.DefaultBuffer = userDescBuffer.Default.(func() []byte)
 	// userDescTitle is the schema descriptor for title field.
 	userDescTitle := userFields[8].Descriptor()
-	// user.DefaultTitle holds the default value on creation for the title field.
-	user.DefaultTitle = userDescTitle.Default.(string)
+	// entv2user.DefaultTitle holds the default value on creation for the title field.
+	entv2user.DefaultTitle = userDescTitle.Default.(string)
 	// userDescNewToken is the schema descriptor for new_token field.
 	userDescNewToken := userFields[10].Descriptor()
-	// user.DefaultNewToken holds the default value on creation for the new_token field.
-	user.DefaultNewToken = userDescNewToken.Default.(func() string)
+	// entv2user.DefaultNewToken holds the default value on creation for the new_token field.
+	entv2user.DefaultNewToken = userDescNewToken.Default.(func() string)
 	// userDescBlob is the schema descriptor for blob field.
 	userDescBlob := userFields[11].Descriptor()
-	// user.BlobValidator is a validator for the "blob" field. It is called by the builders before save.
-	user.BlobValidator = userDescBlob.Validators[0].(func([]byte) error)
+	// entv2user.BlobValidator is a validator for the "blob" field. It is called by the builders before save.
+	entv2user.BlobValidator = userDescBlob.Validators[0].(func([]byte) error)
 	// userDescCreatedAt is the schema descriptor for created_at field.
 	userDescCreatedAt := userFields[18].Descriptor()
-	// user.DefaultCreatedAt holds the default value on creation for the created_at field.
-	user.DefaultCreatedAt = userDescCreatedAt.Default.(func() time.Time)
+	// entv2user.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entv2user.DefaultCreatedAt = userDescCreatedAt.Default.(func() time.Time)
 	// userDescDropOptional is the schema descriptor for drop_optional field.
 	userDescDropOptional := userFields[19].Descriptor()
-	// user.DefaultDropOptional holds the default value on creation for the drop_optional field.
-	user.DefaultDropOptional = userDescDropOptional.Default.(func() string)
+	// entv2user.DefaultDropOptional holds the default value on creation for the drop_optional field.
+	entv2user.DefaultDropOptional = userDescDropOptional.Default.(func() string)
 }

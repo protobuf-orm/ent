@@ -11,12 +11,12 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entpet "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/pet"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -229,7 +229,7 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
@@ -239,11 +239,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -255,11 +255,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -272,11 +272,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -288,11 +288,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -305,11 +305,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -321,11 +321,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.MetadataTable,
-			Columns: []string{user.MetadataColumn},
+			Table:   entuser.MetadataTable,
+			Columns: []string{entuser.MetadataColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -337,11 +337,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.InfoTable,
-			Columns: []string{user.InfoColumn},
+			Table:   entuser.InfoTable,
+			Columns: []string{entuser.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -353,11 +353,11 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.RentalsTable,
-			Columns: []string{user.RentalsColumn},
+			Table:   entuser.RentalsTable,
+			Columns: []string{entuser.RentalsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(rental.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrental.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

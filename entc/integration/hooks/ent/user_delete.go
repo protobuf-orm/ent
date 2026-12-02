@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 )
 
 // UserDelete is the builder for deleting a User entity.
@@ -44,7 +45,7 @@ func (_d *UserDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *UserDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *UserDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{user.Label}
+		return &NotFoundError{entuser.Label}
 	default:
 		return nil
 	}

@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
+	entthing "github.com/protobuf-orm/ent/entc/integration/returning/ent/thing"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -125,11 +125,11 @@ func (_c *ThingCreate) sqlSave(ctx context.Context) (*Thing, error) {
 func (_c *ThingCreate) createSpec() (*Thing, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Thing{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(thing.Table, sqlgraph.NewFieldSpec(thing.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entthing.Table, sqlgraph.NewFieldSpec(entthing.FieldId, field.TypeInt))
 	)
 	if _c.stored != nil {
 		_stored := &Thing{config: _c.config}
-		_spec.Returning = thing.Columns
+		_spec.Returning = entthing.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -140,19 +140,19 @@ func (_c *ThingCreate) createSpec() (*Thing, *sqlgraph.CreateSpec) {
 		}
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(thing.FieldName, field.TypeString, value)
+		_spec.SetField(entthing.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.At(); ok {
-		_spec.SetField(thing.FieldAt, field.TypeTime, value)
+		_spec.SetField(entthing.FieldAt, field.TypeTime, value)
 		_node.At = value
 	}
 	if value, ok := _c.mutation.Motto(); ok {
-		_spec.SetField(thing.FieldMotto, field.TypeString, value)
+		_spec.SetField(entthing.FieldMotto, field.TypeString, value)
 		_node.Motto = value
 	}
 	if value, ok := _c.mutation.Doc(); ok {
-		_spec.SetField(thing.FieldDoc, field.TypeJson, value)
+		_spec.SetField(entthing.FieldDoc, field.TypeJson, value)
 		_node.Doc = value
 	}
 	return _node, _spec

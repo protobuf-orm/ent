@@ -21,23 +21,23 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 )
 
 // Client is the client that holds all ent builders.
@@ -468,7 +468,7 @@ func (c *AttachedFileClient) DeleteOne(_m *AttachedFile) *AttachedFileDeleteOne 
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *AttachedFileClient) DeleteOneId(id int) *AttachedFileDeleteOne {
-	builder := c.Delete().Where(attachedfile.Id(id))
+	builder := c.Delete().Where(entattachedfile.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &AttachedFileDeleteOne{builder}
@@ -485,7 +485,7 @@ func (c *AttachedFileClient) Query() *AttachedFileQuery {
 
 // Get returns a AttachedFile entity by its id.
 func (c *AttachedFileClient) Get(ctx context.Context, id int) (*AttachedFile, error) {
-	return c.Query().Where(attachedfile.Id(id)).Only(ctx)
+	return c.Query().Where(entattachedfile.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -503,9 +503,9 @@ func (c *AttachedFileClient) QueryFi(_m *AttachedFile) *FileQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(attachedfile.Table, attachedfile.FieldId, id),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, attachedfile.FiTable, attachedfile.FiColumn),
+			sqlgraph.From(entattachedfile.Table, entattachedfile.FieldId, id),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entattachedfile.FiTable, entattachedfile.FiColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -519,9 +519,9 @@ func (c *AttachedFileClient) QueryProc(_m *AttachedFile) *ProcessQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(attachedfile.Table, attachedfile.FieldId, id),
-			sqlgraph.To(process.Table, process.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, attachedfile.ProcTable, attachedfile.ProcColumn),
+			sqlgraph.From(entattachedfile.Table, entattachedfile.FieldId, id),
+			sqlgraph.To(entprocess.Table, entprocess.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entattachedfile.ProcTable, entattachedfile.ProcColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -633,7 +633,7 @@ func (c *FileClient) DeleteOne(_m *File) *FileDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *FileClient) DeleteOneId(id int) *FileDeleteOne {
-	builder := c.Delete().Where(file.Id(id))
+	builder := c.Delete().Where(entfile.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &FileDeleteOne{builder}
@@ -650,7 +650,7 @@ func (c *FileClient) Query() *FileQuery {
 
 // Get returns a File entity by its id.
 func (c *FileClient) Get(ctx context.Context, id int) (*File, error) {
-	return c.Query().Where(file.Id(id)).Only(ctx)
+	return c.Query().Where(entfile.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -668,9 +668,9 @@ func (c *FileClient) QueryProcesses(_m *File) *ProcessQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, id),
-			sqlgraph.To(process.Table, process.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, file.ProcessesTable, file.ProcessesPrimaryKey...),
+			sqlgraph.From(entfile.Table, entfile.FieldId, id),
+			sqlgraph.To(entprocess.Table, entprocess.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entfile.ProcessesTable, entfile.ProcessesPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -782,7 +782,7 @@ func (c *FriendshipClient) DeleteOne(_m *Friendship) *FriendshipDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *FriendshipClient) DeleteOneId(id int) *FriendshipDeleteOne {
-	builder := c.Delete().Where(friendship.Id(id))
+	builder := c.Delete().Where(entfriendship.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &FriendshipDeleteOne{builder}
@@ -799,7 +799,7 @@ func (c *FriendshipClient) Query() *FriendshipQuery {
 
 // Get returns a Friendship entity by its id.
 func (c *FriendshipClient) Get(ctx context.Context, id int) (*Friendship, error) {
-	return c.Query().Where(friendship.Id(id)).Only(ctx)
+	return c.Query().Where(entfriendship.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -817,9 +817,9 @@ func (c *FriendshipClient) QueryUser(_m *Friendship) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.UserTable, friendship.UserColumn),
+			sqlgraph.From(entfriendship.Table, entfriendship.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entfriendship.UserTable, entfriendship.UserColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -833,9 +833,9 @@ func (c *FriendshipClient) QueryFriend(_m *Friendship) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.FriendTable, friendship.FriendColumn),
+			sqlgraph.From(entfriendship.Table, entfriendship.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entfriendship.FriendTable, entfriendship.FriendColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -947,7 +947,7 @@ func (c *GroupClient) DeleteOne(_m *Group) *GroupDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *GroupClient) DeleteOneId(id int) *GroupDeleteOne {
-	builder := c.Delete().Where(group.Id(id))
+	builder := c.Delete().Where(entgroup.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &GroupDeleteOne{builder}
@@ -964,7 +964,7 @@ func (c *GroupClient) Query() *GroupQuery {
 
 // Get returns a Group entity by its id.
 func (c *GroupClient) Get(ctx context.Context, id int) (*Group, error) {
-	return c.Query().Where(group.Id(id)).Only(ctx)
+	return c.Query().Where(entgroup.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -982,9 +982,9 @@ func (c *GroupClient) QueryUsers(_m *Group) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(group.Table, group.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, group.UsersTable, group.UsersPrimaryKey...),
+			sqlgraph.From(entgroup.Table, entgroup.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entgroup.UsersTable, entgroup.UsersPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -998,9 +998,9 @@ func (c *GroupClient) QueryTags(_m *Group) *TagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(group.Table, group.FieldId, id),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, group.TagsTable, group.TagsPrimaryKey...),
+			sqlgraph.From(entgroup.Table, entgroup.FieldId, id),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entgroup.TagsTable, entgroup.TagsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1014,9 +1014,9 @@ func (c *GroupClient) QueryJoinedUsers(_m *Group) *UserGroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(group.Table, group.FieldId, id),
-			sqlgraph.To(usergroup.Table, usergroup.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, group.JoinedUsersTable, group.JoinedUsersColumn),
+			sqlgraph.From(entgroup.Table, entgroup.FieldId, id),
+			sqlgraph.To(entusergroup.Table, entusergroup.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entgroup.JoinedUsersTable, entgroup.JoinedUsersColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1030,9 +1030,9 @@ func (c *GroupClient) QueryGroupTags(_m *Group) *GroupTagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(group.Table, group.FieldId, id),
-			sqlgraph.To(grouptag.Table, grouptag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, group.GroupTagsTable, group.GroupTagsColumn),
+			sqlgraph.From(entgroup.Table, entgroup.FieldId, id),
+			sqlgraph.To(entgrouptag.Table, entgrouptag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entgroup.GroupTagsTable, entgroup.GroupTagsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1144,7 +1144,7 @@ func (c *GroupTagClient) DeleteOne(_m *GroupTag) *GroupTagDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *GroupTagClient) DeleteOneId(id int) *GroupTagDeleteOne {
-	builder := c.Delete().Where(grouptag.Id(id))
+	builder := c.Delete().Where(entgrouptag.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &GroupTagDeleteOne{builder}
@@ -1161,7 +1161,7 @@ func (c *GroupTagClient) Query() *GroupTagQuery {
 
 // Get returns a GroupTag entity by its id.
 func (c *GroupTagClient) Get(ctx context.Context, id int) (*GroupTag, error) {
-	return c.Query().Where(grouptag.Id(id)).Only(ctx)
+	return c.Query().Where(entgrouptag.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1179,9 +1179,9 @@ func (c *GroupTagClient) QueryTag(_m *GroupTag) *TagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(grouptag.Table, grouptag.FieldId, id),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, grouptag.TagTable, grouptag.TagColumn),
+			sqlgraph.From(entgrouptag.Table, entgrouptag.FieldId, id),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entgrouptag.TagTable, entgrouptag.TagColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1195,9 +1195,9 @@ func (c *GroupTagClient) QueryGroup(_m *GroupTag) *GroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(grouptag.Table, grouptag.FieldId, id),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, grouptag.GroupTable, grouptag.GroupColumn),
+			sqlgraph.From(entgrouptag.Table, entgrouptag.FieldId, id),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entgrouptag.GroupTable, entgrouptag.GroupColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1309,7 +1309,7 @@ func (c *ProcessClient) DeleteOne(_m *Process) *ProcessDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ProcessClient) DeleteOneId(id int) *ProcessDeleteOne {
-	builder := c.Delete().Where(process.Id(id))
+	builder := c.Delete().Where(entprocess.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ProcessDeleteOne{builder}
@@ -1326,7 +1326,7 @@ func (c *ProcessClient) Query() *ProcessQuery {
 
 // Get returns a Process entity by its id.
 func (c *ProcessClient) Get(ctx context.Context, id int) (*Process, error) {
-	return c.Query().Where(process.Id(id)).Only(ctx)
+	return c.Query().Where(entprocess.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1344,9 +1344,9 @@ func (c *ProcessClient) QueryFiles(_m *Process) *FileQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(process.Table, process.FieldId, id),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, process.FilesTable, process.FilesPrimaryKey...),
+			sqlgraph.From(entprocess.Table, entprocess.FieldId, id),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entprocess.FilesTable, entprocess.FilesPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1360,9 +1360,9 @@ func (c *ProcessClient) QueryAttachedFiles(_m *Process) *AttachedFileQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(process.Table, process.FieldId, id),
-			sqlgraph.To(attachedfile.Table, attachedfile.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, process.AttachedFilesTable, process.AttachedFilesColumn),
+			sqlgraph.From(entprocess.Table, entprocess.FieldId, id),
+			sqlgraph.To(entattachedfile.Table, entattachedfile.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entprocess.AttachedFilesTable, entprocess.AttachedFilesColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1475,28 +1475,28 @@ func (c *RelationshipClient) Query() *RelationshipQuery {
 // QueryUser queries the user edge of a Relationship.
 func (c *RelationshipClient) QueryUser(_m *Relationship) *UserQuery {
 	return c.Query().
-		Where(relationship.UserId(_m.UserId), relationship.RelativesId(_m.RelativesId)).
+		Where(entrelationship.UserId(_m.UserId), entrelationship.RelativesId(_m.RelativesId)).
 		QueryUser()
 }
 
 // QueryRelative queries the relative edge of a Relationship.
 func (c *RelationshipClient) QueryRelative(_m *Relationship) *UserQuery {
 	return c.Query().
-		Where(relationship.UserId(_m.UserId), relationship.RelativesId(_m.RelativesId)).
+		Where(entrelationship.UserId(_m.UserId), entrelationship.RelativesId(_m.RelativesId)).
 		QueryRelative()
 }
 
 // QueryInfo queries the info edge of a Relationship.
 func (c *RelationshipClient) QueryInfo(_m *Relationship) *RelationshipInfoQuery {
 	return c.Query().
-		Where(relationship.UserId(_m.UserId), relationship.RelativesId(_m.RelativesId)).
+		Where(entrelationship.UserId(_m.UserId), entrelationship.RelativesId(_m.RelativesId)).
 		QueryInfo()
 }
 
 // Hooks returns the client hooks.
 func (c *RelationshipClient) Hooks() []Hook {
 	hooks := c.hooks.Relationship
-	return append(hooks[:len(hooks):len(hooks)], relationship.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], entrelationship.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.
@@ -1598,7 +1598,7 @@ func (c *RelationshipInfoClient) DeleteOne(_m *RelationshipInfo) *RelationshipIn
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *RelationshipInfoClient) DeleteOneId(id int) *RelationshipInfoDeleteOne {
-	builder := c.Delete().Where(relationshipinfo.Id(id))
+	builder := c.Delete().Where(entrelationshipinfo.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &RelationshipInfoDeleteOne{builder}
@@ -1615,7 +1615,7 @@ func (c *RelationshipInfoClient) Query() *RelationshipInfoQuery {
 
 // Get returns a RelationshipInfo entity by its id.
 func (c *RelationshipInfoClient) Get(ctx context.Context, id int) (*RelationshipInfo, error) {
-	return c.Query().Where(relationshipinfo.Id(id)).Only(ctx)
+	return c.Query().Where(entrelationshipinfo.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1731,7 +1731,7 @@ func (c *RoleClient) DeleteOne(_m *Role) *RoleDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *RoleClient) DeleteOneId(id int) *RoleDeleteOne {
-	builder := c.Delete().Where(role.Id(id))
+	builder := c.Delete().Where(entrole.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &RoleDeleteOne{builder}
@@ -1748,7 +1748,7 @@ func (c *RoleClient) Query() *RoleQuery {
 
 // Get returns a Role entity by its id.
 func (c *RoleClient) Get(ctx context.Context, id int) (*Role, error) {
-	return c.Query().Where(role.Id(id)).Only(ctx)
+	return c.Query().Where(entrole.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1766,9 +1766,9 @@ func (c *RoleClient) QueryUser(_m *Role) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(role.Table, role.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, role.UserTable, role.UserPrimaryKey...),
+			sqlgraph.From(entrole.Table, entrole.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entrole.UserTable, entrole.UserPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1782,9 +1782,9 @@ func (c *RoleClient) QueryRolesUsers(_m *Role) *RoleUserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(role.Table, role.FieldId, id),
-			sqlgraph.To(roleuser.Table, roleuser.RoleColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, role.RolesUsersTable, role.RolesUsersColumn),
+			sqlgraph.From(entrole.Table, entrole.FieldId, id),
+			sqlgraph.To(entroleuser.Table, entroleuser.RoleColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entrole.RolesUsersTable, entrole.RolesUsersColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1897,14 +1897,14 @@ func (c *RoleUserClient) Query() *RoleUserQuery {
 // QueryRole queries the role edge of a RoleUser.
 func (c *RoleUserClient) QueryRole(_m *RoleUser) *RoleQuery {
 	return c.Query().
-		Where(roleuser.UserId(_m.UserId), roleuser.RoleId(_m.RoleId)).
+		Where(entroleuser.UserId(_m.UserId), entroleuser.RoleId(_m.RoleId)).
 		QueryRole()
 }
 
 // QueryUser queries the user edge of a RoleUser.
 func (c *RoleUserClient) QueryUser(_m *RoleUser) *UserQuery {
 	return c.Query().
-		Where(roleuser.UserId(_m.UserId), roleuser.RoleId(_m.RoleId)).
+		Where(entroleuser.UserId(_m.UserId), entroleuser.RoleId(_m.RoleId)).
 		QueryUser()
 }
 
@@ -2012,7 +2012,7 @@ func (c *TagClient) DeleteOne(_m *Tag) *TagDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TagClient) DeleteOneId(id int) *TagDeleteOne {
-	builder := c.Delete().Where(tag.Id(id))
+	builder := c.Delete().Where(enttag.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TagDeleteOne{builder}
@@ -2029,7 +2029,7 @@ func (c *TagClient) Query() *TagQuery {
 
 // Get returns a Tag entity by its id.
 func (c *TagClient) Get(ctx context.Context, id int) (*Tag, error) {
-	return c.Query().Where(tag.Id(id)).Only(ctx)
+	return c.Query().Where(enttag.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2047,9 +2047,9 @@ func (c *TagClient) QueryTweets(_m *Tag) *TweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, id),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, tag.TweetsTable, tag.TweetsPrimaryKey...),
+			sqlgraph.From(enttag.Table, enttag.FieldId, id),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, enttag.TweetsTable, enttag.TweetsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2063,9 +2063,9 @@ func (c *TagClient) QueryGroups(_m *Tag) *GroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, id),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, tag.GroupsTable, tag.GroupsPrimaryKey...),
+			sqlgraph.From(enttag.Table, enttag.FieldId, id),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, enttag.GroupsTable, enttag.GroupsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2079,9 +2079,9 @@ func (c *TagClient) QueryTweetTags(_m *Tag) *TweetTagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, id),
-			sqlgraph.To(tweettag.Table, tweettag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tag.TweetTagsTable, tag.TweetTagsColumn),
+			sqlgraph.From(enttag.Table, enttag.FieldId, id),
+			sqlgraph.To(enttweettag.Table, enttweettag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttag.TweetTagsTable, enttag.TweetTagsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2095,9 +2095,9 @@ func (c *TagClient) QueryGroupTags(_m *Tag) *GroupTagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, id),
-			sqlgraph.To(grouptag.Table, grouptag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tag.GroupTagsTable, tag.GroupTagsColumn),
+			sqlgraph.From(enttag.Table, enttag.FieldId, id),
+			sqlgraph.To(entgrouptag.Table, entgrouptag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttag.GroupTagsTable, enttag.GroupTagsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2209,7 +2209,7 @@ func (c *TweetClient) DeleteOne(_m *Tweet) *TweetDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TweetClient) DeleteOneId(id int) *TweetDeleteOne {
-	builder := c.Delete().Where(tweet.Id(id))
+	builder := c.Delete().Where(enttweet.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TweetDeleteOne{builder}
@@ -2226,7 +2226,7 @@ func (c *TweetClient) Query() *TweetQuery {
 
 // Get returns a Tweet entity by its id.
 func (c *TweetClient) Get(ctx context.Context, id int) (*Tweet, error) {
-	return c.Query().Where(tweet.Id(id)).Only(ctx)
+	return c.Query().Where(enttweet.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2244,9 +2244,9 @@ func (c *TweetClient) QueryLikedUsers(_m *Tweet) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.LikedUsersTable, tweet.LikedUsersPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.LikedUsersTable, enttweet.LikedUsersPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2260,9 +2260,9 @@ func (c *TweetClient) QueryUser(_m *Tweet) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.UserTable, tweet.UserPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.UserTable, enttweet.UserPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2276,9 +2276,9 @@ func (c *TweetClient) QueryTags(_m *Tweet) *TagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, tweet.TagsTable, tweet.TagsPrimaryKey...),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, enttweet.TagsTable, enttweet.TagsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2292,9 +2292,9 @@ func (c *TweetClient) QueryLikes(_m *Tweet) *TweetLikeQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(tweetlike.Table, tweetlike.TweetColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.LikesTable, tweet.LikesColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(enttweetlike.Table, enttweetlike.TweetColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.LikesTable, enttweet.LikesColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2308,9 +2308,9 @@ func (c *TweetClient) QueryTweetUser(_m *Tweet) *UserTweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(usertweet.Table, usertweet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.TweetUserTable, tweet.TweetUserColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(entusertweet.Table, entusertweet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.TweetUserTable, enttweet.TweetUserColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2324,9 +2324,9 @@ func (c *TweetClient) QueryTweetTags(_m *Tweet) *TweetTagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweet.Table, tweet.FieldId, id),
-			sqlgraph.To(tweettag.Table, tweettag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tweet.TweetTagsTable, tweet.TweetTagsColumn),
+			sqlgraph.From(enttweet.Table, enttweet.FieldId, id),
+			sqlgraph.To(enttweettag.Table, enttweettag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttweet.TweetTagsTable, enttweet.TweetTagsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2439,21 +2439,21 @@ func (c *TweetLikeClient) Query() *TweetLikeQuery {
 // QueryTweet queries the tweet edge of a TweetLike.
 func (c *TweetLikeClient) QueryTweet(_m *TweetLike) *TweetQuery {
 	return c.Query().
-		Where(tweetlike.UserId(_m.UserId), tweetlike.TweetId(_m.TweetId)).
+		Where(enttweetlike.UserId(_m.UserId), enttweetlike.TweetId(_m.TweetId)).
 		QueryTweet()
 }
 
 // QueryUser queries the user edge of a TweetLike.
 func (c *TweetLikeClient) QueryUser(_m *TweetLike) *UserQuery {
 	return c.Query().
-		Where(tweetlike.UserId(_m.UserId), tweetlike.TweetId(_m.TweetId)).
+		Where(enttweetlike.UserId(_m.UserId), enttweetlike.TweetId(_m.TweetId)).
 		QueryUser()
 }
 
 // Hooks returns the client hooks.
 func (c *TweetLikeClient) Hooks() []Hook {
 	hooks := c.hooks.TweetLike
-	return append(hooks[:len(hooks):len(hooks)], tweetlike.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], enttweetlike.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.
@@ -2555,7 +2555,7 @@ func (c *TweetTagClient) DeleteOne(_m *TweetTag) *TweetTagDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TweetTagClient) DeleteOneId(id uuid.UUID) *TweetTagDeleteOne {
-	builder := c.Delete().Where(tweettag.Id(id))
+	builder := c.Delete().Where(enttweettag.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TweetTagDeleteOne{builder}
@@ -2572,7 +2572,7 @@ func (c *TweetTagClient) Query() *TweetTagQuery {
 
 // Get returns a TweetTag entity by its id.
 func (c *TweetTagClient) Get(ctx context.Context, id uuid.UUID) (*TweetTag, error) {
-	return c.Query().Where(tweettag.Id(id)).Only(ctx)
+	return c.Query().Where(enttweettag.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2590,9 +2590,9 @@ func (c *TweetTagClient) QueryTag(_m *TweetTag) *TagQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweettag.Table, tweettag.FieldId, id),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tweettag.TagTable, tweettag.TagColumn),
+			sqlgraph.From(enttweettag.Table, enttweettag.FieldId, id),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttweettag.TagTable, enttweettag.TagColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2606,9 +2606,9 @@ func (c *TweetTagClient) QueryTweet(_m *TweetTag) *TweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweettag.Table, tweettag.FieldId, id),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tweettag.TweetTable, tweettag.TweetColumn),
+			sqlgraph.From(enttweettag.Table, enttweettag.FieldId, id),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttweettag.TweetTable, enttweettag.TweetColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2720,7 +2720,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(entuser.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -2737,7 +2737,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(entuser.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2755,9 +2755,9 @@ func (c *UserClient) QueryGroups(_m *User) *GroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.GroupsTable, user.GroupsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.GroupsTable, entuser.GroupsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2771,9 +2771,9 @@ func (c *UserClient) QueryFriends(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FriendsTable, user.FriendsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.FriendsTable, entuser.FriendsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2787,9 +2787,9 @@ func (c *UserClient) QueryRelatives(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.RelativesTable, user.RelativesPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.RelativesTable, entuser.RelativesPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2803,9 +2803,9 @@ func (c *UserClient) QueryLikedTweets(_m *User) *TweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.LikedTweetsTable, user.LikedTweetsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.LikedTweetsTable, entuser.LikedTweetsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2819,9 +2819,9 @@ func (c *UserClient) QueryTweets(_m *User) *TweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.TweetsTable, user.TweetsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.TweetsTable, entuser.TweetsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2835,9 +2835,9 @@ func (c *UserClient) QueryRoles(_m *User) *RoleQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(role.Table, role.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.RolesTable, user.RolesPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entrole.Table, entrole.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.RolesTable, entuser.RolesPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2851,9 +2851,9 @@ func (c *UserClient) QueryJoinedGroups(_m *User) *UserGroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(usergroup.Table, usergroup.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.JoinedGroupsTable, user.JoinedGroupsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entusergroup.Table, entusergroup.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.JoinedGroupsTable, entuser.JoinedGroupsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2867,9 +2867,9 @@ func (c *UserClient) QueryFriendships(_m *User) *FriendshipQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(friendship.Table, friendship.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.FriendshipsTable, user.FriendshipsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entfriendship.Table, entfriendship.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.FriendshipsTable, entuser.FriendshipsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2883,9 +2883,9 @@ func (c *UserClient) QueryRelationship(_m *User) *RelationshipQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(relationship.Table, relationship.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.RelationshipTable, user.RelationshipColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entrelationship.Table, entrelationship.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.RelationshipTable, entuser.RelationshipColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2899,9 +2899,9 @@ func (c *UserClient) QueryLikes(_m *User) *TweetLikeQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(tweetlike.Table, tweetlike.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.LikesTable, user.LikesColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(enttweetlike.Table, enttweetlike.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.LikesTable, entuser.LikesColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2915,9 +2915,9 @@ func (c *UserClient) QueryUserTweets(_m *User) *UserTweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(usertweet.Table, usertweet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.UserTweetsTable, user.UserTweetsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entusertweet.Table, entusertweet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.UserTweetsTable, entuser.UserTweetsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2931,9 +2931,9 @@ func (c *UserClient) QueryRolesUsers(_m *User) *RoleUserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(roleuser.Table, roleuser.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.RolesUsersTable, user.RolesUsersColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entroleuser.Table, entroleuser.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.RolesUsersTable, entuser.RolesUsersColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2944,7 +2944,7 @@ func (c *UserClient) QueryRolesUsers(_m *User) *RoleUserQuery {
 // Hooks returns the client hooks.
 func (c *UserClient) Hooks() []Hook {
 	hooks := c.hooks.User
-	return append(hooks[:len(hooks):len(hooks)], user.Hooks[:]...)
+	return append(hooks[:len(hooks):len(hooks)], entuser.Hooks[:]...)
 }
 
 // Interceptors returns the client interceptors.
@@ -3046,7 +3046,7 @@ func (c *UserGroupClient) DeleteOne(_m *UserGroup) *UserGroupDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserGroupClient) DeleteOneId(id int) *UserGroupDeleteOne {
-	builder := c.Delete().Where(usergroup.Id(id))
+	builder := c.Delete().Where(entusergroup.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserGroupDeleteOne{builder}
@@ -3063,7 +3063,7 @@ func (c *UserGroupClient) Query() *UserGroupQuery {
 
 // Get returns a UserGroup entity by its id.
 func (c *UserGroupClient) Get(ctx context.Context, id int) (*UserGroup, error) {
-	return c.Query().Where(usergroup.Id(id)).Only(ctx)
+	return c.Query().Where(entusergroup.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -3081,9 +3081,9 @@ func (c *UserGroupClient) QueryUser(_m *UserGroup) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usergroup.Table, usergroup.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usergroup.UserTable, usergroup.UserColumn),
+			sqlgraph.From(entusergroup.Table, entusergroup.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusergroup.UserTable, entusergroup.UserColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -3097,9 +3097,9 @@ func (c *UserGroupClient) QueryGroup(_m *UserGroup) *GroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usergroup.Table, usergroup.FieldId, id),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usergroup.GroupTable, usergroup.GroupColumn),
+			sqlgraph.From(entusergroup.Table, entusergroup.FieldId, id),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusergroup.GroupTable, entusergroup.GroupColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -3211,7 +3211,7 @@ func (c *UserTweetClient) DeleteOne(_m *UserTweet) *UserTweetDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserTweetClient) DeleteOneId(id int) *UserTweetDeleteOne {
-	builder := c.Delete().Where(usertweet.Id(id))
+	builder := c.Delete().Where(entusertweet.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserTweetDeleteOne{builder}
@@ -3228,7 +3228,7 @@ func (c *UserTweetClient) Query() *UserTweetQuery {
 
 // Get returns a UserTweet entity by its id.
 func (c *UserTweetClient) Get(ctx context.Context, id int) (*UserTweet, error) {
-	return c.Query().Where(usertweet.Id(id)).Only(ctx)
+	return c.Query().Where(entusertweet.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -3246,9 +3246,9 @@ func (c *UserTweetClient) QueryUser(_m *UserTweet) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usertweet.Table, usertweet.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usertweet.UserTable, usertweet.UserColumn),
+			sqlgraph.From(entusertweet.Table, entusertweet.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusertweet.UserTable, entusertweet.UserColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -3262,9 +3262,9 @@ func (c *UserTweetClient) QueryTweet(_m *UserTweet) *TweetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(usertweet.Table, usertweet.FieldId, id),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, usertweet.TweetTable, usertweet.TweetColumn),
+			sqlgraph.From(entusertweet.Table, entusertweet.FieldId, id),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entusertweet.TweetTable, entusertweet.TweetColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

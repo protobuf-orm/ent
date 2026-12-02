@@ -10,7 +10,7 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent/entc/integration/stduuid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -21,6 +21,6 @@ func init() {
 	_ = userFields
 	// userDescId is the schema descriptor for id field.
 	userDescId := userFields[0].Descriptor()
-	// user.DefaultId holds the default value on creation for the id field.
-	user.DefaultId = userDescId.Default.(func() uuid.UUID)
+	// entuser.DefaultId holds the default value on creation for the id field.
+	entuser.DefaultId = userDescId.Default.(func() uuid.UUID)
 }

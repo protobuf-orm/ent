@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -48,13 +48,13 @@ func (_u *FileTypeUpdate) SetNillableName(v *string) *FileTypeUpdate {
 }
 
 // SetType sets the "type" field.
-func (_u *FileTypeUpdate) SetType(v filetype.Type) *FileTypeUpdate {
+func (_u *FileTypeUpdate) SetType(v entfiletype.Type) *FileTypeUpdate {
 	_u.mutation.SetType(v)
 	return _u
 }
 
 // SetNillableType sets the "type" field if the given value is not nil.
-func (_u *FileTypeUpdate) SetNillableType(v *filetype.Type) *FileTypeUpdate {
+func (_u *FileTypeUpdate) SetNillableType(v *entfiletype.Type) *FileTypeUpdate {
 	if v != nil {
 		_u.SetType(*v)
 	}
@@ -62,13 +62,13 @@ func (_u *FileTypeUpdate) SetNillableType(v *filetype.Type) *FileTypeUpdate {
 }
 
 // SetState sets the "state" field.
-func (_u *FileTypeUpdate) SetState(v filetype.State) *FileTypeUpdate {
+func (_u *FileTypeUpdate) SetState(v entfiletype.State) *FileTypeUpdate {
 	_u.mutation.SetState(v)
 	return _u
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_u *FileTypeUpdate) SetNillableState(v *filetype.State) *FileTypeUpdate {
+func (_u *FileTypeUpdate) SetNillableState(v *entfiletype.State) *FileTypeUpdate {
 	if v != nil {
 		_u.SetState(*v)
 	}
@@ -146,12 +146,12 @@ func (_u *FileTypeUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *FileTypeUpdate) check() error {
 	if v, ok := _u.mutation.GetType(); ok {
-		if err := filetype.TypeValidator(v); err != nil {
+		if err := entfiletype.TypeValidator(v); err != nil {
 			return &ValidationError{Name: "type", err: fmt.Errorf(`ent: validator failed for field "FileType.type": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.State(); ok {
-		if err := filetype.StateValidator(v); err != nil {
+		if err := entfiletype.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`ent: validator failed for field "FileType.state": %w`, err)}
 		}
 	}
@@ -168,7 +168,7 @@ func (_u *FileTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(filetype.Table, filetype.Columns, sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfiletype.Table, entfiletype.Columns, sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -177,26 +177,26 @@ func (_u *FileTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(filetype.FieldName, field.TypeString, value)
+		_spec.SetField(entfiletype.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(filetype.FieldName); ok {
-		_spec.SetField(filetype.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfiletype.FieldName); ok {
+		_spec.SetField(entfiletype.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
-		_spec.SetField(filetype.FieldType, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldType, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.State(); ok {
-		_spec.SetField(filetype.FieldState, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldState, field.TypeEnum, value)
 	}
 	if _u.mutation.FilesCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -205,11 +205,11 @@ func (_u *FileTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -221,11 +221,11 @@ func (_u *FileTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -236,7 +236,7 @@ func (_u *FileTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{filetype.Label}
+			err = &NotFoundError{entfiletype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -270,13 +270,13 @@ func (_u *FileTypeUpdateOne) SetNillableName(v *string) *FileTypeUpdateOne {
 }
 
 // SetType sets the "type" field.
-func (_u *FileTypeUpdateOne) SetType(v filetype.Type) *FileTypeUpdateOne {
+func (_u *FileTypeUpdateOne) SetType(v entfiletype.Type) *FileTypeUpdateOne {
 	_u.mutation.SetType(v)
 	return _u
 }
 
 // SetNillableType sets the "type" field if the given value is not nil.
-func (_u *FileTypeUpdateOne) SetNillableType(v *filetype.Type) *FileTypeUpdateOne {
+func (_u *FileTypeUpdateOne) SetNillableType(v *entfiletype.Type) *FileTypeUpdateOne {
 	if v != nil {
 		_u.SetType(*v)
 	}
@@ -284,13 +284,13 @@ func (_u *FileTypeUpdateOne) SetNillableType(v *filetype.Type) *FileTypeUpdateOn
 }
 
 // SetState sets the "state" field.
-func (_u *FileTypeUpdateOne) SetState(v filetype.State) *FileTypeUpdateOne {
+func (_u *FileTypeUpdateOne) SetState(v entfiletype.State) *FileTypeUpdateOne {
 	_u.mutation.SetState(v)
 	return _u
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_u *FileTypeUpdateOne) SetNillableState(v *filetype.State) *FileTypeUpdateOne {
+func (_u *FileTypeUpdateOne) SetNillableState(v *entfiletype.State) *FileTypeUpdateOne {
 	if v != nil {
 		_u.SetState(*v)
 	}
@@ -381,12 +381,12 @@ func (_u *FileTypeUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *FileTypeUpdateOne) check() error {
 	if v, ok := _u.mutation.GetType(); ok {
-		if err := filetype.TypeValidator(v); err != nil {
+		if err := entfiletype.TypeValidator(v); err != nil {
 			return &ValidationError{Name: "type", err: fmt.Errorf(`ent: validator failed for field "FileType.type": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.State(); ok {
-		if err := filetype.StateValidator(v); err != nil {
+		if err := entfiletype.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`ent: validator failed for field "FileType.state": %w`, err)}
 		}
 	}
@@ -403,7 +403,7 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(filetype.Table, filetype.Columns, sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfiletype.Table, entfiletype.Columns, sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "FileType.id" for update`)}
@@ -411,12 +411,12 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, filetype.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfiletype.FieldId)
 		for _, f := range fields {
-			if !filetype.ValidColumn(f) {
+			if !entfiletype.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != filetype.FieldId {
+			if f != entfiletype.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -429,26 +429,26 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(filetype.FieldName, field.TypeString, value)
+		_spec.SetField(entfiletype.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(filetype.FieldName); ok {
-		_spec.SetField(filetype.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfiletype.FieldName); ok {
+		_spec.SetField(entfiletype.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
-		_spec.SetField(filetype.FieldType, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldType, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.State(); ok {
-		_spec.SetField(filetype.FieldState, field.TypeEnum, value)
+		_spec.SetField(entfiletype.FieldState, field.TypeEnum, value)
 	}
 	if _u.mutation.FilesCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -457,11 +457,11 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -473,11 +473,11 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -491,7 +491,7 @@ func (_u *FileTypeUpdateOne) sqlSave(ctx context.Context) (_node *FileType, err 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{filetype.Label}
+			err = &NotFoundError{entfiletype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

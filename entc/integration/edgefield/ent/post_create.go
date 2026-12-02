@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entpost "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -113,21 +113,21 @@ func (_c *PostCreate) sqlSave(ctx context.Context) (*Post, error) {
 func (_c *PostCreate) createSpec() (*Post, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Post{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(post.Table, sqlgraph.NewFieldSpec(post.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entpost.Table, sqlgraph.NewFieldSpec(entpost.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(post.FieldText, field.TypeString, value)
+		_spec.SetField(entpost.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if nodes := _c.mutation.AuthorIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   post.AuthorTable,
-			Columns: []string{post.AuthorColumn},
+			Table:   entpost.AuthorTable,
+			Columns: []string{entpost.AuthorColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

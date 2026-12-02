@@ -19,9 +19,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entuser "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/user"
 )
 
 // Client is the client that holds all ent builders.
@@ -346,7 +346,7 @@ func (c *CommentClient) DeleteOne(_m *Comment) *CommentDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *CommentClient) DeleteOneId(id int) *CommentDeleteOne {
-	builder := c.Delete().Where(comment.Id(id))
+	builder := c.Delete().Where(entcomment.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &CommentDeleteOne{builder}
@@ -363,7 +363,7 @@ func (c *CommentClient) Query() *CommentQuery {
 
 // Get returns a Comment entity by its id.
 func (c *CommentClient) Get(ctx context.Context, id int) (*Comment, error) {
-	return c.Query().Where(comment.Id(id)).Only(ctx)
+	return c.Query().Where(entcomment.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -381,9 +381,9 @@ func (c *CommentClient) QueryPost(_m *Comment) *PostQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(comment.Table, comment.FieldId, id),
-			sqlgraph.To(post.Table, post.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, comment.PostTable, comment.PostColumn),
+			sqlgraph.From(entcomment.Table, entcomment.FieldId, id),
+			sqlgraph.To(entpost.Table, entpost.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entcomment.PostTable, entcomment.PostColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -495,7 +495,7 @@ func (c *PostClient) DeleteOne(_m *Post) *PostDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *PostClient) DeleteOneId(id int) *PostDeleteOne {
-	builder := c.Delete().Where(post.Id(id))
+	builder := c.Delete().Where(entpost.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &PostDeleteOne{builder}
@@ -512,7 +512,7 @@ func (c *PostClient) Query() *PostQuery {
 
 // Get returns a Post entity by its id.
 func (c *PostClient) Get(ctx context.Context, id int) (*Post, error) {
-	return c.Query().Where(post.Id(id)).Only(ctx)
+	return c.Query().Where(entpost.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -530,9 +530,9 @@ func (c *PostClient) QueryAuthor(_m *Post) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(post.Table, post.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, post.AuthorTable, post.AuthorColumn),
+			sqlgraph.From(entpost.Table, entpost.FieldId, id),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entpost.AuthorTable, entpost.AuthorColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -546,9 +546,9 @@ func (c *PostClient) QueryComments(_m *Post) *CommentQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(post.Table, post.FieldId, id),
-			sqlgraph.To(comment.Table, comment.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, post.CommentsTable, post.CommentsColumn),
+			sqlgraph.From(entpost.Table, entpost.FieldId, id),
+			sqlgraph.To(entcomment.Table, entcomment.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entpost.CommentsTable, entpost.CommentsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -660,7 +660,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(entuser.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -677,7 +677,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(entuser.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -695,9 +695,9 @@ func (c *UserClient) QueryPosts(_m *User) *PostQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(post.Table, post.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.PostsTable, user.PostsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, id),
+			sqlgraph.To(entpost.Table, entpost.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entuser.PostsTable, entuser.PostsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

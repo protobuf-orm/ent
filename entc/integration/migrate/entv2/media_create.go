@@ -11,7 +11,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
+	entv2media "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -125,18 +125,18 @@ func (_c *MediaCreate) sqlSave(ctx context.Context) (*Media, error) {
 func (_c *MediaCreate) createSpec() (*Media, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Media{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(media.Table, sqlgraph.NewFieldSpec(media.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2media.Table, sqlgraph.NewFieldSpec(entv2media.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Source(); ok {
-		_spec.SetField(media.FieldSource, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSource, field.TypeString, value)
 		_node.Source = value
 	}
 	if value, ok := _c.mutation.SourceUri(); ok {
-		_spec.SetField(media.FieldSourceUri, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSourceUri, field.TypeString, value)
 		_node.SourceUri = value
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(media.FieldText, field.TypeString, value)
+		_spec.SetField(entv2media.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	return _node, _spec

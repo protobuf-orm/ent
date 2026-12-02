@@ -16,17 +16,17 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -34,7 +34,7 @@ import (
 type UserQuery struct {
 	config
 	ctx              *QueryContext
-	order            []user.OrderOption
+	order            []entuser.OrderOption
 	inters           []Interceptor
 	predicates       []predicate.User
 	withGroups       *GroupQuery
@@ -80,7 +80,7 @@ func (_q *UserQuery) Unique(unique bool) *UserQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *UserQuery) Order(o ...user.OrderOption) *UserQuery {
+func (_q *UserQuery) Order(o ...entuser.OrderOption) *UserQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -97,9 +97,9 @@ func (_q *UserQuery) QueryGroups() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.GroupsTable, user.GroupsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.GroupsTable, entuser.GroupsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,9 +119,9 @@ func (_q *UserQuery) QueryFriends() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FriendsTable, user.FriendsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.FriendsTable, entuser.FriendsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -141,9 +141,9 @@ func (_q *UserQuery) QueryRelatives() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.RelativesTable, user.RelativesPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.RelativesTable, entuser.RelativesPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -163,9 +163,9 @@ func (_q *UserQuery) QueryLikedTweets() *TweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.LikedTweetsTable, user.LikedTweetsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.LikedTweetsTable, entuser.LikedTweetsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -185,9 +185,9 @@ func (_q *UserQuery) QueryTweets() *TweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.TweetsTable, user.TweetsPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.TweetsTable, entuser.TweetsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -207,9 +207,9 @@ func (_q *UserQuery) QueryRoles() *RoleQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(role.Table, role.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.RolesTable, user.RolesPrimaryKey...),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entrole.Table, entrole.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entuser.RolesTable, entuser.RolesPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -229,9 +229,9 @@ func (_q *UserQuery) QueryJoinedGroups() *UserGroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(usergroup.Table, usergroup.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.JoinedGroupsTable, user.JoinedGroupsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entusergroup.Table, entusergroup.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.JoinedGroupsTable, entuser.JoinedGroupsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -251,9 +251,9 @@ func (_q *UserQuery) QueryFriendships() *FriendshipQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(friendship.Table, friendship.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.FriendshipsTable, user.FriendshipsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entfriendship.Table, entfriendship.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.FriendshipsTable, entuser.FriendshipsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -273,9 +273,9 @@ func (_q *UserQuery) QueryRelationship() *RelationshipQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(relationship.Table, relationship.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.RelationshipTable, user.RelationshipColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entrelationship.Table, entrelationship.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.RelationshipTable, entuser.RelationshipColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -295,9 +295,9 @@ func (_q *UserQuery) QueryLikes() *TweetLikeQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(tweetlike.Table, tweetlike.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.LikesTable, user.LikesColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(enttweetlike.Table, enttweetlike.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.LikesTable, entuser.LikesColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -317,9 +317,9 @@ func (_q *UserQuery) QueryUserTweets() *UserTweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(usertweet.Table, usertweet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.UserTweetsTable, user.UserTweetsColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entusertweet.Table, entusertweet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.UserTweetsTable, entuser.UserTweetsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -339,9 +339,9 @@ func (_q *UserQuery) QueryRolesUsers() *RoleUserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(roleuser.Table, roleuser.UserColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.RolesUsersTable, user.RolesUsersColumn),
+			sqlgraph.From(entuser.Table, entuser.FieldId, selector),
+			sqlgraph.To(entroleuser.Table, entroleuser.UserColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entuser.RolesUsersTable, entuser.RolesUsersColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -357,7 +357,7 @@ func (_q *UserQuery) First(ctx context.Context) (*User, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{entuser.Label}
 	}
 	return nodes[0], nil
 }
@@ -379,7 +379,7 @@ func (_q *UserQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{entuser.Label}
 		return
 	}
 	return ids[0], nil
@@ -406,9 +406,9 @@ func (_q *UserQuery) Only(ctx context.Context) (*User, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{entuser.Label}
 	default:
-		return nil, &NotSingularError{user.Label}
+		return nil, &NotSingularError{entuser.Label}
 	}
 }
 
@@ -433,9 +433,9 @@ func (_q *UserQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{entuser.Label}
 	default:
-		err = &NotSingularError{user.Label}
+		err = &NotSingularError{entuser.Label}
 	}
 	return
 }
@@ -474,7 +474,7 @@ func (_q *UserQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(user.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entuser.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -538,7 +538,7 @@ func (_q *UserQuery) Clone() *UserQuery {
 	return &UserQuery{
 		config:           _q.config,
 		ctx:              _q.ctx.Clone(),
-		order:            append([]user.OrderOption{}, _q.order...),
+		order:            append([]entuser.OrderOption{}, _q.order...),
 		inters:           append([]Interceptor{}, _q.inters...),
 		predicates:       append([]predicate.User{}, _q.predicates...),
 		withGroups:       _q.withGroups.Clone(),
@@ -702,14 +702,14 @@ func (_q *UserQuery) WithRolesUsers(opts ...func(*RoleUserQuery)) *UserQuery {
 //	}
 //
 //	client.User.Query().
-//		GroupBy(user.FieldName).
+//		GroupBy(entuser.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &UserGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = user.Label
+	grbuild.label = entuser.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -724,12 +724,12 @@ func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 //	}
 //
 //	client.User.Query().
-//		Select(user.FieldName).
+//		Select(entuser.FieldName).
 //		Scan(ctx, &v)
 func (_q *UserQuery) Select(fields ...string) *UserSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &UserSelect{UserQuery: _q}
-	sbuild.label = user.Label
+	sbuild.label = entuser.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -751,7 +751,7 @@ func (_q *UserQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !user.ValidColumn(f) {
+		if !entuser.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -762,10 +762,10 @@ func (_q *UserQuery) prepareQuery(ctx context.Context) error {
 		}
 		_q.sql = prev
 	}
-	if user.Policy == nil {
-		return errors.New("ent: uninitialized user.Policy (forgotten import ent/runtime?)")
+	if entuser.Policy == nil {
+		return errors.New("ent: uninitialized entuser.Policy (forgotten import ent/runtime?)")
 	}
-	if err := user.Policy.EvalQuery(ctx, _q); err != nil {
+	if err := entuser.Policy.EvalQuery(ctx, _q); err != nil {
 		return err
 	}
 	return nil
@@ -907,11 +907,11 @@ func (_q *UserQuery) loadGroups(ctx context.Context, query *GroupQuery, nodes []
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.GroupsTable)
-		s.Join(joinT).On(s.C(group.FieldId), joinT.C(user.GroupsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.GroupsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.GroupsTable)
+		s.Join(joinT).On(s.C(entgroup.FieldId), joinT.C(entuser.GroupsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.GroupsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.GroupsPrimaryKey[0]))
+		s.Select(joinT.C(entuser.GroupsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -968,11 +968,11 @@ func (_q *UserQuery) loadFriends(ctx context.Context, query *UserQuery, nodes []
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.FriendsTable)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(user.FriendsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.FriendsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.FriendsTable)
+		s.Join(joinT).On(s.C(entuser.FieldId), joinT.C(entuser.FriendsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.FriendsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.FriendsPrimaryKey[0]))
+		s.Select(joinT.C(entuser.FriendsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -1029,11 +1029,11 @@ func (_q *UserQuery) loadRelatives(ctx context.Context, query *UserQuery, nodes 
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.RelativesTable)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(user.RelativesPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.RelativesPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.RelativesTable)
+		s.Join(joinT).On(s.C(entuser.FieldId), joinT.C(entuser.RelativesPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.RelativesPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.RelativesPrimaryKey[0]))
+		s.Select(joinT.C(entuser.RelativesPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -1090,11 +1090,11 @@ func (_q *UserQuery) loadLikedTweets(ctx context.Context, query *TweetQuery, nod
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.LikedTweetsTable)
-		s.Join(joinT).On(s.C(tweet.FieldId), joinT.C(user.LikedTweetsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.LikedTweetsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.LikedTweetsTable)
+		s.Join(joinT).On(s.C(enttweet.FieldId), joinT.C(entuser.LikedTweetsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.LikedTweetsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.LikedTweetsPrimaryKey[0]))
+		s.Select(joinT.C(entuser.LikedTweetsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -1151,11 +1151,11 @@ func (_q *UserQuery) loadTweets(ctx context.Context, query *TweetQuery, nodes []
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.TweetsTable)
-		s.Join(joinT).On(s.C(tweet.FieldId), joinT.C(user.TweetsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.TweetsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.TweetsTable)
+		s.Join(joinT).On(s.C(enttweet.FieldId), joinT.C(entuser.TweetsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.TweetsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.TweetsPrimaryKey[0]))
+		s.Select(joinT.C(entuser.TweetsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -1212,11 +1212,11 @@ func (_q *UserQuery) loadRoles(ctx context.Context, query *RoleQuery, nodes []*U
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.RolesTable)
-		s.Join(joinT).On(s.C(role.FieldId), joinT.C(user.RolesPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.RolesPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entuser.RolesTable)
+		s.Join(joinT).On(s.C(entrole.FieldId), joinT.C(entuser.RolesPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entuser.RolesPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.RolesPrimaryKey[0]))
+		s.Select(joinT.C(entuser.RolesPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -1272,10 +1272,10 @@ func (_q *UserQuery) loadJoinedGroups(ctx context.Context, query *UserGroupQuery
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(usergroup.FieldUserId)
+		query.ctx.AppendFieldOnce(entusergroup.FieldUserId)
 	}
 	query.Where(predicate.UserGroup(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.JoinedGroupsColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.JoinedGroupsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1302,10 +1302,10 @@ func (_q *UserQuery) loadFriendships(ctx context.Context, query *FriendshipQuery
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(friendship.FieldUserId)
+		query.ctx.AppendFieldOnce(entfriendship.FieldUserId)
 	}
 	query.Where(predicate.Friendship(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.FriendshipsColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.FriendshipsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1332,10 +1332,10 @@ func (_q *UserQuery) loadRelationship(ctx context.Context, query *RelationshipQu
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(relationship.FieldUserId)
+		query.ctx.AppendFieldOnce(entrelationship.FieldUserId)
 	}
 	query.Where(predicate.Relationship(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.RelationshipColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.RelationshipColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1362,10 +1362,10 @@ func (_q *UserQuery) loadLikes(ctx context.Context, query *TweetLikeQuery, nodes
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(tweetlike.FieldUserId)
+		query.ctx.AppendFieldOnce(enttweetlike.FieldUserId)
 	}
 	query.Where(predicate.TweetLike(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.LikesColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.LikesColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1392,10 +1392,10 @@ func (_q *UserQuery) loadUserTweets(ctx context.Context, query *UserTweetQuery, 
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(usertweet.FieldUserId)
+		query.ctx.AppendFieldOnce(entusertweet.FieldUserId)
 	}
 	query.Where(predicate.UserTweet(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.UserTweetsColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.UserTweetsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1422,10 +1422,10 @@ func (_q *UserQuery) loadRolesUsers(ctx context.Context, query *RoleUserQuery, n
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(roleuser.FieldUserId)
+		query.ctx.AppendFieldOnce(entroleuser.FieldUserId)
 	}
 	query.Where(predicate.RoleUser(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.RolesUsersColumn), fks...))
+		s.Where(sql.InValues(s.C(entuser.RolesUsersColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1452,7 +1452,7 @@ func (_q *UserQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -1461,9 +1461,9 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entuser.FieldId)
 		for i := range fields {
-			if fields[i] != user.FieldId {
+			if fields[i] != entuser.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -1493,10 +1493,10 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *UserQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(user.Table)
+	t1 := builder.Table(entuser.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = user.Columns
+		columns = entuser.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -16,8 +16,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/examples/migration/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -181,17 +181,17 @@ func (_u *SessionDeviceUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *SessionDeviceUpdate) check() error {
 	if v, ok := _u.mutation.IpAddress(); ok {
-		if err := sessiondevice.IpAddressValidator(v); err != nil {
+		if err := entsessiondevice.IpAddressValidator(v); err != nil {
 			return &ValidationError{Name: "ip_address", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.ip_address": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.UserAgent(); ok {
-		if err := sessiondevice.UserAgentValidator(v); err != nil {
+		if err := entsessiondevice.UserAgentValidator(v); err != nil {
 			return &ValidationError{Name: "user_agent", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.user_agent": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Location(); ok {
-		if err := sessiondevice.LocationValidator(v); err != nil {
+		if err := entsessiondevice.LocationValidator(v); err != nil {
 			return &ValidationError{Name: "location", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.location": %w`, err)}
 		}
 	}
@@ -202,7 +202,7 @@ func (_u *SessionDeviceUpdate) sqlSave(ctx context.Context) (_node int, err erro
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(sessiondevice.Table, sessiondevice.Columns, sqlgraph.NewFieldSpec(sessiondevice.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entsessiondevice.Table, entsessiondevice.Columns, sqlgraph.NewFieldSpec(entsessiondevice.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -211,38 +211,38 @@ func (_u *SessionDeviceUpdate) sqlSave(ctx context.Context) (_node int, err erro
 		}
 	}
 	if value, ok := _u.mutation.IpAddress(); ok {
-		_spec.SetField(sessiondevice.FieldIpAddress, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldIpAddress, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.UserAgent(); ok {
-		_spec.SetField(sessiondevice.FieldUserAgent, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldUserAgent, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Location(); ok {
-		_spec.SetField(sessiondevice.FieldLocation, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldLocation, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(sessiondevice.FieldCreatedAt); ok {
-		_spec.SetField(sessiondevice.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entsessiondevice.FieldCreatedAt); ok {
+		_spec.SetField(entsessiondevice.FieldCreatedAt, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.UpdatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldUpdatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldUpdatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(sessiondevice.FieldUpdatedAt); ok {
-		_spec.SetField(sessiondevice.FieldUpdatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entsessiondevice.FieldUpdatedAt); ok {
+		_spec.SetField(entsessiondevice.FieldUpdatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.UpdatedAtCleared() {
-		_spec.ClearField(sessiondevice.FieldUpdatedAt, field.TypeTime)
+		_spec.ClearField(entsessiondevice.FieldUpdatedAt, field.TypeTime)
 	}
 	if _u.mutation.SessionsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -251,11 +251,11 @@ func (_u *SessionDeviceUpdate) sqlSave(ctx context.Context) (_node int, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -267,11 +267,11 @@ func (_u *SessionDeviceUpdate) sqlSave(ctx context.Context) (_node int, err erro
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -281,7 +281,7 @@ func (_u *SessionDeviceUpdate) sqlSave(ctx context.Context) (_node int, err erro
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{sessiondevice.Label}
+			err = &NotFoundError{entsessiondevice.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -459,17 +459,17 @@ func (_u *SessionDeviceUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *SessionDeviceUpdateOne) check() error {
 	if v, ok := _u.mutation.IpAddress(); ok {
-		if err := sessiondevice.IpAddressValidator(v); err != nil {
+		if err := entsessiondevice.IpAddressValidator(v); err != nil {
 			return &ValidationError{Name: "ip_address", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.ip_address": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.UserAgent(); ok {
-		if err := sessiondevice.UserAgentValidator(v); err != nil {
+		if err := entsessiondevice.UserAgentValidator(v); err != nil {
 			return &ValidationError{Name: "user_agent", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.user_agent": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Location(); ok {
-		if err := sessiondevice.LocationValidator(v); err != nil {
+		if err := entsessiondevice.LocationValidator(v); err != nil {
 			return &ValidationError{Name: "location", err: fmt.Errorf(`ent: validator failed for field "SessionDevice.location": %w`, err)}
 		}
 	}
@@ -480,7 +480,7 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(sessiondevice.Table, sessiondevice.Columns, sqlgraph.NewFieldSpec(sessiondevice.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entsessiondevice.Table, entsessiondevice.Columns, sqlgraph.NewFieldSpec(entsessiondevice.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "SessionDevice.id" for update`)}
@@ -488,12 +488,12 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, sessiondevice.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entsessiondevice.FieldId)
 		for _, f := range fields {
-			if !sessiondevice.ValidColumn(f) {
+			if !entsessiondevice.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != sessiondevice.FieldId {
+			if f != entsessiondevice.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -506,38 +506,38 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 		}
 	}
 	if value, ok := _u.mutation.IpAddress(); ok {
-		_spec.SetField(sessiondevice.FieldIpAddress, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldIpAddress, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.UserAgent(); ok {
-		_spec.SetField(sessiondevice.FieldUserAgent, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldUserAgent, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Location(); ok {
-		_spec.SetField(sessiondevice.FieldLocation, field.TypeString, value)
+		_spec.SetField(entsessiondevice.FieldLocation, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(sessiondevice.FieldCreatedAt); ok {
-		_spec.SetField(sessiondevice.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entsessiondevice.FieldCreatedAt); ok {
+		_spec.SetField(entsessiondevice.FieldCreatedAt, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.UpdatedAt(); ok {
-		_spec.SetField(sessiondevice.FieldUpdatedAt, field.TypeTime, value)
+		_spec.SetField(entsessiondevice.FieldUpdatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(sessiondevice.FieldUpdatedAt); ok {
-		_spec.SetField(sessiondevice.FieldUpdatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entsessiondevice.FieldUpdatedAt); ok {
+		_spec.SetField(entsessiondevice.FieldUpdatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.UpdatedAtCleared() {
-		_spec.ClearField(sessiondevice.FieldUpdatedAt, field.TypeTime)
+		_spec.ClearField(entsessiondevice.FieldUpdatedAt, field.TypeTime)
 	}
 	if _u.mutation.SessionsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -546,11 +546,11 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -562,11 +562,11 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   sessiondevice.SessionsTable,
-			Columns: []string{sessiondevice.SessionsColumn},
+			Table:   entsessiondevice.SessionsTable,
+			Columns: []string{entsessiondevice.SessionsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(session.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entsession.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -579,7 +579,7 @@ func (_u *SessionDeviceUpdateOne) sqlSave(ctx context.Context) (_node *SessionDe
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{sessiondevice.Label}
+			err = &NotFoundError{entsessiondevice.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

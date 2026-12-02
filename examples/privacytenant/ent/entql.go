@@ -7,10 +7,10 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/group"
+	entgroup "github.com/protobuf-orm/ent/examples/privacytenant/ent/group"
 	"github.com/protobuf-orm/ent/examples/privacytenant/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/user"
+	enttenant "github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
+	entuser "github.com/protobuf-orm/ent/examples/privacytenant/ent/user"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -23,47 +23,47 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 3)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   group.Table,
-			Columns: group.Columns,
+			Table:   entgroup.Table,
+			Columns: entgroup.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: group.FieldId,
+				Column: entgroup.FieldId,
 			},
 		},
 		Type: "Group",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			group.FieldTenantId: {Type: field.TypeInt, Column: group.FieldTenantId},
-			group.FieldName:     {Type: field.TypeString, Column: group.FieldName},
+			entgroup.FieldTenantId: {Type: field.TypeInt, Column: entgroup.FieldTenantId},
+			entgroup.FieldName:     {Type: field.TypeString, Column: entgroup.FieldName},
 		},
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   tenant.Table,
-			Columns: tenant.Columns,
+			Table:   enttenant.Table,
+			Columns: enttenant.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: tenant.FieldId,
+				Column: enttenant.FieldId,
 			},
 		},
 		Type: "Tenant",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tenant.FieldName: {Type: field.TypeString, Column: tenant.FieldName},
+			enttenant.FieldName: {Type: field.TypeString, Column: enttenant.FieldName},
 		},
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   user.Table,
-			Columns: user.Columns,
+			Table:   entuser.Table,
+			Columns: entuser.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: user.FieldId,
+				Column: entuser.FieldId,
 			},
 		},
 		Type: "User",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			user.FieldTenantId: {Type: field.TypeInt, Column: user.FieldTenantId},
-			user.FieldName:     {Type: field.TypeString, Column: user.FieldName},
-			user.FieldFoods:    {Type: field.TypeJson, Column: user.FieldFoods},
+			entuser.FieldTenantId: {Type: field.TypeInt, Column: entuser.FieldTenantId},
+			entuser.FieldName:     {Type: field.TypeString, Column: entuser.FieldName},
+			entuser.FieldFoods:    {Type: field.TypeJson, Column: entuser.FieldFoods},
 		},
 	}
 	graph.MustAddE(
@@ -71,8 +71,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   group.TenantTable,
-			Columns: []string{group.TenantColumn},
+			Table:   entgroup.TenantTable,
+			Columns: []string{entgroup.TenantColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -83,8 +83,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Group",
@@ -95,8 +95,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.TenantTable,
-			Columns: []string{user.TenantColumn},
+			Table:   entuser.TenantTable,
+			Columns: []string{entuser.TenantColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -107,8 +107,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -160,17 +160,17 @@ func (f *GroupFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(group.FieldId))
+	f.Where(p.Field(entgroup.FieldId))
 }
 
 // WhereTenantId applies the entql int predicate on the tenant_id field.
 func (f *GroupFilter) WhereTenantId(p entql.IntP) {
-	f.Where(p.Field(group.FieldTenantId))
+	f.Where(p.Field(entgroup.FieldTenantId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *GroupFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(group.FieldName))
+	f.Where(p.Field(entgroup.FieldName))
 }
 
 // WhereHasTenant applies a predicate to check if query has an edge tenant.
@@ -238,12 +238,12 @@ func (f *TenantFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *TenantFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(tenant.FieldId))
+	f.Where(p.Field(enttenant.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *TenantFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(tenant.FieldName))
+	f.Where(p.Field(enttenant.FieldName))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -283,22 +283,22 @@ func (f *UserFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(user.FieldId))
+	f.Where(p.Field(entuser.FieldId))
 }
 
 // WhereTenantId applies the entql int predicate on the tenant_id field.
 func (f *UserFilter) WhereTenantId(p entql.IntP) {
-	f.Where(p.Field(user.FieldTenantId))
+	f.Where(p.Field(entuser.FieldTenantId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *UserFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(user.FieldName))
+	f.Where(p.Field(entuser.FieldName))
 }
 
 // WhereFoods applies the entql json.RawMessage predicate on the foods field.
 func (f *UserFilter) WhereFoods(p entql.BytesP) {
-	f.Where(p.Field(user.FieldFoods))
+	f.Where(p.Field(entuser.FieldFoods))
 }
 
 // WhereHasTenant applies a predicate to check if query has an edge tenant.

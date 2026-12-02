@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
+	entitem "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/item"
+	entowner "github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/owner"
 	"github.com/protobuf-orm/ent/entc/integration/fieldnames/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -105,8 +105,8 @@ func (_u *OwnerUpdate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *OwnerUpdate) defaults() {
 	if _, ok := _u.mutation.GetField(); !ok && !_u.mutation.FieldFieldCleared() {
-		if _, ok := _u.mutation.FieldExpr(owner.FieldField); !ok {
-			v := owner.UpdateDefaultField()
+		if _, ok := _u.mutation.FieldExpr(entowner.FieldField); !ok {
+			v := entowner.UpdateDefaultField()
 			_u.mutation.SetFieldField(v)
 		}
 	}
@@ -130,7 +130,7 @@ func (_u *OwnerUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(owner.Table, owner.Columns, sqlgraph.NewFieldSpec(owner.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entowner.Table, entowner.Columns, sqlgraph.NewFieldSpec(entowner.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -139,26 +139,26 @@ func (_u *OwnerUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.GetField(); ok {
-		_spec.SetField(owner.FieldField, field.TypeInt, value)
+		_spec.SetField(entowner.FieldField, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(owner.FieldField); ok {
-		_spec.SetField(owner.FieldField, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entowner.FieldField); ok {
+		_spec.SetField(entowner.FieldField, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldField(); ok {
-		_spec.AddField(owner.FieldField, field.TypeInt, value)
+		_spec.AddField(entowner.FieldField, field.TypeInt, value)
 	}
 	if _u.mutation.FieldFieldCleared() {
-		_spec.ClearField(owner.FieldField, field.TypeInt)
+		_spec.ClearField(entowner.FieldField, field.TypeInt)
 	}
 	if _u.mutation.EdgeEdgeCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -167,11 +167,11 @@ func (_u *OwnerUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -182,7 +182,7 @@ func (_u *OwnerUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{owner.Label}
+			err = &NotFoundError{entowner.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -286,8 +286,8 @@ func (_u *OwnerUpdateOne) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_u *OwnerUpdateOne) defaults() {
 	if _, ok := _u.mutation.GetField(); !ok && !_u.mutation.FieldFieldCleared() {
-		if _, ok := _u.mutation.FieldExpr(owner.FieldField); !ok {
-			v := owner.UpdateDefaultField()
+		if _, ok := _u.mutation.FieldExpr(entowner.FieldField); !ok {
+			v := entowner.UpdateDefaultField()
 			_u.mutation.SetFieldField(v)
 		}
 	}
@@ -311,7 +311,7 @@ func (_u *OwnerUpdateOne) sqlSave(ctx context.Context) (_node *Owner, err error)
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(owner.Table, owner.Columns, sqlgraph.NewFieldSpec(owner.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entowner.Table, entowner.Columns, sqlgraph.NewFieldSpec(entowner.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Owner.id" for update`)}
@@ -319,12 +319,12 @@ func (_u *OwnerUpdateOne) sqlSave(ctx context.Context) (_node *Owner, err error)
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, owner.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entowner.FieldId)
 		for _, f := range fields {
-			if !owner.ValidColumn(f) {
+			if !entowner.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != owner.FieldId {
+			if f != entowner.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -337,26 +337,26 @@ func (_u *OwnerUpdateOne) sqlSave(ctx context.Context) (_node *Owner, err error)
 		}
 	}
 	if value, ok := _u.mutation.GetField(); ok {
-		_spec.SetField(owner.FieldField, field.TypeInt, value)
+		_spec.SetField(entowner.FieldField, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(owner.FieldField); ok {
-		_spec.SetField(owner.FieldField, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entowner.FieldField); ok {
+		_spec.SetField(entowner.FieldField, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldField(); ok {
-		_spec.AddField(owner.FieldField, field.TypeInt, value)
+		_spec.AddField(entowner.FieldField, field.TypeInt, value)
 	}
 	if _u.mutation.FieldFieldCleared() {
-		_spec.ClearField(owner.FieldField, field.TypeInt)
+		_spec.ClearField(entowner.FieldField, field.TypeInt)
 	}
 	if _u.mutation.EdgeEdgeCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -365,11 +365,11 @@ func (_u *OwnerUpdateOne) sqlSave(ctx context.Context) (_node *Owner, err error)
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   owner.EdgeTable,
-			Columns: []string{owner.EdgeColumn},
+			Table:   entowner.EdgeTable,
+			Columns: []string{entowner.EdgeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(item.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entitem.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -383,7 +383,7 @@ func (_u *OwnerUpdateOne) sqlSave(ctx context.Context) (_node *Owner, err error)
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{owner.Label}
+			err = &NotFoundError{entowner.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

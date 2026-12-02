@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -108,7 +108,7 @@ func (_u *SpecUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *SpecUpdat
 }
 
 func (_u *SpecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(spec.Table, spec.Columns, sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entspec.Table, entspec.Columns, sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -120,11 +120,11 @@ func (_u *SpecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -133,11 +133,11 @@ func (_u *SpecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -149,11 +149,11 @@ func (_u *SpecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -164,7 +164,7 @@ func (_u *SpecUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{spec.Label}
+			err = &NotFoundError{entspec.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -271,7 +271,7 @@ func (_u *SpecUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *SpecUp
 }
 
 func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
-	_spec := sqlgraph.NewUpdateSpec(spec.Table, spec.Columns, sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entspec.Table, entspec.Columns, sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Spec.id" for update`)}
@@ -279,12 +279,12 @@ func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, spec.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entspec.FieldId)
 		for _, f := range fields {
-			if !spec.ValidColumn(f) {
+			if !entspec.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != spec.FieldId {
+			if f != entspec.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -300,11 +300,11 @@ func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -313,11 +313,11 @@ func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -329,11 +329,11 @@ func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -347,7 +347,7 @@ func (_u *SpecUpdateOne) sqlSave(ctx context.Context) (_node *Spec, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{spec.Label}
+			err = &NotFoundError{entspec.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

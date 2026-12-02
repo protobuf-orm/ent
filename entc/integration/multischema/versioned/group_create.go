@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -89,8 +89,8 @@ func (_c *GroupCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *GroupCreate) defaults() {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(group.FieldName); !ok {
-			v := group.DefaultName
+		if _, ok := _c.mutation.FieldExpr(versionedgroup.FieldName); !ok {
+			v := versionedgroup.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -128,22 +128,22 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(versionedgroup.Table, sqlgraph.NewFieldSpec(versionedgroup.FieldId, field.TypeInt))
 	)
 	_spec.Schema = _c.schemaConfig.Group
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(group.FieldName, field.TypeString, value)
+		_spec.SetField(versionedgroup.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.UsersIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   versionedgroup.UsersTable,
+			Columns: versionedgroup.UsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt),
 			},
 		}
 		edge.Schema = _c.schemaConfig.GroupUsers

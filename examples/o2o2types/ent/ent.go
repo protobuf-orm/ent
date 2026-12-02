@@ -16,8 +16,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
+
+	entcard "github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
+
+	entuser "github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -78,8 +80,8 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			card.Table: card.ValidColumn,
-			user.Table: user.ValidColumn,
+			entcard.Table: entcard.ValidColumn,
+			entuser.Table: entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

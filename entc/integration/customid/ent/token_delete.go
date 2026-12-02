@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 )
 
 // TokenDelete is the builder for deleting a Token entity.
@@ -44,7 +45,7 @@ func (_d *TokenDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *TokenDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(token.Table, sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewDeleteSpec(enttoken.Table, sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *TokenDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{token.Label}
+		return &NotFoundError{enttoken.Label}
 	default:
 		return nil
 	}

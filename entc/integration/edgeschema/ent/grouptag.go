@@ -12,9 +12,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
 )
 
 // GroupTag is the model entity for the GroupTag schema.
@@ -49,7 +49,7 @@ func (e GroupTagEdges) TagOrErr() (*Tag, error) {
 	if e.Tag != nil {
 		return e.Tag, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: tag.Label}
+		return nil, &NotFoundError{label: enttag.Label}
 	}
 	return nil, &NotLoadedError{edge: "tag"}
 }
@@ -60,7 +60,7 @@ func (e GroupTagEdges) GroupOrErr() (*Group, error) {
 	if e.Group != nil {
 		return e.Group, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: group.Label}
+		return nil, &NotFoundError{label: entgroup.Label}
 	}
 	return nil, &NotLoadedError{edge: "group"}
 }
@@ -70,7 +70,7 @@ func (*GroupTag) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case grouptag.FieldId, grouptag.FieldTagId, grouptag.FieldGroupId:
+		case entgrouptag.FieldId, entgrouptag.FieldTagId, entgrouptag.FieldGroupId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -87,19 +87,19 @@ func (_m *GroupTag) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case grouptag.FieldId:
+		case entgrouptag.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case grouptag.FieldTagId:
+		case entgrouptag.FieldTagId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field tag_id", values[i])
 			} else if value.Valid {
 				_m.TagId = int(value.Int64)
 			}
-		case grouptag.FieldGroupId:
+		case entgrouptag.FieldGroupId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field group_id", values[i])
 			} else if value.Valid {

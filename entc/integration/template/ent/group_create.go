@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/group"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/template/ent/group"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,10 +93,10 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgroup.Table, sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.MaxUsers(); ok {
-		_spec.SetField(group.FieldMaxUsers, field.TypeInt, value)
+		_spec.SetField(entgroup.FieldMaxUsers, field.TypeInt, value)
 		_node.MaxUsers = value
 	}
 	return _node, _spec

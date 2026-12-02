@@ -17,7 +17,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/role"
 	"github.com/protobuf-orm/ent/entc/integration/ent/schema"
 )
@@ -70,7 +70,7 @@ type FieldType struct {
 	// OptionalUint64 holds the value of the "optional_uint64" field.
 	OptionalUint64 uint64 `json:"optional_uint64,omitempty"`
 	// State holds the value of the "state" field.
-	State fieldtype.State `json:"state,omitempty"`
+	State entfieldtype.State `json:"state,omitempty"`
 	// OptionalFloat holds the value of the "optional_float" field.
 	OptionalFloat float64 `json:"optional_float,omitempty"`
 	// OptionalFloat32 holds the value of the "optional_float32" field.
@@ -166,45 +166,45 @@ func (*FieldType) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case fieldtype.FieldNullLink:
+		case entfieldtype.FieldNullLink:
 			values[i] = &sql.NullScanner{S: new(schema.Link)}
-		case fieldtype.FieldNilPair:
+		case entfieldtype.FieldNilPair:
 			values[i] = &sql.NullScanner{S: new(schema.Pair)}
-		case fieldtype.FieldStringScanner:
+		case entfieldtype.FieldStringScanner:
 			values[i] = &sql.NullScanner{S: new(schema.StringScanner)}
-		case fieldtype.FieldRawData, fieldtype.FieldSensitive, fieldtype.FieldIp, fieldtype.FieldStrings:
+		case entfieldtype.FieldRawData, entfieldtype.FieldSensitive, entfieldtype.FieldIp, entfieldtype.FieldStrings:
 			values[i] = new([]byte)
-		case fieldtype.FieldPriority:
+		case entfieldtype.FieldPriority:
 			values[i] = new(role.Priority)
-		case fieldtype.FieldBigInt:
+		case entfieldtype.FieldBigInt:
 			values[i] = new(schema.BigInt)
-		case fieldtype.FieldLinkOther, fieldtype.FieldLinkOtherFunc, fieldtype.FieldLink:
+		case entfieldtype.FieldLinkOther, entfieldtype.FieldLinkOtherFunc, entfieldtype.FieldLink:
 			values[i] = new(schema.Link)
-		case fieldtype.FieldMac:
+		case entfieldtype.FieldMac:
 			values[i] = new(schema.Mac)
-		case fieldtype.FieldPair:
+		case entfieldtype.FieldPair:
 			values[i] = new(schema.Pair)
-		case fieldtype.FieldPasswordOther:
+		case entfieldtype.FieldPasswordOther:
 			values[i] = new(schema.Password)
-		case fieldtype.FieldStringArray:
+		case entfieldtype.FieldStringArray:
 			values[i] = new(schema.Strings)
-		case fieldtype.FieldTriple:
+		case entfieldtype.FieldTriple:
 			values[i] = new(schema.Triple)
-		case fieldtype.FieldVstring:
+		case entfieldtype.FieldVstring:
 			values[i] = new(schema.VString)
-		case fieldtype.FieldActive, fieldtype.FieldNullActive, fieldtype.FieldDeleted:
+		case entfieldtype.FieldActive, entfieldtype.FieldNullActive, entfieldtype.FieldDeleted:
 			values[i] = new(sql.NullBool)
-		case fieldtype.FieldOptionalFloat, fieldtype.FieldOptionalFloat32, fieldtype.FieldDecimal, fieldtype.FieldSchemaFloat, fieldtype.FieldSchemaFloat32, fieldtype.FieldNullFloat:
+		case entfieldtype.FieldOptionalFloat, entfieldtype.FieldOptionalFloat32, entfieldtype.FieldDecimal, entfieldtype.FieldSchemaFloat, entfieldtype.FieldSchemaFloat32, entfieldtype.FieldNullFloat:
 			values[i] = new(sql.NullFloat64)
-		case fieldtype.FieldId, fieldtype.FieldInt, fieldtype.FieldInt8, fieldtype.FieldInt16, fieldtype.FieldInt32, fieldtype.FieldInt64, fieldtype.FieldOptionalInt, fieldtype.FieldOptionalInt8, fieldtype.FieldOptionalInt16, fieldtype.FieldOptionalInt32, fieldtype.FieldOptionalInt64, fieldtype.FieldNillableInt, fieldtype.FieldNillableInt8, fieldtype.FieldNillableInt16, fieldtype.FieldNillableInt32, fieldtype.FieldNillableInt64, fieldtype.FieldValidateOptionalInt32, fieldtype.FieldOptionalUint, fieldtype.FieldOptionalUint8, fieldtype.FieldOptionalUint16, fieldtype.FieldOptionalUint32, fieldtype.FieldOptionalUint64, fieldtype.FieldDuration, fieldtype.FieldNullInt64, fieldtype.FieldSchemaInt, fieldtype.FieldSchemaInt8, fieldtype.FieldSchemaInt64:
+		case entfieldtype.FieldId, entfieldtype.FieldInt, entfieldtype.FieldInt8, entfieldtype.FieldInt16, entfieldtype.FieldInt32, entfieldtype.FieldInt64, entfieldtype.FieldOptionalInt, entfieldtype.FieldOptionalInt8, entfieldtype.FieldOptionalInt16, entfieldtype.FieldOptionalInt32, entfieldtype.FieldOptionalInt64, entfieldtype.FieldNillableInt, entfieldtype.FieldNillableInt8, entfieldtype.FieldNillableInt16, entfieldtype.FieldNillableInt32, entfieldtype.FieldNillableInt64, entfieldtype.FieldValidateOptionalInt32, entfieldtype.FieldOptionalUint, entfieldtype.FieldOptionalUint8, entfieldtype.FieldOptionalUint16, entfieldtype.FieldOptionalUint32, entfieldtype.FieldOptionalUint64, entfieldtype.FieldDuration, entfieldtype.FieldNullInt64, entfieldtype.FieldSchemaInt, entfieldtype.FieldSchemaInt8, entfieldtype.FieldSchemaInt64:
 			values[i] = new(sql.NullInt64)
-		case fieldtype.FieldState, fieldtype.FieldText, fieldtype.FieldPassword, fieldtype.FieldDir, fieldtype.FieldNdir, fieldtype.FieldStr, fieldtype.FieldNullStr, fieldtype.FieldRole:
+		case entfieldtype.FieldState, entfieldtype.FieldText, entfieldtype.FieldPassword, entfieldtype.FieldDir, entfieldtype.FieldNdir, entfieldtype.FieldStr, entfieldtype.FieldNullStr, entfieldtype.FieldRole:
 			values[i] = new(sql.NullString)
-		case fieldtype.FieldDatetime, fieldtype.FieldDeletedAt:
+		case entfieldtype.FieldDatetime, entfieldtype.FieldDeletedAt:
 			values[i] = new(sql.NullTime)
-		case fieldtype.FieldOptionalUuid, fieldtype.FieldNillableUuid:
+		case entfieldtype.FieldOptionalUuid, entfieldtype.FieldNillableUuid:
 			values[i] = new(sql.Null[uuid.UUID])
-		case fieldtype.ForeignKeys[0]: // file_field
+		case entfieldtype.ForeignKeys[0]: // file_field
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -221,370 +221,370 @@ func (_m *FieldType) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case fieldtype.FieldId:
+		case entfieldtype.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case fieldtype.FieldInt:
+		case entfieldtype.FieldInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int", values[i])
 			} else if value.Valid {
 				_m.Int = int(value.Int64)
 			}
-		case fieldtype.FieldInt8:
+		case entfieldtype.FieldInt8:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int8", values[i])
 			} else if value.Valid {
 				_m.Int8 = int8(value.Int64)
 			}
-		case fieldtype.FieldInt16:
+		case entfieldtype.FieldInt16:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int16", values[i])
 			} else if value.Valid {
 				_m.Int16 = int16(value.Int64)
 			}
-		case fieldtype.FieldInt32:
+		case entfieldtype.FieldInt32:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int32", values[i])
 			} else if value.Valid {
 				_m.Int32 = int32(value.Int64)
 			}
-		case fieldtype.FieldInt64:
+		case entfieldtype.FieldInt64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int64", values[i])
 			} else if value.Valid {
 				_m.Int64 = value.Int64
 			}
-		case fieldtype.FieldOptionalInt:
+		case entfieldtype.FieldOptionalInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int", values[i])
 			} else if value.Valid {
 				_m.OptionalInt = int(value.Int64)
 			}
-		case fieldtype.FieldOptionalInt8:
+		case entfieldtype.FieldOptionalInt8:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int8", values[i])
 			} else if value.Valid {
 				_m.OptionalInt8 = int8(value.Int64)
 			}
-		case fieldtype.FieldOptionalInt16:
+		case entfieldtype.FieldOptionalInt16:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int16", values[i])
 			} else if value.Valid {
 				_m.OptionalInt16 = int16(value.Int64)
 			}
-		case fieldtype.FieldOptionalInt32:
+		case entfieldtype.FieldOptionalInt32:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int32", values[i])
 			} else if value.Valid {
 				_m.OptionalInt32 = int32(value.Int64)
 			}
-		case fieldtype.FieldOptionalInt64:
+		case entfieldtype.FieldOptionalInt64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_int64", values[i])
 			} else if value.Valid {
 				_m.OptionalInt64 = value.Int64
 			}
-		case fieldtype.FieldNillableInt:
+		case entfieldtype.FieldNillableInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int", values[i])
 			} else if value.Valid {
 				_m.NillableInt = new(int)
 				*_m.NillableInt = int(value.Int64)
 			}
-		case fieldtype.FieldNillableInt8:
+		case entfieldtype.FieldNillableInt8:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int8", values[i])
 			} else if value.Valid {
 				_m.NillableInt8 = new(int8)
 				*_m.NillableInt8 = int8(value.Int64)
 			}
-		case fieldtype.FieldNillableInt16:
+		case entfieldtype.FieldNillableInt16:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int16", values[i])
 			} else if value.Valid {
 				_m.NillableInt16 = new(int16)
 				*_m.NillableInt16 = int16(value.Int64)
 			}
-		case fieldtype.FieldNillableInt32:
+		case entfieldtype.FieldNillableInt32:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int32", values[i])
 			} else if value.Valid {
 				_m.NillableInt32 = new(int32)
 				*_m.NillableInt32 = int32(value.Int64)
 			}
-		case fieldtype.FieldNillableInt64:
+		case entfieldtype.FieldNillableInt64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int64", values[i])
 			} else if value.Valid {
 				_m.NillableInt64 = new(int64)
 				*_m.NillableInt64 = value.Int64
 			}
-		case fieldtype.FieldValidateOptionalInt32:
+		case entfieldtype.FieldValidateOptionalInt32:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field validate_optional_int32", values[i])
 			} else if value.Valid {
 				_m.ValidateOptionalInt32 = int32(value.Int64)
 			}
-		case fieldtype.FieldOptionalUint:
+		case entfieldtype.FieldOptionalUint:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uint", values[i])
 			} else if value.Valid {
 				_m.OptionalUint = uint(value.Int64)
 			}
-		case fieldtype.FieldOptionalUint8:
+		case entfieldtype.FieldOptionalUint8:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uint8", values[i])
 			} else if value.Valid {
 				_m.OptionalUint8 = uint8(value.Int64)
 			}
-		case fieldtype.FieldOptionalUint16:
+		case entfieldtype.FieldOptionalUint16:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uint16", values[i])
 			} else if value.Valid {
 				_m.OptionalUint16 = uint16(value.Int64)
 			}
-		case fieldtype.FieldOptionalUint32:
+		case entfieldtype.FieldOptionalUint32:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uint32", values[i])
 			} else if value.Valid {
 				_m.OptionalUint32 = uint32(value.Int64)
 			}
-		case fieldtype.FieldOptionalUint64:
+		case entfieldtype.FieldOptionalUint64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uint64", values[i])
 			} else if value.Valid {
 				_m.OptionalUint64 = uint64(value.Int64)
 			}
-		case fieldtype.FieldState:
+		case entfieldtype.FieldState:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field state", values[i])
 			} else if value.Valid {
-				_m.State = fieldtype.State(value.String)
+				_m.State = entfieldtype.State(value.String)
 			}
-		case fieldtype.FieldOptionalFloat:
+		case entfieldtype.FieldOptionalFloat:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_float", values[i])
 			} else if value.Valid {
 				_m.OptionalFloat = value.Float64
 			}
-		case fieldtype.FieldOptionalFloat32:
+		case entfieldtype.FieldOptionalFloat32:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_float32", values[i])
 			} else if value.Valid {
 				_m.OptionalFloat32 = float32(value.Float64)
 			}
-		case fieldtype.FieldText:
+		case entfieldtype.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
 				_m.Text = value.String
 			}
-		case fieldtype.FieldDatetime:
+		case entfieldtype.FieldDatetime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field datetime", values[i])
 			} else if value.Valid {
 				_m.Datetime = value.Time
 			}
-		case fieldtype.FieldDecimal:
+		case entfieldtype.FieldDecimal:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field decimal", values[i])
 			} else if value.Valid {
 				_m.Decimal = value.Float64
 			}
-		case fieldtype.FieldLinkOther:
+		case entfieldtype.FieldLinkOther:
 			if value, ok := values[i].(*schema.Link); !ok {
 				return fmt.Errorf("unexpected type %T for field link_other", values[i])
 			} else if value != nil {
 				_m.LinkOther = value
 			}
-		case fieldtype.FieldLinkOtherFunc:
+		case entfieldtype.FieldLinkOtherFunc:
 			if value, ok := values[i].(*schema.Link); !ok {
 				return fmt.Errorf("unexpected type %T for field link_other_func", values[i])
 			} else if value != nil {
 				_m.LinkOtherFunc = value
 			}
-		case fieldtype.FieldMac:
+		case entfieldtype.FieldMac:
 			if value, ok := values[i].(*schema.Mac); !ok {
 				return fmt.Errorf("unexpected type %T for field mac", values[i])
 			} else if value != nil {
 				_m.Mac = *value
 			}
-		case fieldtype.FieldStringArray:
+		case entfieldtype.FieldStringArray:
 			if value, ok := values[i].(*schema.Strings); !ok {
 				return fmt.Errorf("unexpected type %T for field string_array", values[i])
 			} else if value != nil {
 				_m.StringArray = *value
 			}
-		case fieldtype.FieldPassword:
+		case entfieldtype.FieldPassword:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field password", values[i])
 			} else if value.Valid {
 				_m.Password = value.String
 			}
-		case fieldtype.FieldStringScanner:
+		case entfieldtype.FieldStringScanner:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field string_scanner", values[i])
 			} else if value.Valid {
 				_m.StringScanner = new(schema.StringScanner)
 				*_m.StringScanner = *value.S.(*schema.StringScanner)
 			}
-		case fieldtype.FieldDuration:
+		case entfieldtype.FieldDuration:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field duration", values[i])
 			} else if value.Valid {
 				_m.Duration = time.Duration(value.Int64)
 			}
-		case fieldtype.FieldDir:
+		case entfieldtype.FieldDir:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field dir", values[i])
 			} else if value.Valid {
 				_m.Dir = http.Dir(value.String)
 			}
-		case fieldtype.FieldNdir:
+		case entfieldtype.FieldNdir:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field ndir", values[i])
 			} else if value.Valid {
 				_m.Ndir = new(http.Dir)
 				*_m.Ndir = http.Dir(value.String)
 			}
-		case fieldtype.FieldStr:
+		case entfieldtype.FieldStr:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field str", values[i])
 			} else if value.Valid {
 				_m.Str = *value
 			}
-		case fieldtype.FieldNullStr:
+		case entfieldtype.FieldNullStr:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field null_str", values[i])
 			} else if value.Valid {
 				_m.NullStr = value
 			}
-		case fieldtype.FieldLink:
+		case entfieldtype.FieldLink:
 			if value, ok := values[i].(*schema.Link); !ok {
 				return fmt.Errorf("unexpected type %T for field link", values[i])
 			} else if value != nil {
 				_m.Link = *value
 			}
-		case fieldtype.FieldNullLink:
+		case entfieldtype.FieldNullLink:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field null_link", values[i])
 			} else if value.Valid {
 				_m.NullLink = value.S.(*schema.Link)
 			}
-		case fieldtype.FieldActive:
+		case entfieldtype.FieldActive:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field active", values[i])
 			} else if value.Valid {
 				_m.Active = schema.Status(value.Bool)
 			}
-		case fieldtype.FieldNullActive:
+		case entfieldtype.FieldNullActive:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field null_active", values[i])
 			} else if value.Valid {
 				_m.NullActive = new(schema.Status)
 				*_m.NullActive = schema.Status(value.Bool)
 			}
-		case fieldtype.FieldDeleted:
+		case entfieldtype.FieldDeleted:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field deleted", values[i])
 			} else if value.Valid {
 				_m.Deleted = value
 			}
-		case fieldtype.FieldDeletedAt:
+		case entfieldtype.FieldDeletedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field deleted_at", values[i])
 			} else if value.Valid {
 				_m.DeletedAt = value
 			}
-		case fieldtype.FieldRawData:
+		case entfieldtype.FieldRawData:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field raw_data", values[i])
 			} else if value != nil {
 				_m.RawData = *value
 			}
-		case fieldtype.FieldSensitive:
+		case entfieldtype.FieldSensitive:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field sensitive", values[i])
 			} else if value != nil {
 				_m.Sensitive = *value
 			}
-		case fieldtype.FieldIp:
+		case entfieldtype.FieldIp:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field ip", values[i])
 			} else if value != nil {
 				_m.Ip = *value
 			}
-		case fieldtype.FieldNullInt64:
+		case entfieldtype.FieldNullInt64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field null_int64", values[i])
 			} else if value.Valid {
 				_m.NullInt64 = value
 			}
-		case fieldtype.FieldSchemaInt:
+		case entfieldtype.FieldSchemaInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field schema_int", values[i])
 			} else if value.Valid {
 				_m.SchemaInt = schema.Int(value.Int64)
 			}
-		case fieldtype.FieldSchemaInt8:
+		case entfieldtype.FieldSchemaInt8:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field schema_int8", values[i])
 			} else if value.Valid {
 				_m.SchemaInt8 = schema.Int8(value.Int64)
 			}
-		case fieldtype.FieldSchemaInt64:
+		case entfieldtype.FieldSchemaInt64:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field schema_int64", values[i])
 			} else if value.Valid {
 				_m.SchemaInt64 = schema.Int64(value.Int64)
 			}
-		case fieldtype.FieldSchemaFloat:
+		case entfieldtype.FieldSchemaFloat:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field schema_float", values[i])
 			} else if value.Valid {
 				_m.SchemaFloat = schema.Float64(value.Float64)
 			}
-		case fieldtype.FieldSchemaFloat32:
+		case entfieldtype.FieldSchemaFloat32:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field schema_float32", values[i])
 			} else if value.Valid {
 				_m.SchemaFloat32 = schema.Float32(value.Float64)
 			}
-		case fieldtype.FieldNullFloat:
+		case entfieldtype.FieldNullFloat:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field null_float", values[i])
 			} else if value.Valid {
 				_m.NullFloat = value
 			}
-		case fieldtype.FieldRole:
+		case entfieldtype.FieldRole:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field role", values[i])
 			} else if value.Valid {
 				_m.Role = role.Role(value.String)
 			}
-		case fieldtype.FieldPriority:
+		case entfieldtype.FieldPriority:
 			if value, ok := values[i].(*role.Priority); !ok {
 				return fmt.Errorf("unexpected type %T for field priority", values[i])
 			} else if value != nil {
 				_m.Priority = *value
 			}
-		case fieldtype.FieldOptionalUuid:
+		case entfieldtype.FieldOptionalUuid:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field optional_uuid", values[i])
 			} else if value.Valid {
 				_m.OptionalUuid = value.V
 			}
-		case fieldtype.FieldNillableUuid:
+		case entfieldtype.FieldNillableUuid:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_uuid", values[i])
 			} else if value.Valid {
 				_m.NillableUuid = new(uuid.UUID)
 				*_m.NillableUuid = value.V
 			}
-		case fieldtype.FieldStrings:
+		case entfieldtype.FieldStrings:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field strings", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -592,43 +592,43 @@ func (_m *FieldType) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field strings: %w", err)
 				}
 			}
-		case fieldtype.FieldPair:
+		case entfieldtype.FieldPair:
 			if value, ok := values[i].(*schema.Pair); !ok {
 				return fmt.Errorf("unexpected type %T for field pair", values[i])
 			} else if value != nil {
 				_m.Pair = *value
 			}
-		case fieldtype.FieldNilPair:
+		case entfieldtype.FieldNilPair:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field nil_pair", values[i])
 			} else if value.Valid {
 				_m.NilPair = value.S.(*schema.Pair)
 			}
-		case fieldtype.FieldVstring:
+		case entfieldtype.FieldVstring:
 			if value, ok := values[i].(*schema.VString); !ok {
 				return fmt.Errorf("unexpected type %T for field vstring", values[i])
 			} else if value != nil {
 				_m.Vstring = *value
 			}
-		case fieldtype.FieldTriple:
+		case entfieldtype.FieldTriple:
 			if value, ok := values[i].(*schema.Triple); !ok {
 				return fmt.Errorf("unexpected type %T for field triple", values[i])
 			} else if value != nil {
 				_m.Triple = *value
 			}
-		case fieldtype.FieldBigInt:
+		case entfieldtype.FieldBigInt:
 			if value, ok := values[i].(*schema.BigInt); !ok {
 				return fmt.Errorf("unexpected type %T for field big_int", values[i])
 			} else if value != nil {
 				_m.BigInt = *value
 			}
-		case fieldtype.FieldPasswordOther:
+		case entfieldtype.FieldPasswordOther:
 			if value, ok := values[i].(*schema.Password); !ok {
 				return fmt.Errorf("unexpected type %T for field password_other", values[i])
 			} else if value != nil {
 				_m.PasswordOther = *value
 			}
-		case fieldtype.ForeignKeys[0]:
+		case entfieldtype.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field file_field", value)
 			} else if value.Valid {

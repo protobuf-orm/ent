@@ -16,8 +16,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -78,8 +80,8 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			city.Table:   city.ValidColumn,
-			street.Table: street.ValidColumn,
+			entcity.Table:   entcity.ValidColumn,
+			entstreet.Table: entstreet.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

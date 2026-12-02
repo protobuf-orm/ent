@@ -10,10 +10,10 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entnode "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/schema"
 )
 
@@ -25,24 +25,24 @@ func init() {
 	_ = carFields
 	// carDescId is the schema descriptor for id field.
 	carDescId := carFields[0].Descriptor()
-	// car.DefaultId holds the default value on creation for the id field.
-	car.DefaultId = carDescId.Default.(func() uuid.UUID)
+	// entcar.DefaultId holds the default value on creation for the id field.
+	entcar.DefaultId = carDescId.Default.(func() uuid.UUID)
 	metadataFields := schema.Metadata{}.Fields()
 	_ = metadataFields
 	// metadataDescAge is the schema descriptor for age field.
 	metadataDescAge := metadataFields[1].Descriptor()
-	// metadata.DefaultAge holds the default value on creation for the age field.
-	metadata.DefaultAge = metadataDescAge.Default.(int)
+	// entmetadata.DefaultAge holds the default value on creation for the age field.
+	entmetadata.DefaultAge = metadataDescAge.Default.(int)
 	nodeFields := schema.Node{}.Fields()
 	_ = nodeFields
 	// nodeDescValue is the schema descriptor for value field.
 	nodeDescValue := nodeFields[0].Descriptor()
-	// node.DefaultValue holds the default value on creation for the value field.
-	node.DefaultValue = nodeDescValue.Default.(int)
+	// entnode.DefaultValue holds the default value on creation for the value field.
+	entnode.DefaultValue = nodeDescValue.Default.(int)
 	rentalFields := schema.Rental{}.Fields()
 	_ = rentalFields
 	// rentalDescDate is the schema descriptor for date field.
 	rentalDescDate := rentalFields[0].Descriptor()
-	// rental.DefaultDate holds the default value on creation for the date field.
-	rental.DefaultDate = rentalDescDate.Default.(func() time.Time)
+	// entrental.DefaultDate holds the default value on creation for the date field.
+	entrental.DefaultDate = rentalDescDate.Default.(func() time.Time)
 }

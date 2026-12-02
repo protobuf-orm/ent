@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/version/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/version/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -38,7 +38,7 @@ func (_c *UserCreate) SetNillableVersion(v *int64) *UserCreate {
 }
 
 // SetStatus sets the "status" field.
-func (_c *UserCreate) SetStatus(v user.Status) *UserCreate {
+func (_c *UserCreate) SetStatus(v entuser.Status) *UserCreate {
 	_c.mutation.SetStatus(v)
 	return _c
 }
@@ -79,8 +79,8 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Version(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldVersion); !ok {
-			v := user.DefaultVersion()
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldVersion); !ok {
+			v := entuser.DefaultVersion()
 			_c.mutation.SetVersion(v)
 		}
 	}
@@ -98,7 +98,7 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "status", err: errors.New(`ent: missing required field "User.status"`)}
 	}
 	if v, ok := _c.mutation.Status(); ok {
-		if err := user.StatusValidator(v); err != nil {
+		if err := entuser.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "User.status": %w`, err)}
 		}
 	}
@@ -126,14 +126,14 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Version(); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt64, value)
+		_spec.SetField(entuser.FieldVersion, field.TypeInt64, value)
 		_node.Version = value
 	}
 	if value, ok := _c.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldStatus, field.TypeEnum, value)
 		_node.Status = value
 	}
 	return _node, _spec

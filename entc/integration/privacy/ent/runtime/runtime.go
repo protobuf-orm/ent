@@ -10,9 +10,9 @@ import (
 	"context"
 
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/privacy"
@@ -23,10 +23,10 @@ import (
 // to their package variables.
 func init() {
 	taskMixin := schema.Task{}.Mixin()
-	task.Policy = privacy.NewPolicies(taskMixin[0], taskMixin[1], schema.Task{})
-	task.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	enttask.Policy = privacy.NewPolicies(taskMixin[0], taskMixin[1], schema.Task{})
+	enttask.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := task.Policy.EvalMutation(ctx, m); err != nil {
+			if err := enttask.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -34,18 +34,18 @@ func init() {
 	}
 	taskHooks := schema.Task{}.Hooks()
 
-	task.Hooks[1] = taskHooks[0]
+	enttask.Hooks[1] = taskHooks[0]
 	taskFields := schema.Task{}.Fields()
 	_ = taskFields
 	// taskDescTitle is the schema descriptor for title field.
 	taskDescTitle := taskFields[0].Descriptor()
-	// task.TitleValidator is a validator for the "title" field. It is called by the builders before save.
-	task.TitleValidator = taskDescTitle.Validators[0].(func(string) error)
+	// enttask.TitleValidator is a validator for the "title" field. It is called by the builders before save.
+	enttask.TitleValidator = taskDescTitle.Validators[0].(func(string) error)
 	teamMixin := schema.Team{}.Mixin()
-	team.Policy = privacy.NewPolicies(teamMixin[0], schema.Team{})
-	team.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	entteam.Policy = privacy.NewPolicies(teamMixin[0], schema.Team{})
+	entteam.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := team.Policy.EvalMutation(ctx, m); err != nil {
+			if err := entteam.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -55,13 +55,13 @@ func init() {
 	_ = teamFields
 	// teamDescName is the schema descriptor for name field.
 	teamDescName := teamFields[0].Descriptor()
-	// team.NameValidator is a validator for the "name" field. It is called by the builders before save.
-	team.NameValidator = teamDescName.Validators[0].(func(string) error)
+	// entteam.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	entteam.NameValidator = teamDescName.Validators[0].(func(string) error)
 	userMixin := schema.User{}.Mixin()
-	user.Policy = privacy.NewPolicies(userMixin[0], userMixin[1], schema.User{})
-	user.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	entuser.Policy = privacy.NewPolicies(userMixin[0], userMixin[1], schema.User{})
+	entuser.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := user.Policy.EvalMutation(ctx, m); err != nil {
+			if err := entuser.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -71,8 +71,8 @@ func init() {
 	_ = userFields
 	// userDescName is the schema descriptor for name field.
 	userDescName := userFields[0].Descriptor()
-	// user.NameValidator is a validator for the "name" field. It is called by the builders before save.
-	user.NameValidator = userDescName.Validators[0].(func(string) error)
+	// entuser.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	entuser.NameValidator = userDescName.Validators[0].(func(string) error)
 }
 
 const (

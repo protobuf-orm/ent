@@ -16,12 +16,18 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
-	"github.com/protobuf-orm/ent/examples/migration/ent/pet"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
-	"github.com/protobuf-orm/ent/examples/migration/ent/user"
+
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
+
+	entpet "github.com/protobuf-orm/ent/examples/migration/ent/pet"
+
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+
+	entuser "github.com/protobuf-orm/ent/examples/migration/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -82,12 +88,12 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			card.Table:          card.ValidColumn,
-			payment.Table:       payment.ValidColumn,
-			pet.Table:           pet.ValidColumn,
-			session.Table:       session.ValidColumn,
-			sessiondevice.Table: sessiondevice.ValidColumn,
-			user.Table:          user.ValidColumn,
+			entcard.Table:          entcard.ValidColumn,
+			entpayment.Table:       entpayment.ValidColumn,
+			entpet.Table:           entpet.ValidColumn,
+			entsession.Table:       entsession.ValidColumn,
+			entsessiondevice.Table: entsessiondevice.ValidColumn,
+			entuser.Table:          entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

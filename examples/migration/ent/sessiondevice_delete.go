@@ -12,8 +12,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/examples/migration/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 )
 
 // SessionDeviceDelete is the builder for deleting a SessionDevice entity.
@@ -44,7 +45,7 @@ func (_d *SessionDeviceDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *SessionDeviceDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(sessiondevice.Table, sqlgraph.NewFieldSpec(sessiondevice.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entsessiondevice.Table, sqlgraph.NewFieldSpec(entsessiondevice.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *SessionDeviceDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{sessiondevice.Label}
+		return &NotFoundError{entsessiondevice.Label}
 	default:
 		return nil
 	}

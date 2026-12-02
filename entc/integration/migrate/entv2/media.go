@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
+	entv2media "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
 )
 
 // Comment that appears in both the schema and the generated code
@@ -34,9 +34,9 @@ func (*Media) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case media.FieldId:
+		case entv2media.FieldId:
 			values[i] = new(sql.NullInt64)
-		case media.FieldSource, media.FieldSourceUri, media.FieldText:
+		case entv2media.FieldSource, entv2media.FieldSourceUri, entv2media.FieldText:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -53,25 +53,25 @@ func (_m *Media) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case media.FieldId:
+		case entv2media.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case media.FieldSource:
+		case entv2media.FieldSource:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field source", values[i])
 			} else if value.Valid {
 				_m.Source = value.String
 			}
-		case media.FieldSourceUri:
+		case entv2media.FieldSourceUri:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field source_uri", values[i])
 			} else if value.Valid {
 				_m.SourceUri = value.String
 			}
-		case media.FieldText:
+		case entv2media.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {

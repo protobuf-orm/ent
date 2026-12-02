@@ -16,7 +16,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -77,7 +78,7 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			blob.Table: blob.ValidColumn,
+			entblob.Table: entblob.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
+	entv1conversion "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/conversion"
 )
 
 // Conversion is the model entity for the Conversion schema.
@@ -46,9 +46,9 @@ func (*Conversion) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case conversion.FieldId, conversion.FieldInt8ToString, conversion.FieldUint8ToString, conversion.FieldInt16ToString, conversion.FieldUint16ToString, conversion.FieldInt32ToString, conversion.FieldUint32ToString, conversion.FieldInt64ToString, conversion.FieldUint64ToString:
+		case entv1conversion.FieldId, entv1conversion.FieldInt8ToString, entv1conversion.FieldUint8ToString, entv1conversion.FieldInt16ToString, entv1conversion.FieldUint16ToString, entv1conversion.FieldInt32ToString, entv1conversion.FieldUint32ToString, entv1conversion.FieldInt64ToString, entv1conversion.FieldUint64ToString:
 			values[i] = new(sql.NullInt64)
-		case conversion.FieldName:
+		case entv1conversion.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -65,61 +65,61 @@ func (_m *Conversion) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case conversion.FieldId:
+		case entv1conversion.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case conversion.FieldName:
+		case entv1conversion.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case conversion.FieldInt8ToString:
+		case entv1conversion.FieldInt8ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int8_to_string", values[i])
 			} else if value.Valid {
 				_m.Int8ToString = int8(value.Int64)
 			}
-		case conversion.FieldUint8ToString:
+		case entv1conversion.FieldUint8ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field uint8_to_string", values[i])
 			} else if value.Valid {
 				_m.Uint8ToString = uint8(value.Int64)
 			}
-		case conversion.FieldInt16ToString:
+		case entv1conversion.FieldInt16ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int16_to_string", values[i])
 			} else if value.Valid {
 				_m.Int16ToString = int16(value.Int64)
 			}
-		case conversion.FieldUint16ToString:
+		case entv1conversion.FieldUint16ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field uint16_to_string", values[i])
 			} else if value.Valid {
 				_m.Uint16ToString = uint16(value.Int64)
 			}
-		case conversion.FieldInt32ToString:
+		case entv1conversion.FieldInt32ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int32_to_string", values[i])
 			} else if value.Valid {
 				_m.Int32ToString = int32(value.Int64)
 			}
-		case conversion.FieldUint32ToString:
+		case entv1conversion.FieldUint32ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field uint32_to_string", values[i])
 			} else if value.Valid {
 				_m.Uint32ToString = uint32(value.Int64)
 			}
-		case conversion.FieldInt64ToString:
+		case entv1conversion.FieldInt64ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field int64_to_string", values[i])
 			} else if value.Valid {
 				_m.Int64ToString = value.Int64
 			}
-		case conversion.FieldUint64ToString:
+		case entv1conversion.FieldUint64ToString:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field uint64_to_string", values[i])
 			} else if value.Valid {

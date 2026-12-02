@@ -14,11 +14,11 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -326,12 +326,12 @@ func (_u *FileUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *FileUpdate) check() error {
 	if v, ok := _u.mutation.SetId(); ok {
-		if err := file.SetIdValidator(v); err != nil {
+		if err := entfile.SetIdValidator(v); err != nil {
 			return &ValidationError{Name: "set_id", err: fmt.Errorf(`ent: validator failed for field "File.set_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Size(); ok {
-		if err := file.SizeValidator(v); err != nil {
+		if err := entfile.SizeValidator(v); err != nil {
 			return &ValidationError{Name: "size", err: fmt.Errorf(`ent: validator failed for field "File.size": %w`, err)}
 		}
 	}
@@ -348,7 +348,7 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -357,83 +357,83 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.SetId(); ok {
-		_spec.SetField(file.FieldSetId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSetId, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedSetId(); ok {
-		_spec.AddField(file.FieldSetId, field.TypeInt, value)
+		_spec.AddField(entfile.FieldSetId, field.TypeInt, value)
 	}
 	if _u.mutation.SetIdCleared() {
-		_spec.ClearField(file.FieldSetId, field.TypeInt)
+		_spec.ClearField(entfile.FieldSetId, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Size(); ok {
-		_spec.SetField(file.FieldSize, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSize, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedSize(); ok {
-		_spec.AddField(file.FieldSize, field.TypeInt, value)
+		_spec.AddField(entfile.FieldSize, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldName); ok {
-		_spec.SetField(file.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldName); ok {
+		_spec.SetField(entfile.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.User(); ok {
-		_spec.SetField(file.FieldUser, field.TypeString, value)
+		_spec.SetField(entfile.FieldUser, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldUser); ok {
-		_spec.SetField(file.FieldUser, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldUser); ok {
+		_spec.SetField(entfile.FieldUser, field.TypeString, e)
 	}
 	if _u.mutation.UserCleared() {
-		_spec.ClearField(file.FieldUser, field.TypeString)
+		_spec.ClearField(entfile.FieldUser, field.TypeString)
 	}
 	if value, ok := _u.mutation.Group(); ok {
-		_spec.SetField(file.FieldGroup, field.TypeString, value)
+		_spec.SetField(entfile.FieldGroup, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldGroup); ok {
-		_spec.SetField(file.FieldGroup, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldGroup); ok {
+		_spec.SetField(entfile.FieldGroup, field.TypeString, e)
 	}
 	if _u.mutation.GroupCleared() {
-		_spec.ClearField(file.FieldGroup, field.TypeString)
+		_spec.ClearField(entfile.FieldGroup, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetOp(); ok {
-		_spec.SetField(file.FieldOp, field.TypeBool, value)
+		_spec.SetField(entfile.FieldOp, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldOp); ok {
-		_spec.SetField(file.FieldOp, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldOp); ok {
+		_spec.SetField(entfile.FieldOp, field.TypeBool, e)
 	}
 	if _u.mutation.OpCleared() {
-		_spec.ClearField(file.FieldOp, field.TypeBool)
+		_spec.ClearField(entfile.FieldOp, field.TypeBool)
 	}
 	if value, ok := _u.mutation.FieldId(); ok {
-		_spec.SetField(file.FieldFieldId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldFieldId, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldFieldId); ok {
-		_spec.SetField(file.FieldFieldId, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldFieldId); ok {
+		_spec.SetField(entfile.FieldFieldId, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldId(); ok {
-		_spec.AddField(file.FieldFieldId, field.TypeInt, value)
+		_spec.AddField(entfile.FieldFieldId, field.TypeInt, value)
 	}
 	if _u.mutation.FieldIdCleared() {
-		_spec.ClearField(file.FieldFieldId, field.TypeInt)
+		_spec.ClearField(entfile.FieldFieldId, field.TypeInt)
 	}
 	if value, ok := _u.mutation.CreateTime(); ok {
-		_spec.SetField(file.FieldCreateTime, field.TypeTime, value)
+		_spec.SetField(entfile.FieldCreateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldCreateTime); ok {
-		_spec.SetField(file.FieldCreateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldCreateTime); ok {
+		_spec.SetField(entfile.FieldCreateTime, field.TypeTime, e)
 	}
 	if _u.mutation.CreateTimeCleared() {
-		_spec.ClearField(file.FieldCreateTime, field.TypeTime)
+		_spec.ClearField(entfile.FieldCreateTime, field.TypeTime)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -442,11 +442,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -458,11 +458,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -471,11 +471,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -487,11 +487,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -500,11 +500,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -516,11 +516,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -531,7 +531,7 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{file.Label}
+			err = &NotFoundError{entfile.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -853,12 +853,12 @@ func (_u *FileUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *FileUpdateOne) check() error {
 	if v, ok := _u.mutation.SetId(); ok {
-		if err := file.SetIdValidator(v); err != nil {
+		if err := entfile.SetIdValidator(v); err != nil {
 			return &ValidationError{Name: "set_id", err: fmt.Errorf(`ent: validator failed for field "File.set_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Size(); ok {
-		if err := file.SizeValidator(v); err != nil {
+		if err := entfile.SizeValidator(v); err != nil {
 			return &ValidationError{Name: "size", err: fmt.Errorf(`ent: validator failed for field "File.size": %w`, err)}
 		}
 	}
@@ -875,7 +875,7 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "File.id" for update`)}
@@ -883,12 +883,12 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, file.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfile.FieldId)
 		for _, f := range fields {
-			if !file.ValidColumn(f) {
+			if !entfile.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != file.FieldId {
+			if f != entfile.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -901,83 +901,83 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		}
 	}
 	if value, ok := _u.mutation.SetId(); ok {
-		_spec.SetField(file.FieldSetId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSetId, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedSetId(); ok {
-		_spec.AddField(file.FieldSetId, field.TypeInt, value)
+		_spec.AddField(entfile.FieldSetId, field.TypeInt, value)
 	}
 	if _u.mutation.SetIdCleared() {
-		_spec.ClearField(file.FieldSetId, field.TypeInt)
+		_spec.ClearField(entfile.FieldSetId, field.TypeInt)
 	}
 	if value, ok := _u.mutation.Size(); ok {
-		_spec.SetField(file.FieldSize, field.TypeInt, value)
+		_spec.SetField(entfile.FieldSize, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.AddedSize(); ok {
-		_spec.AddField(file.FieldSize, field.TypeInt, value)
+		_spec.AddField(entfile.FieldSize, field.TypeInt, value)
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldName); ok {
-		_spec.SetField(file.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldName); ok {
+		_spec.SetField(entfile.FieldName, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.User(); ok {
-		_spec.SetField(file.FieldUser, field.TypeString, value)
+		_spec.SetField(entfile.FieldUser, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldUser); ok {
-		_spec.SetField(file.FieldUser, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldUser); ok {
+		_spec.SetField(entfile.FieldUser, field.TypeString, e)
 	}
 	if _u.mutation.UserCleared() {
-		_spec.ClearField(file.FieldUser, field.TypeString)
+		_spec.ClearField(entfile.FieldUser, field.TypeString)
 	}
 	if value, ok := _u.mutation.Group(); ok {
-		_spec.SetField(file.FieldGroup, field.TypeString, value)
+		_spec.SetField(entfile.FieldGroup, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldGroup); ok {
-		_spec.SetField(file.FieldGroup, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldGroup); ok {
+		_spec.SetField(entfile.FieldGroup, field.TypeString, e)
 	}
 	if _u.mutation.GroupCleared() {
-		_spec.ClearField(file.FieldGroup, field.TypeString)
+		_spec.ClearField(entfile.FieldGroup, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetOp(); ok {
-		_spec.SetField(file.FieldOp, field.TypeBool, value)
+		_spec.SetField(entfile.FieldOp, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldOp); ok {
-		_spec.SetField(file.FieldOp, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldOp); ok {
+		_spec.SetField(entfile.FieldOp, field.TypeBool, e)
 	}
 	if _u.mutation.OpCleared() {
-		_spec.ClearField(file.FieldOp, field.TypeBool)
+		_spec.ClearField(entfile.FieldOp, field.TypeBool)
 	}
 	if value, ok := _u.mutation.FieldId(); ok {
-		_spec.SetField(file.FieldFieldId, field.TypeInt, value)
+		_spec.SetField(entfile.FieldFieldId, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldFieldId); ok {
-		_spec.SetField(file.FieldFieldId, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldFieldId); ok {
+		_spec.SetField(entfile.FieldFieldId, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedFieldId(); ok {
-		_spec.AddField(file.FieldFieldId, field.TypeInt, value)
+		_spec.AddField(entfile.FieldFieldId, field.TypeInt, value)
 	}
 	if _u.mutation.FieldIdCleared() {
-		_spec.ClearField(file.FieldFieldId, field.TypeInt)
+		_spec.ClearField(entfile.FieldFieldId, field.TypeInt)
 	}
 	if value, ok := _u.mutation.CreateTime(); ok {
-		_spec.SetField(file.FieldCreateTime, field.TypeTime, value)
+		_spec.SetField(entfile.FieldCreateTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldCreateTime); ok {
-		_spec.SetField(file.FieldCreateTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldCreateTime); ok {
+		_spec.SetField(entfile.FieldCreateTime, field.TypeTime, e)
 	}
 	if _u.mutation.CreateTimeCleared() {
-		_spec.ClearField(file.FieldCreateTime, field.TypeTime)
+		_spec.ClearField(entfile.FieldCreateTime, field.TypeTime)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -986,11 +986,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1002,11 +1002,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1015,11 +1015,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(filetype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfiletype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1031,11 +1031,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -1044,11 +1044,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1060,11 +1060,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -1078,7 +1078,7 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{file.Label}
+			err = &NotFoundError{entfile.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -16,26 +16,44 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/api"
-	"github.com/protobuf-orm/ent/entc/integration/ent/builder"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/goods"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
-	"github.com/protobuf-orm/ent/entc/integration/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
-	"github.com/protobuf-orm/ent/entc/integration/ent/node"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pc"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
+
+	entapi "github.com/protobuf-orm/ent/entc/integration/ent/api"
+
+	entbuilder "github.com/protobuf-orm/ent/entc/integration/ent/builder"
+
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+
+	entcomment "github.com/protobuf-orm/ent/entc/integration/ent/comment"
+
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+
+	entgoods "github.com/protobuf-orm/ent/entc/integration/ent/goods"
+
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+
+	entitem "github.com/protobuf-orm/ent/entc/integration/ent/item"
+
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
+
+	entnode "github.com/protobuf-orm/ent/entc/integration/ent/node"
+
+	entpc "github.com/protobuf-orm/ent/entc/integration/ent/pc"
+
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
+
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
 
 	enttask "github.com/protobuf-orm/ent/entc/integration/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -96,25 +114,25 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			api.Table:         api.ValidColumn,
-			builder.Table:     builder.ValidColumn,
-			card.Table:        card.ValidColumn,
-			comment.Table:     comment.ValidColumn,
-			exvaluescan.Table: exvaluescan.ValidColumn,
-			fieldtype.Table:   fieldtype.ValidColumn,
-			file.Table:        file.ValidColumn,
-			filetype.Table:    filetype.ValidColumn,
-			goods.Table:       goods.ValidColumn,
-			group.Table:       group.ValidColumn,
-			groupinfo.Table:   groupinfo.ValidColumn,
-			item.Table:        item.ValidColumn,
-			license.Table:     license.ValidColumn,
-			node.Table:        node.ValidColumn,
-			pc.Table:          pc.ValidColumn,
-			pet.Table:         pet.ValidColumn,
-			spec.Table:        spec.ValidColumn,
-			enttask.Table:     enttask.ValidColumn,
-			user.Table:        user.ValidColumn,
+			entapi.Table:         entapi.ValidColumn,
+			entbuilder.Table:     entbuilder.ValidColumn,
+			entcard.Table:        entcard.ValidColumn,
+			entcomment.Table:     entcomment.ValidColumn,
+			entexvaluescan.Table: entexvaluescan.ValidColumn,
+			entfieldtype.Table:   entfieldtype.ValidColumn,
+			entfile.Table:        entfile.ValidColumn,
+			entfiletype.Table:    entfiletype.ValidColumn,
+			entgoods.Table:       entgoods.ValidColumn,
+			entgroup.Table:       entgroup.ValidColumn,
+			entgroupinfo.Table:   entgroupinfo.ValidColumn,
+			entitem.Table:        entitem.ValidColumn,
+			entlicense.Table:     entlicense.ValidColumn,
+			entnode.Table:        entnode.ValidColumn,
+			entpc.Table:          entpc.ValidColumn,
+			entpet.Table:         entpet.ValidColumn,
+			entspec.Table:        entspec.ValidColumn,
+			enttask.Table:        enttask.ValidColumn,
+			entuser.Table:        entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

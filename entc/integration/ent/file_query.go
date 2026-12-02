@@ -16,11 +16,11 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -28,7 +28,7 @@ import (
 type FileQuery struct {
 	config
 	ctx            *QueryContext
-	order          []file.OrderOption
+	order          []entfile.OrderOption
 	inters         []Interceptor
 	predicates     []predicate.File
 	withOwner      *UserQuery
@@ -68,7 +68,7 @@ func (_q *FileQuery) Unique(unique bool) *FileQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *FileQuery) Order(o ...file.OrderOption) *FileQuery {
+func (_q *FileQuery) Order(o ...entfile.OrderOption) *FileQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -85,9 +85,9 @@ func (_q *FileQuery) QueryOwner() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, file.OwnerTable, file.OwnerColumn),
+			sqlgraph.From(entfile.Table, entfile.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entfile.OwnerTable, entfile.OwnerColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -107,9 +107,9 @@ func (_q *FileQuery) QueryType() *FileTypeQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, selector),
-			sqlgraph.To(filetype.Table, filetype.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, file.TypeTable, file.TypeColumn),
+			sqlgraph.From(entfile.Table, entfile.FieldId, selector),
+			sqlgraph.To(entfiletype.Table, entfiletype.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entfile.TypeTable, entfile.TypeColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -129,9 +129,9 @@ func (_q *FileQuery) QueryField() *FieldTypeQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, selector),
-			sqlgraph.To(fieldtype.Table, fieldtype.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, file.FieldTable, file.FieldColumn),
+			sqlgraph.From(entfile.Table, entfile.FieldId, selector),
+			sqlgraph.To(entfieldtype.Table, entfieldtype.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entfile.FieldTable, entfile.FieldColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -147,7 +147,7 @@ func (_q *FileQuery) First(ctx context.Context) (*File, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{file.Label}
+		return nil, &NotFoundError{entfile.Label}
 	}
 	return nodes[0], nil
 }
@@ -169,7 +169,7 @@ func (_q *FileQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{file.Label}
+		err = &NotFoundError{entfile.Label}
 		return
 	}
 	return ids[0], nil
@@ -196,9 +196,9 @@ func (_q *FileQuery) Only(ctx context.Context) (*File, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{file.Label}
+		return nil, &NotFoundError{entfile.Label}
 	default:
-		return nil, &NotSingularError{file.Label}
+		return nil, &NotSingularError{entfile.Label}
 	}
 }
 
@@ -223,9 +223,9 @@ func (_q *FileQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{file.Label}
+		err = &NotFoundError{entfile.Label}
 	default:
-		err = &NotSingularError{file.Label}
+		err = &NotSingularError{entfile.Label}
 	}
 	return
 }
@@ -264,7 +264,7 @@ func (_q *FileQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(file.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entfile.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -328,7 +328,7 @@ func (_q *FileQuery) Clone() *FileQuery {
 	return &FileQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]file.OrderOption{}, _q.order...),
+		order:      append([]entfile.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.File{}, _q.predicates...),
 		withOwner:  _q.withOwner.Clone(),
@@ -385,14 +385,14 @@ func (_q *FileQuery) WithField(opts ...func(*FieldTypeQuery)) *FileQuery {
 //	}
 //
 //	client.File.Query().
-//		GroupBy(file.FieldSetId).
+//		GroupBy(entfile.FieldSetId).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *FileQuery) GroupBy(field string, fields ...string) *FileGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &FileGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = file.Label
+	grbuild.label = entfile.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -407,12 +407,12 @@ func (_q *FileQuery) GroupBy(field string, fields ...string) *FileGroupBy {
 //	}
 //
 //	client.File.Query().
-//		Select(file.FieldSetId).
+//		Select(entfile.FieldSetId).
 //		Scan(ctx, &v)
 func (_q *FileQuery) Select(fields ...string) *FileSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &FileSelect{FileQuery: _q}
-	sbuild.label = file.Label
+	sbuild.label = entfile.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -434,7 +434,7 @@ func (_q *FileQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !file.ValidColumn(f) {
+		if !entfile.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -463,7 +463,7 @@ func (_q *FileQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*File, e
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, file.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfile.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*File).scanValues(nil, columns)
@@ -531,7 +531,7 @@ func (_q *FileQuery) loadOwner(ctx context.Context, query *UserQuery, nodes []*F
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -563,7 +563,7 @@ func (_q *FileQuery) loadType(ctx context.Context, query *FileTypeQuery, nodes [
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(filetype.IdIn(ids...))
+	query.Where(entfiletype.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -591,7 +591,7 @@ func (_q *FileQuery) loadField(ctx context.Context, query *FieldTypeQuery, nodes
 	}
 	query.withFKs = true
 	query.Where(predicate.FieldType(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(file.FieldColumn), fks...))
+		s.Where(sql.InValues(s.C(entfile.FieldColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -624,7 +624,7 @@ func (_q *FileQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -633,9 +633,9 @@ func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, file.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfile.FieldId)
 		for i := range fields {
-			if fields[i] != file.FieldId {
+			if fields[i] != entfile.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -665,10 +665,10 @@ func (_q *FileQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *FileQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(file.Table)
+	t1 := builder.Table(entfile.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = file.Columns
+		columns = entfile.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

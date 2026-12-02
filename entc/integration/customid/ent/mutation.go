@@ -14,25 +14,25 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/customid/ent/group"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	uuidc "github.com/protobuf-orm/ent/entc/integration/customid/uuidcompatible"
 )
@@ -68,7 +68,7 @@ const (
 
 // AccountMutation represents an operation that mutates the Account nodes in the graph.
 type AccountMutation struct {
-	account.Mutation
+	entaccount.Mutation
 	config
 	id       *sid.Id
 	done     bool
@@ -83,7 +83,7 @@ type accountOption func(*AccountMutation)
 // newAccountMutation creates new mutation for the Account entity.
 func newAccountMutation(c config, op Op, opts ...accountOption) *AccountMutation {
 	m := &AccountMutation{
-		Mutation: *account.NewMutation(op),
+		Mutation: *entaccount.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -199,7 +199,7 @@ func (m *AccountMutation) OldEmail(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *AccountMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case account.FieldEmail:
+	case entaccount.FieldEmail:
 		return m.OldEmail(ctx)
 	}
 	return nil, fmt.Errorf("unknown Account field %s", name)
@@ -207,7 +207,7 @@ func (m *AccountMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // BlobMutation represents an operation that mutates the Blob nodes in the graph.
 type BlobMutation struct {
-	blob.Mutation
+	entblob.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -222,7 +222,7 @@ type blobOption func(*BlobMutation)
 // newBlobMutation creates new mutation for the Blob entity.
 func newBlobMutation(c config, op Op, opts ...blobOption) *BlobMutation {
 	m := &BlobMutation{
-		Mutation: *blob.NewMutation(op),
+		Mutation: *entblob.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -355,9 +355,9 @@ func (m *BlobMutation) OldCount(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *BlobMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case blob.FieldUuid:
+	case entblob.FieldUuid:
 		return m.OldUuid(ctx)
-	case blob.FieldCount:
+	case entblob.FieldCount:
 		return m.OldCount(ctx)
 	}
 	return nil, fmt.Errorf("unknown Blob field %s", name)
@@ -365,7 +365,7 @@ func (m *BlobMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // BlobLinkMutation represents an operation that mutates the BlobLink nodes in the graph.
 type BlobLinkMutation struct {
-	bloblink.Mutation
+	entbloblink.Mutation
 	config
 	done     bool
 	oldValue func(context.Context) (*BlobLink, error)
@@ -379,7 +379,7 @@ type bloblinkOption func(*BlobLinkMutation)
 // newBlobLinkMutation creates new mutation for the BlobLink entity.
 func newBlobLinkMutation(c config, op Op, opts ...bloblinkOption) *BlobLinkMutation {
 	m := &BlobLinkMutation{
-		Mutation: *bloblink.NewMutation(op),
+		Mutation: *entbloblink.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -416,7 +416,7 @@ func (m *BlobLinkMutation) OldField(ctx context.Context, name string) (ent.Value
 
 // CarMutation represents an operation that mutates the Car nodes in the graph.
 type CarMutation struct {
-	car.Mutation
+	entcar.Mutation
 	config
 	id       *int
 	done     bool
@@ -431,7 +431,7 @@ type carOption func(*CarMutation)
 // newCarMutation creates new mutation for the Car entity.
 func newCarMutation(c config, op Op, opts ...carOption) *CarMutation {
 	m := &CarMutation{
-		Mutation: *car.NewMutation(op),
+		Mutation: *entcar.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -581,11 +581,11 @@ func (m *CarMutation) OldModel(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case car.FieldBeforeId:
+	case entcar.FieldBeforeId:
 		return m.OldBeforeId(ctx)
-	case car.FieldAfterId:
+	case entcar.FieldAfterId:
 		return m.OldAfterId(ctx)
-	case car.FieldModel:
+	case entcar.FieldModel:
 		return m.OldModel(ctx)
 	}
 	return nil, fmt.Errorf("unknown Car field %s", name)
@@ -593,7 +593,7 @@ func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // DeviceMutation represents an operation that mutates the Device nodes in the graph.
 type DeviceMutation struct {
-	device.Mutation
+	entdevice.Mutation
 	config
 	id       *schema.Id
 	done     bool
@@ -608,7 +608,7 @@ type deviceOption func(*DeviceMutation)
 // newDeviceMutation creates new mutation for the Device entity.
 func newDeviceMutation(c config, op Op, opts ...deviceOption) *DeviceMutation {
 	m := &DeviceMutation{
-		Mutation: *device.NewMutation(op),
+		Mutation: *entdevice.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -711,7 +711,7 @@ func (m *DeviceMutation) OldField(ctx context.Context, name string) (ent.Value, 
 
 // DocMutation represents an operation that mutates the Doc nodes in the graph.
 type DocMutation struct {
-	doc.Mutation
+	entdoc.Mutation
 	config
 	id       *schema.DocId
 	done     bool
@@ -726,7 +726,7 @@ type docOption func(*DocMutation)
 // newDocMutation creates new mutation for the Doc entity.
 func newDocMutation(c config, op Op, opts ...docOption) *DocMutation {
 	m := &DocMutation{
-		Mutation: *doc.NewMutation(op),
+		Mutation: *entdoc.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -842,7 +842,7 @@ func (m *DocMutation) OldText(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *DocMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case doc.FieldText:
+	case entdoc.FieldText:
 		return m.OldText(ctx)
 	}
 	return nil, fmt.Errorf("unknown Doc field %s", name)
@@ -850,7 +850,7 @@ func (m *DocMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	entgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -865,7 +865,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *entgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -968,7 +968,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // IntSIdMutation represents an operation that mutates the IntSId nodes in the graph.
 type IntSIdMutation struct {
-	intsid.Mutation
+	entintsid.Mutation
 	config
 	id       *sid.Id
 	done     bool
@@ -983,7 +983,7 @@ type intsidOption func(*IntSIdMutation)
 // newIntSIdMutation creates new mutation for the IntSId entity.
 func newIntSIdMutation(c config, op Op, opts ...intsidOption) *IntSIdMutation {
 	m := &IntSIdMutation{
-		Mutation: *intsid.NewMutation(op),
+		Mutation: *entintsid.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1086,7 +1086,7 @@ func (m *IntSIdMutation) OldField(ctx context.Context, name string) (ent.Value, 
 
 // LinkMutation represents an operation that mutates the Link nodes in the graph.
 type LinkMutation struct {
-	link.Mutation
+	entlink.Mutation
 	config
 	id       *uuidc.UuidC
 	done     bool
@@ -1101,7 +1101,7 @@ type linkOption func(*LinkMutation)
 // newLinkMutation creates new mutation for the Link entity.
 func newLinkMutation(c config, op Op, opts ...linkOption) *LinkMutation {
 	m := &LinkMutation{
-		Mutation: *link.NewMutation(op),
+		Mutation: *entlink.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1217,7 +1217,7 @@ func (m *LinkMutation) OldLinkInformation(ctx context.Context) (v map[string]sch
 // database failed.
 func (m *LinkMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case link.FieldLinkInformation:
+	case entlink.FieldLinkInformation:
 		return m.OldLinkInformation(ctx)
 	}
 	return nil, fmt.Errorf("unknown Link field %s", name)
@@ -1225,7 +1225,7 @@ func (m *LinkMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // MixinIdMutation represents an operation that mutates the MixinId nodes in the graph.
 type MixinIdMutation struct {
-	mixinid.Mutation
+	entmixinid.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -1240,7 +1240,7 @@ type mixinidOption func(*MixinIdMutation)
 // newMixinIdMutation creates new mutation for the MixinId entity.
 func newMixinIdMutation(c config, op Op, opts ...mixinidOption) *MixinIdMutation {
 	m := &MixinIdMutation{
-		Mutation: *mixinid.NewMutation(op),
+		Mutation: *entmixinid.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1373,9 +1373,9 @@ func (m *MixinIdMutation) OldMixinField(ctx context.Context) (v string, err erro
 // database failed.
 func (m *MixinIdMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case mixinid.FieldSomeField:
+	case entmixinid.FieldSomeField:
 		return m.OldSomeField(ctx)
-	case mixinid.FieldMixinField:
+	case entmixinid.FieldMixinField:
 		return m.OldMixinField(ctx)
 	}
 	return nil, fmt.Errorf("unknown MixinId field %s", name)
@@ -1383,7 +1383,7 @@ func (m *MixinIdMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // NoteMutation represents an operation that mutates the Note nodes in the graph.
 type NoteMutation struct {
-	note.Mutation
+	entnote.Mutation
 	config
 	id       *schema.NoteId
 	done     bool
@@ -1398,7 +1398,7 @@ type noteOption func(*NoteMutation)
 // newNoteMutation creates new mutation for the Note entity.
 func newNoteMutation(c config, op Op, opts ...noteOption) *NoteMutation {
 	m := &NoteMutation{
-		Mutation: *note.NewMutation(op),
+		Mutation: *entnote.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1514,7 +1514,7 @@ func (m *NoteMutation) OldText(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *NoteMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case note.FieldText:
+	case entnote.FieldText:
 		return m.OldText(ctx)
 	}
 	return nil, fmt.Errorf("unknown Note field %s", name)
@@ -1522,7 +1522,7 @@ func (m *NoteMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // OtherMutation represents an operation that mutates the Other nodes in the graph.
 type OtherMutation struct {
-	other.Mutation
+	entother.Mutation
 	config
 	id       *sid.Id
 	done     bool
@@ -1537,7 +1537,7 @@ type otherOption func(*OtherMutation)
 // newOtherMutation creates new mutation for the Other entity.
 func newOtherMutation(c config, op Op, opts ...otherOption) *OtherMutation {
 	m := &OtherMutation{
-		Mutation: *other.NewMutation(op),
+		Mutation: *entother.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1640,7 +1640,7 @@ func (m *OtherMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entpet.Mutation
 	config
 	id       *string
 	done     bool
@@ -1655,7 +1655,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1758,7 +1758,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // RevisionMutation represents an operation that mutates the Revision nodes in the graph.
 type RevisionMutation struct {
-	revision.Mutation
+	entrevision.Mutation
 	config
 	id       *string
 	done     bool
@@ -1773,7 +1773,7 @@ type revisionOption func(*RevisionMutation)
 // newRevisionMutation creates new mutation for the Revision entity.
 func newRevisionMutation(c config, op Op, opts ...revisionOption) *RevisionMutation {
 	m := &RevisionMutation{
-		Mutation: *revision.NewMutation(op),
+		Mutation: *entrevision.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1876,7 +1876,7 @@ func (m *RevisionMutation) OldField(ctx context.Context, name string) (ent.Value
 
 // SessionMutation represents an operation that mutates the Session nodes in the graph.
 type SessionMutation struct {
-	session.Mutation
+	entsession.Mutation
 	config
 	id       *schema.Id
 	done     bool
@@ -1891,7 +1891,7 @@ type sessionOption func(*SessionMutation)
 // newSessionMutation creates new mutation for the Session entity.
 func newSessionMutation(c config, op Op, opts ...sessionOption) *SessionMutation {
 	m := &SessionMutation{
-		Mutation: *session.NewMutation(op),
+		Mutation: *entsession.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -1994,7 +1994,7 @@ func (m *SessionMutation) OldField(ctx context.Context, name string) (ent.Value,
 
 // TokenMutation represents an operation that mutates the Token nodes in the graph.
 type TokenMutation struct {
-	token.Mutation
+	enttoken.Mutation
 	config
 	id       *sid.Id
 	done     bool
@@ -2009,7 +2009,7 @@ type tokenOption func(*TokenMutation)
 // newTokenMutation creates new mutation for the Token entity.
 func newTokenMutation(c config, op Op, opts ...tokenOption) *TokenMutation {
 	m := &TokenMutation{
-		Mutation: *token.NewMutation(op),
+		Mutation: *enttoken.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -2125,7 +2125,7 @@ func (m *TokenMutation) OldBody(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *TokenMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case token.FieldBody:
+	case enttoken.FieldBody:
 		return m.OldBody(ctx)
 	}
 	return nil, fmt.Errorf("unknown Token field %s", name)
@@ -2133,7 +2133,7 @@ func (m *TokenMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -2148,7 +2148,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -2251,7 +2251,7 @@ func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // ValueScanMutation represents an operation that mutates the ValueScan nodes in the graph.
 type ValueScanMutation struct {
-	valuescan.Mutation
+	entvaluescan.Mutation
 	config
 	id       *schema.ValueScanId
 	done     bool
@@ -2266,7 +2266,7 @@ type valuescanOption func(*ValueScanMutation)
 // newValueScanMutation creates new mutation for the ValueScan entity.
 func newValueScanMutation(c config, op Op, opts ...valuescanOption) *ValueScanMutation {
 	m := &ValueScanMutation{
-		Mutation: *valuescan.NewMutation(op),
+		Mutation: *entvaluescan.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -2382,7 +2382,7 @@ func (m *ValueScanMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *ValueScanMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case valuescan.FieldName:
+	case entvaluescan.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown ValueScan field %s", name)

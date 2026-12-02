@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -100,8 +100,8 @@ func (_c *UserGroupCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserGroupCreate) defaults() {
 	if _, ok := _c.mutation.JoinedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(usergroup.FieldJoinedAt); !ok {
-			v := usergroup.DefaultJoinedAt()
+		if _, ok := _c.mutation.FieldExpr(entusergroup.FieldJoinedAt); !ok {
+			v := entusergroup.DefaultJoinedAt()
 			_c.mutation.SetJoinedAt(v)
 		}
 	}
@@ -151,22 +151,22 @@ func (_c *UserGroupCreate) sqlSave(ctx context.Context) (*UserGroup, error) {
 func (_c *UserGroupCreate) createSpec() (*UserGroup, *sqlgraph.CreateSpec) {
 	var (
 		_node = &UserGroup{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(usergroup.Table, sqlgraph.NewFieldSpec(usergroup.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entusergroup.Table, sqlgraph.NewFieldSpec(entusergroup.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.JoinedAt(); ok {
-		_spec.SetField(usergroup.FieldJoinedAt, field.TypeTime, value)
+		_spec.SetField(entusergroup.FieldJoinedAt, field.TypeTime, value)
 		_node.JoinedAt = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usergroup.UserTable,
-			Columns: []string{usergroup.UserColumn},
+			Table:   entusergroup.UserTable,
+			Columns: []string{entusergroup.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -179,11 +179,11 @@ func (_c *UserGroupCreate) createSpec() (*UserGroup, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   usergroup.GroupTable,
-			Columns: []string{usergroup.GroupColumn},
+			Table:   entusergroup.GroupTable,
+			Columns: []string{entusergroup.GroupColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -246,37 +246,37 @@ type (
 
 // SetJoinedAt sets the "joined_at" field.
 func (u *UserGroupUpsert) SetJoinedAt(v time.Time) *UserGroupUpsert {
-	u.Set(usergroup.FieldJoinedAt, v)
+	u.Set(entusergroup.FieldJoinedAt, v)
 	return u
 }
 
 // UpdateJoinedAt sets the "joined_at" field to the value that was provided on create.
 func (u *UserGroupUpsert) UpdateJoinedAt() *UserGroupUpsert {
-	u.SetExcluded(usergroup.FieldJoinedAt)
+	u.SetExcluded(entusergroup.FieldJoinedAt)
 	return u
 }
 
 // SetUserId sets the "user_id" field.
 func (u *UserGroupUpsert) SetUserId(v int) *UserGroupUpsert {
-	u.Set(usergroup.FieldUserId, v)
+	u.Set(entusergroup.FieldUserId, v)
 	return u
 }
 
 // UpdateUserId sets the "user_id" field to the value that was provided on create.
 func (u *UserGroupUpsert) UpdateUserId() *UserGroupUpsert {
-	u.SetExcluded(usergroup.FieldUserId)
+	u.SetExcluded(entusergroup.FieldUserId)
 	return u
 }
 
 // SetGroupId sets the "group_id" field.
 func (u *UserGroupUpsert) SetGroupId(v int) *UserGroupUpsert {
-	u.Set(usergroup.FieldGroupId, v)
+	u.Set(entusergroup.FieldGroupId, v)
 	return u
 }
 
 // UpdateGroupId sets the "group_id" field to the value that was provided on create.
 func (u *UserGroupUpsert) UpdateGroupId() *UserGroupUpsert {
-	u.SetExcluded(usergroup.FieldGroupId)
+	u.SetExcluded(entusergroup.FieldGroupId)
 	return u
 }
 

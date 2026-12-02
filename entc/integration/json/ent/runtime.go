@@ -10,7 +10,7 @@ import (
 	"net/http"
 
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/json/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/json/ent/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -21,22 +21,22 @@ func init() {
 	_ = userFields
 	// userDescDirs is the schema descriptor for dirs field.
 	userDescDirs := userFields[4].Descriptor()
-	// user.DefaultDirs holds the default value on creation for the dirs field.
-	user.DefaultDirs = userDescDirs.Default.(func() []http.Dir)
+	// entuser.DefaultDirs holds the default value on creation for the dirs field.
+	entuser.DefaultDirs = userDescDirs.Default.(func() []http.Dir)
 	// userDescInts is the schema descriptor for ints field.
 	userDescInts := userFields[5].Descriptor()
-	// user.DefaultInts holds the default value on creation for the ints field.
-	user.DefaultInts = userDescInts.Default.([]int)
+	// entuser.DefaultInts holds the default value on creation for the ints field.
+	entuser.DefaultInts = userDescInts.Default.([]int)
 	// userDescIntsValidate is the schema descriptor for ints_validate field.
 	userDescIntsValidate := userFields[8].Descriptor()
-	// user.IntsValidateValidator is a validator for the "ints_validate" field. It is called by the builders before save.
-	user.IntsValidateValidator = userDescIntsValidate.Validators[0].(func([]int) error)
+	// entuser.IntsValidateValidator is a validator for the "ints_validate" field. It is called by the builders before save.
+	entuser.IntsValidateValidator = userDescIntsValidate.Validators[0].(func([]int) error)
 	// userDescFloatsValidate is the schema descriptor for floats_validate field.
 	userDescFloatsValidate := userFields[9].Descriptor()
-	// user.FloatsValidateValidator is a validator for the "floats_validate" field. It is called by the builders before save.
-	user.FloatsValidateValidator = userDescFloatsValidate.Validators[0].(func([]float64) error)
+	// entuser.FloatsValidateValidator is a validator for the "floats_validate" field. It is called by the builders before save.
+	entuser.FloatsValidateValidator = userDescFloatsValidate.Validators[0].(func([]float64) error)
 	// userDescStringsValidate is the schema descriptor for strings_validate field.
 	userDescStringsValidate := userFields[10].Descriptor()
-	// user.StringsValidateValidator is a validator for the "strings_validate" field. It is called by the builders before save.
-	user.StringsValidateValidator = userDescStringsValidate.Validators[0].(func([]string) error)
+	// entuser.StringsValidateValidator is a validator for the "strings_validate" field. It is called by the builders before save.
+	entuser.StringsValidateValidator = userDescStringsValidate.Validators[0].(func([]string) error)
 }

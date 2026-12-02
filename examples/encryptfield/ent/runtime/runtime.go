@@ -8,7 +8,7 @@ package runtime
 
 import (
 	"github.com/protobuf-orm/ent/examples/encryptfield/ent/schema"
-	"github.com/protobuf-orm/ent/examples/encryptfield/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/encryptfield/ent/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -16,9 +16,9 @@ import (
 // to their package variables.
 func init() {
 	userHooks := schema.User{}.Hooks()
-	user.Hooks[0] = userHooks[0]
+	entuser.Hooks[0] = userHooks[0]
 	userInters := schema.User{}.Interceptors()
-	user.Interceptors[0] = userInters[0]
+	entuser.Interceptors[0] = userInters[0]
 }
 
 const (

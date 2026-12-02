@@ -13,7 +13,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/examples/encryptfield/ent"
 	"github.com/protobuf-orm/ent/examples/encryptfield/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/encryptfield/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/encryptfield/ent/user"
 )
 
 // The Query interface represents an operation that queries a graph.
@@ -103,7 +103,7 @@ func (f TraverseUser) Traverse(ctx context.Context, q ent.Query) error {
 func NewQuery(q ent.Query) (Query, error) {
 	switch q := q.(type) {
 	case *ent.UserQuery:
-		return &query[*ent.UserQuery, predicate.User, user.OrderOption]{typ: ent.TypeUser, tq: q}, nil
+		return &query[*ent.UserQuery, predicate.User, entuser.OrderOption]{typ: ent.TypeUser, tq: q}, nil
 	default:
 		return nil, fmt.Errorf("unknown query type %T", q)
 	}

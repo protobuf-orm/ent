@@ -13,8 +13,8 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 )
 
 const (
@@ -32,7 +32,7 @@ const (
 
 // CityMutation represents an operation that mutates the City nodes in the graph.
 type CityMutation struct {
-	city.Mutation
+	entcity.Mutation
 	config
 	id       *int
 	done     bool
@@ -47,7 +47,7 @@ type cityOption func(*CityMutation)
 // newCityMutation creates new mutation for the City entity.
 func newCityMutation(c config, op Op, opts ...cityOption) *CityMutation {
 	m := &CityMutation{
-		Mutation: *city.NewMutation(op),
+		Mutation: *entcity.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -157,7 +157,7 @@ func (m *CityMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *CityMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case city.FieldName:
+	case entcity.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown City field %s", name)
@@ -165,7 +165,7 @@ func (m *CityMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // StreetMutation represents an operation that mutates the Street nodes in the graph.
 type StreetMutation struct {
-	street.Mutation
+	entstreet.Mutation
 	config
 	id       *int
 	done     bool
@@ -180,7 +180,7 @@ type streetOption func(*StreetMutation)
 // newStreetMutation creates new mutation for the Street entity.
 func newStreetMutation(c config, op Op, opts ...streetOption) *StreetMutation {
 	m := &StreetMutation{
-		Mutation: *street.NewMutation(op),
+		Mutation: *entstreet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -290,7 +290,7 @@ func (m *StreetMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *StreetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case street.FieldName:
+	case entstreet.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Street field %s", name)

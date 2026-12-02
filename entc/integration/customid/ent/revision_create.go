@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -95,7 +95,7 @@ func (_c *RevisionCreate) sqlSave(ctx context.Context) (*Revision, error) {
 func (_c *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Revision{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(revision.Table, sqlgraph.NewFieldSpec(revision.FieldId, field.TypeString))
+		_spec = sqlgraph.NewCreateSpec(entrevision.Table, sqlgraph.NewFieldSpec(entrevision.FieldId, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -155,7 +155,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(revision.FieldId)
+//				u.SetIgnore(entrevision.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -163,7 +163,7 @@ func (u *RevisionUpsertOne) UpdateNewValues() *RevisionUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(revision.FieldId)
+			s.SetIgnore(entrevision.FieldId)
 		}
 	}))
 	return u
@@ -362,7 +362,7 @@ type RevisionUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(revision.FieldId)
+//				u.SetIgnore(entrevision.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -371,7 +371,7 @@ func (u *RevisionUpsertBulk) UpdateNewValues() *RevisionUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(revision.FieldId)
+				s.SetIgnore(entrevision.FieldId)
 			}
 		}
 	}))

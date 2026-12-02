@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type LicenseQuery struct {
 	config
 	ctx        *QueryContext
-	order      []license.OrderOption
+	order      []entlicense.OrderOption
 	inters     []Interceptor
 	predicates []predicate.License
 	modifiers  []func(*sql.Selector)
@@ -59,7 +59,7 @@ func (_q *LicenseQuery) Unique(unique bool) *LicenseQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *LicenseQuery) Order(o ...license.OrderOption) *LicenseQuery {
+func (_q *LicenseQuery) Order(o ...entlicense.OrderOption) *LicenseQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -72,7 +72,7 @@ func (_q *LicenseQuery) First(ctx context.Context) (*License, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{license.Label}
+		return nil, &NotFoundError{entlicense.Label}
 	}
 	return nodes[0], nil
 }
@@ -94,7 +94,7 @@ func (_q *LicenseQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{license.Label}
+		err = &NotFoundError{entlicense.Label}
 		return
 	}
 	return ids[0], nil
@@ -121,9 +121,9 @@ func (_q *LicenseQuery) Only(ctx context.Context) (*License, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{license.Label}
+		return nil, &NotFoundError{entlicense.Label}
 	default:
-		return nil, &NotSingularError{license.Label}
+		return nil, &NotSingularError{entlicense.Label}
 	}
 }
 
@@ -148,9 +148,9 @@ func (_q *LicenseQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{license.Label}
+		err = &NotFoundError{entlicense.Label}
 	default:
-		err = &NotSingularError{license.Label}
+		err = &NotSingularError{entlicense.Label}
 	}
 	return
 }
@@ -189,7 +189,7 @@ func (_q *LicenseQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(license.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entlicense.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -253,7 +253,7 @@ func (_q *LicenseQuery) Clone() *LicenseQuery {
 	return &LicenseQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]license.OrderOption{}, _q.order...),
+		order:      append([]entlicense.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.License{}, _q.predicates...),
 		// clone intermediate query.
@@ -274,14 +274,14 @@ func (_q *LicenseQuery) Clone() *LicenseQuery {
 //	}
 //
 //	client.License.Query().
-//		GroupBy(license.FieldCreateTime).
+//		GroupBy(entlicense.FieldCreateTime).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *LicenseQuery) GroupBy(field string, fields ...string) *LicenseGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &LicenseGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = license.Label
+	grbuild.label = entlicense.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -296,12 +296,12 @@ func (_q *LicenseQuery) GroupBy(field string, fields ...string) *LicenseGroupBy 
 //	}
 //
 //	client.License.Query().
-//		Select(license.FieldCreateTime).
+//		Select(entlicense.FieldCreateTime).
 //		Scan(ctx, &v)
 func (_q *LicenseQuery) Select(fields ...string) *LicenseSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &LicenseSelect{LicenseQuery: _q}
-	sbuild.label = license.Label
+	sbuild.label = entlicense.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -323,7 +323,7 @@ func (_q *LicenseQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !license.ValidColumn(f) {
+		if !entlicense.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -378,7 +378,7 @@ func (_q *LicenseQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *LicenseQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(license.Table, license.Columns, sqlgraph.NewFieldSpec(license.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entlicense.Table, entlicense.Columns, sqlgraph.NewFieldSpec(entlicense.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -387,9 +387,9 @@ func (_q *LicenseQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, license.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entlicense.FieldId)
 		for i := range fields {
-			if fields[i] != license.FieldId {
+			if fields[i] != entlicense.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -419,10 +419,10 @@ func (_q *LicenseQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *LicenseQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(license.Table)
+	t1 := builder.Table(entlicense.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = license.Columns
+		columns = entlicense.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

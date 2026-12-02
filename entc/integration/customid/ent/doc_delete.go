@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
 )
 
 // DocDelete is the builder for deleting a Doc entity.
@@ -44,7 +45,7 @@ func (_d *DocDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *DocDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(doc.Table, sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString))
+	_spec := sqlgraph.NewDeleteSpec(entdoc.Table, sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *DocDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{doc.Label}
+		return &NotFoundError{entdoc.Label}
 	default:
 		return nil
 	}

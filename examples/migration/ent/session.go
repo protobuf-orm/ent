@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/session"
-	"github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
+	entsession "github.com/protobuf-orm/ent/examples/migration/ent/session"
+	entsessiondevice "github.com/protobuf-orm/ent/examples/migration/ent/sessiondevice"
 )
 
 // Session is the model entity for the Session schema.
@@ -57,7 +57,7 @@ func (e SessionEdges) DeviceOrErr() (*SessionDevice, error) {
 	if e.Device != nil {
 		return e.Device, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: sessiondevice.Label}
+		return nil, &NotFoundError{label: entsessiondevice.Label}
 	}
 	return nil, &NotLoadedError{edge: "device"}
 }
@@ -67,17 +67,17 @@ func (*Session) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case session.FieldMethod:
+		case entsession.FieldMethod:
 			values[i] = new([]byte)
-		case session.FieldActive:
+		case entsession.FieldActive:
 			values[i] = new(sql.NullBool)
-		case session.FieldToken:
+		case entsession.FieldToken:
 			values[i] = new(sql.NullString)
-		case session.FieldIssuedAt, session.FieldExpiresAt:
+		case entsession.FieldIssuedAt, entsession.FieldExpiresAt:
 			values[i] = new(sql.NullTime)
-		case session.FieldDeviceId:
+		case entsession.FieldDeviceId:
 			values[i] = new(sql.Null[uuid.UUID])
-		case session.FieldId:
+		case entsession.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -94,37 +94,37 @@ func (_m *Session) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case session.FieldId:
+		case entsession.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case session.FieldActive:
+		case entsession.FieldActive:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field active", values[i])
 			} else if value.Valid {
 				_m.Active = value.Bool
 			}
-		case session.FieldIssuedAt:
+		case entsession.FieldIssuedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field issued_at", values[i])
 			} else if value.Valid {
 				_m.IssuedAt = value.Time
 			}
-		case session.FieldExpiresAt:
+		case entsession.FieldExpiresAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field expires_at", values[i])
 			} else if value.Valid {
 				_m.ExpiresAt = value.Time
 			}
-		case session.FieldToken:
+		case entsession.FieldToken:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field token", values[i])
 			} else if value.Valid {
 				_m.Token = value.String
 			}
-		case session.FieldMethod:
+		case entsession.FieldMethod:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field method", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -132,7 +132,7 @@ func (_m *Session) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field method: %w", err)
 				}
 			}
-		case session.FieldDeviceId:
+		case entsession.FieldDeviceId:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field device_id", values[i])
 			} else if value.Valid {

@@ -17,7 +17,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
 	"github.com/protobuf-orm/ent/entc/integration/ent/role"
 	"github.com/protobuf-orm/ent/entc/integration/ent/schema"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -286,13 +286,13 @@ func (_c *FieldTypeCreate) SetNillableOptionalUint64(v *uint64) *FieldTypeCreate
 }
 
 // SetState sets the "state" field.
-func (_c *FieldTypeCreate) SetState(v fieldtype.State) *FieldTypeCreate {
+func (_c *FieldTypeCreate) SetState(v entfieldtype.State) *FieldTypeCreate {
 	_c.mutation.SetState(v)
 	return _c
 }
 
 // SetNillableState sets the "state" field if the given value is not nil.
-func (_c *FieldTypeCreate) SetNillableState(v *fieldtype.State) *FieldTypeCreate {
+func (_c *FieldTypeCreate) SetNillableState(v *entfieldtype.State) *FieldTypeCreate {
 	if v != nil {
 		_c.SetState(*v)
 	}
@@ -825,64 +825,64 @@ func (_c *FieldTypeCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FieldTypeCreate) defaults() {
 	if _, ok := _c.mutation.LinkOther(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldLinkOther); !ok {
-			v := fieldtype.DefaultLinkOther
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldLinkOther); !ok {
+			v := entfieldtype.DefaultLinkOther
 			_c.mutation.SetLinkOther(v)
 		}
 	}
 	if _, ok := _c.mutation.LinkOtherFunc(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldLinkOtherFunc); !ok {
-			v := fieldtype.DefaultLinkOtherFunc()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldLinkOtherFunc); !ok {
+			v := entfieldtype.DefaultLinkOtherFunc()
 			_c.mutation.SetLinkOtherFunc(v)
 		}
 	}
 	if _, ok := _c.mutation.Dir(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldDir); !ok {
-			v := fieldtype.DefaultDir()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldDir); !ok {
+			v := entfieldtype.DefaultDir()
 			_c.mutation.SetDir(v)
 		}
 	}
 	if _, ok := _c.mutation.Str(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldStr); !ok {
-			v := fieldtype.DefaultStr()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldStr); !ok {
+			v := entfieldtype.DefaultStr()
 			_c.mutation.SetStr(v)
 		}
 	}
 	if _, ok := _c.mutation.NullStr(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldNullStr); !ok {
-			v := fieldtype.DefaultNullStr()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldNullStr); !ok {
+			v := entfieldtype.DefaultNullStr()
 			_c.mutation.SetNullStr(v)
 		}
 	}
 	if _, ok := _c.mutation.DeletedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldDeletedAt); !ok {
-			v := fieldtype.DefaultDeletedAt()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldDeletedAt); !ok {
+			v := entfieldtype.DefaultDeletedAt()
 			_c.mutation.SetDeletedAt(v)
 		}
 	}
 	if _, ok := _c.mutation.Ip(); !ok {
-		v := fieldtype.DefaultIp()
+		v := entfieldtype.DefaultIp()
 		_c.mutation.SetIp(v)
 	}
 	if _, ok := _c.mutation.Role(); !ok {
-		v := fieldtype.DefaultRole
+		v := entfieldtype.DefaultRole
 		_c.mutation.SetRole(v)
 	}
 	if _, ok := _c.mutation.Pair(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldPair); !ok {
-			v := fieldtype.DefaultPair()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldPair); !ok {
+			v := entfieldtype.DefaultPair()
 			_c.mutation.SetPair(v)
 		}
 	}
 	if _, ok := _c.mutation.Vstring(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldVstring); !ok {
-			v := fieldtype.DefaultVstring()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldVstring); !ok {
+			v := entfieldtype.DefaultVstring()
 			_c.mutation.SetVstring(v)
 		}
 	}
 	if _, ok := _c.mutation.Triple(); !ok {
-		if _, ok := _c.mutation.FieldExpr(fieldtype.FieldTriple); !ok {
-			v := fieldtype.DefaultTriple()
+		if _, ok := _c.mutation.FieldExpr(entfieldtype.FieldTriple); !ok {
+			v := entfieldtype.DefaultTriple()
 			_c.mutation.SetTriple(v)
 		}
 	}
@@ -909,17 +909,17 @@ func (_c *FieldTypeCreate) check() error {
 		return &ValidationError{Name: "int64", err: errors.New(`ent: missing required field "FieldType.int64"`)}
 	}
 	if v, ok := _c.mutation.ValidateOptionalInt32(); ok {
-		if err := fieldtype.ValidateOptionalInt32Validator(v); err != nil {
+		if err := entfieldtype.ValidateOptionalInt32Validator(v); err != nil {
 			return &ValidationError{Name: "validate_optional_int32", err: fmt.Errorf(`ent: validator failed for field "FieldType.validate_optional_int32": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.State(); ok {
-		if err := fieldtype.StateValidator(v); err != nil {
+		if err := entfieldtype.StateValidator(v); err != nil {
 			return &ValidationError{Name: "state", err: fmt.Errorf(`ent: validator failed for field "FieldType.state": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Mac(); ok {
-		if err := fieldtype.MacValidator(v.String()); err != nil {
+		if err := entfieldtype.MacValidator(v.String()); err != nil {
 			return &ValidationError{Name: "mac", err: fmt.Errorf(`ent: validator failed for field "FieldType.mac": %w`, err)}
 		}
 	}
@@ -927,22 +927,22 @@ func (_c *FieldTypeCreate) check() error {
 		return &ValidationError{Name: "dir", err: errors.New(`ent: missing required field "FieldType.dir"`)}
 	}
 	if v, ok := _c.mutation.Ndir(); ok {
-		if err := fieldtype.NdirValidator(string(v)); err != nil {
+		if err := entfieldtype.NdirValidator(string(v)); err != nil {
 			return &ValidationError{Name: "ndir", err: fmt.Errorf(`ent: validator failed for field "FieldType.ndir": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Link(); ok {
-		if err := fieldtype.LinkValidator(v.String()); err != nil {
+		if err := entfieldtype.LinkValidator(v.String()); err != nil {
 			return &ValidationError{Name: "link", err: fmt.Errorf(`ent: validator failed for field "FieldType.link": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.RawData(); ok {
-		if err := fieldtype.RawDataValidator(v); err != nil {
+		if err := entfieldtype.RawDataValidator(v); err != nil {
 			return &ValidationError{Name: "raw_data", err: fmt.Errorf(`ent: validator failed for field "FieldType.raw_data": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Ip(); ok {
-		if err := fieldtype.IpValidator([]byte(v)); err != nil {
+		if err := entfieldtype.IpValidator([]byte(v)); err != nil {
 			return &ValidationError{Name: "ip", err: fmt.Errorf(`ent: validator failed for field "FieldType.ip": %w`, err)}
 		}
 	}
@@ -950,12 +950,12 @@ func (_c *FieldTypeCreate) check() error {
 		return &ValidationError{Name: "role", err: errors.New(`ent: missing required field "FieldType.role"`)}
 	}
 	if v, ok := _c.mutation.Role(); ok {
-		if err := fieldtype.RoleValidator(v); err != nil {
+		if err := entfieldtype.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "FieldType.role": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Priority(); ok {
-		if err := fieldtype.PriorityValidator(v); err != nil {
+		if err := entfieldtype.PriorityValidator(v); err != nil {
 			return &ValidationError{Name: "priority", err: fmt.Errorf(`ent: validator failed for field "FieldType.priority": %w`, err)}
 		}
 	}
@@ -992,267 +992,267 @@ func (_c *FieldTypeCreate) sqlSave(ctx context.Context) (*FieldType, error) {
 func (_c *FieldTypeCreate) createSpec() (*FieldType, *sqlgraph.CreateSpec) {
 	var (
 		_node = &FieldType{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(fieldtype.Table, sqlgraph.NewFieldSpec(fieldtype.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfieldtype.Table, sqlgraph.NewFieldSpec(entfieldtype.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Int(); ok {
-		_spec.SetField(fieldtype.FieldInt, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldInt, field.TypeInt, value)
 		_node.Int = value
 	}
 	if value, ok := _c.mutation.Int8(); ok {
-		_spec.SetField(fieldtype.FieldInt8, field.TypeInt8, value)
+		_spec.SetField(entfieldtype.FieldInt8, field.TypeInt8, value)
 		_node.Int8 = value
 	}
 	if value, ok := _c.mutation.Int16(); ok {
-		_spec.SetField(fieldtype.FieldInt16, field.TypeInt16, value)
+		_spec.SetField(entfieldtype.FieldInt16, field.TypeInt16, value)
 		_node.Int16 = value
 	}
 	if value, ok := _c.mutation.Int32(); ok {
-		_spec.SetField(fieldtype.FieldInt32, field.TypeInt32, value)
+		_spec.SetField(entfieldtype.FieldInt32, field.TypeInt32, value)
 		_node.Int32 = value
 	}
 	if value, ok := _c.mutation.Int64(); ok {
-		_spec.SetField(fieldtype.FieldInt64, field.TypeInt64, value)
+		_spec.SetField(entfieldtype.FieldInt64, field.TypeInt64, value)
 		_node.Int64 = value
 	}
 	if value, ok := _c.mutation.OptionalInt(); ok {
-		_spec.SetField(fieldtype.FieldOptionalInt, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldOptionalInt, field.TypeInt, value)
 		_node.OptionalInt = value
 	}
 	if value, ok := _c.mutation.OptionalInt8(); ok {
-		_spec.SetField(fieldtype.FieldOptionalInt8, field.TypeInt8, value)
+		_spec.SetField(entfieldtype.FieldOptionalInt8, field.TypeInt8, value)
 		_node.OptionalInt8 = value
 	}
 	if value, ok := _c.mutation.OptionalInt16(); ok {
-		_spec.SetField(fieldtype.FieldOptionalInt16, field.TypeInt16, value)
+		_spec.SetField(entfieldtype.FieldOptionalInt16, field.TypeInt16, value)
 		_node.OptionalInt16 = value
 	}
 	if value, ok := _c.mutation.OptionalInt32(); ok {
-		_spec.SetField(fieldtype.FieldOptionalInt32, field.TypeInt32, value)
+		_spec.SetField(entfieldtype.FieldOptionalInt32, field.TypeInt32, value)
 		_node.OptionalInt32 = value
 	}
 	if value, ok := _c.mutation.OptionalInt64(); ok {
-		_spec.SetField(fieldtype.FieldOptionalInt64, field.TypeInt64, value)
+		_spec.SetField(entfieldtype.FieldOptionalInt64, field.TypeInt64, value)
 		_node.OptionalInt64 = value
 	}
 	if value, ok := _c.mutation.NillableInt(); ok {
-		_spec.SetField(fieldtype.FieldNillableInt, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldNillableInt, field.TypeInt, value)
 		_node.NillableInt = &value
 	}
 	if value, ok := _c.mutation.NillableInt8(); ok {
-		_spec.SetField(fieldtype.FieldNillableInt8, field.TypeInt8, value)
+		_spec.SetField(entfieldtype.FieldNillableInt8, field.TypeInt8, value)
 		_node.NillableInt8 = &value
 	}
 	if value, ok := _c.mutation.NillableInt16(); ok {
-		_spec.SetField(fieldtype.FieldNillableInt16, field.TypeInt16, value)
+		_spec.SetField(entfieldtype.FieldNillableInt16, field.TypeInt16, value)
 		_node.NillableInt16 = &value
 	}
 	if value, ok := _c.mutation.NillableInt32(); ok {
-		_spec.SetField(fieldtype.FieldNillableInt32, field.TypeInt32, value)
+		_spec.SetField(entfieldtype.FieldNillableInt32, field.TypeInt32, value)
 		_node.NillableInt32 = &value
 	}
 	if value, ok := _c.mutation.NillableInt64(); ok {
-		_spec.SetField(fieldtype.FieldNillableInt64, field.TypeInt64, value)
+		_spec.SetField(entfieldtype.FieldNillableInt64, field.TypeInt64, value)
 		_node.NillableInt64 = &value
 	}
 	if value, ok := _c.mutation.ValidateOptionalInt32(); ok {
-		_spec.SetField(fieldtype.FieldValidateOptionalInt32, field.TypeInt32, value)
+		_spec.SetField(entfieldtype.FieldValidateOptionalInt32, field.TypeInt32, value)
 		_node.ValidateOptionalInt32 = value
 	}
 	if value, ok := _c.mutation.OptionalUint(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUint, field.TypeUint, value)
+		_spec.SetField(entfieldtype.FieldOptionalUint, field.TypeUint, value)
 		_node.OptionalUint = value
 	}
 	if value, ok := _c.mutation.OptionalUint8(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUint8, field.TypeUint8, value)
+		_spec.SetField(entfieldtype.FieldOptionalUint8, field.TypeUint8, value)
 		_node.OptionalUint8 = value
 	}
 	if value, ok := _c.mutation.OptionalUint16(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUint16, field.TypeUint16, value)
+		_spec.SetField(entfieldtype.FieldOptionalUint16, field.TypeUint16, value)
 		_node.OptionalUint16 = value
 	}
 	if value, ok := _c.mutation.OptionalUint32(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUint32, field.TypeUint32, value)
+		_spec.SetField(entfieldtype.FieldOptionalUint32, field.TypeUint32, value)
 		_node.OptionalUint32 = value
 	}
 	if value, ok := _c.mutation.OptionalUint64(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUint64, field.TypeUint64, value)
+		_spec.SetField(entfieldtype.FieldOptionalUint64, field.TypeUint64, value)
 		_node.OptionalUint64 = value
 	}
 	if value, ok := _c.mutation.State(); ok {
-		_spec.SetField(fieldtype.FieldState, field.TypeEnum, value)
+		_spec.SetField(entfieldtype.FieldState, field.TypeEnum, value)
 		_node.State = value
 	}
 	if value, ok := _c.mutation.OptionalFloat(); ok {
-		_spec.SetField(fieldtype.FieldOptionalFloat, field.TypeFloat64, value)
+		_spec.SetField(entfieldtype.FieldOptionalFloat, field.TypeFloat64, value)
 		_node.OptionalFloat = value
 	}
 	if value, ok := _c.mutation.OptionalFloat32(); ok {
-		_spec.SetField(fieldtype.FieldOptionalFloat32, field.TypeFloat32, value)
+		_spec.SetField(entfieldtype.FieldOptionalFloat32, field.TypeFloat32, value)
 		_node.OptionalFloat32 = value
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(fieldtype.FieldText, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if value, ok := _c.mutation.Datetime(); ok {
-		_spec.SetField(fieldtype.FieldDatetime, field.TypeTime, value)
+		_spec.SetField(entfieldtype.FieldDatetime, field.TypeTime, value)
 		_node.Datetime = value
 	}
 	if value, ok := _c.mutation.Decimal(); ok {
-		_spec.SetField(fieldtype.FieldDecimal, field.TypeFloat64, value)
+		_spec.SetField(entfieldtype.FieldDecimal, field.TypeFloat64, value)
 		_node.Decimal = value
 	}
 	if value, ok := _c.mutation.LinkOther(); ok {
-		_spec.SetField(fieldtype.FieldLinkOther, field.TypeOther, value)
+		_spec.SetField(entfieldtype.FieldLinkOther, field.TypeOther, value)
 		_node.LinkOther = value
 	}
 	if value, ok := _c.mutation.LinkOtherFunc(); ok {
-		_spec.SetField(fieldtype.FieldLinkOtherFunc, field.TypeOther, value)
+		_spec.SetField(entfieldtype.FieldLinkOtherFunc, field.TypeOther, value)
 		_node.LinkOtherFunc = value
 	}
 	if value, ok := _c.mutation.Mac(); ok {
-		_spec.SetField(fieldtype.FieldMac, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldMac, field.TypeString, value)
 		_node.Mac = value
 	}
 	if value, ok := _c.mutation.StringArray(); ok {
-		_spec.SetField(fieldtype.FieldStringArray, field.TypeOther, value)
+		_spec.SetField(entfieldtype.FieldStringArray, field.TypeOther, value)
 		_node.StringArray = value
 	}
 	if value, ok := _c.mutation.Password(); ok {
-		_spec.SetField(fieldtype.FieldPassword, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldPassword, field.TypeString, value)
 		_node.Password = value
 	}
 	if value, ok := _c.mutation.StringScanner(); ok {
-		_spec.SetField(fieldtype.FieldStringScanner, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldStringScanner, field.TypeString, value)
 		_node.StringScanner = &value
 	}
 	if value, ok := _c.mutation.Duration(); ok {
-		_spec.SetField(fieldtype.FieldDuration, field.TypeInt64, value)
+		_spec.SetField(entfieldtype.FieldDuration, field.TypeInt64, value)
 		_node.Duration = value
 	}
 	if value, ok := _c.mutation.Dir(); ok {
-		_spec.SetField(fieldtype.FieldDir, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldDir, field.TypeString, value)
 		_node.Dir = value
 	}
 	if value, ok := _c.mutation.Ndir(); ok {
-		_spec.SetField(fieldtype.FieldNdir, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldNdir, field.TypeString, value)
 		_node.Ndir = &value
 	}
 	if value, ok := _c.mutation.Str(); ok {
-		_spec.SetField(fieldtype.FieldStr, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldStr, field.TypeString, value)
 		_node.Str = value
 	}
 	if value, ok := _c.mutation.NullStr(); ok {
-		_spec.SetField(fieldtype.FieldNullStr, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldNullStr, field.TypeString, value)
 		_node.NullStr = value
 	}
 	if value, ok := _c.mutation.Link(); ok {
-		_spec.SetField(fieldtype.FieldLink, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldLink, field.TypeString, value)
 		_node.Link = value
 	}
 	if value, ok := _c.mutation.NullLink(); ok {
-		_spec.SetField(fieldtype.FieldNullLink, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldNullLink, field.TypeString, value)
 		_node.NullLink = value
 	}
 	if value, ok := _c.mutation.Active(); ok {
-		_spec.SetField(fieldtype.FieldActive, field.TypeBool, value)
+		_spec.SetField(entfieldtype.FieldActive, field.TypeBool, value)
 		_node.Active = value
 	}
 	if value, ok := _c.mutation.NullActive(); ok {
-		_spec.SetField(fieldtype.FieldNullActive, field.TypeBool, value)
+		_spec.SetField(entfieldtype.FieldNullActive, field.TypeBool, value)
 		_node.NullActive = &value
 	}
 	if value, ok := _c.mutation.Deleted(); ok {
-		_spec.SetField(fieldtype.FieldDeleted, field.TypeBool, value)
+		_spec.SetField(entfieldtype.FieldDeleted, field.TypeBool, value)
 		_node.Deleted = value
 	}
 	if value, ok := _c.mutation.DeletedAt(); ok {
-		_spec.SetField(fieldtype.FieldDeletedAt, field.TypeTime, value)
+		_spec.SetField(entfieldtype.FieldDeletedAt, field.TypeTime, value)
 		_node.DeletedAt = value
 	}
 	if value, ok := _c.mutation.RawData(); ok {
-		_spec.SetField(fieldtype.FieldRawData, field.TypeBytes, value)
+		_spec.SetField(entfieldtype.FieldRawData, field.TypeBytes, value)
 		_node.RawData = value
 	}
 	if value, ok := _c.mutation.Sensitive(); ok {
-		_spec.SetField(fieldtype.FieldSensitive, field.TypeBytes, value)
+		_spec.SetField(entfieldtype.FieldSensitive, field.TypeBytes, value)
 		_node.Sensitive = value
 	}
 	if value, ok := _c.mutation.Ip(); ok {
-		_spec.SetField(fieldtype.FieldIp, field.TypeBytes, value)
+		_spec.SetField(entfieldtype.FieldIp, field.TypeBytes, value)
 		_node.Ip = value
 	}
 	if value, ok := _c.mutation.NullInt64(); ok {
-		_spec.SetField(fieldtype.FieldNullInt64, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldNullInt64, field.TypeInt, value)
 		_node.NullInt64 = value
 	}
 	if value, ok := _c.mutation.SchemaInt(); ok {
-		_spec.SetField(fieldtype.FieldSchemaInt, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldSchemaInt, field.TypeInt, value)
 		_node.SchemaInt = value
 	}
 	if value, ok := _c.mutation.SchemaInt8(); ok {
-		_spec.SetField(fieldtype.FieldSchemaInt8, field.TypeInt8, value)
+		_spec.SetField(entfieldtype.FieldSchemaInt8, field.TypeInt8, value)
 		_node.SchemaInt8 = value
 	}
 	if value, ok := _c.mutation.SchemaInt64(); ok {
-		_spec.SetField(fieldtype.FieldSchemaInt64, field.TypeInt64, value)
+		_spec.SetField(entfieldtype.FieldSchemaInt64, field.TypeInt64, value)
 		_node.SchemaInt64 = value
 	}
 	if value, ok := _c.mutation.SchemaFloat(); ok {
-		_spec.SetField(fieldtype.FieldSchemaFloat, field.TypeFloat64, value)
+		_spec.SetField(entfieldtype.FieldSchemaFloat, field.TypeFloat64, value)
 		_node.SchemaFloat = value
 	}
 	if value, ok := _c.mutation.SchemaFloat32(); ok {
-		_spec.SetField(fieldtype.FieldSchemaFloat32, field.TypeFloat32, value)
+		_spec.SetField(entfieldtype.FieldSchemaFloat32, field.TypeFloat32, value)
 		_node.SchemaFloat32 = value
 	}
 	if value, ok := _c.mutation.NullFloat(); ok {
-		_spec.SetField(fieldtype.FieldNullFloat, field.TypeFloat64, value)
+		_spec.SetField(entfieldtype.FieldNullFloat, field.TypeFloat64, value)
 		_node.NullFloat = value
 	}
 	if value, ok := _c.mutation.Role(); ok {
-		_spec.SetField(fieldtype.FieldRole, field.TypeEnum, value)
+		_spec.SetField(entfieldtype.FieldRole, field.TypeEnum, value)
 		_node.Role = value
 	}
 	if value, ok := _c.mutation.Priority(); ok {
-		_spec.SetField(fieldtype.FieldPriority, field.TypeEnum, value)
+		_spec.SetField(entfieldtype.FieldPriority, field.TypeEnum, value)
 		_node.Priority = value
 	}
 	if value, ok := _c.mutation.OptionalUuid(); ok {
-		_spec.SetField(fieldtype.FieldOptionalUuid, field.TypeUuid, value)
+		_spec.SetField(entfieldtype.FieldOptionalUuid, field.TypeUuid, value)
 		_node.OptionalUuid = value
 	}
 	if value, ok := _c.mutation.NillableUuid(); ok {
-		_spec.SetField(fieldtype.FieldNillableUuid, field.TypeUuid, value)
+		_spec.SetField(entfieldtype.FieldNillableUuid, field.TypeUuid, value)
 		_node.NillableUuid = &value
 	}
 	if value, ok := _c.mutation.Strings(); ok {
-		_spec.SetField(fieldtype.FieldStrings, field.TypeJson, value)
+		_spec.SetField(entfieldtype.FieldStrings, field.TypeJson, value)
 		_node.Strings = value
 	}
 	if value, ok := _c.mutation.Pair(); ok {
-		_spec.SetField(fieldtype.FieldPair, field.TypeBytes, value)
+		_spec.SetField(entfieldtype.FieldPair, field.TypeBytes, value)
 		_node.Pair = value
 	}
 	if value, ok := _c.mutation.NilPair(); ok {
-		_spec.SetField(fieldtype.FieldNilPair, field.TypeBytes, value)
+		_spec.SetField(entfieldtype.FieldNilPair, field.TypeBytes, value)
 		_node.NilPair = value
 	}
 	if value, ok := _c.mutation.Vstring(); ok {
-		_spec.SetField(fieldtype.FieldVstring, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldVstring, field.TypeString, value)
 		_node.Vstring = value
 	}
 	if value, ok := _c.mutation.Triple(); ok {
-		_spec.SetField(fieldtype.FieldTriple, field.TypeString, value)
+		_spec.SetField(entfieldtype.FieldTriple, field.TypeString, value)
 		_node.Triple = value
 	}
 	if value, ok := _c.mutation.BigInt(); ok {
-		_spec.SetField(fieldtype.FieldBigInt, field.TypeInt, value)
+		_spec.SetField(entfieldtype.FieldBigInt, field.TypeInt, value)
 		_node.BigInt = value
 	}
 	if value, ok := _c.mutation.PasswordOther(); ok {
-		_spec.SetField(fieldtype.FieldPasswordOther, field.TypeOther, value)
+		_spec.SetField(entfieldtype.FieldPasswordOther, field.TypeOther, value)
 		_node.PasswordOther = value
 	}
 	return _node, _spec
@@ -1309,1297 +1309,1297 @@ type (
 
 // SetInt sets the "int" field.
 func (u *FieldTypeUpsert) SetInt(v int) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldInt, v)
+	u.Set(entfieldtype.FieldInt, v)
 	return u
 }
 
 // UpdateInt sets the "int" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateInt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldInt)
+	u.SetExcluded(entfieldtype.FieldInt)
 	return u
 }
 
 // AddInt adds v to the "int" field.
 func (u *FieldTypeUpsert) AddInt(v int) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldInt, v)
+	u.Add(entfieldtype.FieldInt, v)
 	return u
 }
 
 // SetInt8 sets the "int8" field.
 func (u *FieldTypeUpsert) SetInt8(v int8) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldInt8, v)
+	u.Set(entfieldtype.FieldInt8, v)
 	return u
 }
 
 // UpdateInt8 sets the "int8" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateInt8() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldInt8)
+	u.SetExcluded(entfieldtype.FieldInt8)
 	return u
 }
 
 // AddInt8 adds v to the "int8" field.
 func (u *FieldTypeUpsert) AddInt8(v int8) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldInt8, v)
+	u.Add(entfieldtype.FieldInt8, v)
 	return u
 }
 
 // SetInt16 sets the "int16" field.
 func (u *FieldTypeUpsert) SetInt16(v int16) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldInt16, v)
+	u.Set(entfieldtype.FieldInt16, v)
 	return u
 }
 
 // UpdateInt16 sets the "int16" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateInt16() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldInt16)
+	u.SetExcluded(entfieldtype.FieldInt16)
 	return u
 }
 
 // AddInt16 adds v to the "int16" field.
 func (u *FieldTypeUpsert) AddInt16(v int16) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldInt16, v)
+	u.Add(entfieldtype.FieldInt16, v)
 	return u
 }
 
 // SetInt32 sets the "int32" field.
 func (u *FieldTypeUpsert) SetInt32(v int32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldInt32, v)
+	u.Set(entfieldtype.FieldInt32, v)
 	return u
 }
 
 // UpdateInt32 sets the "int32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateInt32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldInt32)
+	u.SetExcluded(entfieldtype.FieldInt32)
 	return u
 }
 
 // AddInt32 adds v to the "int32" field.
 func (u *FieldTypeUpsert) AddInt32(v int32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldInt32, v)
+	u.Add(entfieldtype.FieldInt32, v)
 	return u
 }
 
 // SetInt64 sets the "int64" field.
 func (u *FieldTypeUpsert) SetInt64(v int64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldInt64, v)
+	u.Set(entfieldtype.FieldInt64, v)
 	return u
 }
 
 // UpdateInt64 sets the "int64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateInt64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldInt64)
+	u.SetExcluded(entfieldtype.FieldInt64)
 	return u
 }
 
 // AddInt64 adds v to the "int64" field.
 func (u *FieldTypeUpsert) AddInt64(v int64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldInt64, v)
+	u.Add(entfieldtype.FieldInt64, v)
 	return u
 }
 
 // SetOptionalInt sets the "optional_int" field.
 func (u *FieldTypeUpsert) SetOptionalInt(v int) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalInt, v)
+	u.Set(entfieldtype.FieldOptionalInt, v)
 	return u
 }
 
 // UpdateOptionalInt sets the "optional_int" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalInt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalInt)
+	u.SetExcluded(entfieldtype.FieldOptionalInt)
 	return u
 }
 
 // AddOptionalInt adds v to the "optional_int" field.
 func (u *FieldTypeUpsert) AddOptionalInt(v int) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalInt, v)
+	u.Add(entfieldtype.FieldOptionalInt, v)
 	return u
 }
 
 // ClearOptionalInt clears the value of the "optional_int" field.
 func (u *FieldTypeUpsert) ClearOptionalInt() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalInt)
+	u.SetNull(entfieldtype.FieldOptionalInt)
 	return u
 }
 
 // SetOptionalInt8 sets the "optional_int8" field.
 func (u *FieldTypeUpsert) SetOptionalInt8(v int8) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalInt8, v)
+	u.Set(entfieldtype.FieldOptionalInt8, v)
 	return u
 }
 
 // UpdateOptionalInt8 sets the "optional_int8" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalInt8() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalInt8)
+	u.SetExcluded(entfieldtype.FieldOptionalInt8)
 	return u
 }
 
 // AddOptionalInt8 adds v to the "optional_int8" field.
 func (u *FieldTypeUpsert) AddOptionalInt8(v int8) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalInt8, v)
+	u.Add(entfieldtype.FieldOptionalInt8, v)
 	return u
 }
 
 // ClearOptionalInt8 clears the value of the "optional_int8" field.
 func (u *FieldTypeUpsert) ClearOptionalInt8() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalInt8)
+	u.SetNull(entfieldtype.FieldOptionalInt8)
 	return u
 }
 
 // SetOptionalInt16 sets the "optional_int16" field.
 func (u *FieldTypeUpsert) SetOptionalInt16(v int16) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalInt16, v)
+	u.Set(entfieldtype.FieldOptionalInt16, v)
 	return u
 }
 
 // UpdateOptionalInt16 sets the "optional_int16" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalInt16() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalInt16)
+	u.SetExcluded(entfieldtype.FieldOptionalInt16)
 	return u
 }
 
 // AddOptionalInt16 adds v to the "optional_int16" field.
 func (u *FieldTypeUpsert) AddOptionalInt16(v int16) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalInt16, v)
+	u.Add(entfieldtype.FieldOptionalInt16, v)
 	return u
 }
 
 // ClearOptionalInt16 clears the value of the "optional_int16" field.
 func (u *FieldTypeUpsert) ClearOptionalInt16() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalInt16)
+	u.SetNull(entfieldtype.FieldOptionalInt16)
 	return u
 }
 
 // SetOptionalInt32 sets the "optional_int32" field.
 func (u *FieldTypeUpsert) SetOptionalInt32(v int32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalInt32, v)
+	u.Set(entfieldtype.FieldOptionalInt32, v)
 	return u
 }
 
 // UpdateOptionalInt32 sets the "optional_int32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalInt32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalInt32)
+	u.SetExcluded(entfieldtype.FieldOptionalInt32)
 	return u
 }
 
 // AddOptionalInt32 adds v to the "optional_int32" field.
 func (u *FieldTypeUpsert) AddOptionalInt32(v int32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalInt32, v)
+	u.Add(entfieldtype.FieldOptionalInt32, v)
 	return u
 }
 
 // ClearOptionalInt32 clears the value of the "optional_int32" field.
 func (u *FieldTypeUpsert) ClearOptionalInt32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalInt32)
+	u.SetNull(entfieldtype.FieldOptionalInt32)
 	return u
 }
 
 // SetOptionalInt64 sets the "optional_int64" field.
 func (u *FieldTypeUpsert) SetOptionalInt64(v int64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalInt64, v)
+	u.Set(entfieldtype.FieldOptionalInt64, v)
 	return u
 }
 
 // UpdateOptionalInt64 sets the "optional_int64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalInt64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalInt64)
+	u.SetExcluded(entfieldtype.FieldOptionalInt64)
 	return u
 }
 
 // AddOptionalInt64 adds v to the "optional_int64" field.
 func (u *FieldTypeUpsert) AddOptionalInt64(v int64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalInt64, v)
+	u.Add(entfieldtype.FieldOptionalInt64, v)
 	return u
 }
 
 // ClearOptionalInt64 clears the value of the "optional_int64" field.
 func (u *FieldTypeUpsert) ClearOptionalInt64() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalInt64)
+	u.SetNull(entfieldtype.FieldOptionalInt64)
 	return u
 }
 
 // SetNillableInt sets the "nillable_int" field.
 func (u *FieldTypeUpsert) SetNillableInt(v int) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableInt, v)
+	u.Set(entfieldtype.FieldNillableInt, v)
 	return u
 }
 
 // UpdateNillableInt sets the "nillable_int" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableInt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableInt)
+	u.SetExcluded(entfieldtype.FieldNillableInt)
 	return u
 }
 
 // AddNillableInt adds v to the "nillable_int" field.
 func (u *FieldTypeUpsert) AddNillableInt(v int) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldNillableInt, v)
+	u.Add(entfieldtype.FieldNillableInt, v)
 	return u
 }
 
 // ClearNillableInt clears the value of the "nillable_int" field.
 func (u *FieldTypeUpsert) ClearNillableInt() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableInt)
+	u.SetNull(entfieldtype.FieldNillableInt)
 	return u
 }
 
 // SetNillableInt8 sets the "nillable_int8" field.
 func (u *FieldTypeUpsert) SetNillableInt8(v int8) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableInt8, v)
+	u.Set(entfieldtype.FieldNillableInt8, v)
 	return u
 }
 
 // UpdateNillableInt8 sets the "nillable_int8" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableInt8() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableInt8)
+	u.SetExcluded(entfieldtype.FieldNillableInt8)
 	return u
 }
 
 // AddNillableInt8 adds v to the "nillable_int8" field.
 func (u *FieldTypeUpsert) AddNillableInt8(v int8) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldNillableInt8, v)
+	u.Add(entfieldtype.FieldNillableInt8, v)
 	return u
 }
 
 // ClearNillableInt8 clears the value of the "nillable_int8" field.
 func (u *FieldTypeUpsert) ClearNillableInt8() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableInt8)
+	u.SetNull(entfieldtype.FieldNillableInt8)
 	return u
 }
 
 // SetNillableInt16 sets the "nillable_int16" field.
 func (u *FieldTypeUpsert) SetNillableInt16(v int16) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableInt16, v)
+	u.Set(entfieldtype.FieldNillableInt16, v)
 	return u
 }
 
 // UpdateNillableInt16 sets the "nillable_int16" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableInt16() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableInt16)
+	u.SetExcluded(entfieldtype.FieldNillableInt16)
 	return u
 }
 
 // AddNillableInt16 adds v to the "nillable_int16" field.
 func (u *FieldTypeUpsert) AddNillableInt16(v int16) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldNillableInt16, v)
+	u.Add(entfieldtype.FieldNillableInt16, v)
 	return u
 }
 
 // ClearNillableInt16 clears the value of the "nillable_int16" field.
 func (u *FieldTypeUpsert) ClearNillableInt16() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableInt16)
+	u.SetNull(entfieldtype.FieldNillableInt16)
 	return u
 }
 
 // SetNillableInt32 sets the "nillable_int32" field.
 func (u *FieldTypeUpsert) SetNillableInt32(v int32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableInt32, v)
+	u.Set(entfieldtype.FieldNillableInt32, v)
 	return u
 }
 
 // UpdateNillableInt32 sets the "nillable_int32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableInt32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableInt32)
+	u.SetExcluded(entfieldtype.FieldNillableInt32)
 	return u
 }
 
 // AddNillableInt32 adds v to the "nillable_int32" field.
 func (u *FieldTypeUpsert) AddNillableInt32(v int32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldNillableInt32, v)
+	u.Add(entfieldtype.FieldNillableInt32, v)
 	return u
 }
 
 // ClearNillableInt32 clears the value of the "nillable_int32" field.
 func (u *FieldTypeUpsert) ClearNillableInt32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableInt32)
+	u.SetNull(entfieldtype.FieldNillableInt32)
 	return u
 }
 
 // SetNillableInt64 sets the "nillable_int64" field.
 func (u *FieldTypeUpsert) SetNillableInt64(v int64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableInt64, v)
+	u.Set(entfieldtype.FieldNillableInt64, v)
 	return u
 }
 
 // UpdateNillableInt64 sets the "nillable_int64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableInt64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableInt64)
+	u.SetExcluded(entfieldtype.FieldNillableInt64)
 	return u
 }
 
 // AddNillableInt64 adds v to the "nillable_int64" field.
 func (u *FieldTypeUpsert) AddNillableInt64(v int64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldNillableInt64, v)
+	u.Add(entfieldtype.FieldNillableInt64, v)
 	return u
 }
 
 // ClearNillableInt64 clears the value of the "nillable_int64" field.
 func (u *FieldTypeUpsert) ClearNillableInt64() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableInt64)
+	u.SetNull(entfieldtype.FieldNillableInt64)
 	return u
 }
 
 // SetValidateOptionalInt32 sets the "validate_optional_int32" field.
 func (u *FieldTypeUpsert) SetValidateOptionalInt32(v int32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldValidateOptionalInt32, v)
+	u.Set(entfieldtype.FieldValidateOptionalInt32, v)
 	return u
 }
 
 // UpdateValidateOptionalInt32 sets the "validate_optional_int32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateValidateOptionalInt32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldValidateOptionalInt32)
+	u.SetExcluded(entfieldtype.FieldValidateOptionalInt32)
 	return u
 }
 
 // AddValidateOptionalInt32 adds v to the "validate_optional_int32" field.
 func (u *FieldTypeUpsert) AddValidateOptionalInt32(v int32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldValidateOptionalInt32, v)
+	u.Add(entfieldtype.FieldValidateOptionalInt32, v)
 	return u
 }
 
 // ClearValidateOptionalInt32 clears the value of the "validate_optional_int32" field.
 func (u *FieldTypeUpsert) ClearValidateOptionalInt32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldValidateOptionalInt32)
+	u.SetNull(entfieldtype.FieldValidateOptionalInt32)
 	return u
 }
 
 // SetOptionalUint sets the "optional_uint" field.
 func (u *FieldTypeUpsert) SetOptionalUint(v uint) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUint, v)
+	u.Set(entfieldtype.FieldOptionalUint, v)
 	return u
 }
 
 // UpdateOptionalUint sets the "optional_uint" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUint() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUint)
+	u.SetExcluded(entfieldtype.FieldOptionalUint)
 	return u
 }
 
 // AddOptionalUint adds v to the "optional_uint" field.
 func (u *FieldTypeUpsert) AddOptionalUint(v uint) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalUint, v)
+	u.Add(entfieldtype.FieldOptionalUint, v)
 	return u
 }
 
 // ClearOptionalUint clears the value of the "optional_uint" field.
 func (u *FieldTypeUpsert) ClearOptionalUint() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUint)
+	u.SetNull(entfieldtype.FieldOptionalUint)
 	return u
 }
 
 // SetOptionalUint8 sets the "optional_uint8" field.
 func (u *FieldTypeUpsert) SetOptionalUint8(v uint8) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUint8, v)
+	u.Set(entfieldtype.FieldOptionalUint8, v)
 	return u
 }
 
 // UpdateOptionalUint8 sets the "optional_uint8" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUint8() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUint8)
+	u.SetExcluded(entfieldtype.FieldOptionalUint8)
 	return u
 }
 
 // AddOptionalUint8 adds v to the "optional_uint8" field.
 func (u *FieldTypeUpsert) AddOptionalUint8(v uint8) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalUint8, v)
+	u.Add(entfieldtype.FieldOptionalUint8, v)
 	return u
 }
 
 // ClearOptionalUint8 clears the value of the "optional_uint8" field.
 func (u *FieldTypeUpsert) ClearOptionalUint8() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUint8)
+	u.SetNull(entfieldtype.FieldOptionalUint8)
 	return u
 }
 
 // SetOptionalUint16 sets the "optional_uint16" field.
 func (u *FieldTypeUpsert) SetOptionalUint16(v uint16) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUint16, v)
+	u.Set(entfieldtype.FieldOptionalUint16, v)
 	return u
 }
 
 // UpdateOptionalUint16 sets the "optional_uint16" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUint16() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUint16)
+	u.SetExcluded(entfieldtype.FieldOptionalUint16)
 	return u
 }
 
 // AddOptionalUint16 adds v to the "optional_uint16" field.
 func (u *FieldTypeUpsert) AddOptionalUint16(v uint16) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalUint16, v)
+	u.Add(entfieldtype.FieldOptionalUint16, v)
 	return u
 }
 
 // ClearOptionalUint16 clears the value of the "optional_uint16" field.
 func (u *FieldTypeUpsert) ClearOptionalUint16() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUint16)
+	u.SetNull(entfieldtype.FieldOptionalUint16)
 	return u
 }
 
 // SetOptionalUint32 sets the "optional_uint32" field.
 func (u *FieldTypeUpsert) SetOptionalUint32(v uint32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUint32, v)
+	u.Set(entfieldtype.FieldOptionalUint32, v)
 	return u
 }
 
 // UpdateOptionalUint32 sets the "optional_uint32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUint32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUint32)
+	u.SetExcluded(entfieldtype.FieldOptionalUint32)
 	return u
 }
 
 // AddOptionalUint32 adds v to the "optional_uint32" field.
 func (u *FieldTypeUpsert) AddOptionalUint32(v uint32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalUint32, v)
+	u.Add(entfieldtype.FieldOptionalUint32, v)
 	return u
 }
 
 // ClearOptionalUint32 clears the value of the "optional_uint32" field.
 func (u *FieldTypeUpsert) ClearOptionalUint32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUint32)
+	u.SetNull(entfieldtype.FieldOptionalUint32)
 	return u
 }
 
 // SetOptionalUint64 sets the "optional_uint64" field.
 func (u *FieldTypeUpsert) SetOptionalUint64(v uint64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUint64, v)
+	u.Set(entfieldtype.FieldOptionalUint64, v)
 	return u
 }
 
 // UpdateOptionalUint64 sets the "optional_uint64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUint64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUint64)
+	u.SetExcluded(entfieldtype.FieldOptionalUint64)
 	return u
 }
 
 // AddOptionalUint64 adds v to the "optional_uint64" field.
 func (u *FieldTypeUpsert) AddOptionalUint64(v uint64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalUint64, v)
+	u.Add(entfieldtype.FieldOptionalUint64, v)
 	return u
 }
 
 // ClearOptionalUint64 clears the value of the "optional_uint64" field.
 func (u *FieldTypeUpsert) ClearOptionalUint64() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUint64)
+	u.SetNull(entfieldtype.FieldOptionalUint64)
 	return u
 }
 
 // SetState sets the "state" field.
-func (u *FieldTypeUpsert) SetState(v fieldtype.State) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldState, v)
+func (u *FieldTypeUpsert) SetState(v entfieldtype.State) *FieldTypeUpsert {
+	u.Set(entfieldtype.FieldState, v)
 	return u
 }
 
 // UpdateState sets the "state" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateState() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldState)
+	u.SetExcluded(entfieldtype.FieldState)
 	return u
 }
 
 // ClearState clears the value of the "state" field.
 func (u *FieldTypeUpsert) ClearState() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldState)
+	u.SetNull(entfieldtype.FieldState)
 	return u
 }
 
 // SetOptionalFloat sets the "optional_float" field.
 func (u *FieldTypeUpsert) SetOptionalFloat(v float64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalFloat, v)
+	u.Set(entfieldtype.FieldOptionalFloat, v)
 	return u
 }
 
 // UpdateOptionalFloat sets the "optional_float" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalFloat() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalFloat)
+	u.SetExcluded(entfieldtype.FieldOptionalFloat)
 	return u
 }
 
 // AddOptionalFloat adds v to the "optional_float" field.
 func (u *FieldTypeUpsert) AddOptionalFloat(v float64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalFloat, v)
+	u.Add(entfieldtype.FieldOptionalFloat, v)
 	return u
 }
 
 // ClearOptionalFloat clears the value of the "optional_float" field.
 func (u *FieldTypeUpsert) ClearOptionalFloat() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalFloat)
+	u.SetNull(entfieldtype.FieldOptionalFloat)
 	return u
 }
 
 // SetOptionalFloat32 sets the "optional_float32" field.
 func (u *FieldTypeUpsert) SetOptionalFloat32(v float32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalFloat32, v)
+	u.Set(entfieldtype.FieldOptionalFloat32, v)
 	return u
 }
 
 // UpdateOptionalFloat32 sets the "optional_float32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalFloat32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalFloat32)
+	u.SetExcluded(entfieldtype.FieldOptionalFloat32)
 	return u
 }
 
 // AddOptionalFloat32 adds v to the "optional_float32" field.
 func (u *FieldTypeUpsert) AddOptionalFloat32(v float32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldOptionalFloat32, v)
+	u.Add(entfieldtype.FieldOptionalFloat32, v)
 	return u
 }
 
 // ClearOptionalFloat32 clears the value of the "optional_float32" field.
 func (u *FieldTypeUpsert) ClearOptionalFloat32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalFloat32)
+	u.SetNull(entfieldtype.FieldOptionalFloat32)
 	return u
 }
 
 // SetText sets the "text" field.
 func (u *FieldTypeUpsert) SetText(v string) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldText, v)
+	u.Set(entfieldtype.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateText() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldText)
+	u.SetExcluded(entfieldtype.FieldText)
 	return u
 }
 
 // ClearText clears the value of the "text" field.
 func (u *FieldTypeUpsert) ClearText() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldText)
+	u.SetNull(entfieldtype.FieldText)
 	return u
 }
 
 // SetDatetime sets the "datetime" field.
 func (u *FieldTypeUpsert) SetDatetime(v time.Time) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDatetime, v)
+	u.Set(entfieldtype.FieldDatetime, v)
 	return u
 }
 
 // UpdateDatetime sets the "datetime" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDatetime() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDatetime)
+	u.SetExcluded(entfieldtype.FieldDatetime)
 	return u
 }
 
 // ClearDatetime clears the value of the "datetime" field.
 func (u *FieldTypeUpsert) ClearDatetime() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldDatetime)
+	u.SetNull(entfieldtype.FieldDatetime)
 	return u
 }
 
 // SetDecimal sets the "decimal" field.
 func (u *FieldTypeUpsert) SetDecimal(v float64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDecimal, v)
+	u.Set(entfieldtype.FieldDecimal, v)
 	return u
 }
 
 // UpdateDecimal sets the "decimal" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDecimal() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDecimal)
+	u.SetExcluded(entfieldtype.FieldDecimal)
 	return u
 }
 
 // AddDecimal adds v to the "decimal" field.
 func (u *FieldTypeUpsert) AddDecimal(v float64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldDecimal, v)
+	u.Add(entfieldtype.FieldDecimal, v)
 	return u
 }
 
 // ClearDecimal clears the value of the "decimal" field.
 func (u *FieldTypeUpsert) ClearDecimal() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldDecimal)
+	u.SetNull(entfieldtype.FieldDecimal)
 	return u
 }
 
 // SetLinkOther sets the "link_other" field.
 func (u *FieldTypeUpsert) SetLinkOther(v *schema.Link) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldLinkOther, v)
+	u.Set(entfieldtype.FieldLinkOther, v)
 	return u
 }
 
 // UpdateLinkOther sets the "link_other" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateLinkOther() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldLinkOther)
+	u.SetExcluded(entfieldtype.FieldLinkOther)
 	return u
 }
 
 // ClearLinkOther clears the value of the "link_other" field.
 func (u *FieldTypeUpsert) ClearLinkOther() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldLinkOther)
+	u.SetNull(entfieldtype.FieldLinkOther)
 	return u
 }
 
 // SetLinkOtherFunc sets the "link_other_func" field.
 func (u *FieldTypeUpsert) SetLinkOtherFunc(v *schema.Link) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldLinkOtherFunc, v)
+	u.Set(entfieldtype.FieldLinkOtherFunc, v)
 	return u
 }
 
 // UpdateLinkOtherFunc sets the "link_other_func" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateLinkOtherFunc() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldLinkOtherFunc)
+	u.SetExcluded(entfieldtype.FieldLinkOtherFunc)
 	return u
 }
 
 // ClearLinkOtherFunc clears the value of the "link_other_func" field.
 func (u *FieldTypeUpsert) ClearLinkOtherFunc() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldLinkOtherFunc)
+	u.SetNull(entfieldtype.FieldLinkOtherFunc)
 	return u
 }
 
 // SetMac sets the "mac" field.
 func (u *FieldTypeUpsert) SetMac(v schema.Mac) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldMac, v)
+	u.Set(entfieldtype.FieldMac, v)
 	return u
 }
 
 // UpdateMac sets the "mac" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateMac() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldMac)
+	u.SetExcluded(entfieldtype.FieldMac)
 	return u
 }
 
 // ClearMac clears the value of the "mac" field.
 func (u *FieldTypeUpsert) ClearMac() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldMac)
+	u.SetNull(entfieldtype.FieldMac)
 	return u
 }
 
 // SetStringArray sets the "string_array" field.
 func (u *FieldTypeUpsert) SetStringArray(v schema.Strings) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldStringArray, v)
+	u.Set(entfieldtype.FieldStringArray, v)
 	return u
 }
 
 // UpdateStringArray sets the "string_array" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateStringArray() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldStringArray)
+	u.SetExcluded(entfieldtype.FieldStringArray)
 	return u
 }
 
 // ClearStringArray clears the value of the "string_array" field.
 func (u *FieldTypeUpsert) ClearStringArray() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldStringArray)
+	u.SetNull(entfieldtype.FieldStringArray)
 	return u
 }
 
 // SetPassword sets the "password" field.
 func (u *FieldTypeUpsert) SetPassword(v string) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldPassword, v)
+	u.Set(entfieldtype.FieldPassword, v)
 	return u
 }
 
 // UpdatePassword sets the "password" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdatePassword() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldPassword)
+	u.SetExcluded(entfieldtype.FieldPassword)
 	return u
 }
 
 // ClearPassword clears the value of the "password" field.
 func (u *FieldTypeUpsert) ClearPassword() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldPassword)
+	u.SetNull(entfieldtype.FieldPassword)
 	return u
 }
 
 // SetStringScanner sets the "string_scanner" field.
 func (u *FieldTypeUpsert) SetStringScanner(v schema.StringScanner) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldStringScanner, v)
+	u.Set(entfieldtype.FieldStringScanner, v)
 	return u
 }
 
 // UpdateStringScanner sets the "string_scanner" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateStringScanner() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldStringScanner)
+	u.SetExcluded(entfieldtype.FieldStringScanner)
 	return u
 }
 
 // ClearStringScanner clears the value of the "string_scanner" field.
 func (u *FieldTypeUpsert) ClearStringScanner() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldStringScanner)
+	u.SetNull(entfieldtype.FieldStringScanner)
 	return u
 }
 
 // SetDuration sets the "duration" field.
 func (u *FieldTypeUpsert) SetDuration(v time.Duration) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDuration, v)
+	u.Set(entfieldtype.FieldDuration, v)
 	return u
 }
 
 // UpdateDuration sets the "duration" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDuration() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDuration)
+	u.SetExcluded(entfieldtype.FieldDuration)
 	return u
 }
 
 // AddDuration adds v to the "duration" field.
 func (u *FieldTypeUpsert) AddDuration(v time.Duration) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldDuration, v)
+	u.Add(entfieldtype.FieldDuration, v)
 	return u
 }
 
 // ClearDuration clears the value of the "duration" field.
 func (u *FieldTypeUpsert) ClearDuration() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldDuration)
+	u.SetNull(entfieldtype.FieldDuration)
 	return u
 }
 
 // SetDir sets the "dir" field.
 func (u *FieldTypeUpsert) SetDir(v http.Dir) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDir, v)
+	u.Set(entfieldtype.FieldDir, v)
 	return u
 }
 
 // UpdateDir sets the "dir" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDir() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDir)
+	u.SetExcluded(entfieldtype.FieldDir)
 	return u
 }
 
 // SetNdir sets the "ndir" field.
 func (u *FieldTypeUpsert) SetNdir(v http.Dir) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNdir, v)
+	u.Set(entfieldtype.FieldNdir, v)
 	return u
 }
 
 // UpdateNdir sets the "ndir" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNdir() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNdir)
+	u.SetExcluded(entfieldtype.FieldNdir)
 	return u
 }
 
 // ClearNdir clears the value of the "ndir" field.
 func (u *FieldTypeUpsert) ClearNdir() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNdir)
+	u.SetNull(entfieldtype.FieldNdir)
 	return u
 }
 
 // SetStr sets the "str" field.
 func (u *FieldTypeUpsert) SetStr(v sql.NullString) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldStr, v)
+	u.Set(entfieldtype.FieldStr, v)
 	return u
 }
 
 // UpdateStr sets the "str" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateStr() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldStr)
+	u.SetExcluded(entfieldtype.FieldStr)
 	return u
 }
 
 // ClearStr clears the value of the "str" field.
 func (u *FieldTypeUpsert) ClearStr() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldStr)
+	u.SetNull(entfieldtype.FieldStr)
 	return u
 }
 
 // SetNullStr sets the "null_str" field.
 func (u *FieldTypeUpsert) SetNullStr(v *sql.NullString) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNullStr, v)
+	u.Set(entfieldtype.FieldNullStr, v)
 	return u
 }
 
 // UpdateNullStr sets the "null_str" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNullStr() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNullStr)
+	u.SetExcluded(entfieldtype.FieldNullStr)
 	return u
 }
 
 // ClearNullStr clears the value of the "null_str" field.
 func (u *FieldTypeUpsert) ClearNullStr() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNullStr)
+	u.SetNull(entfieldtype.FieldNullStr)
 	return u
 }
 
 // SetLink sets the "link" field.
 func (u *FieldTypeUpsert) SetLink(v schema.Link) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldLink, v)
+	u.Set(entfieldtype.FieldLink, v)
 	return u
 }
 
 // UpdateLink sets the "link" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateLink() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldLink)
+	u.SetExcluded(entfieldtype.FieldLink)
 	return u
 }
 
 // ClearLink clears the value of the "link" field.
 func (u *FieldTypeUpsert) ClearLink() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldLink)
+	u.SetNull(entfieldtype.FieldLink)
 	return u
 }
 
 // SetNullLink sets the "null_link" field.
 func (u *FieldTypeUpsert) SetNullLink(v *schema.Link) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNullLink, v)
+	u.Set(entfieldtype.FieldNullLink, v)
 	return u
 }
 
 // UpdateNullLink sets the "null_link" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNullLink() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNullLink)
+	u.SetExcluded(entfieldtype.FieldNullLink)
 	return u
 }
 
 // ClearNullLink clears the value of the "null_link" field.
 func (u *FieldTypeUpsert) ClearNullLink() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNullLink)
+	u.SetNull(entfieldtype.FieldNullLink)
 	return u
 }
 
 // SetActive sets the "active" field.
 func (u *FieldTypeUpsert) SetActive(v schema.Status) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldActive, v)
+	u.Set(entfieldtype.FieldActive, v)
 	return u
 }
 
 // UpdateActive sets the "active" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateActive() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldActive)
+	u.SetExcluded(entfieldtype.FieldActive)
 	return u
 }
 
 // ClearActive clears the value of the "active" field.
 func (u *FieldTypeUpsert) ClearActive() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldActive)
+	u.SetNull(entfieldtype.FieldActive)
 	return u
 }
 
 // SetNullActive sets the "null_active" field.
 func (u *FieldTypeUpsert) SetNullActive(v schema.Status) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNullActive, v)
+	u.Set(entfieldtype.FieldNullActive, v)
 	return u
 }
 
 // UpdateNullActive sets the "null_active" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNullActive() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNullActive)
+	u.SetExcluded(entfieldtype.FieldNullActive)
 	return u
 }
 
 // ClearNullActive clears the value of the "null_active" field.
 func (u *FieldTypeUpsert) ClearNullActive() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNullActive)
+	u.SetNull(entfieldtype.FieldNullActive)
 	return u
 }
 
 // SetDeleted sets the "deleted" field.
 func (u *FieldTypeUpsert) SetDeleted(v *sql.NullBool) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDeleted, v)
+	u.Set(entfieldtype.FieldDeleted, v)
 	return u
 }
 
 // UpdateDeleted sets the "deleted" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDeleted() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDeleted)
+	u.SetExcluded(entfieldtype.FieldDeleted)
 	return u
 }
 
 // ClearDeleted clears the value of the "deleted" field.
 func (u *FieldTypeUpsert) ClearDeleted() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldDeleted)
+	u.SetNull(entfieldtype.FieldDeleted)
 	return u
 }
 
 // SetDeletedAt sets the "deleted_at" field.
 func (u *FieldTypeUpsert) SetDeletedAt(v *sql.NullTime) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldDeletedAt, v)
+	u.Set(entfieldtype.FieldDeletedAt, v)
 	return u
 }
 
 // UpdateDeletedAt sets the "deleted_at" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateDeletedAt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldDeletedAt)
+	u.SetExcluded(entfieldtype.FieldDeletedAt)
 	return u
 }
 
 // ClearDeletedAt clears the value of the "deleted_at" field.
 func (u *FieldTypeUpsert) ClearDeletedAt() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldDeletedAt)
+	u.SetNull(entfieldtype.FieldDeletedAt)
 	return u
 }
 
 // SetRawData sets the "raw_data" field.
 func (u *FieldTypeUpsert) SetRawData(v []byte) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldRawData, v)
+	u.Set(entfieldtype.FieldRawData, v)
 	return u
 }
 
 // UpdateRawData sets the "raw_data" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateRawData() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldRawData)
+	u.SetExcluded(entfieldtype.FieldRawData)
 	return u
 }
 
 // ClearRawData clears the value of the "raw_data" field.
 func (u *FieldTypeUpsert) ClearRawData() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldRawData)
+	u.SetNull(entfieldtype.FieldRawData)
 	return u
 }
 
 // SetSensitive sets the "sensitive" field.
 func (u *FieldTypeUpsert) SetSensitive(v []byte) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSensitive, v)
+	u.Set(entfieldtype.FieldSensitive, v)
 	return u
 }
 
 // UpdateSensitive sets the "sensitive" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSensitive() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSensitive)
+	u.SetExcluded(entfieldtype.FieldSensitive)
 	return u
 }
 
 // ClearSensitive clears the value of the "sensitive" field.
 func (u *FieldTypeUpsert) ClearSensitive() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSensitive)
+	u.SetNull(entfieldtype.FieldSensitive)
 	return u
 }
 
 // SetIp sets the "ip" field.
 func (u *FieldTypeUpsert) SetIp(v net.IP) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldIp, v)
+	u.Set(entfieldtype.FieldIp, v)
 	return u
 }
 
 // UpdateIp sets the "ip" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateIp() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldIp)
+	u.SetExcluded(entfieldtype.FieldIp)
 	return u
 }
 
 // ClearIp clears the value of the "ip" field.
 func (u *FieldTypeUpsert) ClearIp() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldIp)
+	u.SetNull(entfieldtype.FieldIp)
 	return u
 }
 
 // SetNullInt64 sets the "null_int64" field.
 func (u *FieldTypeUpsert) SetNullInt64(v *sql.NullInt64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNullInt64, v)
+	u.Set(entfieldtype.FieldNullInt64, v)
 	return u
 }
 
 // UpdateNullInt64 sets the "null_int64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNullInt64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNullInt64)
+	u.SetExcluded(entfieldtype.FieldNullInt64)
 	return u
 }
 
 // ClearNullInt64 clears the value of the "null_int64" field.
 func (u *FieldTypeUpsert) ClearNullInt64() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNullInt64)
+	u.SetNull(entfieldtype.FieldNullInt64)
 	return u
 }
 
 // SetSchemaInt sets the "schema_int" field.
 func (u *FieldTypeUpsert) SetSchemaInt(v schema.Int) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSchemaInt, v)
+	u.Set(entfieldtype.FieldSchemaInt, v)
 	return u
 }
 
 // UpdateSchemaInt sets the "schema_int" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSchemaInt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSchemaInt)
+	u.SetExcluded(entfieldtype.FieldSchemaInt)
 	return u
 }
 
 // AddSchemaInt adds v to the "schema_int" field.
 func (u *FieldTypeUpsert) AddSchemaInt(v schema.Int) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldSchemaInt, v)
+	u.Add(entfieldtype.FieldSchemaInt, v)
 	return u
 }
 
 // ClearSchemaInt clears the value of the "schema_int" field.
 func (u *FieldTypeUpsert) ClearSchemaInt() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSchemaInt)
+	u.SetNull(entfieldtype.FieldSchemaInt)
 	return u
 }
 
 // SetSchemaInt8 sets the "schema_int8" field.
 func (u *FieldTypeUpsert) SetSchemaInt8(v schema.Int8) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSchemaInt8, v)
+	u.Set(entfieldtype.FieldSchemaInt8, v)
 	return u
 }
 
 // UpdateSchemaInt8 sets the "schema_int8" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSchemaInt8() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSchemaInt8)
+	u.SetExcluded(entfieldtype.FieldSchemaInt8)
 	return u
 }
 
 // AddSchemaInt8 adds v to the "schema_int8" field.
 func (u *FieldTypeUpsert) AddSchemaInt8(v schema.Int8) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldSchemaInt8, v)
+	u.Add(entfieldtype.FieldSchemaInt8, v)
 	return u
 }
 
 // ClearSchemaInt8 clears the value of the "schema_int8" field.
 func (u *FieldTypeUpsert) ClearSchemaInt8() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSchemaInt8)
+	u.SetNull(entfieldtype.FieldSchemaInt8)
 	return u
 }
 
 // SetSchemaInt64 sets the "schema_int64" field.
 func (u *FieldTypeUpsert) SetSchemaInt64(v schema.Int64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSchemaInt64, v)
+	u.Set(entfieldtype.FieldSchemaInt64, v)
 	return u
 }
 
 // UpdateSchemaInt64 sets the "schema_int64" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSchemaInt64() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSchemaInt64)
+	u.SetExcluded(entfieldtype.FieldSchemaInt64)
 	return u
 }
 
 // AddSchemaInt64 adds v to the "schema_int64" field.
 func (u *FieldTypeUpsert) AddSchemaInt64(v schema.Int64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldSchemaInt64, v)
+	u.Add(entfieldtype.FieldSchemaInt64, v)
 	return u
 }
 
 // ClearSchemaInt64 clears the value of the "schema_int64" field.
 func (u *FieldTypeUpsert) ClearSchemaInt64() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSchemaInt64)
+	u.SetNull(entfieldtype.FieldSchemaInt64)
 	return u
 }
 
 // SetSchemaFloat sets the "schema_float" field.
 func (u *FieldTypeUpsert) SetSchemaFloat(v schema.Float64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSchemaFloat, v)
+	u.Set(entfieldtype.FieldSchemaFloat, v)
 	return u
 }
 
 // UpdateSchemaFloat sets the "schema_float" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSchemaFloat() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSchemaFloat)
+	u.SetExcluded(entfieldtype.FieldSchemaFloat)
 	return u
 }
 
 // AddSchemaFloat adds v to the "schema_float" field.
 func (u *FieldTypeUpsert) AddSchemaFloat(v schema.Float64) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldSchemaFloat, v)
+	u.Add(entfieldtype.FieldSchemaFloat, v)
 	return u
 }
 
 // ClearSchemaFloat clears the value of the "schema_float" field.
 func (u *FieldTypeUpsert) ClearSchemaFloat() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSchemaFloat)
+	u.SetNull(entfieldtype.FieldSchemaFloat)
 	return u
 }
 
 // SetSchemaFloat32 sets the "schema_float32" field.
 func (u *FieldTypeUpsert) SetSchemaFloat32(v schema.Float32) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldSchemaFloat32, v)
+	u.Set(entfieldtype.FieldSchemaFloat32, v)
 	return u
 }
 
 // UpdateSchemaFloat32 sets the "schema_float32" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateSchemaFloat32() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldSchemaFloat32)
+	u.SetExcluded(entfieldtype.FieldSchemaFloat32)
 	return u
 }
 
 // AddSchemaFloat32 adds v to the "schema_float32" field.
 func (u *FieldTypeUpsert) AddSchemaFloat32(v schema.Float32) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldSchemaFloat32, v)
+	u.Add(entfieldtype.FieldSchemaFloat32, v)
 	return u
 }
 
 // ClearSchemaFloat32 clears the value of the "schema_float32" field.
 func (u *FieldTypeUpsert) ClearSchemaFloat32() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldSchemaFloat32)
+	u.SetNull(entfieldtype.FieldSchemaFloat32)
 	return u
 }
 
 // SetNullFloat sets the "null_float" field.
 func (u *FieldTypeUpsert) SetNullFloat(v *sql.NullFloat64) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNullFloat, v)
+	u.Set(entfieldtype.FieldNullFloat, v)
 	return u
 }
 
 // UpdateNullFloat sets the "null_float" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNullFloat() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNullFloat)
+	u.SetExcluded(entfieldtype.FieldNullFloat)
 	return u
 }
 
 // ClearNullFloat clears the value of the "null_float" field.
 func (u *FieldTypeUpsert) ClearNullFloat() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNullFloat)
+	u.SetNull(entfieldtype.FieldNullFloat)
 	return u
 }
 
 // SetRole sets the "role" field.
 func (u *FieldTypeUpsert) SetRole(v role.Role) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldRole, v)
+	u.Set(entfieldtype.FieldRole, v)
 	return u
 }
 
 // UpdateRole sets the "role" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateRole() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldRole)
+	u.SetExcluded(entfieldtype.FieldRole)
 	return u
 }
 
 // SetPriority sets the "priority" field.
 func (u *FieldTypeUpsert) SetPriority(v role.Priority) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldPriority, v)
+	u.Set(entfieldtype.FieldPriority, v)
 	return u
 }
 
 // UpdatePriority sets the "priority" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdatePriority() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldPriority)
+	u.SetExcluded(entfieldtype.FieldPriority)
 	return u
 }
 
 // ClearPriority clears the value of the "priority" field.
 func (u *FieldTypeUpsert) ClearPriority() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldPriority)
+	u.SetNull(entfieldtype.FieldPriority)
 	return u
 }
 
 // SetOptionalUuid sets the "optional_uuid" field.
 func (u *FieldTypeUpsert) SetOptionalUuid(v uuid.UUID) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldOptionalUuid, v)
+	u.Set(entfieldtype.FieldOptionalUuid, v)
 	return u
 }
 
 // UpdateOptionalUuid sets the "optional_uuid" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateOptionalUuid() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldOptionalUuid)
+	u.SetExcluded(entfieldtype.FieldOptionalUuid)
 	return u
 }
 
 // ClearOptionalUuid clears the value of the "optional_uuid" field.
 func (u *FieldTypeUpsert) ClearOptionalUuid() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldOptionalUuid)
+	u.SetNull(entfieldtype.FieldOptionalUuid)
 	return u
 }
 
 // SetNillableUuid sets the "nillable_uuid" field.
 func (u *FieldTypeUpsert) SetNillableUuid(v uuid.UUID) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNillableUuid, v)
+	u.Set(entfieldtype.FieldNillableUuid, v)
 	return u
 }
 
 // UpdateNillableUuid sets the "nillable_uuid" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNillableUuid() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNillableUuid)
+	u.SetExcluded(entfieldtype.FieldNillableUuid)
 	return u
 }
 
 // ClearNillableUuid clears the value of the "nillable_uuid" field.
 func (u *FieldTypeUpsert) ClearNillableUuid() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNillableUuid)
+	u.SetNull(entfieldtype.FieldNillableUuid)
 	return u
 }
 
 // SetStrings sets the "strings" field.
 func (u *FieldTypeUpsert) SetStrings(v []string) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldStrings, v)
+	u.Set(entfieldtype.FieldStrings, v)
 	return u
 }
 
 // UpdateStrings sets the "strings" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateStrings() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldStrings)
+	u.SetExcluded(entfieldtype.FieldStrings)
 	return u
 }
 
 // ClearStrings clears the value of the "strings" field.
 func (u *FieldTypeUpsert) ClearStrings() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldStrings)
+	u.SetNull(entfieldtype.FieldStrings)
 	return u
 }
 
 // SetPair sets the "pair" field.
 func (u *FieldTypeUpsert) SetPair(v schema.Pair) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldPair, v)
+	u.Set(entfieldtype.FieldPair, v)
 	return u
 }
 
 // UpdatePair sets the "pair" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdatePair() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldPair)
+	u.SetExcluded(entfieldtype.FieldPair)
 	return u
 }
 
 // SetNilPair sets the "nil_pair" field.
 func (u *FieldTypeUpsert) SetNilPair(v *schema.Pair) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldNilPair, v)
+	u.Set(entfieldtype.FieldNilPair, v)
 	return u
 }
 
 // UpdateNilPair sets the "nil_pair" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateNilPair() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldNilPair)
+	u.SetExcluded(entfieldtype.FieldNilPair)
 	return u
 }
 
 // ClearNilPair clears the value of the "nil_pair" field.
 func (u *FieldTypeUpsert) ClearNilPair() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldNilPair)
+	u.SetNull(entfieldtype.FieldNilPair)
 	return u
 }
 
 // SetVstring sets the "vstring" field.
 func (u *FieldTypeUpsert) SetVstring(v schema.VString) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldVstring, v)
+	u.Set(entfieldtype.FieldVstring, v)
 	return u
 }
 
 // UpdateVstring sets the "vstring" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateVstring() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldVstring)
+	u.SetExcluded(entfieldtype.FieldVstring)
 	return u
 }
 
 // SetTriple sets the "triple" field.
 func (u *FieldTypeUpsert) SetTriple(v schema.Triple) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldTriple, v)
+	u.Set(entfieldtype.FieldTriple, v)
 	return u
 }
 
 // UpdateTriple sets the "triple" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateTriple() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldTriple)
+	u.SetExcluded(entfieldtype.FieldTriple)
 	return u
 }
 
 // SetBigInt sets the "big_int" field.
 func (u *FieldTypeUpsert) SetBigInt(v schema.BigInt) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldBigInt, v)
+	u.Set(entfieldtype.FieldBigInt, v)
 	return u
 }
 
 // UpdateBigInt sets the "big_int" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdateBigInt() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldBigInt)
+	u.SetExcluded(entfieldtype.FieldBigInt)
 	return u
 }
 
 // AddBigInt adds v to the "big_int" field.
 func (u *FieldTypeUpsert) AddBigInt(v schema.BigInt) *FieldTypeUpsert {
-	u.Add(fieldtype.FieldBigInt, v)
+	u.Add(entfieldtype.FieldBigInt, v)
 	return u
 }
 
 // ClearBigInt clears the value of the "big_int" field.
 func (u *FieldTypeUpsert) ClearBigInt() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldBigInt)
+	u.SetNull(entfieldtype.FieldBigInt)
 	return u
 }
 
 // SetPasswordOther sets the "password_other" field.
 func (u *FieldTypeUpsert) SetPasswordOther(v schema.Password) *FieldTypeUpsert {
-	u.Set(fieldtype.FieldPasswordOther, v)
+	u.Set(entfieldtype.FieldPasswordOther, v)
 	return u
 }
 
 // UpdatePasswordOther sets the "password_other" field to the value that was provided on create.
 func (u *FieldTypeUpsert) UpdatePasswordOther() *FieldTypeUpsert {
-	u.SetExcluded(fieldtype.FieldPasswordOther)
+	u.SetExcluded(entfieldtype.FieldPasswordOther)
 	return u
 }
 
 // ClearPasswordOther clears the value of the "password_other" field.
 func (u *FieldTypeUpsert) ClearPasswordOther() *FieldTypeUpsert {
-	u.SetNull(fieldtype.FieldPasswordOther)
+	u.SetNull(entfieldtype.FieldPasswordOther)
 	return u
 }
 
@@ -3197,7 +3197,7 @@ func (u *FieldTypeUpsertOne) ClearOptionalUint64() *FieldTypeUpsertOne {
 }
 
 // SetState sets the "state" field.
-func (u *FieldTypeUpsertOne) SetState(v fieldtype.State) *FieldTypeUpsertOne {
+func (u *FieldTypeUpsertOne) SetState(v entfieldtype.State) *FieldTypeUpsertOne {
 	return u.Update(func(s *FieldTypeUpsert) {
 		s.SetState(v)
 	})
@@ -4913,7 +4913,7 @@ func (u *FieldTypeUpsertBulk) ClearOptionalUint64() *FieldTypeUpsertBulk {
 }
 
 // SetState sets the "state" field.
-func (u *FieldTypeUpsertBulk) SetState(v fieldtype.State) *FieldTypeUpsertBulk {
+func (u *FieldTypeUpsertBulk) SetState(v entfieldtype.State) *FieldTypeUpsertBulk {
 	return u.Update(func(s *FieldTypeUpsert) {
 		s.SetState(v)
 	})

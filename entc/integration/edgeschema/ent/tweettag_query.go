@@ -16,9 +16,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -26,7 +26,7 @@ import (
 type TweetTagQuery struct {
 	config
 	ctx        *QueryContext
-	order      []tweettag.OrderOption
+	order      []enttweettag.OrderOption
 	inters     []Interceptor
 	predicates []predicate.TweetTag
 	withTag    *TagQuery
@@ -62,7 +62,7 @@ func (_q *TweetTagQuery) Unique(unique bool) *TweetTagQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TweetTagQuery) Order(o ...tweettag.OrderOption) *TweetTagQuery {
+func (_q *TweetTagQuery) Order(o ...enttweettag.OrderOption) *TweetTagQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *TweetTagQuery) QueryTag() *TagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweettag.Table, tweettag.FieldId, selector),
-			sqlgraph.To(tag.Table, tag.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tweettag.TagTable, tweettag.TagColumn),
+			sqlgraph.From(enttweettag.Table, enttweettag.FieldId, selector),
+			sqlgraph.To(enttag.Table, enttag.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttweettag.TagTable, enttweettag.TagColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *TweetTagQuery) QueryTweet() *TweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tweettag.Table, tweettag.FieldId, selector),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tweettag.TweetTable, tweettag.TweetColumn),
+			sqlgraph.From(enttweettag.Table, enttweettag.FieldId, selector),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttweettag.TweetTable, enttweettag.TweetColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,7 +119,7 @@ func (_q *TweetTagQuery) First(ctx context.Context) (*TweetTag, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tweettag.Label}
+		return nil, &NotFoundError{enttweettag.Label}
 	}
 	return nodes[0], nil
 }
@@ -141,7 +141,7 @@ func (_q *TweetTagQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) 
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tweettag.Label}
+		err = &NotFoundError{enttweettag.Label}
 		return
 	}
 	return ids[0], nil
@@ -168,9 +168,9 @@ func (_q *TweetTagQuery) Only(ctx context.Context) (*TweetTag, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tweettag.Label}
+		return nil, &NotFoundError{enttweettag.Label}
 	default:
-		return nil, &NotSingularError{tweettag.Label}
+		return nil, &NotSingularError{enttweettag.Label}
 	}
 }
 
@@ -195,9 +195,9 @@ func (_q *TweetTagQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tweettag.Label}
+		err = &NotFoundError{enttweettag.Label}
 	default:
-		err = &NotSingularError{tweettag.Label}
+		err = &NotSingularError{enttweettag.Label}
 	}
 	return
 }
@@ -236,7 +236,7 @@ func (_q *TweetTagQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tweettag.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttweettag.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -300,7 +300,7 @@ func (_q *TweetTagQuery) Clone() *TweetTagQuery {
 	return &TweetTagQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]tweettag.OrderOption{}, _q.order...),
+		order:      append([]enttweettag.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.TweetTag{}, _q.predicates...),
 		withTag:    _q.withTag.Clone(),
@@ -344,14 +344,14 @@ func (_q *TweetTagQuery) WithTweet(opts ...func(*TweetQuery)) *TweetTagQuery {
 //	}
 //
 //	client.TweetTag.Query().
-//		GroupBy(tweettag.FieldAddedAt).
+//		GroupBy(enttweettag.FieldAddedAt).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TweetTagQuery) GroupBy(field string, fields ...string) *TweetTagGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TweetTagGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tweettag.Label
+	grbuild.label = enttweettag.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -366,12 +366,12 @@ func (_q *TweetTagQuery) GroupBy(field string, fields ...string) *TweetTagGroupB
 //	}
 //
 //	client.TweetTag.Query().
-//		Select(tweettag.FieldAddedAt).
+//		Select(enttweettag.FieldAddedAt).
 //		Scan(ctx, &v)
 func (_q *TweetTagQuery) Select(fields ...string) *TweetTagSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TweetTagSelect{TweetTagQuery: _q}
-	sbuild.label = tweettag.Label
+	sbuild.label = enttweettag.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -393,7 +393,7 @@ func (_q *TweetTagQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tweettag.ValidColumn(f) {
+		if !enttweettag.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -462,7 +462,7 @@ func (_q *TweetTagQuery) loadTag(ctx context.Context, query *TagQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(tag.IdIn(ids...))
+	query.Where(enttag.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -491,7 +491,7 @@ func (_q *TweetTagQuery) loadTweet(ctx context.Context, query *TweetQuery, nodes
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(tweet.IdIn(ids...))
+	query.Where(enttweet.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -518,7 +518,7 @@ func (_q *TweetTagQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TweetTagQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tweettag.Table, tweettag.Columns, sqlgraph.NewFieldSpec(tweettag.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(enttweettag.Table, enttweettag.Columns, sqlgraph.NewFieldSpec(enttweettag.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -527,17 +527,17 @@ func (_q *TweetTagQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tweettag.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttweettag.FieldId)
 		for i := range fields {
-			if fields[i] != tweettag.FieldId {
+			if fields[i] != enttweettag.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withTag != nil {
-			_spec.Node.AddColumnOnce(tweettag.FieldTagId)
+			_spec.Node.AddColumnOnce(enttweettag.FieldTagId)
 		}
 		if _q.withTweet != nil {
-			_spec.Node.AddColumnOnce(tweettag.FieldTweetId)
+			_spec.Node.AddColumnOnce(enttweettag.FieldTweetId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -565,10 +565,10 @@ func (_q *TweetTagQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TweetTagQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tweettag.Table)
+	t1 := builder.Table(enttweettag.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tweettag.Columns
+		columns = enttweettag.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

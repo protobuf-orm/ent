@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -89,7 +89,7 @@ func (_c *MixinIdCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *MixinIdCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := mixinid.DefaultId()
+		v := entmixinid.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -138,7 +138,7 @@ func (_c *MixinIdCreate) sqlSave(ctx context.Context) (*MixinId, error) {
 func (_c *MixinIdCreate) createSpec() (*MixinId, *sqlgraph.CreateSpec) {
 	var (
 		_node = &MixinId{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(mixinid.Table, sqlgraph.NewFieldSpec(mixinid.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entmixinid.Table, sqlgraph.NewFieldSpec(entmixinid.FieldId, field.TypeUuid))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -146,11 +146,11 @@ func (_c *MixinIdCreate) createSpec() (*MixinId, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.SomeField(); ok {
-		_spec.SetField(mixinid.FieldSomeField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldSomeField, field.TypeString, value)
 		_node.SomeField = value
 	}
 	if value, ok := _c.mutation.MixinField(); ok {
-		_spec.SetField(mixinid.FieldMixinField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldMixinField, field.TypeString, value)
 		_node.MixinField = value
 	}
 	return _node, _spec
@@ -207,25 +207,25 @@ type (
 
 // SetSomeField sets the "some_field" field.
 func (u *MixinIdUpsert) SetSomeField(v string) *MixinIdUpsert {
-	u.Set(mixinid.FieldSomeField, v)
+	u.Set(entmixinid.FieldSomeField, v)
 	return u
 }
 
 // UpdateSomeField sets the "some_field" field to the value that was provided on create.
 func (u *MixinIdUpsert) UpdateSomeField() *MixinIdUpsert {
-	u.SetExcluded(mixinid.FieldSomeField)
+	u.SetExcluded(entmixinid.FieldSomeField)
 	return u
 }
 
 // SetMixinField sets the "mixin_field" field.
 func (u *MixinIdUpsert) SetMixinField(v string) *MixinIdUpsert {
-	u.Set(mixinid.FieldMixinField, v)
+	u.Set(entmixinid.FieldMixinField, v)
 	return u
 }
 
 // UpdateMixinField sets the "mixin_field" field to the value that was provided on create.
 func (u *MixinIdUpsert) UpdateMixinField() *MixinIdUpsert {
-	u.SetExcluded(mixinid.FieldMixinField)
+	u.SetExcluded(entmixinid.FieldMixinField)
 	return u
 }
 
@@ -236,7 +236,7 @@ func (u *MixinIdUpsert) UpdateMixinField() *MixinIdUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(mixinid.FieldId)
+//				u.SetIgnore(entmixinid.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -244,7 +244,7 @@ func (u *MixinIdUpsertOne) UpdateNewValues() *MixinIdUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(mixinid.FieldId)
+			s.SetIgnore(entmixinid.FieldId)
 		}
 	}))
 	return u
@@ -477,7 +477,7 @@ type MixinIdUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(mixinid.FieldId)
+//				u.SetIgnore(entmixinid.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -486,7 +486,7 @@ func (u *MixinIdUpsertBulk) UpdateNewValues() *MixinIdUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(mixinid.FieldId)
+				s.SetIgnore(entmixinid.FieldId)
 			}
 		}
 	}))

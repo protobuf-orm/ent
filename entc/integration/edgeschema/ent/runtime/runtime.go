@@ -11,18 +11,18 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entroleuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/roleuser"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entusergroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usergroup"
+	entusertweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/usertweet"
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/privacy"
@@ -36,28 +36,28 @@ func init() {
 	_ = attachedfileFields
 	// attachedfileDescAttachTime is the schema descriptor for attach_time field.
 	attachedfileDescAttachTime := attachedfileFields[0].Descriptor()
-	// attachedfile.DefaultAttachTime holds the default value on creation for the attach_time field.
-	attachedfile.DefaultAttachTime = attachedfileDescAttachTime.Default.(func() time.Time)
+	// entattachedfile.DefaultAttachTime holds the default value on creation for the attach_time field.
+	entattachedfile.DefaultAttachTime = attachedfileDescAttachTime.Default.(func() time.Time)
 	friendshipFields := schema.Friendship{}.Fields()
 	_ = friendshipFields
 	// friendshipDescWeight is the schema descriptor for weight field.
 	friendshipDescWeight := friendshipFields[0].Descriptor()
-	// friendship.DefaultWeight holds the default value on creation for the weight field.
-	friendship.DefaultWeight = friendshipDescWeight.Default.(int)
+	// entfriendship.DefaultWeight holds the default value on creation for the weight field.
+	entfriendship.DefaultWeight = friendshipDescWeight.Default.(int)
 	// friendshipDescCreatedAt is the schema descriptor for created_at field.
 	friendshipDescCreatedAt := friendshipFields[1].Descriptor()
-	// friendship.DefaultCreatedAt holds the default value on creation for the created_at field.
-	friendship.DefaultCreatedAt = friendshipDescCreatedAt.Default.(func() time.Time)
+	// entfriendship.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entfriendship.DefaultCreatedAt = friendshipDescCreatedAt.Default.(func() time.Time)
 	groupFields := schema.Group{}.Fields()
 	_ = groupFields
 	// groupDescName is the schema descriptor for name field.
 	groupDescName := groupFields[0].Descriptor()
-	// group.DefaultName holds the default value on creation for the name field.
-	group.DefaultName = groupDescName.Default.(string)
-	relationship.Policy = privacy.NewPolicies(schema.Relationship{})
-	relationship.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	// entgroup.DefaultName holds the default value on creation for the name field.
+	entgroup.DefaultName = groupDescName.Default.(string)
+	entrelationship.Policy = privacy.NewPolicies(schema.Relationship{})
+	entrelationship.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := relationship.Policy.EvalMutation(ctx, m); err != nil {
+			if err := entrelationship.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -67,24 +67,24 @@ func init() {
 	_ = relationshipFields
 	// relationshipDescWeight is the schema descriptor for weight field.
 	relationshipDescWeight := relationshipFields[0].Descriptor()
-	// relationship.DefaultWeight holds the default value on creation for the weight field.
-	relationship.DefaultWeight = relationshipDescWeight.Default.(int)
+	// entrelationship.DefaultWeight holds the default value on creation for the weight field.
+	entrelationship.DefaultWeight = relationshipDescWeight.Default.(int)
 	roleFields := schema.Role{}.Fields()
 	_ = roleFields
 	// roleDescCreatedAt is the schema descriptor for created_at field.
 	roleDescCreatedAt := roleFields[1].Descriptor()
-	// role.DefaultCreatedAt holds the default value on creation for the created_at field.
-	role.DefaultCreatedAt = roleDescCreatedAt.Default.(func() time.Time)
+	// entrole.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entrole.DefaultCreatedAt = roleDescCreatedAt.Default.(func() time.Time)
 	roleuserFields := schema.RoleUser{}.Fields()
 	_ = roleuserFields
 	// roleuserDescCreatedAt is the schema descriptor for created_at field.
 	roleuserDescCreatedAt := roleuserFields[0].Descriptor()
-	// roleuser.DefaultCreatedAt holds the default value on creation for the created_at field.
-	roleuser.DefaultCreatedAt = roleuserDescCreatedAt.Default.(func() time.Time)
-	tweetlike.Policy = privacy.NewPolicies(schema.TweetLike{})
-	tweetlike.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	// entroleuser.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entroleuser.DefaultCreatedAt = roleuserDescCreatedAt.Default.(func() time.Time)
+	enttweetlike.Policy = privacy.NewPolicies(schema.TweetLike{})
+	enttweetlike.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := tweetlike.Policy.EvalMutation(ctx, m); err != nil {
+			if err := enttweetlike.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -94,22 +94,22 @@ func init() {
 	_ = tweetlikeFields
 	// tweetlikeDescLikedAt is the schema descriptor for liked_at field.
 	tweetlikeDescLikedAt := tweetlikeFields[0].Descriptor()
-	// tweetlike.DefaultLikedAt holds the default value on creation for the liked_at field.
-	tweetlike.DefaultLikedAt = tweetlikeDescLikedAt.Default.(func() time.Time)
+	// enttweetlike.DefaultLikedAt holds the default value on creation for the liked_at field.
+	enttweetlike.DefaultLikedAt = tweetlikeDescLikedAt.Default.(func() time.Time)
 	tweettagFields := schema.TweetTag{}.Fields()
 	_ = tweettagFields
 	// tweettagDescAddedAt is the schema descriptor for added_at field.
 	tweettagDescAddedAt := tweettagFields[1].Descriptor()
-	// tweettag.DefaultAddedAt holds the default value on creation for the added_at field.
-	tweettag.DefaultAddedAt = tweettagDescAddedAt.Default.(func() time.Time)
+	// enttweettag.DefaultAddedAt holds the default value on creation for the added_at field.
+	enttweettag.DefaultAddedAt = tweettagDescAddedAt.Default.(func() time.Time)
 	// tweettagDescId is the schema descriptor for id field.
 	tweettagDescId := tweettagFields[0].Descriptor()
-	// tweettag.DefaultId holds the default value on creation for the id field.
-	tweettag.DefaultId = tweettagDescId.Default.(func() uuid.UUID)
-	user.Policy = privacy.NewPolicies(schema.User{})
-	user.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+	// enttweettag.DefaultId holds the default value on creation for the id field.
+	enttweettag.DefaultId = tweettagDescId.Default.(func() uuid.UUID)
+	entuser.Policy = privacy.NewPolicies(schema.User{})
+	entuser.Hooks[0] = func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			if err := user.Policy.EvalMutation(ctx, m); err != nil {
+			if err := entuser.Policy.EvalMutation(ctx, m); err != nil {
 				return nil, err
 			}
 			return next.Mutate(ctx, m)
@@ -119,20 +119,20 @@ func init() {
 	_ = userFields
 	// userDescName is the schema descriptor for name field.
 	userDescName := userFields[0].Descriptor()
-	// user.DefaultName holds the default value on creation for the name field.
-	user.DefaultName = userDescName.Default.(string)
+	// entuser.DefaultName holds the default value on creation for the name field.
+	entuser.DefaultName = userDescName.Default.(string)
 	usergroupFields := schema.UserGroup{}.Fields()
 	_ = usergroupFields
 	// usergroupDescJoinedAt is the schema descriptor for joined_at field.
 	usergroupDescJoinedAt := usergroupFields[0].Descriptor()
-	// usergroup.DefaultJoinedAt holds the default value on creation for the joined_at field.
-	usergroup.DefaultJoinedAt = usergroupDescJoinedAt.Default.(func() time.Time)
+	// entusergroup.DefaultJoinedAt holds the default value on creation for the joined_at field.
+	entusergroup.DefaultJoinedAt = usergroupDescJoinedAt.Default.(func() time.Time)
 	usertweetFields := schema.UserTweet{}.Fields()
 	_ = usertweetFields
 	// usertweetDescCreatedAt is the schema descriptor for created_at field.
 	usertweetDescCreatedAt := usertweetFields[0].Descriptor()
-	// usertweet.DefaultCreatedAt holds the default value on creation for the created_at field.
-	usertweet.DefaultCreatedAt = usertweetDescCreatedAt.Default.(func() time.Time)
+	// entusertweet.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entusertweet.DefaultCreatedAt = usertweetDescCreatedAt.Default.(func() time.Time)
 }
 
 const (

@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/examples/version/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/version/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/version/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -53,13 +53,13 @@ func (_u *UserUpdate) AddVersion(v int64) *UserUpdate {
 }
 
 // SetStatus sets the "status" field.
-func (_u *UserUpdate) SetStatus(v user.Status) *UserUpdate {
+func (_u *UserUpdate) SetStatus(v entuser.Status) *UserUpdate {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableStatus(v *user.Status) *UserUpdate {
+func (_u *UserUpdate) SetNillableStatus(v *entuser.Status) *UserUpdate {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -101,7 +101,7 @@ func (_u *UserUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdate) check() error {
 	if v, ok := _u.mutation.Status(); ok {
-		if err := user.StatusValidator(v); err != nil {
+		if err := entuser.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "User.status": %w`, err)}
 		}
 	}
@@ -112,7 +112,7 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -121,20 +121,20 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Version(); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt64, value)
+		_spec.SetField(entuser.FieldVersion, field.TypeInt64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldVersion); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt64, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldVersion); ok {
+		_spec.SetField(entuser.FieldVersion, field.TypeInt64, e)
 	}
 	if value, ok := _u.mutation.AddedVersion(); ok {
-		_spec.AddField(user.FieldVersion, field.TypeInt64, value)
+		_spec.AddField(entuser.FieldVersion, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldStatus, field.TypeEnum, value)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -174,13 +174,13 @@ func (_u *UserUpdateOne) AddVersion(v int64) *UserUpdateOne {
 }
 
 // SetStatus sets the "status" field.
-func (_u *UserUpdateOne) SetStatus(v user.Status) *UserUpdateOne {
+func (_u *UserUpdateOne) SetStatus(v entuser.Status) *UserUpdateOne {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableStatus(v *user.Status) *UserUpdateOne {
+func (_u *UserUpdateOne) SetNillableStatus(v *entuser.Status) *UserUpdateOne {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -235,7 +235,7 @@ func (_u *UserUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdateOne) check() error {
 	if v, ok := _u.mutation.Status(); ok {
-		if err := user.StatusValidator(v); err != nil {
+		if err := entuser.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "User.status": %w`, err)}
 		}
 	}
@@ -246,7 +246,7 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entuser.Table, entuser.Columns, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "User.id" for update`)}
@@ -254,12 +254,12 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entuser.FieldId)
 		for _, f := range fields {
-			if !user.ValidColumn(f) {
+			if !entuser.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != user.FieldId {
+			if f != entuser.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -272,23 +272,23 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Version(); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt64, value)
+		_spec.SetField(entuser.FieldVersion, field.TypeInt64, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(user.FieldVersion); ok {
-		_spec.SetField(user.FieldVersion, field.TypeInt64, e)
+	if e, ok := _u.mutation.FieldExpr(entuser.FieldVersion); ok {
+		_spec.SetField(entuser.FieldVersion, field.TypeInt64, e)
 	}
 	if value, ok := _u.mutation.AddedVersion(); ok {
-		_spec.AddField(user.FieldVersion, field.TypeInt64, value)
+		_spec.AddField(entuser.FieldVersion, field.TypeInt64, value)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(user.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entuser.FieldStatus, field.TypeEnum, value)
 	}
 	_node = &User{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{user.Label}
+			err = &NotFoundError{entuser.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

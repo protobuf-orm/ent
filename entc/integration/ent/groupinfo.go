@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
 )
 
 // GroupInfo is the model entity for the GroupInfo schema.
@@ -54,9 +54,9 @@ func (*GroupInfo) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case groupinfo.FieldId, groupinfo.FieldMaxUsers:
+		case entgroupinfo.FieldId, entgroupinfo.FieldMaxUsers:
 			values[i] = new(sql.NullInt64)
-		case groupinfo.FieldDesc:
+		case entgroupinfo.FieldDesc:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -73,19 +73,19 @@ func (_m *GroupInfo) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case groupinfo.FieldId:
+		case entgroupinfo.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case groupinfo.FieldDesc:
+		case entgroupinfo.FieldDesc:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field desc", values[i])
 			} else if value.Valid {
 				_m.Desc = value.String
 			}
-		case groupinfo.FieldMaxUsers:
+		case entgroupinfo.FieldMaxUsers:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field max_users", values[i])
 			} else if value.Valid {

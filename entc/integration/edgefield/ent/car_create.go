@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -104,7 +104,7 @@ func (_c *CarCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *CarCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := car.DefaultId()
+		v := entcar.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -147,25 +147,25 @@ func (_c *CarCreate) sqlSave(ctx context.Context) (*Car, error) {
 func (_c *CarCreate) createSpec() (*Car, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Car{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(car.Table, sqlgraph.NewFieldSpec(car.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entcar.Table, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeUuid))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Number(); ok {
-		_spec.SetField(car.FieldNumber, field.TypeString, value)
+		_spec.SetField(entcar.FieldNumber, field.TypeString, value)
 		_node.Number = value
 	}
 	if nodes := _c.mutation.RentalsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   car.RentalsTable,
-			Columns: []string{car.RentalsColumn},
+			Table:   entcar.RentalsTable,
+			Columns: []string{entcar.RentalsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(rental.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrental.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

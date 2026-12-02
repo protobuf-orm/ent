@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
 )
 
 // FriendshipDelete is the builder for deleting a Friendship entity.
@@ -44,7 +45,7 @@ func (_d *FriendshipDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *FriendshipDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(friendship.Table, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entfriendship.Table, sqlgraph.NewFieldSpec(entfriendship.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *FriendshipDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{friendship.Label}
+		return &NotFoundError{entfriendship.Label}
 	default:
 		return nil
 	}

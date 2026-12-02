@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/comment"
+	entpost "github.com/protobuf-orm/ent/entc/integration/cascadelete/ent/post"
 )
 
 // Comment is the model entity for the Comment schema.
@@ -46,7 +46,7 @@ func (e CommentEdges) PostOrErr() (*Post, error) {
 	if e.Post != nil {
 		return e.Post, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: post.Label}
+		return nil, &NotFoundError{label: entpost.Label}
 	}
 	return nil, &NotLoadedError{edge: "post"}
 }
@@ -56,9 +56,9 @@ func (*Comment) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case comment.FieldId, comment.FieldPostId:
+		case entcomment.FieldId, entcomment.FieldPostId:
 			values[i] = new(sql.NullInt64)
-		case comment.FieldText:
+		case entcomment.FieldText:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,19 +75,19 @@ func (_m *Comment) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case comment.FieldId:
+		case entcomment.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case comment.FieldText:
+		case entcomment.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
 				_m.Text = value.String
 			}
-		case comment.FieldPostId:
+		case entcomment.FieldPostId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field post_id", values[i])
 			} else if value.Valid {

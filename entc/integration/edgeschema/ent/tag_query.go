@@ -15,12 +15,12 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -28,7 +28,7 @@ import (
 type TagQuery struct {
 	config
 	ctx           *QueryContext
-	order         []tag.OrderOption
+	order         []enttag.OrderOption
 	inters        []Interceptor
 	predicates    []predicate.Tag
 	withTweets    *TweetQuery
@@ -66,7 +66,7 @@ func (_q *TagQuery) Unique(unique bool) *TagQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TagQuery) Order(o ...tag.OrderOption) *TagQuery {
+func (_q *TagQuery) Order(o ...enttag.OrderOption) *TagQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -83,9 +83,9 @@ func (_q *TagQuery) QueryTweets() *TweetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, selector),
-			sqlgraph.To(tweet.Table, tweet.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, tag.TweetsTable, tag.TweetsPrimaryKey...),
+			sqlgraph.From(enttag.Table, enttag.FieldId, selector),
+			sqlgraph.To(enttweet.Table, enttweet.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, enttag.TweetsTable, enttag.TweetsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -105,9 +105,9 @@ func (_q *TagQuery) QueryGroups() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, tag.GroupsTable, tag.GroupsPrimaryKey...),
+			sqlgraph.From(enttag.Table, enttag.FieldId, selector),
+			sqlgraph.To(entgroup.Table, entgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, enttag.GroupsTable, enttag.GroupsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -127,9 +127,9 @@ func (_q *TagQuery) QueryTweetTags() *TweetTagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, selector),
-			sqlgraph.To(tweettag.Table, tweettag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tag.TweetTagsTable, tag.TweetTagsColumn),
+			sqlgraph.From(enttag.Table, enttag.FieldId, selector),
+			sqlgraph.To(enttweettag.Table, enttweettag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttag.TweetTagsTable, enttag.TweetTagsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -149,9 +149,9 @@ func (_q *TagQuery) QueryGroupTags() *GroupTagQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tag.Table, tag.FieldId, selector),
-			sqlgraph.To(grouptag.Table, grouptag.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, tag.GroupTagsTable, tag.GroupTagsColumn),
+			sqlgraph.From(enttag.Table, enttag.FieldId, selector),
+			sqlgraph.To(entgrouptag.Table, entgrouptag.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, enttag.GroupTagsTable, enttag.GroupTagsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -167,7 +167,7 @@ func (_q *TagQuery) First(ctx context.Context) (*Tag, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tag.Label}
+		return nil, &NotFoundError{enttag.Label}
 	}
 	return nodes[0], nil
 }
@@ -189,7 +189,7 @@ func (_q *TagQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tag.Label}
+		err = &NotFoundError{enttag.Label}
 		return
 	}
 	return ids[0], nil
@@ -216,9 +216,9 @@ func (_q *TagQuery) Only(ctx context.Context) (*Tag, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tag.Label}
+		return nil, &NotFoundError{enttag.Label}
 	default:
-		return nil, &NotSingularError{tag.Label}
+		return nil, &NotSingularError{enttag.Label}
 	}
 }
 
@@ -243,9 +243,9 @@ func (_q *TagQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tag.Label}
+		err = &NotFoundError{enttag.Label}
 	default:
-		err = &NotSingularError{tag.Label}
+		err = &NotSingularError{enttag.Label}
 	}
 	return
 }
@@ -284,7 +284,7 @@ func (_q *TagQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tag.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttag.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -348,7 +348,7 @@ func (_q *TagQuery) Clone() *TagQuery {
 	return &TagQuery{
 		config:        _q.config,
 		ctx:           _q.ctx.Clone(),
-		order:         append([]tag.OrderOption{}, _q.order...),
+		order:         append([]enttag.OrderOption{}, _q.order...),
 		inters:        append([]Interceptor{}, _q.inters...),
 		predicates:    append([]predicate.Tag{}, _q.predicates...),
 		withTweets:    _q.withTweets.Clone(),
@@ -416,14 +416,14 @@ func (_q *TagQuery) WithGroupTags(opts ...func(*GroupTagQuery)) *TagQuery {
 //	}
 //
 //	client.Tag.Query().
-//		GroupBy(tag.FieldValue).
+//		GroupBy(enttag.FieldValue).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TagQuery) GroupBy(field string, fields ...string) *TagGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TagGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tag.Label
+	grbuild.label = enttag.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -438,12 +438,12 @@ func (_q *TagQuery) GroupBy(field string, fields ...string) *TagGroupBy {
 //	}
 //
 //	client.Tag.Query().
-//		Select(tag.FieldValue).
+//		Select(enttag.FieldValue).
 //		Scan(ctx, &v)
 func (_q *TagQuery) Select(fields ...string) *TagSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TagSelect{TagQuery: _q}
-	sbuild.label = tag.Label
+	sbuild.label = enttag.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -465,7 +465,7 @@ func (_q *TagQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tag.ValidColumn(f) {
+		if !enttag.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -551,11 +551,11 @@ func (_q *TagQuery) loadTweets(ctx context.Context, query *TweetQuery, nodes []*
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(tag.TweetsTable)
-		s.Join(joinT).On(s.C(tweet.FieldId), joinT.C(tag.TweetsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(tag.TweetsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(enttag.TweetsTable)
+		s.Join(joinT).On(s.C(enttweet.FieldId), joinT.C(enttag.TweetsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(enttag.TweetsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(tag.TweetsPrimaryKey[0]))
+		s.Select(joinT.C(enttag.TweetsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -612,11 +612,11 @@ func (_q *TagQuery) loadGroups(ctx context.Context, query *GroupQuery, nodes []*
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(tag.GroupsTable)
-		s.Join(joinT).On(s.C(group.FieldId), joinT.C(tag.GroupsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(tag.GroupsPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(enttag.GroupsTable)
+		s.Join(joinT).On(s.C(entgroup.FieldId), joinT.C(enttag.GroupsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(enttag.GroupsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(tag.GroupsPrimaryKey[0]))
+		s.Select(joinT.C(enttag.GroupsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -672,10 +672,10 @@ func (_q *TagQuery) loadTweetTags(ctx context.Context, query *TweetTagQuery, nod
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(tweettag.FieldTagId)
+		query.ctx.AppendFieldOnce(enttweettag.FieldTagId)
 	}
 	query.Where(predicate.TweetTag(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(tag.TweetTagsColumn), fks...))
+		s.Where(sql.InValues(s.C(enttag.TweetTagsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -702,10 +702,10 @@ func (_q *TagQuery) loadGroupTags(ctx context.Context, query *GroupTagQuery, nod
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(grouptag.FieldTagId)
+		query.ctx.AppendFieldOnce(entgrouptag.FieldTagId)
 	}
 	query.Where(predicate.GroupTag(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(tag.GroupTagsColumn), fks...))
+		s.Where(sql.InValues(s.C(enttag.GroupTagsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -732,7 +732,7 @@ func (_q *TagQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tag.Table, tag.Columns, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(enttag.Table, enttag.Columns, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -741,9 +741,9 @@ func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tag.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttag.FieldId)
 		for i := range fields {
-			if fields[i] != tag.FieldId {
+			if fields[i] != enttag.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -773,10 +773,10 @@ func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TagQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tag.Table)
+	t1 := builder.Table(enttag.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tag.Columns
+		columns = enttag.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

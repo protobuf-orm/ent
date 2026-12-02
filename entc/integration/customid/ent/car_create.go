@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -123,12 +123,12 @@ func (_c *CarCreate) check() error {
 		return &ValidationError{Name: fs[0], err: fmt.Errorf(`ent: field "Car.%s" was assigned an expression, which only an update writes`, fs[0])}
 	}
 	if v, ok := _c.mutation.BeforeId(); ok {
-		if err := car.BeforeIdValidator(v); err != nil {
+		if err := entcar.BeforeIdValidator(v); err != nil {
 			return &ValidationError{Name: "before_id", err: fmt.Errorf(`ent: validator failed for field "Car.before_id": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.AfterId(); ok {
-		if err := car.AfterIdValidator(v); err != nil {
+		if err := entcar.AfterIdValidator(v); err != nil {
 			return &ValidationError{Name: "after_id", err: fmt.Errorf(`ent: validator failed for field "Car.after_id": %w`, err)}
 		}
 	}
@@ -136,7 +136,7 @@ func (_c *CarCreate) check() error {
 		return &ValidationError{Name: "model", err: errors.New(`ent: missing required field "Car.model"`)}
 	}
 	if v, ok := _c.mutation.Id(); ok {
-		if err := car.IdValidator(v); err != nil {
+		if err := entcar.IdValidator(v); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Car.id": %w`, err)}
 		}
 	}
@@ -166,7 +166,7 @@ func (_c *CarCreate) sqlSave(ctx context.Context) (*Car, error) {
 func (_c *CarCreate) createSpec() (*Car, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Car{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(car.Table, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcar.Table, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -174,26 +174,26 @@ func (_c *CarCreate) createSpec() (*Car, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.BeforeId(); ok {
-		_spec.SetField(car.FieldBeforeId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldBeforeId, field.TypeFloat64, value)
 		_node.BeforeId = value
 	}
 	if value, ok := _c.mutation.AfterId(); ok {
-		_spec.SetField(car.FieldAfterId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldAfterId, field.TypeFloat64, value)
 		_node.AfterId = value
 	}
 	if value, ok := _c.mutation.Model(); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, value)
+		_spec.SetField(entcar.FieldModel, field.TypeString, value)
 		_node.Model = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -256,61 +256,61 @@ type (
 
 // SetBeforeId sets the "before_id" field.
 func (u *CarUpsert) SetBeforeId(v float64) *CarUpsert {
-	u.Set(car.FieldBeforeId, v)
+	u.Set(entcar.FieldBeforeId, v)
 	return u
 }
 
 // UpdateBeforeId sets the "before_id" field to the value that was provided on create.
 func (u *CarUpsert) UpdateBeforeId() *CarUpsert {
-	u.SetExcluded(car.FieldBeforeId)
+	u.SetExcluded(entcar.FieldBeforeId)
 	return u
 }
 
 // AddBeforeId adds v to the "before_id" field.
 func (u *CarUpsert) AddBeforeId(v float64) *CarUpsert {
-	u.Add(car.FieldBeforeId, v)
+	u.Add(entcar.FieldBeforeId, v)
 	return u
 }
 
 // ClearBeforeId clears the value of the "before_id" field.
 func (u *CarUpsert) ClearBeforeId() *CarUpsert {
-	u.SetNull(car.FieldBeforeId)
+	u.SetNull(entcar.FieldBeforeId)
 	return u
 }
 
 // SetAfterId sets the "after_id" field.
 func (u *CarUpsert) SetAfterId(v float64) *CarUpsert {
-	u.Set(car.FieldAfterId, v)
+	u.Set(entcar.FieldAfterId, v)
 	return u
 }
 
 // UpdateAfterId sets the "after_id" field to the value that was provided on create.
 func (u *CarUpsert) UpdateAfterId() *CarUpsert {
-	u.SetExcluded(car.FieldAfterId)
+	u.SetExcluded(entcar.FieldAfterId)
 	return u
 }
 
 // AddAfterId adds v to the "after_id" field.
 func (u *CarUpsert) AddAfterId(v float64) *CarUpsert {
-	u.Add(car.FieldAfterId, v)
+	u.Add(entcar.FieldAfterId, v)
 	return u
 }
 
 // ClearAfterId clears the value of the "after_id" field.
 func (u *CarUpsert) ClearAfterId() *CarUpsert {
-	u.SetNull(car.FieldAfterId)
+	u.SetNull(entcar.FieldAfterId)
 	return u
 }
 
 // SetModel sets the "model" field.
 func (u *CarUpsert) SetModel(v string) *CarUpsert {
-	u.Set(car.FieldModel, v)
+	u.Set(entcar.FieldModel, v)
 	return u
 }
 
 // UpdateModel sets the "model" field to the value that was provided on create.
 func (u *CarUpsert) UpdateModel() *CarUpsert {
-	u.SetExcluded(car.FieldModel)
+	u.SetExcluded(entcar.FieldModel)
 	return u
 }
 
@@ -321,7 +321,7 @@ func (u *CarUpsert) UpdateModel() *CarUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(car.FieldId)
+//				u.SetIgnore(entcar.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -329,7 +329,7 @@ func (u *CarUpsertOne) UpdateNewValues() *CarUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(car.FieldId)
+			s.SetIgnore(entcar.FieldId)
 		}
 	}))
 	return u
@@ -602,7 +602,7 @@ type CarUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(car.FieldId)
+//				u.SetIgnore(entcar.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -611,7 +611,7 @@ func (u *CarUpsertBulk) UpdateNewValues() *CarUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(car.FieldId)
+				s.SetIgnore(entcar.FieldId)
 			}
 		}
 	}))

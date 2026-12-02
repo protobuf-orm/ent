@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
 )
 
 // OtherDelete is the builder for deleting a Other entity.
@@ -44,7 +45,7 @@ func (_d *OtherDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *OtherDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(other.Table, sqlgraph.NewFieldSpec(other.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewDeleteSpec(entother.Table, sqlgraph.NewFieldSpec(entother.FieldId, field.TypeOther))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *OtherDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{other.Label}
+		return &NotFoundError{entother.Label}
 	default:
 		return nil
 	}

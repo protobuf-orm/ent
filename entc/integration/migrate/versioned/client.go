@@ -18,8 +18,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/group"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/migrate/versioned/user"
 )
 
 // Client is the client that holds all ent builders.
@@ -335,7 +335,7 @@ func (c *GroupClient) DeleteOne(_m *Group) *GroupDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *GroupClient) DeleteOneId(id int) *GroupDeleteOne {
-	builder := c.Delete().Where(group.Id(id))
+	builder := c.Delete().Where(versionedgroup.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &GroupDeleteOne{builder}
@@ -352,7 +352,7 @@ func (c *GroupClient) Query() *GroupQuery {
 
 // Get returns a Group entity by its id.
 func (c *GroupClient) Get(ctx context.Context, id int) (*Group, error) {
-	return c.Query().Where(group.Id(id)).Only(ctx)
+	return c.Query().Where(versionedgroup.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -468,7 +468,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(versioneduser.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -485,7 +485,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(versioneduser.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.

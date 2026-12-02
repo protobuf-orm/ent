@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -125,7 +125,7 @@ func (_c *NoteCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *NoteCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := note.DefaultId()
+		v := entnote.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -136,7 +136,7 @@ func (_c *NoteCreate) check() error {
 		return &ValidationError{Name: fs[0], err: fmt.Errorf(`ent: field "Note.%s" was assigned an expression, which only an update writes`, fs[0])}
 	}
 	if v, ok := _c.mutation.Id(); ok {
-		if err := note.IdValidator(string(v)); err != nil {
+		if err := entnote.IdValidator(string(v)); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Note.id": %w`, err)}
 		}
 	}
@@ -169,7 +169,7 @@ func (_c *NoteCreate) sqlSave(ctx context.Context) (*Note, error) {
 func (_c *NoteCreate) createSpec() (*Note, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Note{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(note.Table, sqlgraph.NewFieldSpec(note.FieldId, field.TypeString))
+		_spec = sqlgraph.NewCreateSpec(entnote.Table, sqlgraph.NewFieldSpec(entnote.FieldId, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -177,18 +177,18 @@ func (_c *NoteCreate) createSpec() (*Note, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(note.FieldText, field.TypeString, value)
+		_spec.SetField(entnote.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   note.ParentTable,
-			Columns: []string{note.ParentColumn},
+			Table:   entnote.ParentTable,
+			Columns: []string{entnote.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(note.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entnote.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -201,11 +201,11 @@ func (_c *NoteCreate) createSpec() (*Note, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   note.ChildrenTable,
-			Columns: []string{note.ChildrenColumn},
+			Table:   entnote.ChildrenTable,
+			Columns: []string{entnote.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(note.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entnote.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -267,19 +267,19 @@ type (
 
 // SetText sets the "text" field.
 func (u *NoteUpsert) SetText(v string) *NoteUpsert {
-	u.Set(note.FieldText, v)
+	u.Set(entnote.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *NoteUpsert) UpdateText() *NoteUpsert {
-	u.SetExcluded(note.FieldText)
+	u.SetExcluded(entnote.FieldText)
 	return u
 }
 
 // ClearText clears the value of the "text" field.
 func (u *NoteUpsert) ClearText() *NoteUpsert {
-	u.SetNull(note.FieldText)
+	u.SetNull(entnote.FieldText)
 	return u
 }
 
@@ -290,7 +290,7 @@ func (u *NoteUpsert) ClearText() *NoteUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(note.FieldId)
+//				u.SetIgnore(entnote.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -298,7 +298,7 @@ func (u *NoteUpsertOne) UpdateNewValues() *NoteUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(note.FieldId)
+			s.SetIgnore(entnote.FieldId)
 		}
 	}))
 	return u
@@ -524,7 +524,7 @@ type NoteUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(note.FieldId)
+//				u.SetIgnore(entnote.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -533,7 +533,7 @@ func (u *NoteUpsertBulk) UpdateNewValues() *NoteUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(note.FieldId)
+				s.SetIgnore(entnote.FieldId)
 			}
 		}
 	}))

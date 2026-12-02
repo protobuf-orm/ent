@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -178,7 +178,7 @@ func (_u *MetadataUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(metadata.Table, metadata.Columns, sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entmetadata.Table, entmetadata.Columns, sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -187,23 +187,23 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(metadata.FieldAge, field.TypeInt, value)
+		_spec.SetField(entmetadata.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(metadata.FieldAge); ok {
-		_spec.SetField(metadata.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entmetadata.FieldAge); ok {
+		_spec.SetField(entmetadata.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(metadata.FieldAge, field.TypeInt, value)
+		_spec.AddField(entmetadata.FieldAge, field.TypeInt, value)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   metadata.UserTable,
-			Columns: []string{metadata.UserColumn},
+			Table:   entmetadata.UserTable,
+			Columns: []string{entmetadata.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -212,11 +212,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   metadata.UserTable,
-			Columns: []string{metadata.UserColumn},
+			Table:   entmetadata.UserTable,
+			Columns: []string{entmetadata.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -228,11 +228,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -241,11 +241,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -257,11 +257,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -273,11 +273,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   metadata.ParentTable,
-			Columns: []string{metadata.ParentColumn},
+			Table:   entmetadata.ParentTable,
+			Columns: []string{entmetadata.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -286,11 +286,11 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   metadata.ParentTable,
-			Columns: []string{metadata.ParentColumn},
+			Table:   entmetadata.ParentTable,
+			Columns: []string{entmetadata.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -300,7 +300,7 @@ func (_u *MetadataUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{metadata.Label}
+			err = &NotFoundError{entmetadata.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -477,7 +477,7 @@ func (_u *MetadataUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err error) {
-	_spec := sqlgraph.NewUpdateSpec(metadata.Table, metadata.Columns, sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entmetadata.Table, entmetadata.Columns, sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Metadata.id" for update`)}
@@ -485,12 +485,12 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, metadata.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmetadata.FieldId)
 		for _, f := range fields {
-			if !metadata.ValidColumn(f) {
+			if !entmetadata.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != metadata.FieldId {
+			if f != entmetadata.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -503,23 +503,23 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		}
 	}
 	if value, ok := _u.mutation.Age(); ok {
-		_spec.SetField(metadata.FieldAge, field.TypeInt, value)
+		_spec.SetField(entmetadata.FieldAge, field.TypeInt, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(metadata.FieldAge); ok {
-		_spec.SetField(metadata.FieldAge, field.TypeInt, e)
+	if e, ok := _u.mutation.FieldExpr(entmetadata.FieldAge); ok {
+		_spec.SetField(entmetadata.FieldAge, field.TypeInt, e)
 	}
 	if value, ok := _u.mutation.AddedAge(); ok {
-		_spec.AddField(metadata.FieldAge, field.TypeInt, value)
+		_spec.AddField(entmetadata.FieldAge, field.TypeInt, value)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   metadata.UserTable,
-			Columns: []string{metadata.UserColumn},
+			Table:   entmetadata.UserTable,
+			Columns: []string{entmetadata.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -528,11 +528,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   metadata.UserTable,
-			Columns: []string{metadata.UserColumn},
+			Table:   entmetadata.UserTable,
+			Columns: []string{entmetadata.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -544,11 +544,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -557,11 +557,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -573,11 +573,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   metadata.ChildrenTable,
-			Columns: []string{metadata.ChildrenColumn},
+			Table:   entmetadata.ChildrenTable,
+			Columns: []string{entmetadata.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -589,11 +589,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   metadata.ParentTable,
-			Columns: []string{metadata.ParentColumn},
+			Table:   entmetadata.ParentTable,
+			Columns: []string{entmetadata.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -602,11 +602,11 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   metadata.ParentTable,
-			Columns: []string{metadata.ParentColumn},
+			Table:   entmetadata.ParentTable,
+			Columns: []string{entmetadata.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -619,7 +619,7 @@ func (_u *MetadataUpdateOne) sqlSave(ctx context.Context) (_node *Metadata, err 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{metadata.Label}
+			err = &NotFoundError{entmetadata.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

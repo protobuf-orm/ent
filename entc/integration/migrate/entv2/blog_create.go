@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+	entv2user "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -121,25 +121,25 @@ func (_c *BlogCreate) sqlSave(ctx context.Context) (*Blog, error) {
 func (_c *BlogCreate) createSpec() (*Blog, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Blog{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(blog.Table, sqlgraph.NewFieldSpec(blog.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entv2blog.Table, sqlgraph.NewFieldSpec(entv2blog.FieldId, field.TypeInt))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = id
 	}
 	if value, ok := _c.mutation.Oid(); ok {
-		_spec.SetField(blog.FieldOid, field.TypeInt, value)
+		_spec.SetField(entv2blog.FieldOid, field.TypeInt, value)
 		_node.Oid = value
 	}
 	if nodes := _c.mutation.AdminsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   blog.AdminsTable,
-			Columns: []string{blog.AdminsColumn},
+			Table:   entv2blog.AdminsTable,
+			Columns: []string{entv2blog.AdminsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entv2user.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

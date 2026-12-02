@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 )
 
@@ -49,7 +49,7 @@ func (e DocEdges) ParentOrErr() (*Doc, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: doc.Label}
+		return nil, &NotFoundError{label: entdoc.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -77,11 +77,11 @@ func (*Doc) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case doc.FieldId:
+		case entdoc.FieldId:
 			values[i] = new(schema.DocId)
-		case doc.FieldText:
+		case entdoc.FieldText:
 			values[i] = new(sql.NullString)
-		case doc.ForeignKeys[0]: // doc_children
+		case entdoc.ForeignKeys[0]: // doc_children
 			values[i] = &sql.NullScanner{S: new(schema.DocId)}
 		default:
 			values[i] = new(sql.UnknownType)
@@ -98,19 +98,19 @@ func (_m *Doc) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case doc.FieldId:
+		case entdoc.FieldId:
 			if value, ok := values[i].(*schema.DocId); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case doc.FieldText:
+		case entdoc.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
 				_m.Text = value.String
 			}
-		case doc.ForeignKeys[0]:
+		case entdoc.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullScanner); !ok {
 				return fmt.Errorf("unexpected type %T for field doc_children", values[i])
 			} else if value.Valid {

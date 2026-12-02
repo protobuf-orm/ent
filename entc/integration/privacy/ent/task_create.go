@@ -13,9 +13,9 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -47,13 +47,13 @@ func (_c *TaskCreate) SetNillableDescription(v *string) *TaskCreate {
 }
 
 // SetStatus sets the "status" field.
-func (_c *TaskCreate) SetStatus(v task.Status) *TaskCreate {
+func (_c *TaskCreate) SetStatus(v enttask.Status) *TaskCreate {
 	_c.mutation.SetStatus(v)
 	return _c
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_c *TaskCreate) SetNillableStatus(v *task.Status) *TaskCreate {
+func (_c *TaskCreate) SetNillableStatus(v *enttask.Status) *TaskCreate {
 	if v != nil {
 		_c.SetStatus(*v)
 	}
@@ -146,7 +146,7 @@ func (_c *TaskCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *TaskCreate) defaults() error {
 	if _, ok := _c.mutation.Status(); !ok {
-		v := task.DefaultStatus
+		v := enttask.DefaultStatus
 		_c.mutation.SetStatus(v)
 	}
 	return nil
@@ -161,7 +161,7 @@ func (_c *TaskCreate) check() error {
 		return &ValidationError{Name: "title", err: errors.New(`ent: missing required field "Task.title"`)}
 	}
 	if v, ok := _c.mutation.Title(); ok {
-		if err := task.TitleValidator(v); err != nil {
+		if err := enttask.TitleValidator(v); err != nil {
 			return &ValidationError{Name: "title", err: fmt.Errorf(`ent: validator failed for field "Task.title": %w`, err)}
 		}
 	}
@@ -169,7 +169,7 @@ func (_c *TaskCreate) check() error {
 		return &ValidationError{Name: "status", err: errors.New(`ent: missing required field "Task.status"`)}
 	}
 	if v, ok := _c.mutation.Status(); ok {
-		if err := task.StatusValidator(v); err != nil {
+		if err := enttask.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Task.status": %w`, err)}
 		}
 	}
@@ -197,33 +197,33 @@ func (_c *TaskCreate) sqlSave(ctx context.Context) (*Task, error) {
 func (_c *TaskCreate) createSpec() (*Task, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Task{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(task.Table, sqlgraph.NewFieldSpec(task.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(enttask.Table, sqlgraph.NewFieldSpec(enttask.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Title(); ok {
-		_spec.SetField(task.FieldTitle, field.TypeString, value)
+		_spec.SetField(enttask.FieldTitle, field.TypeString, value)
 		_node.Title = value
 	}
 	if value, ok := _c.mutation.Description(); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, value)
+		_spec.SetField(enttask.FieldDescription, field.TypeString, value)
 		_node.Description = value
 	}
 	if value, ok := _c.mutation.Status(); ok {
-		_spec.SetField(task.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(enttask.FieldStatus, field.TypeEnum, value)
 		_node.Status = value
 	}
 	if value, ok := _c.mutation.Uuid(); ok {
-		_spec.SetField(task.FieldUuid, field.TypeUuid, value)
+		_spec.SetField(enttask.FieldUuid, field.TypeUuid, value)
 		_node.Uuid = value
 	}
 	if nodes := _c.mutation.TeamsIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   task.TeamsTable,
-			Columns: task.TeamsPrimaryKey,
+			Table:   enttask.TeamsTable,
+			Columns: enttask.TeamsPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -235,11 +235,11 @@ func (_c *TaskCreate) createSpec() (*Task, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   task.OwnerTable,
-			Columns: []string{task.OwnerColumn},
+			Table:   enttask.OwnerTable,
+			Columns: []string{enttask.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

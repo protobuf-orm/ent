@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -77,7 +77,7 @@ func (_c *OtherCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *OtherCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := other.DefaultId()
+		v := entother.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -113,7 +113,7 @@ func (_c *OtherCreate) sqlSave(ctx context.Context) (*Other, error) {
 func (_c *OtherCreate) createSpec() (*Other, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Other{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(other.Table, sqlgraph.NewFieldSpec(other.FieldId, field.TypeOther))
+		_spec = sqlgraph.NewCreateSpec(entother.Table, sqlgraph.NewFieldSpec(entother.FieldId, field.TypeOther))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -173,7 +173,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(other.FieldId)
+//				u.SetIgnore(entother.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -181,7 +181,7 @@ func (u *OtherUpsertOne) UpdateNewValues() *OtherUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(other.FieldId)
+			s.SetIgnore(entother.FieldId)
 		}
 	}))
 	return u
@@ -381,7 +381,7 @@ type OtherUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(other.FieldId)
+//				u.SetIgnore(entother.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -390,7 +390,7 @@ func (u *OtherUpsertBulk) UpdateNewValues() *OtherUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(other.FieldId)
+				s.SetIgnore(entother.FieldId)
 			}
 		}
 	}))

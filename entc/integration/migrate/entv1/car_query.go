@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
+	entv1car "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/car"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
+	entv1user "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -24,7 +24,7 @@ import (
 type CarQuery struct {
 	config
 	ctx        *QueryContext
-	order      []car.OrderOption
+	order      []entv1car.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Car
 	withOwner  *UserQuery
@@ -60,7 +60,7 @@ func (_q *CarQuery) Unique(unique bool) *CarQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *CarQuery) Order(o ...car.OrderOption) *CarQuery {
+func (_q *CarQuery) Order(o ...entv1car.OrderOption) *CarQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *CarQuery) QueryOwner() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(car.Table, car.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, true, car.OwnerTable, car.OwnerColumn),
+			sqlgraph.From(entv1car.Table, entv1car.FieldId, selector),
+			sqlgraph.To(entv1user.Table, entv1user.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, true, entv1car.OwnerTable, entv1car.OwnerColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -95,7 +95,7 @@ func (_q *CarQuery) First(ctx context.Context) (*Car, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{car.Label}
+		return nil, &NotFoundError{entv1car.Label}
 	}
 	return nodes[0], nil
 }
@@ -117,7 +117,7 @@ func (_q *CarQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{car.Label}
+		err = &NotFoundError{entv1car.Label}
 		return
 	}
 	return ids[0], nil
@@ -144,9 +144,9 @@ func (_q *CarQuery) Only(ctx context.Context) (*Car, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{car.Label}
+		return nil, &NotFoundError{entv1car.Label}
 	default:
-		return nil, &NotSingularError{car.Label}
+		return nil, &NotSingularError{entv1car.Label}
 	}
 }
 
@@ -171,9 +171,9 @@ func (_q *CarQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{car.Label}
+		err = &NotFoundError{entv1car.Label}
 	default:
-		err = &NotSingularError{car.Label}
+		err = &NotSingularError{entv1car.Label}
 	}
 	return
 }
@@ -212,7 +212,7 @@ func (_q *CarQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(car.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entv1car.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -276,7 +276,7 @@ func (_q *CarQuery) Clone() *CarQuery {
 	return &CarQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]car.OrderOption{}, _q.order...),
+		order:      append([]entv1car.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Car{}, _q.predicates...),
 		withOwner:  _q.withOwner.Clone(),
@@ -303,7 +303,7 @@ func (_q *CarQuery) GroupBy(field string, fields ...string) *CarGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &CarGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = car.Label
+	grbuild.label = entv1car.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -313,7 +313,7 @@ func (_q *CarQuery) GroupBy(field string, fields ...string) *CarGroupBy {
 func (_q *CarQuery) Select(fields ...string) *CarSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &CarSelect{CarQuery: _q}
-	sbuild.label = car.Label
+	sbuild.label = entv1car.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -335,7 +335,7 @@ func (_q *CarQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !car.ValidColumn(f) {
+		if !entv1car.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("entv1: invalid field %q for query", f)}
 		}
 	}
@@ -362,7 +362,7 @@ func (_q *CarQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Car, err
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, car.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv1car.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Car).scanValues(nil, columns)
@@ -407,7 +407,7 @@ func (_q *CarQuery) loadOwner(ctx context.Context, query *UserQuery, nodes []*Ca
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entv1user.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -434,7 +434,7 @@ func (_q *CarQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entv1car.Table, entv1car.Columns, sqlgraph.NewFieldSpec(entv1car.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -443,9 +443,9 @@ func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, car.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv1car.FieldId)
 		for i := range fields {
-			if fields[i] != car.FieldId {
+			if fields[i] != entv1car.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -475,10 +475,10 @@ func (_q *CarQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *CarQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(car.Table)
+	t1 := builder.Table(entv1car.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = car.Columns
+		columns = entv1car.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

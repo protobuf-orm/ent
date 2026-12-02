@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/internal"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
+	entparent "github.com/protobuf-orm/ent/entc/integration/multischema/ent/parent"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -100,7 +100,7 @@ func (_u *ParentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(parent.Table, parent.Columns, sqlgraph.NewFieldSpec(parent.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entparent.Table, entparent.Columns, sqlgraph.NewFieldSpec(entparent.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -109,17 +109,17 @@ func (_u *ParentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.ByAdoption(); ok {
-		_spec.SetField(parent.FieldByAdoption, field.TypeBool, value)
+		_spec.SetField(entparent.FieldByAdoption, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(parent.FieldByAdoption); ok {
-		_spec.SetField(parent.FieldByAdoption, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entparent.FieldByAdoption); ok {
+		_spec.SetField(entparent.FieldByAdoption, field.TypeBool, e)
 	}
 	_spec.Node.Schema = _u.schemaConfig.Parent
 	ctx = internal.NewSchemaConfigContext(ctx, _u.schemaConfig)
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{parent.Label}
+			err = &NotFoundError{entparent.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -218,7 +218,7 @@ func (_u *ParentUpdateOne) sqlSave(ctx context.Context) (_node *Parent, err erro
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(parent.Table, parent.Columns, sqlgraph.NewFieldSpec(parent.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entparent.Table, entparent.Columns, sqlgraph.NewFieldSpec(entparent.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Parent.id" for update`)}
@@ -226,12 +226,12 @@ func (_u *ParentUpdateOne) sqlSave(ctx context.Context) (_node *Parent, err erro
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, parent.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entparent.FieldId)
 		for _, f := range fields {
-			if !parent.ValidColumn(f) {
+			if !entparent.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != parent.FieldId {
+			if f != entparent.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -244,10 +244,10 @@ func (_u *ParentUpdateOne) sqlSave(ctx context.Context) (_node *Parent, err erro
 		}
 	}
 	if value, ok := _u.mutation.ByAdoption(); ok {
-		_spec.SetField(parent.FieldByAdoption, field.TypeBool, value)
+		_spec.SetField(entparent.FieldByAdoption, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(parent.FieldByAdoption); ok {
-		_spec.SetField(parent.FieldByAdoption, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entparent.FieldByAdoption); ok {
+		_spec.SetField(entparent.FieldByAdoption, field.TypeBool, e)
 	}
 	_spec.Node.Schema = _u.schemaConfig.Parent
 	ctx = internal.NewSchemaConfigContext(ctx, _u.schemaConfig)
@@ -257,7 +257,7 @@ func (_u *ParentUpdateOne) sqlSave(ctx context.Context) (_node *Parent, err erro
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{parent.Label}
+			err = &NotFoundError{entparent.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
 	"github.com/protobuf-orm/ent/examples/migration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -69,13 +69,13 @@ func (_u *PaymentUpdate) AddAmount(v float64) *PaymentUpdate {
 }
 
 // SetCurrency sets the "currency" field.
-func (_u *PaymentUpdate) SetCurrency(v payment.Currency) *PaymentUpdate {
+func (_u *PaymentUpdate) SetCurrency(v entpayment.Currency) *PaymentUpdate {
 	_u.mutation.SetCurrency(v)
 	return _u
 }
 
 // SetNillableCurrency sets the "currency" field if the given value is not nil.
-func (_u *PaymentUpdate) SetNillableCurrency(v *payment.Currency) *PaymentUpdate {
+func (_u *PaymentUpdate) SetNillableCurrency(v *entpayment.Currency) *PaymentUpdate {
 	if v != nil {
 		_u.SetCurrency(*v)
 	}
@@ -111,13 +111,13 @@ func (_u *PaymentUpdate) SetNillableDescription(v *string) *PaymentUpdate {
 }
 
 // SetStatus sets the "status" field.
-func (_u *PaymentUpdate) SetStatus(v payment.Status) *PaymentUpdate {
+func (_u *PaymentUpdate) SetStatus(v entpayment.Status) *PaymentUpdate {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *PaymentUpdate) SetNillableStatus(v *payment.Status) *PaymentUpdate {
+func (_u *PaymentUpdate) SetNillableStatus(v *entpayment.Status) *PaymentUpdate {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -170,17 +170,17 @@ func (_u *PaymentUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *PaymentUpdate) check() error {
 	if v, ok := _u.mutation.Amount(); ok {
-		if err := payment.AmountValidator(v); err != nil {
+		if err := entpayment.AmountValidator(v); err != nil {
 			return &ValidationError{Name: "amount", err: fmt.Errorf(`ent: validator failed for field "Payment.amount": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Currency(); ok {
-		if err := payment.CurrencyValidator(v); err != nil {
+		if err := entpayment.CurrencyValidator(v); err != nil {
 			return &ValidationError{Name: "currency", err: fmt.Errorf(`ent: validator failed for field "Payment.currency": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := payment.StatusValidator(v); err != nil {
+		if err := entpayment.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Payment.status": %w`, err)}
 		}
 	}
@@ -194,7 +194,7 @@ func (_u *PaymentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(payment.Table, payment.Columns, sqlgraph.NewFieldSpec(payment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpayment.Table, entpayment.Columns, sqlgraph.NewFieldSpec(entpayment.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -203,38 +203,38 @@ func (_u *PaymentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Amount(); ok {
-		_spec.SetField(payment.FieldAmount, field.TypeFloat64, value)
+		_spec.SetField(entpayment.FieldAmount, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedAmount(); ok {
-		_spec.AddField(payment.FieldAmount, field.TypeFloat64, value)
+		_spec.AddField(entpayment.FieldAmount, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.Currency(); ok {
-		_spec.SetField(payment.FieldCurrency, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldCurrency, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Time(); ok {
-		_spec.SetField(payment.FieldTime, field.TypeTime, value)
+		_spec.SetField(entpayment.FieldTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(payment.FieldTime); ok {
-		_spec.SetField(payment.FieldTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entpayment.FieldTime); ok {
+		_spec.SetField(entpayment.FieldTime, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(payment.FieldDescription, field.TypeString, value)
+		_spec.SetField(entpayment.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(payment.FieldDescription); ok {
-		_spec.SetField(payment.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entpayment.FieldDescription); ok {
+		_spec.SetField(entpayment.FieldDescription, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(payment.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldStatus, field.TypeEnum, value)
 	}
 	if _u.mutation.CardCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   payment.CardTable,
-			Columns: []string{payment.CardColumn},
+			Table:   entpayment.CardTable,
+			Columns: []string{entpayment.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -243,11 +243,11 @@ func (_u *PaymentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   payment.CardTable,
-			Columns: []string{payment.CardColumn},
+			Table:   entpayment.CardTable,
+			Columns: []string{entpayment.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -257,7 +257,7 @@ func (_u *PaymentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{payment.Label}
+			err = &NotFoundError{entpayment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -311,13 +311,13 @@ func (_u *PaymentUpdateOne) AddAmount(v float64) *PaymentUpdateOne {
 }
 
 // SetCurrency sets the "currency" field.
-func (_u *PaymentUpdateOne) SetCurrency(v payment.Currency) *PaymentUpdateOne {
+func (_u *PaymentUpdateOne) SetCurrency(v entpayment.Currency) *PaymentUpdateOne {
 	_u.mutation.SetCurrency(v)
 	return _u
 }
 
 // SetNillableCurrency sets the "currency" field if the given value is not nil.
-func (_u *PaymentUpdateOne) SetNillableCurrency(v *payment.Currency) *PaymentUpdateOne {
+func (_u *PaymentUpdateOne) SetNillableCurrency(v *entpayment.Currency) *PaymentUpdateOne {
 	if v != nil {
 		_u.SetCurrency(*v)
 	}
@@ -353,13 +353,13 @@ func (_u *PaymentUpdateOne) SetNillableDescription(v *string) *PaymentUpdateOne 
 }
 
 // SetStatus sets the "status" field.
-func (_u *PaymentUpdateOne) SetStatus(v payment.Status) *PaymentUpdateOne {
+func (_u *PaymentUpdateOne) SetStatus(v entpayment.Status) *PaymentUpdateOne {
 	_u.mutation.SetStatus(v)
 	return _u
 }
 
 // SetNillableStatus sets the "status" field if the given value is not nil.
-func (_u *PaymentUpdateOne) SetNillableStatus(v *payment.Status) *PaymentUpdateOne {
+func (_u *PaymentUpdateOne) SetNillableStatus(v *entpayment.Status) *PaymentUpdateOne {
 	if v != nil {
 		_u.SetStatus(*v)
 	}
@@ -425,17 +425,17 @@ func (_u *PaymentUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *PaymentUpdateOne) check() error {
 	if v, ok := _u.mutation.Amount(); ok {
-		if err := payment.AmountValidator(v); err != nil {
+		if err := entpayment.AmountValidator(v); err != nil {
 			return &ValidationError{Name: "amount", err: fmt.Errorf(`ent: validator failed for field "Payment.amount": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Currency(); ok {
-		if err := payment.CurrencyValidator(v); err != nil {
+		if err := entpayment.CurrencyValidator(v); err != nil {
 			return &ValidationError{Name: "currency", err: fmt.Errorf(`ent: validator failed for field "Payment.currency": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Status(); ok {
-		if err := payment.StatusValidator(v); err != nil {
+		if err := entpayment.StatusValidator(v); err != nil {
 			return &ValidationError{Name: "status", err: fmt.Errorf(`ent: validator failed for field "Payment.status": %w`, err)}
 		}
 	}
@@ -449,7 +449,7 @@ func (_u *PaymentUpdateOne) sqlSave(ctx context.Context) (_node *Payment, err er
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(payment.Table, payment.Columns, sqlgraph.NewFieldSpec(payment.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entpayment.Table, entpayment.Columns, sqlgraph.NewFieldSpec(entpayment.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Payment.id" for update`)}
@@ -457,12 +457,12 @@ func (_u *PaymentUpdateOne) sqlSave(ctx context.Context) (_node *Payment, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, payment.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entpayment.FieldId)
 		for _, f := range fields {
-			if !payment.ValidColumn(f) {
+			if !entpayment.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != payment.FieldId {
+			if f != entpayment.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -475,38 +475,38 @@ func (_u *PaymentUpdateOne) sqlSave(ctx context.Context) (_node *Payment, err er
 		}
 	}
 	if value, ok := _u.mutation.Amount(); ok {
-		_spec.SetField(payment.FieldAmount, field.TypeFloat64, value)
+		_spec.SetField(entpayment.FieldAmount, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedAmount(); ok {
-		_spec.AddField(payment.FieldAmount, field.TypeFloat64, value)
+		_spec.AddField(entpayment.FieldAmount, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.Currency(); ok {
-		_spec.SetField(payment.FieldCurrency, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldCurrency, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.Time(); ok {
-		_spec.SetField(payment.FieldTime, field.TypeTime, value)
+		_spec.SetField(entpayment.FieldTime, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(payment.FieldTime); ok {
-		_spec.SetField(payment.FieldTime, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entpayment.FieldTime); ok {
+		_spec.SetField(entpayment.FieldTime, field.TypeTime, e)
 	}
 	if value, ok := _u.mutation.Description(); ok {
-		_spec.SetField(payment.FieldDescription, field.TypeString, value)
+		_spec.SetField(entpayment.FieldDescription, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(payment.FieldDescription); ok {
-		_spec.SetField(payment.FieldDescription, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entpayment.FieldDescription); ok {
+		_spec.SetField(entpayment.FieldDescription, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Status(); ok {
-		_spec.SetField(payment.FieldStatus, field.TypeEnum, value)
+		_spec.SetField(entpayment.FieldStatus, field.TypeEnum, value)
 	}
 	if _u.mutation.CardCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   payment.CardTable,
-			Columns: []string{payment.CardColumn},
+			Table:   entpayment.CardTable,
+			Columns: []string{entpayment.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -515,11 +515,11 @@ func (_u *PaymentUpdateOne) sqlSave(ctx context.Context) (_node *Payment, err er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   payment.CardTable,
-			Columns: []string{payment.CardColumn},
+			Table:   entpayment.CardTable,
+			Columns: []string{entpayment.CardColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -532,7 +532,7 @@ func (_u *PaymentUpdateOne) sqlSave(ctx context.Context) (_node *Payment, err er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{payment.Label}
+			err = &NotFoundError{entpayment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

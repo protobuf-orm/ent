@@ -12,7 +12,8 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
 )
 
 // RelationshipDelete is the builder for deleting a Relationship entity.
@@ -43,7 +44,7 @@ func (_d *RelationshipDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *RelationshipDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(relationship.Table, nil)
+	_spec := sqlgraph.NewDeleteSpec(entrelationship.Table, nil)
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -77,7 +78,7 @@ func (_d *RelationshipDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{relationship.Label}
+		return &NotFoundError{entrelationship.Label}
 	default:
 		return nil
 	}

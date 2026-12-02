@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
+	entv1customtype "github.com/protobuf-orm/ent/entc/integration/migrate/entv1/customtype"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv1/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -84,7 +84,7 @@ func (_u *CustomTypeUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *CustomTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(customtype.Table, customtype.Columns, sqlgraph.NewFieldSpec(customtype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv1customtype.Table, entv1customtype.Columns, sqlgraph.NewFieldSpec(entv1customtype.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -93,17 +93,17 @@ func (_u *CustomTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) 
 		}
 	}
 	if value, ok := _u.mutation.Custom(); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, value)
+		_spec.SetField(entv1customtype.FieldCustom, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(customtype.FieldCustom); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv1customtype.FieldCustom); ok {
+		_spec.SetField(entv1customtype.FieldCustom, field.TypeString, e)
 	}
 	if _u.mutation.CustomCleared() {
-		_spec.ClearField(customtype.FieldCustom, field.TypeString)
+		_spec.ClearField(entv1customtype.FieldCustom, field.TypeString)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{customtype.Label}
+			err = &NotFoundError{entv1customtype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -187,7 +187,7 @@ func (_u *CustomTypeUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *CustomTypeUpdateOne) sqlSave(ctx context.Context) (_node *CustomType, err error) {
-	_spec := sqlgraph.NewUpdateSpec(customtype.Table, customtype.Columns, sqlgraph.NewFieldSpec(customtype.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv1customtype.Table, entv1customtype.Columns, sqlgraph.NewFieldSpec(entv1customtype.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`entv1: missing "CustomType.id" for update`)}
@@ -195,12 +195,12 @@ func (_u *CustomTypeUpdateOne) sqlSave(ctx context.Context) (_node *CustomType, 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, customtype.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv1customtype.FieldId)
 		for _, f := range fields {
-			if !customtype.ValidColumn(f) {
+			if !entv1customtype.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("entv1: invalid field %q for query", f)}
 			}
-			if f != customtype.FieldId {
+			if f != entv1customtype.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -213,20 +213,20 @@ func (_u *CustomTypeUpdateOne) sqlSave(ctx context.Context) (_node *CustomType, 
 		}
 	}
 	if value, ok := _u.mutation.Custom(); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, value)
+		_spec.SetField(entv1customtype.FieldCustom, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(customtype.FieldCustom); ok {
-		_spec.SetField(customtype.FieldCustom, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv1customtype.FieldCustom); ok {
+		_spec.SetField(entv1customtype.FieldCustom, field.TypeString, e)
 	}
 	if _u.mutation.CustomCleared() {
-		_spec.ClearField(customtype.FieldCustom, field.TypeString)
+		_spec.ClearField(entv1customtype.FieldCustom, field.TypeString)
 	}
 	_node = &CustomType{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{customtype.Label}
+			err = &NotFoundError{entv1customtype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

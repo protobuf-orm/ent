@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -115,7 +115,7 @@ func (_u *FileUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -124,20 +124,20 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldName); ok {
-		_spec.SetField(file.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldName); ok {
+		_spec.SetField(entfile.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.ProcessesCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -146,11 +146,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -162,11 +162,11 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -176,7 +176,7 @@ func (_u *FileUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{file.Label}
+			err = &NotFoundError{entfile.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -290,7 +290,7 @@ func (_u *FileUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
-	_spec := sqlgraph.NewUpdateSpec(file.Table, file.Columns, sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entfile.Table, entfile.Columns, sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "File.id" for update`)}
@@ -298,12 +298,12 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, file.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entfile.FieldId)
 		for _, f := range fields {
-			if !file.ValidColumn(f) {
+			if !entfile.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != file.FieldId {
+			if f != entfile.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -316,20 +316,20 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(file.FieldName, field.TypeString, value)
+		_spec.SetField(entfile.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(file.FieldName); ok {
-		_spec.SetField(file.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entfile.FieldName); ok {
+		_spec.SetField(entfile.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.ProcessesCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -338,11 +338,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -354,11 +354,11 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   file.ProcessesTable,
-			Columns: file.ProcessesPrimaryKey,
+			Table:   entfile.ProcessesTable,
+			Columns: entfile.ProcessesPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -371,7 +371,7 @@ func (_u *FileUpdateOne) sqlSave(ctx context.Context) (_node *File, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{file.Label}
+			err = &NotFoundError{entfile.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

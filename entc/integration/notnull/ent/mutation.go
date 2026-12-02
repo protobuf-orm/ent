@@ -13,7 +13,7 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
+	entblob "github.com/protobuf-orm/ent/entc/integration/notnull/ent/blob"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 // BlobMutation represents an operation that mutates the Blob nodes in the graph.
 type BlobMutation struct {
-	blob.Mutation
+	entblob.Mutation
 	config
 	id       *int
 	done     bool
@@ -45,7 +45,7 @@ type blobOption func(*BlobMutation)
 // newBlobMutation creates new mutation for the Blob entity.
 func newBlobMutation(c config, op Op, opts ...blobOption) *BlobMutation {
 	m := &BlobMutation{
-		Mutation: *blob.NewMutation(op),
+		Mutation: *entblob.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -172,9 +172,9 @@ func (m *BlobMutation) OldNote(ctx context.Context) (v []byte, err error) {
 // database failed.
 func (m *BlobMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case blob.FieldData:
+	case entblob.FieldData:
 		return m.OldData(ctx)
-	case blob.FieldNote:
+	case entblob.FieldNote:
 		return m.OldNote(ctx)
 	}
 	return nil, fmt.Errorf("unknown Blob field %s", name)

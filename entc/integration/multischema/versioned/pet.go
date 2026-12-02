@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 )
 
 // Pet is the model entity for the Pet schema.
@@ -46,7 +46,7 @@ func (e PetEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: versioneduser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -56,9 +56,9 @@ func (*Pet) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId, pet.FieldOwnerId:
+		case versionedpet.FieldId, versionedpet.FieldOwnerId:
 			values[i] = new(sql.NullInt64)
-		case pet.FieldName:
+		case versionedpet.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,19 +75,19 @@ func (_m *Pet) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case pet.FieldId:
+		case versionedpet.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case pet.FieldName:
+		case versionedpet.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case pet.FieldOwnerId:
+		case versionedpet.FieldOwnerId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field owner_id", values[i])
 			} else if value.Valid {

@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
+	entpet "github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 )
 
 const (
@@ -35,7 +35,7 @@ const (
 
 // CardMutation represents an operation that mutates the Card nodes in the graph.
 type CardMutation struct {
-	card.Mutation
+	entcard.Mutation
 	config
 	id       *int
 	done     bool
@@ -50,7 +50,7 @@ type cardOption func(*CardMutation)
 // newCardMutation creates new mutation for the Card entity.
 func newCardMutation(c config, op Op, opts ...cardOption) *CardMutation {
 	m := &CardMutation{
-		Mutation: *card.NewMutation(op),
+		Mutation: *entcard.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -228,15 +228,15 @@ func (m *CardMutation) OldExpiredAt(ctx context.Context) (v time.Time, err error
 // database failed.
 func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case card.FieldNumber:
+	case entcard.FieldNumber:
 		return m.OldNumber(ctx)
-	case card.FieldName:
+	case entcard.FieldName:
 		return m.OldName(ctx)
-	case card.FieldCreatedAt:
+	case entcard.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case card.FieldInHook:
+	case entcard.FieldInHook:
 		return m.OldInHook(ctx)
-	case card.FieldExpiredAt:
+	case entcard.FieldExpiredAt:
 		return m.OldExpiredAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown Card field %s", name)
@@ -244,7 +244,7 @@ func (m *CardMutation) OldField(ctx context.Context, name string) (ent.Value, er
 
 // PetMutation represents an operation that mutates the Pet nodes in the graph.
 type PetMutation struct {
-	pet.Mutation
+	entpet.Mutation
 	config
 	id       *int
 	done     bool
@@ -259,7 +259,7 @@ type petOption func(*PetMutation)
 // newPetMutation creates new mutation for the Pet entity.
 func newPetMutation(c config, op Op, opts ...petOption) *PetMutation {
 	m := &PetMutation{
-		Mutation: *pet.NewMutation(op),
+		Mutation: *entpet.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -386,9 +386,9 @@ func (m *PetMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case pet.FieldDeleteTime:
+	case entpet.FieldDeleteTime:
 		return m.OldDeleteTime(ctx)
-	case pet.FieldName:
+	case entpet.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Pet field %s", name)
@@ -396,7 +396,7 @@ func (m *PetMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -411,7 +411,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -589,15 +589,15 @@ func (m *UserMutation) OldActive(ctx context.Context) (v bool, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldVersion:
+	case entuser.FieldVersion:
 		return m.OldVersion(ctx)
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
-	case user.FieldWorth:
+	case entuser.FieldWorth:
 		return m.OldWorth(ctx)
-	case user.FieldPassword:
+	case entuser.FieldPassword:
 		return m.OldPassword(ctx)
-	case user.FieldActive:
+	case entuser.FieldActive:
 		return m.OldActive(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

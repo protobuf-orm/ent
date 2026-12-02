@@ -15,10 +15,10 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
+	entattachedfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/attachedfile"
+	entfile "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/file"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
+	entprocess "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/process"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -26,7 +26,7 @@ import (
 type ProcessQuery struct {
 	config
 	ctx               *QueryContext
-	order             []process.OrderOption
+	order             []entprocess.OrderOption
 	inters            []Interceptor
 	predicates        []predicate.Process
 	withFiles         *FileQuery
@@ -62,7 +62,7 @@ func (_q *ProcessQuery) Unique(unique bool) *ProcessQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ProcessQuery) Order(o ...process.OrderOption) *ProcessQuery {
+func (_q *ProcessQuery) Order(o ...entprocess.OrderOption) *ProcessQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *ProcessQuery) QueryFiles() *FileQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(process.Table, process.FieldId, selector),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, process.FilesTable, process.FilesPrimaryKey...),
+			sqlgraph.From(entprocess.Table, entprocess.FieldId, selector),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entprocess.FilesTable, entprocess.FilesPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *ProcessQuery) QueryAttachedFiles() *AttachedFileQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(process.Table, process.FieldId, selector),
-			sqlgraph.To(attachedfile.Table, attachedfile.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, process.AttachedFilesTable, process.AttachedFilesColumn),
+			sqlgraph.From(entprocess.Table, entprocess.FieldId, selector),
+			sqlgraph.To(entattachedfile.Table, entattachedfile.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entprocess.AttachedFilesTable, entprocess.AttachedFilesColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,7 +119,7 @@ func (_q *ProcessQuery) First(ctx context.Context) (*Process, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{process.Label}
+		return nil, &NotFoundError{entprocess.Label}
 	}
 	return nodes[0], nil
 }
@@ -141,7 +141,7 @@ func (_q *ProcessQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{process.Label}
+		err = &NotFoundError{entprocess.Label}
 		return
 	}
 	return ids[0], nil
@@ -168,9 +168,9 @@ func (_q *ProcessQuery) Only(ctx context.Context) (*Process, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{process.Label}
+		return nil, &NotFoundError{entprocess.Label}
 	default:
-		return nil, &NotSingularError{process.Label}
+		return nil, &NotSingularError{entprocess.Label}
 	}
 }
 
@@ -195,9 +195,9 @@ func (_q *ProcessQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{process.Label}
+		err = &NotFoundError{entprocess.Label}
 	default:
-		err = &NotSingularError{process.Label}
+		err = &NotSingularError{entprocess.Label}
 	}
 	return
 }
@@ -236,7 +236,7 @@ func (_q *ProcessQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(process.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entprocess.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -300,7 +300,7 @@ func (_q *ProcessQuery) Clone() *ProcessQuery {
 	return &ProcessQuery{
 		config:            _q.config,
 		ctx:               _q.ctx.Clone(),
-		order:             append([]process.OrderOption{}, _q.order...),
+		order:             append([]entprocess.OrderOption{}, _q.order...),
 		inters:            append([]Interceptor{}, _q.inters...),
 		predicates:        append([]predicate.Process{}, _q.predicates...),
 		withFiles:         _q.withFiles.Clone(),
@@ -339,7 +339,7 @@ func (_q *ProcessQuery) GroupBy(field string, fields ...string) *ProcessGroupBy 
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ProcessGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = process.Label
+	grbuild.label = entprocess.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -349,7 +349,7 @@ func (_q *ProcessQuery) GroupBy(field string, fields ...string) *ProcessGroupBy 
 func (_q *ProcessQuery) Select(fields ...string) *ProcessSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ProcessSelect{ProcessQuery: _q}
-	sbuild.label = process.Label
+	sbuild.label = entprocess.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -371,7 +371,7 @@ func (_q *ProcessQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !process.ValidColumn(f) {
+		if !entprocess.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -441,11 +441,11 @@ func (_q *ProcessQuery) loadFiles(ctx context.Context, query *FileQuery, nodes [
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(process.FilesTable)
-		s.Join(joinT).On(s.C(file.FieldId), joinT.C(process.FilesPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(process.FilesPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entprocess.FilesTable)
+		s.Join(joinT).On(s.C(entfile.FieldId), joinT.C(entprocess.FilesPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entprocess.FilesPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(process.FilesPrimaryKey[0]))
+		s.Select(joinT.C(entprocess.FilesPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -501,10 +501,10 @@ func (_q *ProcessQuery) loadAttachedFiles(ctx context.Context, query *AttachedFi
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(attachedfile.FieldProcId)
+		query.ctx.AppendFieldOnce(entattachedfile.FieldProcId)
 	}
 	query.Where(predicate.AttachedFile(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(process.AttachedFilesColumn), fks...))
+		s.Where(sql.InValues(s.C(entprocess.AttachedFilesColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -531,7 +531,7 @@ func (_q *ProcessQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ProcessQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(process.Table, process.Columns, sqlgraph.NewFieldSpec(process.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entprocess.Table, entprocess.Columns, sqlgraph.NewFieldSpec(entprocess.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -540,9 +540,9 @@ func (_q *ProcessQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, process.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entprocess.FieldId)
 		for i := range fields {
-			if fields[i] != process.FieldId {
+			if fields[i] != entprocess.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -572,10 +572,10 @@ func (_q *ProcessQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ProcessQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(process.Table)
+	t1 := builder.Table(entprocess.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = process.Columns
+		columns = entprocess.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

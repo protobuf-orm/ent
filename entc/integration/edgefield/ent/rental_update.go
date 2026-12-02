@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -93,7 +93,7 @@ func (_u *RentalUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(rental.Table, rental.Columns, sqlgraph.NewFieldSpec(rental.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entrental.Table, entrental.Columns, sqlgraph.NewFieldSpec(entrental.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -102,14 +102,14 @@ func (_u *RentalUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Date(); ok {
-		_spec.SetField(rental.FieldDate, field.TypeTime, value)
+		_spec.SetField(entrental.FieldDate, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(rental.FieldDate); ok {
-		_spec.SetField(rental.FieldDate, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entrental.FieldDate); ok {
+		_spec.SetField(entrental.FieldDate, field.TypeTime, e)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{rental.Label}
+			err = &NotFoundError{entrental.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -201,7 +201,7 @@ func (_u *RentalUpdateOne) sqlSave(ctx context.Context) (_node *Rental, err erro
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(rental.Table, rental.Columns, sqlgraph.NewFieldSpec(rental.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entrental.Table, entrental.Columns, sqlgraph.NewFieldSpec(entrental.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Rental.id" for update`)}
@@ -209,12 +209,12 @@ func (_u *RentalUpdateOne) sqlSave(ctx context.Context) (_node *Rental, err erro
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, rental.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entrental.FieldId)
 		for _, f := range fields {
-			if !rental.ValidColumn(f) {
+			if !entrental.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != rental.FieldId {
+			if f != entrental.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -227,17 +227,17 @@ func (_u *RentalUpdateOne) sqlSave(ctx context.Context) (_node *Rental, err erro
 		}
 	}
 	if value, ok := _u.mutation.Date(); ok {
-		_spec.SetField(rental.FieldDate, field.TypeTime, value)
+		_spec.SetField(entrental.FieldDate, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(rental.FieldDate); ok {
-		_spec.SetField(rental.FieldDate, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entrental.FieldDate); ok {
+		_spec.SetField(entrental.FieldDate, field.TypeTime, e)
 	}
 	_node = &Rental{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{rental.Label}
+			err = &NotFoundError{entrental.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

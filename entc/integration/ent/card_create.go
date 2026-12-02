@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -160,18 +160,18 @@ func (_c *CardCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *CardCreate) defaults() {
 	if _, ok := _c.mutation.CreateTime(); !ok {
-		v := card.DefaultCreateTime()
+		v := entcard.DefaultCreateTime()
 		_c.mutation.SetCreateTime(v)
 	}
 	if _, ok := _c.mutation.UpdateTime(); !ok {
-		if _, ok := _c.mutation.FieldExpr(card.FieldUpdateTime); !ok {
-			v := card.DefaultUpdateTime()
+		if _, ok := _c.mutation.FieldExpr(entcard.FieldUpdateTime); !ok {
+			v := entcard.DefaultUpdateTime()
 			_c.mutation.SetUpdateTime(v)
 		}
 	}
 	if _, ok := _c.mutation.Balance(); !ok {
-		if _, ok := _c.mutation.FieldExpr(card.FieldBalance); !ok {
-			v := card.DefaultBalance
+		if _, ok := _c.mutation.FieldExpr(entcard.FieldBalance); !ok {
+			v := entcard.DefaultBalance
 			_c.mutation.SetBalance(v)
 		}
 	}
@@ -195,12 +195,12 @@ func (_c *CardCreate) check() error {
 		return &ValidationError{Name: "number", err: errors.New(`ent: missing required field "Card.number"`)}
 	}
 	if v, ok := _c.mutation.Number(); ok {
-		if err := card.NumberValidator(v); err != nil {
+		if err := entcard.NumberValidator(v); err != nil {
 			return &ValidationError{Name: "number", err: fmt.Errorf(`ent: validator failed for field "Card.number": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := card.NameValidator(v); err != nil {
+		if err := entcard.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Card.name": %w`, err)}
 		}
 	}
@@ -228,38 +228,38 @@ func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Card{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entcard.Table, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.CreateTime(); ok {
-		_spec.SetField(card.FieldCreateTime, field.TypeTime, value)
+		_spec.SetField(entcard.FieldCreateTime, field.TypeTime, value)
 		_node.CreateTime = value
 	}
 	if value, ok := _c.mutation.UpdateTime(); ok {
-		_spec.SetField(card.FieldUpdateTime, field.TypeTime, value)
+		_spec.SetField(entcard.FieldUpdateTime, field.TypeTime, value)
 		_node.UpdateTime = value
 	}
 	if value, ok := _c.mutation.Balance(); ok {
-		_spec.SetField(card.FieldBalance, field.TypeFloat64, value)
+		_spec.SetField(entcard.FieldBalance, field.TypeFloat64, value)
 		_node.Balance = value
 	}
 	if value, ok := _c.mutation.Number(); ok {
-		_spec.SetField(card.FieldNumber, field.TypeString, value)
+		_spec.SetField(entcard.FieldNumber, field.TypeString, value)
 		_node.Number = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(card.FieldName, field.TypeString, value)
+		_spec.SetField(entcard.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -272,11 +272,11 @@ func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(spec.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entspec.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -338,49 +338,49 @@ type (
 
 // SetUpdateTime sets the "update_time" field.
 func (u *CardUpsert) SetUpdateTime(v time.Time) *CardUpsert {
-	u.Set(card.FieldUpdateTime, v)
+	u.Set(entcard.FieldUpdateTime, v)
 	return u
 }
 
 // UpdateUpdateTime sets the "update_time" field to the value that was provided on create.
 func (u *CardUpsert) UpdateUpdateTime() *CardUpsert {
-	u.SetExcluded(card.FieldUpdateTime)
+	u.SetExcluded(entcard.FieldUpdateTime)
 	return u
 }
 
 // SetBalance sets the "balance" field.
 func (u *CardUpsert) SetBalance(v float64) *CardUpsert {
-	u.Set(card.FieldBalance, v)
+	u.Set(entcard.FieldBalance, v)
 	return u
 }
 
 // UpdateBalance sets the "balance" field to the value that was provided on create.
 func (u *CardUpsert) UpdateBalance() *CardUpsert {
-	u.SetExcluded(card.FieldBalance)
+	u.SetExcluded(entcard.FieldBalance)
 	return u
 }
 
 // AddBalance adds v to the "balance" field.
 func (u *CardUpsert) AddBalance(v float64) *CardUpsert {
-	u.Add(card.FieldBalance, v)
+	u.Add(entcard.FieldBalance, v)
 	return u
 }
 
 // SetName sets the "name" field.
 func (u *CardUpsert) SetName(v string) *CardUpsert {
-	u.Set(card.FieldName, v)
+	u.Set(entcard.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *CardUpsert) UpdateName() *CardUpsert {
-	u.SetExcluded(card.FieldName)
+	u.SetExcluded(entcard.FieldName)
 	return u
 }
 
 // ClearName clears the value of the "name" field.
 func (u *CardUpsert) ClearName() *CardUpsert {
-	u.SetNull(card.FieldName)
+	u.SetNull(entcard.FieldName)
 	return u
 }
 
@@ -396,10 +396,10 @@ func (u *CardUpsertOne) UpdateNewValues() *CardUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.CreateTime(); exists {
-			s.SetIgnore(card.FieldCreateTime)
+			s.SetIgnore(entcard.FieldCreateTime)
 		}
 		if _, exists := u.create.mutation.Number(); exists {
-			s.SetIgnore(card.FieldNumber)
+			s.SetIgnore(entcard.FieldNumber)
 		}
 	}))
 	return u
@@ -665,10 +665,10 @@ func (u *CardUpsertBulk) UpdateNewValues() *CardUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.CreateTime(); exists {
-				s.SetIgnore(card.FieldCreateTime)
+				s.SetIgnore(entcard.FieldCreateTime)
 			}
 			if _, exists := b.mutation.Number(); exists {
-				s.SetIgnore(card.FieldNumber)
+				s.SetIgnore(entcard.FieldNumber)
 			}
 		}
 	}))

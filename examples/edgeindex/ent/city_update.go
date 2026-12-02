@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
 	"github.com/protobuf-orm/ent/examples/edgeindex/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -115,7 +115,7 @@ func (_u *CityUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *CityUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(city.Table, city.Columns, sqlgraph.NewFieldSpec(city.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcity.Table, entcity.Columns, sqlgraph.NewFieldSpec(entcity.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -124,20 +124,20 @@ func (_u *CityUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(city.FieldName, field.TypeString, value)
+		_spec.SetField(entcity.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(city.FieldName); ok {
-		_spec.SetField(city.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcity.FieldName); ok {
+		_spec.SetField(entcity.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.StreetsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -146,11 +146,11 @@ func (_u *CityUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -162,11 +162,11 @@ func (_u *CityUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -176,7 +176,7 @@ func (_u *CityUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{city.Label}
+			err = &NotFoundError{entcity.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -290,7 +290,7 @@ func (_u *CityUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
-	_spec := sqlgraph.NewUpdateSpec(city.Table, city.Columns, sqlgraph.NewFieldSpec(city.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcity.Table, entcity.Columns, sqlgraph.NewFieldSpec(entcity.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "City.id" for update`)}
@@ -298,12 +298,12 @@ func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, city.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcity.FieldId)
 		for _, f := range fields {
-			if !city.ValidColumn(f) {
+			if !entcity.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != city.FieldId {
+			if f != entcity.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -316,20 +316,20 @@ func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(city.FieldName, field.TypeString, value)
+		_spec.SetField(entcity.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(city.FieldName); ok {
-		_spec.SetField(city.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcity.FieldName); ok {
+		_spec.SetField(entcity.FieldName, field.TypeString, e)
 	}
 	if _u.mutation.StreetsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -338,11 +338,11 @@ func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -354,11 +354,11 @@ func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   city.StreetsTable,
-			Columns: []string{city.StreetsColumn},
+			Table:   entcity.StreetsTable,
+			Columns: []string{entcity.StreetsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(street.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entstreet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -371,7 +371,7 @@ func (_u *CityUpdateOne) sqlSave(ctx context.Context) (_node *City, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{city.Label}
+			err = &NotFoundError{entcity.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

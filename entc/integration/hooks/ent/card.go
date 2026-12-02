@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entcard "github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 )
 
 // Card is the model entity for the Card schema.
@@ -54,7 +54,7 @@ func (e CardEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -64,13 +64,13 @@ func (*Card) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId:
+		case entcard.FieldId:
 			values[i] = new(sql.NullInt64)
-		case card.FieldNumber, card.FieldName, card.FieldInHook:
+		case entcard.FieldNumber, entcard.FieldName, entcard.FieldInHook:
 			values[i] = new(sql.NullString)
-		case card.FieldCreatedAt, card.FieldExpiredAt:
+		case entcard.FieldCreatedAt, entcard.FieldExpiredAt:
 			values[i] = new(sql.NullTime)
-		case card.ForeignKeys[0]: // user_cards
+		case entcard.ForeignKeys[0]: // user_cards
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -87,43 +87,43 @@ func (_m *Card) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case card.FieldId:
+		case entcard.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case card.FieldNumber:
+		case entcard.FieldNumber:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field number", values[i])
 			} else if value.Valid {
 				_m.Number = value.String
 			}
-		case card.FieldName:
+		case entcard.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case card.FieldCreatedAt:
+		case entcard.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created_at", values[i])
 			} else if value.Valid {
 				_m.CreatedAt = value.Time
 			}
-		case card.FieldInHook:
+		case entcard.FieldInHook:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field in_hook", values[i])
 			} else if value.Valid {
 				_m.InHook = value.String
 			}
-		case card.FieldExpiredAt:
+		case entcard.FieldExpiredAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field expired_at", values[i])
 			} else if value.Valid {
 				_m.ExpiredAt = value.Time
 			}
-		case card.ForeignKeys[0]:
+		case entcard.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_cards", value)
 			} else if value.Valid {

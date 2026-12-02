@@ -8,7 +8,7 @@ package ent
 
 import (
 	"github.com/protobuf-orm/ent/examples/version/ent/schema"
-	"github.com/protobuf-orm/ent/examples/version/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/version/ent/user"
 )
 
 // The init function reads all schema descriptors with runtime code
@@ -22,6 +22,6 @@ func init() {
 	_ = userFields
 	// userDescVersion is the schema descriptor for version field.
 	userDescVersion := userMixinFields0[0].Descriptor()
-	// user.DefaultVersion holds the default value on creation for the version field.
-	user.DefaultVersion = userDescVersion.Default.(func() int64)
+	// entuser.DefaultVersion holds the default value on creation for the version field.
+	entuser.DefaultVersion = userDescVersion.Default.(func() int64)
 }

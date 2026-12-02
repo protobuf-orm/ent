@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type MetadataQuery struct {
 	config
 	ctx               *QueryContext
-	order             []metadata.OrderOption
+	order             []entmetadata.OrderOption
 	inters            []Interceptor
 	predicates        []predicate.Metadata
 	withUser          *UserQuery
@@ -63,7 +63,7 @@ func (_q *MetadataQuery) Unique(unique bool) *MetadataQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *MetadataQuery) Order(o ...metadata.OrderOption) *MetadataQuery {
+func (_q *MetadataQuery) Order(o ...entmetadata.OrderOption) *MetadataQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *MetadataQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(metadata.Table, metadata.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, true, metadata.UserTable, metadata.UserColumn),
+			sqlgraph.From(entmetadata.Table, entmetadata.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, true, entmetadata.UserTable, entmetadata.UserColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -102,9 +102,9 @@ func (_q *MetadataQuery) QueryChildren() *MetadataQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(metadata.Table, metadata.FieldId, selector),
-			sqlgraph.To(metadata.Table, metadata.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, metadata.ChildrenTable, metadata.ChildrenColumn),
+			sqlgraph.From(entmetadata.Table, entmetadata.FieldId, selector),
+			sqlgraph.To(entmetadata.Table, entmetadata.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entmetadata.ChildrenTable, entmetadata.ChildrenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -124,9 +124,9 @@ func (_q *MetadataQuery) QueryParent() *MetadataQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(metadata.Table, metadata.FieldId, selector),
-			sqlgraph.To(metadata.Table, metadata.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, metadata.ParentTable, metadata.ParentColumn),
+			sqlgraph.From(entmetadata.Table, entmetadata.FieldId, selector),
+			sqlgraph.To(entmetadata.Table, entmetadata.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entmetadata.ParentTable, entmetadata.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -142,7 +142,7 @@ func (_q *MetadataQuery) First(ctx context.Context) (*Metadata, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{metadata.Label}
+		return nil, &NotFoundError{entmetadata.Label}
 	}
 	return nodes[0], nil
 }
@@ -164,7 +164,7 @@ func (_q *MetadataQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{metadata.Label}
+		err = &NotFoundError{entmetadata.Label}
 		return
 	}
 	return ids[0], nil
@@ -191,9 +191,9 @@ func (_q *MetadataQuery) Only(ctx context.Context) (*Metadata, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{metadata.Label}
+		return nil, &NotFoundError{entmetadata.Label}
 	default:
-		return nil, &NotSingularError{metadata.Label}
+		return nil, &NotSingularError{entmetadata.Label}
 	}
 }
 
@@ -218,9 +218,9 @@ func (_q *MetadataQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{metadata.Label}
+		err = &NotFoundError{entmetadata.Label}
 	default:
-		err = &NotSingularError{metadata.Label}
+		err = &NotSingularError{entmetadata.Label}
 	}
 	return
 }
@@ -259,7 +259,7 @@ func (_q *MetadataQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(metadata.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entmetadata.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -323,7 +323,7 @@ func (_q *MetadataQuery) Clone() *MetadataQuery {
 	return &MetadataQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]metadata.OrderOption{}, _q.order...),
+		order:        append([]entmetadata.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.Metadata{}, _q.predicates...),
 		withUser:     _q.withUser.Clone(),
@@ -379,14 +379,14 @@ func (_q *MetadataQuery) WithParent(opts ...func(*MetadataQuery)) *MetadataQuery
 //	}
 //
 //	client.Metadata.Query().
-//		GroupBy(metadata.FieldAge).
+//		GroupBy(entmetadata.FieldAge).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *MetadataQuery) GroupBy(field string, fields ...string) *MetadataGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &MetadataGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = metadata.Label
+	grbuild.label = entmetadata.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -401,12 +401,12 @@ func (_q *MetadataQuery) GroupBy(field string, fields ...string) *MetadataGroupB
 //	}
 //
 //	client.Metadata.Query().
-//		Select(metadata.FieldAge).
+//		Select(entmetadata.FieldAge).
 //		Scan(ctx, &v)
 func (_q *MetadataQuery) Select(fields ...string) *MetadataSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &MetadataSelect{MetadataQuery: _q}
-	sbuild.label = metadata.Label
+	sbuild.label = entmetadata.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -428,7 +428,7 @@ func (_q *MetadataQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !metadata.ValidColumn(f) {
+		if !entmetadata.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -512,7 +512,7 @@ func (_q *MetadataQuery) loadUser(ctx context.Context, query *UserQuery, nodes [
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -539,10 +539,10 @@ func (_q *MetadataQuery) loadChildren(ctx context.Context, query *MetadataQuery,
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(metadata.FieldParentId)
+		query.ctx.AppendFieldOnce(entmetadata.FieldParentId)
 	}
 	query.Where(predicate.Metadata(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(metadata.ChildrenColumn), fks...))
+		s.Where(sql.InValues(s.C(entmetadata.ChildrenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -571,7 +571,7 @@ func (_q *MetadataQuery) loadParent(ctx context.Context, query *MetadataQuery, n
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(metadata.IdIn(ids...))
+	query.Where(entmetadata.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -598,7 +598,7 @@ func (_q *MetadataQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *MetadataQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(metadata.Table, metadata.Columns, sqlgraph.NewFieldSpec(metadata.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entmetadata.Table, entmetadata.Columns, sqlgraph.NewFieldSpec(entmetadata.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -607,14 +607,14 @@ func (_q *MetadataQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, metadata.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmetadata.FieldId)
 		for i := range fields {
-			if fields[i] != metadata.FieldId {
+			if fields[i] != entmetadata.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withParent != nil {
-			_spec.Node.AddColumnOnce(metadata.FieldParentId)
+			_spec.Node.AddColumnOnce(entmetadata.FieldParentId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -642,10 +642,10 @@ func (_q *MetadataQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *MetadataQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(metadata.Table)
+	t1 := builder.Table(entmetadata.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = metadata.Columns
+		columns = entmetadata.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

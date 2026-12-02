@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 )
 
 // IntSIdDelete is the builder for deleting a IntSId entity.
@@ -44,7 +45,7 @@ func (_d *IntSIdDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *IntSIdDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(intsid.Table, sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64))
+	_spec := sqlgraph.NewDeleteSpec(entintsid.Table, sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *IntSIdDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{intsid.Label}
+		return &NotFoundError{entintsid.Label}
 	default:
 		return nil
 	}

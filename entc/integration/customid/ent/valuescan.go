@@ -13,7 +13,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 )
 
 // ValueScan is the model entity for the ValueScan schema.
@@ -31,9 +31,9 @@ func (*ValueScan) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case valuescan.FieldId:
-			values[i] = valuescan.ValueScanner.Id.ScanValue()
-		case valuescan.FieldName:
+		case entvaluescan.FieldId:
+			values[i] = entvaluescan.ValueScanner.Id.ScanValue()
+		case entvaluescan.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -50,13 +50,13 @@ func (_m *ValueScan) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case valuescan.FieldId:
-			if value, err := valuescan.ValueScanner.Id.FromValue(values[i]); err != nil {
+		case entvaluescan.FieldId:
+			if value, err := entvaluescan.ValueScanner.Id.FromValue(values[i]); err != nil {
 				return err
 			} else {
 				_m.Id = value
 			}
-		case valuescan.FieldName:
+		case entvaluescan.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {

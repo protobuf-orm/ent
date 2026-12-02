@@ -14,7 +14,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -114,7 +114,7 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := user.DefaultId()
+		v := entuser.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -160,29 +160,29 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeUuid))
 	)
 	if id, ok := _c.mutation.Id(); ok {
 		_node.Id = id
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(user.FieldName, field.TypeString, value)
+		_spec.SetField(entuser.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Ref(); ok {
-		_spec.SetField(user.FieldRef, field.TypeUuid, value)
+		_spec.SetField(entuser.FieldRef, field.TypeUuid, value)
 		_node.Ref = value
 	}
 	if nodes := _c.mutation.SpouseIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {

@@ -19,7 +19,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/fs/ent/file"
+	entfile "github.com/protobuf-orm/ent/examples/fs/ent/file"
 )
 
 // Client is the client that holds all ent builders.
@@ -326,7 +326,7 @@ func (c *FileClient) DeleteOne(_m *File) *FileDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *FileClient) DeleteOneId(id int) *FileDeleteOne {
-	builder := c.Delete().Where(file.Id(id))
+	builder := c.Delete().Where(entfile.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &FileDeleteOne{builder}
@@ -343,7 +343,7 @@ func (c *FileClient) Query() *FileQuery {
 
 // Get returns a File entity by its id.
 func (c *FileClient) Get(ctx context.Context, id int) (*File, error) {
-	return c.Query().Where(file.Id(id)).Only(ctx)
+	return c.Query().Where(entfile.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -361,9 +361,9 @@ func (c *FileClient) QueryParent(_m *File) *FileQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, id),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, file.ParentTable, file.ParentColumn),
+			sqlgraph.From(entfile.Table, entfile.FieldId, id),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, entfile.ParentTable, entfile.ParentColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -377,9 +377,9 @@ func (c *FileClient) QueryChildren(_m *File) *FileQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(file.Table, file.FieldId, id),
-			sqlgraph.To(file.Table, file.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, file.ChildrenTable, file.ChildrenColumn),
+			sqlgraph.From(entfile.Table, entfile.FieldId, id),
+			sqlgraph.To(entfile.Table, entfile.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entfile.ChildrenTable, entfile.ChildrenColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

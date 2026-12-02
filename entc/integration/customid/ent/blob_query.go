@@ -16,8 +16,8 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -26,7 +26,7 @@ import (
 type BlobQuery struct {
 	config
 	ctx           *QueryContext
-	order         []blob.OrderOption
+	order         []entblob.OrderOption
 	inters        []Interceptor
 	predicates    []predicate.Blob
 	withParent    *BlobQuery
@@ -64,7 +64,7 @@ func (_q *BlobQuery) Unique(unique bool) *BlobQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *BlobQuery) Order(o ...blob.OrderOption) *BlobQuery {
+func (_q *BlobQuery) Order(o ...entblob.OrderOption) *BlobQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -81,9 +81,9 @@ func (_q *BlobQuery) QueryParent() *BlobQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(blob.Table, blob.FieldId, selector),
-			sqlgraph.To(blob.Table, blob.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, false, blob.ParentTable, blob.ParentColumn),
+			sqlgraph.From(entblob.Table, entblob.FieldId, selector),
+			sqlgraph.To(entblob.Table, entblob.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, false, entblob.ParentTable, entblob.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -103,9 +103,9 @@ func (_q *BlobQuery) QueryLinks() *BlobQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(blob.Table, blob.FieldId, selector),
-			sqlgraph.To(blob.Table, blob.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, blob.LinksTable, blob.LinksPrimaryKey...),
+			sqlgraph.From(entblob.Table, entblob.FieldId, selector),
+			sqlgraph.To(entblob.Table, entblob.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, entblob.LinksTable, entblob.LinksPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -125,9 +125,9 @@ func (_q *BlobQuery) QueryBlobLinks() *BlobLinkQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(blob.Table, blob.FieldId, selector),
-			sqlgraph.To(bloblink.Table, bloblink.BlobColumn),
-			sqlgraph.Edge(sqlgraph.O2M, true, blob.BlobLinksTable, blob.BlobLinksColumn),
+			sqlgraph.From(entblob.Table, entblob.FieldId, selector),
+			sqlgraph.To(entbloblink.Table, entbloblink.BlobColumn),
+			sqlgraph.Edge(sqlgraph.O2M, true, entblob.BlobLinksTable, entblob.BlobLinksColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -143,7 +143,7 @@ func (_q *BlobQuery) First(ctx context.Context) (*Blob, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{blob.Label}
+		return nil, &NotFoundError{entblob.Label}
 	}
 	return nodes[0], nil
 }
@@ -165,7 +165,7 @@ func (_q *BlobQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{blob.Label}
+		err = &NotFoundError{entblob.Label}
 		return
 	}
 	return ids[0], nil
@@ -192,9 +192,9 @@ func (_q *BlobQuery) Only(ctx context.Context) (*Blob, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{blob.Label}
+		return nil, &NotFoundError{entblob.Label}
 	default:
-		return nil, &NotSingularError{blob.Label}
+		return nil, &NotSingularError{entblob.Label}
 	}
 }
 
@@ -219,9 +219,9 @@ func (_q *BlobQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{blob.Label}
+		err = &NotFoundError{entblob.Label}
 	default:
-		err = &NotSingularError{blob.Label}
+		err = &NotSingularError{entblob.Label}
 	}
 	return
 }
@@ -260,7 +260,7 @@ func (_q *BlobQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(blob.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entblob.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -324,7 +324,7 @@ func (_q *BlobQuery) Clone() *BlobQuery {
 	return &BlobQuery{
 		config:        _q.config,
 		ctx:           _q.ctx.Clone(),
-		order:         append([]blob.OrderOption{}, _q.order...),
+		order:         append([]entblob.OrderOption{}, _q.order...),
 		inters:        append([]Interceptor{}, _q.inters...),
 		predicates:    append([]predicate.Blob{}, _q.predicates...),
 		withParent:    _q.withParent.Clone(),
@@ -380,14 +380,14 @@ func (_q *BlobQuery) WithBlobLinks(opts ...func(*BlobLinkQuery)) *BlobQuery {
 //	}
 //
 //	client.Blob.Query().
-//		GroupBy(blob.FieldUuid).
+//		GroupBy(entblob.FieldUuid).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *BlobQuery) GroupBy(field string, fields ...string) *BlobGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &BlobGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = blob.Label
+	grbuild.label = entblob.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -402,12 +402,12 @@ func (_q *BlobQuery) GroupBy(field string, fields ...string) *BlobGroupBy {
 //	}
 //
 //	client.Blob.Query().
-//		Select(blob.FieldUuid).
+//		Select(entblob.FieldUuid).
 //		Scan(ctx, &v)
 func (_q *BlobQuery) Select(fields ...string) *BlobSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &BlobSelect{BlobQuery: _q}
-	sbuild.label = blob.Label
+	sbuild.label = entblob.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -429,7 +429,7 @@ func (_q *BlobQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !blob.ValidColumn(f) {
+		if !entblob.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -458,7 +458,7 @@ func (_q *BlobQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Blob, e
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, blob.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entblob.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Blob).scanValues(nil, columns)
@@ -517,7 +517,7 @@ func (_q *BlobQuery) loadParent(ctx context.Context, query *BlobQuery, nodes []*
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(blob.IdIn(ids...))
+	query.Where(entblob.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -545,11 +545,11 @@ func (_q *BlobQuery) loadLinks(ctx context.Context, query *BlobQuery, nodes []*B
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(blob.LinksTable)
-		s.Join(joinT).On(s.C(blob.FieldId), joinT.C(blob.LinksPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(blob.LinksPrimaryKey[0]), edgeIds...))
+		joinT := sql.Table(entblob.LinksTable)
+		s.Join(joinT).On(s.C(entblob.FieldId), joinT.C(entblob.LinksPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(entblob.LinksPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(blob.LinksPrimaryKey[0]))
+		s.Select(joinT.C(entblob.LinksPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -605,10 +605,10 @@ func (_q *BlobQuery) loadBlobLinks(ctx context.Context, query *BlobLinkQuery, no
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(bloblink.FieldBlobId)
+		query.ctx.AppendFieldOnce(entbloblink.FieldBlobId)
 	}
 	query.Where(predicate.BlobLink(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(blob.BlobLinksColumn), fks...))
+		s.Where(sql.InValues(s.C(entblob.BlobLinksColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -635,7 +635,7 @@ func (_q *BlobQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *BlobQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(blob.Table, blob.Columns, sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entblob.Table, entblob.Columns, sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -644,9 +644,9 @@ func (_q *BlobQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, blob.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entblob.FieldId)
 		for i := range fields {
-			if fields[i] != blob.FieldId {
+			if fields[i] != entblob.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -676,10 +676,10 @@ func (_q *BlobQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *BlobQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(blob.Table)
+	t1 := builder.Table(entblob.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = blob.Columns
+		columns = entblob.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

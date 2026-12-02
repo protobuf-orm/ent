@@ -14,7 +14,7 @@ import (
 	"uuid"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/stduuid/ent/user"
 )
 
 const (
@@ -31,7 +31,7 @@ const (
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *uuid.UUID
 	done     bool
@@ -46,7 +46,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -179,9 +179,9 @@ func (m *UserMutation) OldRef(ctx context.Context) (v uuid.UUID, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
-	case user.FieldRef:
+	case entuser.FieldRef:
 		return m.OldRef(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

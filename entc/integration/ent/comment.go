@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/ent/comment"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/ent/comment"
 	schemadir "github.com/protobuf-orm/ent/entc/integration/ent/schema/dir"
 )
 
@@ -42,13 +42,13 @@ func (*Comment) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case comment.FieldDir:
+		case entcomment.FieldDir:
 			values[i] = new([]byte)
-		case comment.FieldUniqueFloat:
+		case entcomment.FieldUniqueFloat:
 			values[i] = new(sql.NullFloat64)
-		case comment.FieldId, comment.FieldUniqueInt, comment.FieldNillableInt:
+		case entcomment.FieldId, entcomment.FieldUniqueInt, entcomment.FieldNillableInt:
 			values[i] = new(sql.NullInt64)
-		case comment.FieldTable, comment.FieldClient:
+		case entcomment.FieldTable, entcomment.FieldClient:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -65,38 +65,38 @@ func (_m *Comment) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case comment.FieldId:
+		case entcomment.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case comment.FieldUniqueInt:
+		case entcomment.FieldUniqueInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field unique_int", values[i])
 			} else if value.Valid {
 				_m.UniqueInt = int(value.Int64)
 			}
-		case comment.FieldUniqueFloat:
+		case entcomment.FieldUniqueFloat:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field unique_float", values[i])
 			} else if value.Valid {
 				_m.UniqueFloat = value.Float64
 			}
-		case comment.FieldNillableInt:
+		case entcomment.FieldNillableInt:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field nillable_int", values[i])
 			} else if value.Valid {
 				_m.NillableInt = new(int)
 				*_m.NillableInt = int(value.Int64)
 			}
-		case comment.FieldTable:
+		case entcomment.FieldTable:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field table", values[i])
 			} else if value.Valid {
 				_m.Table = value.String
 			}
-		case comment.FieldDir:
+		case entcomment.FieldDir:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field dir", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -104,7 +104,7 @@ func (_m *Comment) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field dir: %w", err)
 				}
 			}
-		case comment.FieldClient:
+		case entcomment.FieldClient:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field client", values[i])
 			} else if value.Valid {

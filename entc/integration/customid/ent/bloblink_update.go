@@ -15,8 +15,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -151,7 +151,7 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(bloblink.Table, bloblink.Columns, sqlgraph.NewFieldSpec(bloblink.FieldBlobId, field.TypeUuid), sqlgraph.NewFieldSpec(bloblink.FieldLinksId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entbloblink.Table, entbloblink.Columns, sqlgraph.NewFieldSpec(entbloblink.FieldBlobId, field.TypeUuid), sqlgraph.NewFieldSpec(entbloblink.FieldLinksId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -160,20 +160,20 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(bloblink.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entbloblink.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(bloblink.FieldCreatedAt); ok {
-		_spec.SetField(bloblink.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entbloblink.FieldCreatedAt); ok {
+		_spec.SetField(entbloblink.FieldCreatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.BlobCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -182,11 +182,11 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -198,11 +198,11 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -211,11 +211,11 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -225,7 +225,7 @@ func (_u *BlobLinkUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{bloblink.Label}
+			err = &NotFoundError{entbloblink.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -373,7 +373,7 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(bloblink.Table, bloblink.Columns, sqlgraph.NewFieldSpec(bloblink.FieldBlobId, field.TypeUuid), sqlgraph.NewFieldSpec(bloblink.FieldLinksId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entbloblink.Table, entbloblink.Columns, sqlgraph.NewFieldSpec(entbloblink.FieldBlobId, field.TypeUuid), sqlgraph.NewFieldSpec(entbloblink.FieldLinksId, field.TypeUuid))
 	if id, ok := _u.mutation.BlobId(); !ok {
 		return nil, &ValidationError{Name: "blob_id", err: errors.New(`ent: missing "BlobLink.blob_id" for update`)}
 	} else {
@@ -387,7 +387,7 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, len(fields))
 		for i, f := range fields {
-			if !bloblink.ValidColumn(f) {
+			if !entbloblink.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
 			_spec.Node.Columns[i] = f
@@ -401,20 +401,20 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 		}
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
-		_spec.SetField(bloblink.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entbloblink.FieldCreatedAt, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(bloblink.FieldCreatedAt); ok {
-		_spec.SetField(bloblink.FieldCreatedAt, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entbloblink.FieldCreatedAt); ok {
+		_spec.SetField(entbloblink.FieldCreatedAt, field.TypeTime, e)
 	}
 	if _u.mutation.BlobCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -423,11 +423,11 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.BlobTable,
-			Columns: []string{bloblink.BlobColumn},
+			Table:   entbloblink.BlobTable,
+			Columns: []string{entbloblink.BlobColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -439,11 +439,11 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -452,11 +452,11 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   bloblink.LinkTable,
-			Columns: []string{bloblink.LinkColumn},
+			Table:   entbloblink.LinkTable,
+			Columns: []string{entbloblink.LinkColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(blob.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(entblob.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {
@@ -469,7 +469,7 @@ func (_u *BlobLinkUpdateOne) sqlSave(ctx context.Context) (_node *BlobLink, err 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{bloblink.Label}
+			err = &NotFoundError{entbloblink.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

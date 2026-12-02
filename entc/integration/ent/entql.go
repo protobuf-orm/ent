@@ -7,26 +7,26 @@
 package ent
 
 import (
-	"github.com/protobuf-orm/ent/entc/integration/ent/api"
-	"github.com/protobuf-orm/ent/entc/integration/ent/builder"
-	"github.com/protobuf-orm/ent/entc/integration/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/ent/comment"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
-	"github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/filetype"
-	"github.com/protobuf-orm/ent/entc/integration/ent/goods"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
-	"github.com/protobuf-orm/ent/entc/integration/ent/item"
-	"github.com/protobuf-orm/ent/entc/integration/ent/license"
-	"github.com/protobuf-orm/ent/entc/integration/ent/node"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pc"
-	"github.com/protobuf-orm/ent/entc/integration/ent/pet"
+	entapi "github.com/protobuf-orm/ent/entc/integration/ent/api"
+	entbuilder "github.com/protobuf-orm/ent/entc/integration/ent/builder"
+	entcard "github.com/protobuf-orm/ent/entc/integration/ent/card"
+	entcomment "github.com/protobuf-orm/ent/entc/integration/ent/comment"
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+	entfieldtype "github.com/protobuf-orm/ent/entc/integration/ent/fieldtype"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entfiletype "github.com/protobuf-orm/ent/entc/integration/ent/filetype"
+	entgoods "github.com/protobuf-orm/ent/entc/integration/ent/goods"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entitem "github.com/protobuf-orm/ent/entc/integration/ent/item"
+	entlicense "github.com/protobuf-orm/ent/entc/integration/ent/license"
+	entnode "github.com/protobuf-orm/ent/entc/integration/ent/node"
+	entpc "github.com/protobuf-orm/ent/entc/integration/ent/pc"
+	entpet "github.com/protobuf-orm/ent/entc/integration/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/ent/spec"
+	entspec "github.com/protobuf-orm/ent/entc/integration/ent/spec"
 	enttask "github.com/protobuf-orm/ent/entc/integration/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -39,11 +39,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 19)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   api.Table,
-			Columns: api.Columns,
+			Table:   entapi.Table,
+			Columns: entapi.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: api.FieldId,
+				Column: entapi.FieldId,
 			},
 		},
 		Type:   "Api",
@@ -51,11 +51,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   builder.Table,
-			Columns: builder.Columns,
+			Table:   entbuilder.Table,
+			Columns: entbuilder.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: builder.FieldId,
+				Column: entbuilder.FieldId,
 			},
 		},
 		Type:   "Builder",
@@ -63,184 +63,184 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   card.Table,
-			Columns: card.Columns,
+			Table:   entcard.Table,
+			Columns: entcard.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: card.FieldId,
+				Column: entcard.FieldId,
 			},
 		},
 		Type: "Card",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			card.FieldCreateTime: {Type: field.TypeTime, Column: card.FieldCreateTime},
-			card.FieldUpdateTime: {Type: field.TypeTime, Column: card.FieldUpdateTime},
-			card.FieldBalance:    {Type: field.TypeFloat64, Column: card.FieldBalance},
-			card.FieldNumber:     {Type: field.TypeString, Column: card.FieldNumber},
-			card.FieldName:       {Type: field.TypeString, Column: card.FieldName},
+			entcard.FieldCreateTime: {Type: field.TypeTime, Column: entcard.FieldCreateTime},
+			entcard.FieldUpdateTime: {Type: field.TypeTime, Column: entcard.FieldUpdateTime},
+			entcard.FieldBalance:    {Type: field.TypeFloat64, Column: entcard.FieldBalance},
+			entcard.FieldNumber:     {Type: field.TypeString, Column: entcard.FieldNumber},
+			entcard.FieldName:       {Type: field.TypeString, Column: entcard.FieldName},
 		},
 	}
 	graph.Nodes[3] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   comment.Table,
-			Columns: comment.Columns,
+			Table:   entcomment.Table,
+			Columns: entcomment.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: comment.FieldId,
+				Column: entcomment.FieldId,
 			},
 		},
 		Type: "Comment",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			comment.FieldUniqueInt:   {Type: field.TypeInt, Column: comment.FieldUniqueInt},
-			comment.FieldUniqueFloat: {Type: field.TypeFloat64, Column: comment.FieldUniqueFloat},
-			comment.FieldNillableInt: {Type: field.TypeInt, Column: comment.FieldNillableInt},
-			comment.FieldTable:       {Type: field.TypeString, Column: comment.FieldTable},
-			comment.FieldDir:         {Type: field.TypeJson, Column: comment.FieldDir},
-			comment.FieldClient:      {Type: field.TypeString, Column: comment.FieldClient},
+			entcomment.FieldUniqueInt:   {Type: field.TypeInt, Column: entcomment.FieldUniqueInt},
+			entcomment.FieldUniqueFloat: {Type: field.TypeFloat64, Column: entcomment.FieldUniqueFloat},
+			entcomment.FieldNillableInt: {Type: field.TypeInt, Column: entcomment.FieldNillableInt},
+			entcomment.FieldTable:       {Type: field.TypeString, Column: entcomment.FieldTable},
+			entcomment.FieldDir:         {Type: field.TypeJson, Column: entcomment.FieldDir},
+			entcomment.FieldClient:      {Type: field.TypeString, Column: entcomment.FieldClient},
 		},
 	}
 	graph.Nodes[4] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   exvaluescan.Table,
-			Columns: exvaluescan.Columns,
+			Table:   entexvaluescan.Table,
+			Columns: entexvaluescan.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: exvaluescan.FieldId,
+				Column: entexvaluescan.FieldId,
 			},
 		},
 		Type: "ExValueScan",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			exvaluescan.FieldBinary:         {Type: field.TypeString, Column: exvaluescan.FieldBinary},
-			exvaluescan.FieldBinaryBytes:    {Type: field.TypeBytes, Column: exvaluescan.FieldBinaryBytes},
-			exvaluescan.FieldBinaryOptional: {Type: field.TypeString, Column: exvaluescan.FieldBinaryOptional},
-			exvaluescan.FieldText:           {Type: field.TypeString, Column: exvaluescan.FieldText},
-			exvaluescan.FieldTextOptional:   {Type: field.TypeString, Column: exvaluescan.FieldTextOptional},
-			exvaluescan.FieldBase64:         {Type: field.TypeString, Column: exvaluescan.FieldBase64},
-			exvaluescan.FieldCustom:         {Type: field.TypeString, Column: exvaluescan.FieldCustom},
-			exvaluescan.FieldCustomOptional: {Type: field.TypeString, Column: exvaluescan.FieldCustomOptional},
+			entexvaluescan.FieldBinary:         {Type: field.TypeString, Column: entexvaluescan.FieldBinary},
+			entexvaluescan.FieldBinaryBytes:    {Type: field.TypeBytes, Column: entexvaluescan.FieldBinaryBytes},
+			entexvaluescan.FieldBinaryOptional: {Type: field.TypeString, Column: entexvaluescan.FieldBinaryOptional},
+			entexvaluescan.FieldText:           {Type: field.TypeString, Column: entexvaluescan.FieldText},
+			entexvaluescan.FieldTextOptional:   {Type: field.TypeString, Column: entexvaluescan.FieldTextOptional},
+			entexvaluescan.FieldBase64:         {Type: field.TypeString, Column: entexvaluescan.FieldBase64},
+			entexvaluescan.FieldCustom:         {Type: field.TypeString, Column: entexvaluescan.FieldCustom},
+			entexvaluescan.FieldCustomOptional: {Type: field.TypeString, Column: entexvaluescan.FieldCustomOptional},
 		},
 	}
 	graph.Nodes[5] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   fieldtype.Table,
-			Columns: fieldtype.Columns,
+			Table:   entfieldtype.Table,
+			Columns: entfieldtype.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: fieldtype.FieldId,
+				Column: entfieldtype.FieldId,
 			},
 		},
 		Type: "FieldType",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			fieldtype.FieldInt:                   {Type: field.TypeInt, Column: fieldtype.FieldInt},
-			fieldtype.FieldInt8:                  {Type: field.TypeInt8, Column: fieldtype.FieldInt8},
-			fieldtype.FieldInt16:                 {Type: field.TypeInt16, Column: fieldtype.FieldInt16},
-			fieldtype.FieldInt32:                 {Type: field.TypeInt32, Column: fieldtype.FieldInt32},
-			fieldtype.FieldInt64:                 {Type: field.TypeInt64, Column: fieldtype.FieldInt64},
-			fieldtype.FieldOptionalInt:           {Type: field.TypeInt, Column: fieldtype.FieldOptionalInt},
-			fieldtype.FieldOptionalInt8:          {Type: field.TypeInt8, Column: fieldtype.FieldOptionalInt8},
-			fieldtype.FieldOptionalInt16:         {Type: field.TypeInt16, Column: fieldtype.FieldOptionalInt16},
-			fieldtype.FieldOptionalInt32:         {Type: field.TypeInt32, Column: fieldtype.FieldOptionalInt32},
-			fieldtype.FieldOptionalInt64:         {Type: field.TypeInt64, Column: fieldtype.FieldOptionalInt64},
-			fieldtype.FieldNillableInt:           {Type: field.TypeInt, Column: fieldtype.FieldNillableInt},
-			fieldtype.FieldNillableInt8:          {Type: field.TypeInt8, Column: fieldtype.FieldNillableInt8},
-			fieldtype.FieldNillableInt16:         {Type: field.TypeInt16, Column: fieldtype.FieldNillableInt16},
-			fieldtype.FieldNillableInt32:         {Type: field.TypeInt32, Column: fieldtype.FieldNillableInt32},
-			fieldtype.FieldNillableInt64:         {Type: field.TypeInt64, Column: fieldtype.FieldNillableInt64},
-			fieldtype.FieldValidateOptionalInt32: {Type: field.TypeInt32, Column: fieldtype.FieldValidateOptionalInt32},
-			fieldtype.FieldOptionalUint:          {Type: field.TypeUint, Column: fieldtype.FieldOptionalUint},
-			fieldtype.FieldOptionalUint8:         {Type: field.TypeUint8, Column: fieldtype.FieldOptionalUint8},
-			fieldtype.FieldOptionalUint16:        {Type: field.TypeUint16, Column: fieldtype.FieldOptionalUint16},
-			fieldtype.FieldOptionalUint32:        {Type: field.TypeUint32, Column: fieldtype.FieldOptionalUint32},
-			fieldtype.FieldOptionalUint64:        {Type: field.TypeUint64, Column: fieldtype.FieldOptionalUint64},
-			fieldtype.FieldState:                 {Type: field.TypeEnum, Column: fieldtype.FieldState},
-			fieldtype.FieldOptionalFloat:         {Type: field.TypeFloat64, Column: fieldtype.FieldOptionalFloat},
-			fieldtype.FieldOptionalFloat32:       {Type: field.TypeFloat32, Column: fieldtype.FieldOptionalFloat32},
-			fieldtype.FieldText:                  {Type: field.TypeString, Column: fieldtype.FieldText},
-			fieldtype.FieldDatetime:              {Type: field.TypeTime, Column: fieldtype.FieldDatetime},
-			fieldtype.FieldDecimal:               {Type: field.TypeFloat64, Column: fieldtype.FieldDecimal},
-			fieldtype.FieldLinkOther:             {Type: field.TypeOther, Column: fieldtype.FieldLinkOther},
-			fieldtype.FieldLinkOtherFunc:         {Type: field.TypeOther, Column: fieldtype.FieldLinkOtherFunc},
-			fieldtype.FieldMac:                   {Type: field.TypeString, Column: fieldtype.FieldMac},
-			fieldtype.FieldStringArray:           {Type: field.TypeOther, Column: fieldtype.FieldStringArray},
-			fieldtype.FieldPassword:              {Type: field.TypeString, Column: fieldtype.FieldPassword},
-			fieldtype.FieldStringScanner:         {Type: field.TypeString, Column: fieldtype.FieldStringScanner},
-			fieldtype.FieldDuration:              {Type: field.TypeInt64, Column: fieldtype.FieldDuration},
-			fieldtype.FieldDir:                   {Type: field.TypeString, Column: fieldtype.FieldDir},
-			fieldtype.FieldNdir:                  {Type: field.TypeString, Column: fieldtype.FieldNdir},
-			fieldtype.FieldStr:                   {Type: field.TypeString, Column: fieldtype.FieldStr},
-			fieldtype.FieldNullStr:               {Type: field.TypeString, Column: fieldtype.FieldNullStr},
-			fieldtype.FieldLink:                  {Type: field.TypeString, Column: fieldtype.FieldLink},
-			fieldtype.FieldNullLink:              {Type: field.TypeString, Column: fieldtype.FieldNullLink},
-			fieldtype.FieldActive:                {Type: field.TypeBool, Column: fieldtype.FieldActive},
-			fieldtype.FieldNullActive:            {Type: field.TypeBool, Column: fieldtype.FieldNullActive},
-			fieldtype.FieldDeleted:               {Type: field.TypeBool, Column: fieldtype.FieldDeleted},
-			fieldtype.FieldDeletedAt:             {Type: field.TypeTime, Column: fieldtype.FieldDeletedAt},
-			fieldtype.FieldRawData:               {Type: field.TypeBytes, Column: fieldtype.FieldRawData},
-			fieldtype.FieldSensitive:             {Type: field.TypeBytes, Column: fieldtype.FieldSensitive},
-			fieldtype.FieldIp:                    {Type: field.TypeBytes, Column: fieldtype.FieldIp},
-			fieldtype.FieldNullInt64:             {Type: field.TypeInt, Column: fieldtype.FieldNullInt64},
-			fieldtype.FieldSchemaInt:             {Type: field.TypeInt, Column: fieldtype.FieldSchemaInt},
-			fieldtype.FieldSchemaInt8:            {Type: field.TypeInt8, Column: fieldtype.FieldSchemaInt8},
-			fieldtype.FieldSchemaInt64:           {Type: field.TypeInt64, Column: fieldtype.FieldSchemaInt64},
-			fieldtype.FieldSchemaFloat:           {Type: field.TypeFloat64, Column: fieldtype.FieldSchemaFloat},
-			fieldtype.FieldSchemaFloat32:         {Type: field.TypeFloat32, Column: fieldtype.FieldSchemaFloat32},
-			fieldtype.FieldNullFloat:             {Type: field.TypeFloat64, Column: fieldtype.FieldNullFloat},
-			fieldtype.FieldRole:                  {Type: field.TypeEnum, Column: fieldtype.FieldRole},
-			fieldtype.FieldPriority:              {Type: field.TypeEnum, Column: fieldtype.FieldPriority},
-			fieldtype.FieldOptionalUuid:          {Type: field.TypeUuid, Column: fieldtype.FieldOptionalUuid},
-			fieldtype.FieldNillableUuid:          {Type: field.TypeUuid, Column: fieldtype.FieldNillableUuid},
-			fieldtype.FieldStrings:               {Type: field.TypeJson, Column: fieldtype.FieldStrings},
-			fieldtype.FieldPair:                  {Type: field.TypeBytes, Column: fieldtype.FieldPair},
-			fieldtype.FieldNilPair:               {Type: field.TypeBytes, Column: fieldtype.FieldNilPair},
-			fieldtype.FieldVstring:               {Type: field.TypeString, Column: fieldtype.FieldVstring},
-			fieldtype.FieldTriple:                {Type: field.TypeString, Column: fieldtype.FieldTriple},
-			fieldtype.FieldBigInt:                {Type: field.TypeInt, Column: fieldtype.FieldBigInt},
-			fieldtype.FieldPasswordOther:         {Type: field.TypeOther, Column: fieldtype.FieldPasswordOther},
+			entfieldtype.FieldInt:                   {Type: field.TypeInt, Column: entfieldtype.FieldInt},
+			entfieldtype.FieldInt8:                  {Type: field.TypeInt8, Column: entfieldtype.FieldInt8},
+			entfieldtype.FieldInt16:                 {Type: field.TypeInt16, Column: entfieldtype.FieldInt16},
+			entfieldtype.FieldInt32:                 {Type: field.TypeInt32, Column: entfieldtype.FieldInt32},
+			entfieldtype.FieldInt64:                 {Type: field.TypeInt64, Column: entfieldtype.FieldInt64},
+			entfieldtype.FieldOptionalInt:           {Type: field.TypeInt, Column: entfieldtype.FieldOptionalInt},
+			entfieldtype.FieldOptionalInt8:          {Type: field.TypeInt8, Column: entfieldtype.FieldOptionalInt8},
+			entfieldtype.FieldOptionalInt16:         {Type: field.TypeInt16, Column: entfieldtype.FieldOptionalInt16},
+			entfieldtype.FieldOptionalInt32:         {Type: field.TypeInt32, Column: entfieldtype.FieldOptionalInt32},
+			entfieldtype.FieldOptionalInt64:         {Type: field.TypeInt64, Column: entfieldtype.FieldOptionalInt64},
+			entfieldtype.FieldNillableInt:           {Type: field.TypeInt, Column: entfieldtype.FieldNillableInt},
+			entfieldtype.FieldNillableInt8:          {Type: field.TypeInt8, Column: entfieldtype.FieldNillableInt8},
+			entfieldtype.FieldNillableInt16:         {Type: field.TypeInt16, Column: entfieldtype.FieldNillableInt16},
+			entfieldtype.FieldNillableInt32:         {Type: field.TypeInt32, Column: entfieldtype.FieldNillableInt32},
+			entfieldtype.FieldNillableInt64:         {Type: field.TypeInt64, Column: entfieldtype.FieldNillableInt64},
+			entfieldtype.FieldValidateOptionalInt32: {Type: field.TypeInt32, Column: entfieldtype.FieldValidateOptionalInt32},
+			entfieldtype.FieldOptionalUint:          {Type: field.TypeUint, Column: entfieldtype.FieldOptionalUint},
+			entfieldtype.FieldOptionalUint8:         {Type: field.TypeUint8, Column: entfieldtype.FieldOptionalUint8},
+			entfieldtype.FieldOptionalUint16:        {Type: field.TypeUint16, Column: entfieldtype.FieldOptionalUint16},
+			entfieldtype.FieldOptionalUint32:        {Type: field.TypeUint32, Column: entfieldtype.FieldOptionalUint32},
+			entfieldtype.FieldOptionalUint64:        {Type: field.TypeUint64, Column: entfieldtype.FieldOptionalUint64},
+			entfieldtype.FieldState:                 {Type: field.TypeEnum, Column: entfieldtype.FieldState},
+			entfieldtype.FieldOptionalFloat:         {Type: field.TypeFloat64, Column: entfieldtype.FieldOptionalFloat},
+			entfieldtype.FieldOptionalFloat32:       {Type: field.TypeFloat32, Column: entfieldtype.FieldOptionalFloat32},
+			entfieldtype.FieldText:                  {Type: field.TypeString, Column: entfieldtype.FieldText},
+			entfieldtype.FieldDatetime:              {Type: field.TypeTime, Column: entfieldtype.FieldDatetime},
+			entfieldtype.FieldDecimal:               {Type: field.TypeFloat64, Column: entfieldtype.FieldDecimal},
+			entfieldtype.FieldLinkOther:             {Type: field.TypeOther, Column: entfieldtype.FieldLinkOther},
+			entfieldtype.FieldLinkOtherFunc:         {Type: field.TypeOther, Column: entfieldtype.FieldLinkOtherFunc},
+			entfieldtype.FieldMac:                   {Type: field.TypeString, Column: entfieldtype.FieldMac},
+			entfieldtype.FieldStringArray:           {Type: field.TypeOther, Column: entfieldtype.FieldStringArray},
+			entfieldtype.FieldPassword:              {Type: field.TypeString, Column: entfieldtype.FieldPassword},
+			entfieldtype.FieldStringScanner:         {Type: field.TypeString, Column: entfieldtype.FieldStringScanner},
+			entfieldtype.FieldDuration:              {Type: field.TypeInt64, Column: entfieldtype.FieldDuration},
+			entfieldtype.FieldDir:                   {Type: field.TypeString, Column: entfieldtype.FieldDir},
+			entfieldtype.FieldNdir:                  {Type: field.TypeString, Column: entfieldtype.FieldNdir},
+			entfieldtype.FieldStr:                   {Type: field.TypeString, Column: entfieldtype.FieldStr},
+			entfieldtype.FieldNullStr:               {Type: field.TypeString, Column: entfieldtype.FieldNullStr},
+			entfieldtype.FieldLink:                  {Type: field.TypeString, Column: entfieldtype.FieldLink},
+			entfieldtype.FieldNullLink:              {Type: field.TypeString, Column: entfieldtype.FieldNullLink},
+			entfieldtype.FieldActive:                {Type: field.TypeBool, Column: entfieldtype.FieldActive},
+			entfieldtype.FieldNullActive:            {Type: field.TypeBool, Column: entfieldtype.FieldNullActive},
+			entfieldtype.FieldDeleted:               {Type: field.TypeBool, Column: entfieldtype.FieldDeleted},
+			entfieldtype.FieldDeletedAt:             {Type: field.TypeTime, Column: entfieldtype.FieldDeletedAt},
+			entfieldtype.FieldRawData:               {Type: field.TypeBytes, Column: entfieldtype.FieldRawData},
+			entfieldtype.FieldSensitive:             {Type: field.TypeBytes, Column: entfieldtype.FieldSensitive},
+			entfieldtype.FieldIp:                    {Type: field.TypeBytes, Column: entfieldtype.FieldIp},
+			entfieldtype.FieldNullInt64:             {Type: field.TypeInt, Column: entfieldtype.FieldNullInt64},
+			entfieldtype.FieldSchemaInt:             {Type: field.TypeInt, Column: entfieldtype.FieldSchemaInt},
+			entfieldtype.FieldSchemaInt8:            {Type: field.TypeInt8, Column: entfieldtype.FieldSchemaInt8},
+			entfieldtype.FieldSchemaInt64:           {Type: field.TypeInt64, Column: entfieldtype.FieldSchemaInt64},
+			entfieldtype.FieldSchemaFloat:           {Type: field.TypeFloat64, Column: entfieldtype.FieldSchemaFloat},
+			entfieldtype.FieldSchemaFloat32:         {Type: field.TypeFloat32, Column: entfieldtype.FieldSchemaFloat32},
+			entfieldtype.FieldNullFloat:             {Type: field.TypeFloat64, Column: entfieldtype.FieldNullFloat},
+			entfieldtype.FieldRole:                  {Type: field.TypeEnum, Column: entfieldtype.FieldRole},
+			entfieldtype.FieldPriority:              {Type: field.TypeEnum, Column: entfieldtype.FieldPriority},
+			entfieldtype.FieldOptionalUuid:          {Type: field.TypeUuid, Column: entfieldtype.FieldOptionalUuid},
+			entfieldtype.FieldNillableUuid:          {Type: field.TypeUuid, Column: entfieldtype.FieldNillableUuid},
+			entfieldtype.FieldStrings:               {Type: field.TypeJson, Column: entfieldtype.FieldStrings},
+			entfieldtype.FieldPair:                  {Type: field.TypeBytes, Column: entfieldtype.FieldPair},
+			entfieldtype.FieldNilPair:               {Type: field.TypeBytes, Column: entfieldtype.FieldNilPair},
+			entfieldtype.FieldVstring:               {Type: field.TypeString, Column: entfieldtype.FieldVstring},
+			entfieldtype.FieldTriple:                {Type: field.TypeString, Column: entfieldtype.FieldTriple},
+			entfieldtype.FieldBigInt:                {Type: field.TypeInt, Column: entfieldtype.FieldBigInt},
+			entfieldtype.FieldPasswordOther:         {Type: field.TypeOther, Column: entfieldtype.FieldPasswordOther},
 		},
 	}
 	graph.Nodes[6] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   file.Table,
-			Columns: file.Columns,
+			Table:   entfile.Table,
+			Columns: entfile.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: file.FieldId,
+				Column: entfile.FieldId,
 			},
 		},
 		Type: "File",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			file.FieldSetId:      {Type: field.TypeInt, Column: file.FieldSetId},
-			file.FieldSize:       {Type: field.TypeInt, Column: file.FieldSize},
-			file.FieldName:       {Type: field.TypeString, Column: file.FieldName},
-			file.FieldUser:       {Type: field.TypeString, Column: file.FieldUser},
-			file.FieldGroup:      {Type: field.TypeString, Column: file.FieldGroup},
-			file.FieldOp:         {Type: field.TypeBool, Column: file.FieldOp},
-			file.FieldFieldId:    {Type: field.TypeInt, Column: file.FieldFieldId},
-			file.FieldCreateTime: {Type: field.TypeTime, Column: file.FieldCreateTime},
+			entfile.FieldSetId:      {Type: field.TypeInt, Column: entfile.FieldSetId},
+			entfile.FieldSize:       {Type: field.TypeInt, Column: entfile.FieldSize},
+			entfile.FieldName:       {Type: field.TypeString, Column: entfile.FieldName},
+			entfile.FieldUser:       {Type: field.TypeString, Column: entfile.FieldUser},
+			entfile.FieldGroup:      {Type: field.TypeString, Column: entfile.FieldGroup},
+			entfile.FieldOp:         {Type: field.TypeBool, Column: entfile.FieldOp},
+			entfile.FieldFieldId:    {Type: field.TypeInt, Column: entfile.FieldFieldId},
+			entfile.FieldCreateTime: {Type: field.TypeTime, Column: entfile.FieldCreateTime},
 		},
 	}
 	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   filetype.Table,
-			Columns: filetype.Columns,
+			Table:   entfiletype.Table,
+			Columns: entfiletype.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: filetype.FieldId,
+				Column: entfiletype.FieldId,
 			},
 		},
 		Type: "FileType",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			filetype.FieldName:  {Type: field.TypeString, Column: filetype.FieldName},
-			filetype.FieldType:  {Type: field.TypeEnum, Column: filetype.FieldType},
-			filetype.FieldState: {Type: field.TypeEnum, Column: filetype.FieldState},
+			entfiletype.FieldName:  {Type: field.TypeString, Column: entfiletype.FieldName},
+			entfiletype.FieldType:  {Type: field.TypeEnum, Column: entfiletype.FieldType},
+			entfiletype.FieldState: {Type: field.TypeEnum, Column: entfiletype.FieldState},
 		},
 	}
 	graph.Nodes[8] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   goods.Table,
-			Columns: goods.Columns,
+			Table:   entgoods.Table,
+			Columns: entgoods.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: goods.FieldId,
+				Column: entgoods.FieldId,
 			},
 		},
 		Type:   "Goods",
@@ -248,88 +248,88 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   group.Table,
-			Columns: group.Columns,
+			Table:   entgroup.Table,
+			Columns: entgroup.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: group.FieldId,
+				Column: entgroup.FieldId,
 			},
 		},
 		Type: "Group",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			group.FieldActive:   {Type: field.TypeBool, Column: group.FieldActive},
-			group.FieldExpire:   {Type: field.TypeTime, Column: group.FieldExpire},
-			group.FieldType:     {Type: field.TypeString, Column: group.FieldType},
-			group.FieldMaxUsers: {Type: field.TypeInt, Column: group.FieldMaxUsers},
-			group.FieldName:     {Type: field.TypeString, Column: group.FieldName},
+			entgroup.FieldActive:   {Type: field.TypeBool, Column: entgroup.FieldActive},
+			entgroup.FieldExpire:   {Type: field.TypeTime, Column: entgroup.FieldExpire},
+			entgroup.FieldType:     {Type: field.TypeString, Column: entgroup.FieldType},
+			entgroup.FieldMaxUsers: {Type: field.TypeInt, Column: entgroup.FieldMaxUsers},
+			entgroup.FieldName:     {Type: field.TypeString, Column: entgroup.FieldName},
 		},
 	}
 	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   groupinfo.Table,
-			Columns: groupinfo.Columns,
+			Table:   entgroupinfo.Table,
+			Columns: entgroupinfo.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: groupinfo.FieldId,
+				Column: entgroupinfo.FieldId,
 			},
 		},
 		Type: "GroupInfo",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			groupinfo.FieldDesc:     {Type: field.TypeString, Column: groupinfo.FieldDesc},
-			groupinfo.FieldMaxUsers: {Type: field.TypeInt, Column: groupinfo.FieldMaxUsers},
+			entgroupinfo.FieldDesc:     {Type: field.TypeString, Column: entgroupinfo.FieldDesc},
+			entgroupinfo.FieldMaxUsers: {Type: field.TypeInt, Column: entgroupinfo.FieldMaxUsers},
 		},
 	}
 	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   item.Table,
-			Columns: item.Columns,
+			Table:   entitem.Table,
+			Columns: entitem.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeString,
-				Column: item.FieldId,
+				Column: entitem.FieldId,
 			},
 		},
 		Type: "Item",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			item.FieldText: {Type: field.TypeString, Column: item.FieldText},
+			entitem.FieldText: {Type: field.TypeString, Column: entitem.FieldText},
 		},
 	}
 	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   license.Table,
-			Columns: license.Columns,
+			Table:   entlicense.Table,
+			Columns: entlicense.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: license.FieldId,
+				Column: entlicense.FieldId,
 			},
 		},
 		Type: "License",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			license.FieldCreateTime: {Type: field.TypeTime, Column: license.FieldCreateTime},
-			license.FieldUpdateTime: {Type: field.TypeTime, Column: license.FieldUpdateTime},
+			entlicense.FieldCreateTime: {Type: field.TypeTime, Column: entlicense.FieldCreateTime},
+			entlicense.FieldUpdateTime: {Type: field.TypeTime, Column: entlicense.FieldUpdateTime},
 		},
 	}
 	graph.Nodes[13] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   node.Table,
-			Columns: node.Columns,
+			Table:   entnode.Table,
+			Columns: entnode.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: node.FieldId,
+				Column: entnode.FieldId,
 			},
 		},
 		Type: "Node",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			node.FieldValue:     {Type: field.TypeInt, Column: node.FieldValue},
-			node.FieldUpdatedAt: {Type: field.TypeTime, Column: node.FieldUpdatedAt},
+			entnode.FieldValue:     {Type: field.TypeInt, Column: entnode.FieldValue},
+			entnode.FieldUpdatedAt: {Type: field.TypeTime, Column: entnode.FieldUpdatedAt},
 		},
 	}
 	graph.Nodes[14] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   pc.Table,
-			Columns: pc.Columns,
+			Table:   entpc.Table,
+			Columns: entpc.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: pc.FieldId,
+				Column: entpc.FieldId,
 			},
 		},
 		Type:   "PC",
@@ -337,30 +337,30 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[15] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   pet.Table,
-			Columns: pet.Columns,
+			Table:   entpet.Table,
+			Columns: entpet.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: pet.FieldId,
+				Column: entpet.FieldId,
 			},
 		},
 		Type: "Pet",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			pet.FieldAge:          {Type: field.TypeFloat64, Column: pet.FieldAge},
-			pet.FieldName:         {Type: field.TypeString, Column: pet.FieldName},
-			pet.FieldUuid:         {Type: field.TypeUuid, Column: pet.FieldUuid},
-			pet.FieldNickname:     {Type: field.TypeString, Column: pet.FieldNickname},
-			pet.FieldTrained:      {Type: field.TypeBool, Column: pet.FieldTrained},
-			pet.FieldOptionalTime: {Type: field.TypeTime, Column: pet.FieldOptionalTime},
+			entpet.FieldAge:          {Type: field.TypeFloat64, Column: entpet.FieldAge},
+			entpet.FieldName:         {Type: field.TypeString, Column: entpet.FieldName},
+			entpet.FieldUuid:         {Type: field.TypeUuid, Column: entpet.FieldUuid},
+			entpet.FieldNickname:     {Type: field.TypeString, Column: entpet.FieldNickname},
+			entpet.FieldTrained:      {Type: field.TypeBool, Column: entpet.FieldTrained},
+			entpet.FieldOptionalTime: {Type: field.TypeTime, Column: entpet.FieldOptionalTime},
 		},
 	}
 	graph.Nodes[16] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   spec.Table,
-			Columns: spec.Columns,
+			Table:   entspec.Table,
+			Columns: entspec.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: spec.FieldId,
+				Column: entspec.FieldId,
 			},
 		},
 		Type:   "Spec",
@@ -389,27 +389,27 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[18] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
-			Table:   user.Table,
-			Columns: user.Columns,
+			Table:   entuser.Table,
+			Columns: entuser.Columns,
 			Id: &sqlgraph.FieldSpec{
 				Type:   field.TypeInt,
-				Column: user.FieldId,
+				Column: entuser.FieldId,
 			},
 		},
 		Type: "User",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			user.FieldOptionalInt: {Type: field.TypeInt, Column: user.FieldOptionalInt},
-			user.FieldAge:         {Type: field.TypeInt, Column: user.FieldAge},
-			user.FieldName:        {Type: field.TypeString, Column: user.FieldName},
-			user.FieldLast:        {Type: field.TypeString, Column: user.FieldLast},
-			user.FieldNickname:    {Type: field.TypeString, Column: user.FieldNickname},
-			user.FieldAddress:     {Type: field.TypeString, Column: user.FieldAddress},
-			user.FieldPhone:       {Type: field.TypeString, Column: user.FieldPhone},
-			user.FieldPassword:    {Type: field.TypeString, Column: user.FieldPassword},
-			user.FieldRole:        {Type: field.TypeEnum, Column: user.FieldRole},
-			user.FieldEmployment:  {Type: field.TypeEnum, Column: user.FieldEmployment},
-			user.FieldSsoCert:     {Type: field.TypeString, Column: user.FieldSsoCert},
-			user.FieldFilesCount:  {Type: field.TypeInt, Column: user.FieldFilesCount},
+			entuser.FieldOptionalInt: {Type: field.TypeInt, Column: entuser.FieldOptionalInt},
+			entuser.FieldAge:         {Type: field.TypeInt, Column: entuser.FieldAge},
+			entuser.FieldName:        {Type: field.TypeString, Column: entuser.FieldName},
+			entuser.FieldLast:        {Type: field.TypeString, Column: entuser.FieldLast},
+			entuser.FieldNickname:    {Type: field.TypeString, Column: entuser.FieldNickname},
+			entuser.FieldAddress:     {Type: field.TypeString, Column: entuser.FieldAddress},
+			entuser.FieldPhone:       {Type: field.TypeString, Column: entuser.FieldPhone},
+			entuser.FieldPassword:    {Type: field.TypeString, Column: entuser.FieldPassword},
+			entuser.FieldRole:        {Type: field.TypeEnum, Column: entuser.FieldRole},
+			entuser.FieldEmployment:  {Type: field.TypeEnum, Column: entuser.FieldEmployment},
+			entuser.FieldSsoCert:     {Type: field.TypeString, Column: entuser.FieldSsoCert},
+			entuser.FieldFilesCount:  {Type: field.TypeInt, Column: entuser.FieldFilesCount},
 		},
 	}
 	graph.MustAddE(
@@ -417,8 +417,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   card.OwnerTable,
-			Columns: []string{card.OwnerColumn},
+			Table:   entcard.OwnerTable,
+			Columns: []string{entcard.OwnerColumn},
 			Bidi:    false,
 		},
 		"Card",
@@ -429,8 +429,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   card.SpecTable,
-			Columns: card.SpecPrimaryKey,
+			Table:   entcard.SpecTable,
+			Columns: entcard.SpecPrimaryKey,
 			Bidi:    false,
 		},
 		"Card",
@@ -441,8 +441,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.OwnerTable,
-			Columns: []string{file.OwnerColumn},
+			Table:   entfile.OwnerTable,
+			Columns: []string{entfile.OwnerColumn},
 			Bidi:    false,
 		},
 		"File",
@@ -453,8 +453,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   file.TypeTable,
-			Columns: []string{file.TypeColumn},
+			Table:   entfile.TypeTable,
+			Columns: []string{entfile.TypeColumn},
 			Bidi:    false,
 		},
 		"File",
@@ -465,8 +465,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   file.FieldTable,
-			Columns: []string{file.FieldColumn},
+			Table:   entfile.FieldTable,
+			Columns: []string{entfile.FieldColumn},
 			Bidi:    false,
 		},
 		"File",
@@ -477,8 +477,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   filetype.FilesTable,
-			Columns: []string{filetype.FilesColumn},
+			Table:   entfiletype.FilesTable,
+			Columns: []string{entfiletype.FilesColumn},
 			Bidi:    false,
 		},
 		"FileType",
@@ -489,8 +489,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   group.FilesTable,
-			Columns: []string{group.FilesColumn},
+			Table:   entgroup.FilesTable,
+			Columns: []string{entgroup.FilesColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -501,8 +501,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   group.BlockedTable,
-			Columns: []string{group.BlockedColumn},
+			Table:   entgroup.BlockedTable,
+			Columns: []string{entgroup.BlockedColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -513,8 +513,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 		},
 		"Group",
@@ -525,8 +525,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   group.InfoTable,
-			Columns: []string{group.InfoColumn},
+			Table:   entgroup.InfoTable,
+			Columns: []string{entgroup.InfoColumn},
 			Bidi:    false,
 		},
 		"Group",
@@ -537,8 +537,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   groupinfo.GroupsTable,
-			Columns: []string{groupinfo.GroupsColumn},
+			Table:   entgroupinfo.GroupsTable,
+			Columns: []string{entgroupinfo.GroupsColumn},
 			Bidi:    false,
 		},
 		"GroupInfo",
@@ -549,8 +549,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   node.PrevTable,
-			Columns: []string{node.PrevColumn},
+			Table:   entnode.PrevTable,
+			Columns: []string{entnode.PrevColumn},
 			Bidi:    false,
 		},
 		"Node",
@@ -561,8 +561,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   node.NextTable,
-			Columns: []string{node.NextColumn},
+			Table:   entnode.NextTable,
+			Columns: []string{entnode.NextColumn},
 			Bidi:    false,
 		},
 		"Node",
@@ -573,8 +573,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: true,
-			Table:   pet.TeamTable,
-			Columns: []string{pet.TeamColumn},
+			Table:   entpet.TeamTable,
+			Columns: []string{entpet.TeamColumn},
 			Bidi:    false,
 		},
 		"Pet",
@@ -585,8 +585,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 		},
 		"Pet",
@@ -597,8 +597,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   spec.CardTable,
-			Columns: spec.CardPrimaryKey,
+			Table:   entspec.CardTable,
+			Columns: entspec.CardPrimaryKey,
 			Bidi:    false,
 		},
 		"Spec",
@@ -609,8 +609,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.CardTable,
-			Columns: []string{user.CardColumn},
+			Table:   entuser.CardTable,
+			Columns: []string{entuser.CardColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -621,8 +621,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.PetsTable,
-			Columns: []string{user.PetsColumn},
+			Table:   entuser.PetsTable,
+			Columns: []string{entuser.PetsColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -633,8 +633,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   user.FilesTable,
-			Columns: []string{user.FilesColumn},
+			Table:   entuser.FilesTable,
+			Columns: []string{entuser.FilesColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -645,8 +645,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.GroupsTable,
-			Columns: user.GroupsPrimaryKey,
+			Table:   entuser.GroupsTable,
+			Columns: entuser.GroupsPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -657,8 +657,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FriendsTable,
-			Columns: user.FriendsPrimaryKey,
+			Table:   entuser.FriendsTable,
+			Columns: entuser.FriendsPrimaryKey,
 			Bidi:    true,
 		},
 		"User",
@@ -669,8 +669,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   user.FollowersTable,
-			Columns: user.FollowersPrimaryKey,
+			Table:   entuser.FollowersTable,
+			Columns: entuser.FollowersPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -681,8 +681,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   user.FollowingTable,
-			Columns: user.FollowingPrimaryKey,
+			Table:   entuser.FollowingTable,
+			Columns: entuser.FollowingPrimaryKey,
 			Bidi:    false,
 		},
 		"User",
@@ -693,8 +693,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.TeamTable,
-			Columns: []string{user.TeamColumn},
+			Table:   entuser.TeamTable,
+			Columns: []string{entuser.TeamColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -705,8 +705,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   user.SpouseTable,
-			Columns: []string{user.SpouseColumn},
+			Table:   entuser.SpouseTable,
+			Columns: []string{entuser.SpouseColumn},
 			Bidi:    true,
 		},
 		"User",
@@ -717,8 +717,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: true,
-			Table:   user.ChildrenTable,
-			Columns: []string{user.ChildrenColumn},
+			Table:   entuser.ChildrenTable,
+			Columns: []string{entuser.ChildrenColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -729,8 +729,8 @@ var schemaGraph = func() *sqlgraph.Schema {
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   user.ParentTable,
-			Columns: []string{user.ParentColumn},
+			Table:   entuser.ParentTable,
+			Columns: []string{entuser.ParentColumn},
 			Bidi:    false,
 		},
 		"User",
@@ -782,7 +782,7 @@ func (f *ApiFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *ApiFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(api.FieldId))
+	f.Where(p.Field(entapi.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -822,7 +822,7 @@ func (f *BuilderFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *BuilderFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(builder.FieldId))
+	f.Where(p.Field(entbuilder.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -862,32 +862,32 @@ func (f *CardFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *CardFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(card.FieldId))
+	f.Where(p.Field(entcard.FieldId))
 }
 
 // WhereCreateTime applies the entql time.Time predicate on the create_time field.
 func (f *CardFilter) WhereCreateTime(p entql.TimeP) {
-	f.Where(p.Field(card.FieldCreateTime))
+	f.Where(p.Field(entcard.FieldCreateTime))
 }
 
 // WhereUpdateTime applies the entql time.Time predicate on the update_time field.
 func (f *CardFilter) WhereUpdateTime(p entql.TimeP) {
-	f.Where(p.Field(card.FieldUpdateTime))
+	f.Where(p.Field(entcard.FieldUpdateTime))
 }
 
 // WhereBalance applies the entql float64 predicate on the balance field.
 func (f *CardFilter) WhereBalance(p entql.Float64P) {
-	f.Where(p.Field(card.FieldBalance))
+	f.Where(p.Field(entcard.FieldBalance))
 }
 
 // WhereNumber applies the entql string predicate on the number field.
 func (f *CardFilter) WhereNumber(p entql.StringP) {
-	f.Where(p.Field(card.FieldNumber))
+	f.Where(p.Field(entcard.FieldNumber))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *CardFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(card.FieldName))
+	f.Where(p.Field(entcard.FieldName))
 }
 
 // WhereHasOwner applies a predicate to check if query has an edge owner.
@@ -955,37 +955,37 @@ func (f *CommentFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *CommentFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(comment.FieldId))
+	f.Where(p.Field(entcomment.FieldId))
 }
 
 // WhereUniqueInt applies the entql int predicate on the unique_int field.
 func (f *CommentFilter) WhereUniqueInt(p entql.IntP) {
-	f.Where(p.Field(comment.FieldUniqueInt))
+	f.Where(p.Field(entcomment.FieldUniqueInt))
 }
 
 // WhereUniqueFloat applies the entql float64 predicate on the unique_float field.
 func (f *CommentFilter) WhereUniqueFloat(p entql.Float64P) {
-	f.Where(p.Field(comment.FieldUniqueFloat))
+	f.Where(p.Field(entcomment.FieldUniqueFloat))
 }
 
 // WhereNillableInt applies the entql int predicate on the nillable_int field.
 func (f *CommentFilter) WhereNillableInt(p entql.IntP) {
-	f.Where(p.Field(comment.FieldNillableInt))
+	f.Where(p.Field(entcomment.FieldNillableInt))
 }
 
 // WhereTable applies the entql string predicate on the table field.
 func (f *CommentFilter) WhereTable(p entql.StringP) {
-	f.Where(p.Field(comment.FieldTable))
+	f.Where(p.Field(entcomment.FieldTable))
 }
 
 // WhereDir applies the entql json.RawMessage predicate on the dir field.
 func (f *CommentFilter) WhereDir(p entql.BytesP) {
-	f.Where(p.Field(comment.FieldDir))
+	f.Where(p.Field(entcomment.FieldDir))
 }
 
 // WhereClient applies the entql string predicate on the client field.
 func (f *CommentFilter) WhereClient(p entql.StringP) {
-	f.Where(p.Field(comment.FieldClient))
+	f.Where(p.Field(entcomment.FieldClient))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1025,47 +1025,47 @@ func (f *ExValueScanFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *ExValueScanFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(exvaluescan.FieldId))
+	f.Where(p.Field(entexvaluescan.FieldId))
 }
 
 // WhereBinary applies the entql string predicate on the binary field.
 func (f *ExValueScanFilter) WhereBinary(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldBinary))
+	f.Where(p.Field(entexvaluescan.FieldBinary))
 }
 
 // WhereBinaryBytes applies the entql []byte predicate on the binary_bytes field.
 func (f *ExValueScanFilter) WhereBinaryBytes(p entql.BytesP) {
-	f.Where(p.Field(exvaluescan.FieldBinaryBytes))
+	f.Where(p.Field(entexvaluescan.FieldBinaryBytes))
 }
 
 // WhereBinaryOptional applies the entql string predicate on the binary_optional field.
 func (f *ExValueScanFilter) WhereBinaryOptional(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldBinaryOptional))
+	f.Where(p.Field(entexvaluescan.FieldBinaryOptional))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *ExValueScanFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldText))
+	f.Where(p.Field(entexvaluescan.FieldText))
 }
 
 // WhereTextOptional applies the entql string predicate on the text_optional field.
 func (f *ExValueScanFilter) WhereTextOptional(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldTextOptional))
+	f.Where(p.Field(entexvaluescan.FieldTextOptional))
 }
 
 // WhereBase64 applies the entql string predicate on the base64 field.
 func (f *ExValueScanFilter) WhereBase64(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldBase64))
+	f.Where(p.Field(entexvaluescan.FieldBase64))
 }
 
 // WhereCustom applies the entql string predicate on the custom field.
 func (f *ExValueScanFilter) WhereCustom(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldCustom))
+	f.Where(p.Field(entexvaluescan.FieldCustom))
 }
 
 // WhereCustomOptional applies the entql string predicate on the custom_optional field.
 func (f *ExValueScanFilter) WhereCustomOptional(p entql.StringP) {
-	f.Where(p.Field(exvaluescan.FieldCustomOptional))
+	f.Where(p.Field(entexvaluescan.FieldCustomOptional))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1105,332 +1105,332 @@ func (f *FieldTypeFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *FieldTypeFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldId))
+	f.Where(p.Field(entfieldtype.FieldId))
 }
 
 // WhereInt applies the entql int predicate on the int field.
 func (f *FieldTypeFilter) WhereInt(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldInt))
+	f.Where(p.Field(entfieldtype.FieldInt))
 }
 
 // WhereInt8 applies the entql int8 predicate on the int8 field.
 func (f *FieldTypeFilter) WhereInt8(p entql.Int8P) {
-	f.Where(p.Field(fieldtype.FieldInt8))
+	f.Where(p.Field(entfieldtype.FieldInt8))
 }
 
 // WhereInt16 applies the entql int16 predicate on the int16 field.
 func (f *FieldTypeFilter) WhereInt16(p entql.Int16P) {
-	f.Where(p.Field(fieldtype.FieldInt16))
+	f.Where(p.Field(entfieldtype.FieldInt16))
 }
 
 // WhereInt32 applies the entql int32 predicate on the int32 field.
 func (f *FieldTypeFilter) WhereInt32(p entql.Int32P) {
-	f.Where(p.Field(fieldtype.FieldInt32))
+	f.Where(p.Field(entfieldtype.FieldInt32))
 }
 
 // WhereInt64 applies the entql int64 predicate on the int64 field.
 func (f *FieldTypeFilter) WhereInt64(p entql.Int64P) {
-	f.Where(p.Field(fieldtype.FieldInt64))
+	f.Where(p.Field(entfieldtype.FieldInt64))
 }
 
 // WhereOptionalInt applies the entql int predicate on the optional_int field.
 func (f *FieldTypeFilter) WhereOptionalInt(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldOptionalInt))
+	f.Where(p.Field(entfieldtype.FieldOptionalInt))
 }
 
 // WhereOptionalInt8 applies the entql int8 predicate on the optional_int8 field.
 func (f *FieldTypeFilter) WhereOptionalInt8(p entql.Int8P) {
-	f.Where(p.Field(fieldtype.FieldOptionalInt8))
+	f.Where(p.Field(entfieldtype.FieldOptionalInt8))
 }
 
 // WhereOptionalInt16 applies the entql int16 predicate on the optional_int16 field.
 func (f *FieldTypeFilter) WhereOptionalInt16(p entql.Int16P) {
-	f.Where(p.Field(fieldtype.FieldOptionalInt16))
+	f.Where(p.Field(entfieldtype.FieldOptionalInt16))
 }
 
 // WhereOptionalInt32 applies the entql int32 predicate on the optional_int32 field.
 func (f *FieldTypeFilter) WhereOptionalInt32(p entql.Int32P) {
-	f.Where(p.Field(fieldtype.FieldOptionalInt32))
+	f.Where(p.Field(entfieldtype.FieldOptionalInt32))
 }
 
 // WhereOptionalInt64 applies the entql int64 predicate on the optional_int64 field.
 func (f *FieldTypeFilter) WhereOptionalInt64(p entql.Int64P) {
-	f.Where(p.Field(fieldtype.FieldOptionalInt64))
+	f.Where(p.Field(entfieldtype.FieldOptionalInt64))
 }
 
 // WhereNillableInt applies the entql int predicate on the nillable_int field.
 func (f *FieldTypeFilter) WhereNillableInt(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldNillableInt))
+	f.Where(p.Field(entfieldtype.FieldNillableInt))
 }
 
 // WhereNillableInt8 applies the entql int8 predicate on the nillable_int8 field.
 func (f *FieldTypeFilter) WhereNillableInt8(p entql.Int8P) {
-	f.Where(p.Field(fieldtype.FieldNillableInt8))
+	f.Where(p.Field(entfieldtype.FieldNillableInt8))
 }
 
 // WhereNillableInt16 applies the entql int16 predicate on the nillable_int16 field.
 func (f *FieldTypeFilter) WhereNillableInt16(p entql.Int16P) {
-	f.Where(p.Field(fieldtype.FieldNillableInt16))
+	f.Where(p.Field(entfieldtype.FieldNillableInt16))
 }
 
 // WhereNillableInt32 applies the entql int32 predicate on the nillable_int32 field.
 func (f *FieldTypeFilter) WhereNillableInt32(p entql.Int32P) {
-	f.Where(p.Field(fieldtype.FieldNillableInt32))
+	f.Where(p.Field(entfieldtype.FieldNillableInt32))
 }
 
 // WhereNillableInt64 applies the entql int64 predicate on the nillable_int64 field.
 func (f *FieldTypeFilter) WhereNillableInt64(p entql.Int64P) {
-	f.Where(p.Field(fieldtype.FieldNillableInt64))
+	f.Where(p.Field(entfieldtype.FieldNillableInt64))
 }
 
 // WhereValidateOptionalInt32 applies the entql int32 predicate on the validate_optional_int32 field.
 func (f *FieldTypeFilter) WhereValidateOptionalInt32(p entql.Int32P) {
-	f.Where(p.Field(fieldtype.FieldValidateOptionalInt32))
+	f.Where(p.Field(entfieldtype.FieldValidateOptionalInt32))
 }
 
 // WhereOptionalUint applies the entql uint predicate on the optional_uint field.
 func (f *FieldTypeFilter) WhereOptionalUint(p entql.UintP) {
-	f.Where(p.Field(fieldtype.FieldOptionalUint))
+	f.Where(p.Field(entfieldtype.FieldOptionalUint))
 }
 
 // WhereOptionalUint8 applies the entql uint8 predicate on the optional_uint8 field.
 func (f *FieldTypeFilter) WhereOptionalUint8(p entql.Uint8P) {
-	f.Where(p.Field(fieldtype.FieldOptionalUint8))
+	f.Where(p.Field(entfieldtype.FieldOptionalUint8))
 }
 
 // WhereOptionalUint16 applies the entql uint16 predicate on the optional_uint16 field.
 func (f *FieldTypeFilter) WhereOptionalUint16(p entql.Uint16P) {
-	f.Where(p.Field(fieldtype.FieldOptionalUint16))
+	f.Where(p.Field(entfieldtype.FieldOptionalUint16))
 }
 
 // WhereOptionalUint32 applies the entql uint32 predicate on the optional_uint32 field.
 func (f *FieldTypeFilter) WhereOptionalUint32(p entql.Uint32P) {
-	f.Where(p.Field(fieldtype.FieldOptionalUint32))
+	f.Where(p.Field(entfieldtype.FieldOptionalUint32))
 }
 
 // WhereOptionalUint64 applies the entql uint64 predicate on the optional_uint64 field.
 func (f *FieldTypeFilter) WhereOptionalUint64(p entql.Uint64P) {
-	f.Where(p.Field(fieldtype.FieldOptionalUint64))
+	f.Where(p.Field(entfieldtype.FieldOptionalUint64))
 }
 
 // WhereState applies the entql string predicate on the state field.
 func (f *FieldTypeFilter) WhereState(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldState))
+	f.Where(p.Field(entfieldtype.FieldState))
 }
 
 // WhereOptionalFloat applies the entql float64 predicate on the optional_float field.
 func (f *FieldTypeFilter) WhereOptionalFloat(p entql.Float64P) {
-	f.Where(p.Field(fieldtype.FieldOptionalFloat))
+	f.Where(p.Field(entfieldtype.FieldOptionalFloat))
 }
 
 // WhereOptionalFloat32 applies the entql float32 predicate on the optional_float32 field.
 func (f *FieldTypeFilter) WhereOptionalFloat32(p entql.Float32P) {
-	f.Where(p.Field(fieldtype.FieldOptionalFloat32))
+	f.Where(p.Field(entfieldtype.FieldOptionalFloat32))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *FieldTypeFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldText))
+	f.Where(p.Field(entfieldtype.FieldText))
 }
 
 // WhereDatetime applies the entql time.Time predicate on the datetime field.
 func (f *FieldTypeFilter) WhereDatetime(p entql.TimeP) {
-	f.Where(p.Field(fieldtype.FieldDatetime))
+	f.Where(p.Field(entfieldtype.FieldDatetime))
 }
 
 // WhereDecimal applies the entql float64 predicate on the decimal field.
 func (f *FieldTypeFilter) WhereDecimal(p entql.Float64P) {
-	f.Where(p.Field(fieldtype.FieldDecimal))
+	f.Where(p.Field(entfieldtype.FieldDecimal))
 }
 
 // WhereLinkOther applies the entql other predicate on the link_other field.
 func (f *FieldTypeFilter) WhereLinkOther(p entql.OtherP) {
-	f.Where(p.Field(fieldtype.FieldLinkOther))
+	f.Where(p.Field(entfieldtype.FieldLinkOther))
 }
 
 // WhereLinkOtherFunc applies the entql other predicate on the link_other_func field.
 func (f *FieldTypeFilter) WhereLinkOtherFunc(p entql.OtherP) {
-	f.Where(p.Field(fieldtype.FieldLinkOtherFunc))
+	f.Where(p.Field(entfieldtype.FieldLinkOtherFunc))
 }
 
 // WhereMac applies the entql string predicate on the mac field.
 func (f *FieldTypeFilter) WhereMac(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldMac))
+	f.Where(p.Field(entfieldtype.FieldMac))
 }
 
 // WhereStringArray applies the entql other predicate on the string_array field.
 func (f *FieldTypeFilter) WhereStringArray(p entql.OtherP) {
-	f.Where(p.Field(fieldtype.FieldStringArray))
+	f.Where(p.Field(entfieldtype.FieldStringArray))
 }
 
 // WherePassword applies the entql string predicate on the password field.
 func (f *FieldTypeFilter) WherePassword(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldPassword))
+	f.Where(p.Field(entfieldtype.FieldPassword))
 }
 
 // WhereStringScanner applies the entql string predicate on the string_scanner field.
 func (f *FieldTypeFilter) WhereStringScanner(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldStringScanner))
+	f.Where(p.Field(entfieldtype.FieldStringScanner))
 }
 
 // WhereDuration applies the entql int64 predicate on the duration field.
 func (f *FieldTypeFilter) WhereDuration(p entql.Int64P) {
-	f.Where(p.Field(fieldtype.FieldDuration))
+	f.Where(p.Field(entfieldtype.FieldDuration))
 }
 
 // WhereDir applies the entql string predicate on the dir field.
 func (f *FieldTypeFilter) WhereDir(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldDir))
+	f.Where(p.Field(entfieldtype.FieldDir))
 }
 
 // WhereNdir applies the entql string predicate on the ndir field.
 func (f *FieldTypeFilter) WhereNdir(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldNdir))
+	f.Where(p.Field(entfieldtype.FieldNdir))
 }
 
 // WhereStr applies the entql string predicate on the str field.
 func (f *FieldTypeFilter) WhereStr(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldStr))
+	f.Where(p.Field(entfieldtype.FieldStr))
 }
 
 // WhereNullStr applies the entql string predicate on the null_str field.
 func (f *FieldTypeFilter) WhereNullStr(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldNullStr))
+	f.Where(p.Field(entfieldtype.FieldNullStr))
 }
 
 // WhereLink applies the entql string predicate on the link field.
 func (f *FieldTypeFilter) WhereLink(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldLink))
+	f.Where(p.Field(entfieldtype.FieldLink))
 }
 
 // WhereNullLink applies the entql string predicate on the null_link field.
 func (f *FieldTypeFilter) WhereNullLink(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldNullLink))
+	f.Where(p.Field(entfieldtype.FieldNullLink))
 }
 
 // WhereActive applies the entql bool predicate on the active field.
 func (f *FieldTypeFilter) WhereActive(p entql.BoolP) {
-	f.Where(p.Field(fieldtype.FieldActive))
+	f.Where(p.Field(entfieldtype.FieldActive))
 }
 
 // WhereNullActive applies the entql bool predicate on the null_active field.
 func (f *FieldTypeFilter) WhereNullActive(p entql.BoolP) {
-	f.Where(p.Field(fieldtype.FieldNullActive))
+	f.Where(p.Field(entfieldtype.FieldNullActive))
 }
 
 // WhereDeleted applies the entql bool predicate on the deleted field.
 func (f *FieldTypeFilter) WhereDeleted(p entql.BoolP) {
-	f.Where(p.Field(fieldtype.FieldDeleted))
+	f.Where(p.Field(entfieldtype.FieldDeleted))
 }
 
 // WhereDeletedAt applies the entql time.Time predicate on the deleted_at field.
 func (f *FieldTypeFilter) WhereDeletedAt(p entql.TimeP) {
-	f.Where(p.Field(fieldtype.FieldDeletedAt))
+	f.Where(p.Field(entfieldtype.FieldDeletedAt))
 }
 
 // WhereRawData applies the entql []byte predicate on the raw_data field.
 func (f *FieldTypeFilter) WhereRawData(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldRawData))
+	f.Where(p.Field(entfieldtype.FieldRawData))
 }
 
 // WhereSensitive applies the entql []byte predicate on the sensitive field.
 func (f *FieldTypeFilter) WhereSensitive(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldSensitive))
+	f.Where(p.Field(entfieldtype.FieldSensitive))
 }
 
 // WhereIp applies the entql []byte predicate on the ip field.
 func (f *FieldTypeFilter) WhereIp(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldIp))
+	f.Where(p.Field(entfieldtype.FieldIp))
 }
 
 // WhereNullInt64 applies the entql int predicate on the null_int64 field.
 func (f *FieldTypeFilter) WhereNullInt64(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldNullInt64))
+	f.Where(p.Field(entfieldtype.FieldNullInt64))
 }
 
 // WhereSchemaInt applies the entql int predicate on the schema_int field.
 func (f *FieldTypeFilter) WhereSchemaInt(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldSchemaInt))
+	f.Where(p.Field(entfieldtype.FieldSchemaInt))
 }
 
 // WhereSchemaInt8 applies the entql int8 predicate on the schema_int8 field.
 func (f *FieldTypeFilter) WhereSchemaInt8(p entql.Int8P) {
-	f.Where(p.Field(fieldtype.FieldSchemaInt8))
+	f.Where(p.Field(entfieldtype.FieldSchemaInt8))
 }
 
 // WhereSchemaInt64 applies the entql int64 predicate on the schema_int64 field.
 func (f *FieldTypeFilter) WhereSchemaInt64(p entql.Int64P) {
-	f.Where(p.Field(fieldtype.FieldSchemaInt64))
+	f.Where(p.Field(entfieldtype.FieldSchemaInt64))
 }
 
 // WhereSchemaFloat applies the entql float64 predicate on the schema_float field.
 func (f *FieldTypeFilter) WhereSchemaFloat(p entql.Float64P) {
-	f.Where(p.Field(fieldtype.FieldSchemaFloat))
+	f.Where(p.Field(entfieldtype.FieldSchemaFloat))
 }
 
 // WhereSchemaFloat32 applies the entql float32 predicate on the schema_float32 field.
 func (f *FieldTypeFilter) WhereSchemaFloat32(p entql.Float32P) {
-	f.Where(p.Field(fieldtype.FieldSchemaFloat32))
+	f.Where(p.Field(entfieldtype.FieldSchemaFloat32))
 }
 
 // WhereNullFloat applies the entql float64 predicate on the null_float field.
 func (f *FieldTypeFilter) WhereNullFloat(p entql.Float64P) {
-	f.Where(p.Field(fieldtype.FieldNullFloat))
+	f.Where(p.Field(entfieldtype.FieldNullFloat))
 }
 
 // WhereRole applies the entql string predicate on the role field.
 func (f *FieldTypeFilter) WhereRole(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldRole))
+	f.Where(p.Field(entfieldtype.FieldRole))
 }
 
 // WherePriority applies the entql string predicate on the priority field.
 func (f *FieldTypeFilter) WherePriority(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldPriority))
+	f.Where(p.Field(entfieldtype.FieldPriority))
 }
 
 // WhereOptionalUuid applies the entql [16]byte predicate on the optional_uuid field.
 func (f *FieldTypeFilter) WhereOptionalUuid(p entql.ValueP) {
-	f.Where(p.Field(fieldtype.FieldOptionalUuid))
+	f.Where(p.Field(entfieldtype.FieldOptionalUuid))
 }
 
 // WhereNillableUuid applies the entql [16]byte predicate on the nillable_uuid field.
 func (f *FieldTypeFilter) WhereNillableUuid(p entql.ValueP) {
-	f.Where(p.Field(fieldtype.FieldNillableUuid))
+	f.Where(p.Field(entfieldtype.FieldNillableUuid))
 }
 
 // WhereStrings applies the entql json.RawMessage predicate on the strings field.
 func (f *FieldTypeFilter) WhereStrings(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldStrings))
+	f.Where(p.Field(entfieldtype.FieldStrings))
 }
 
 // WherePair applies the entql []byte predicate on the pair field.
 func (f *FieldTypeFilter) WherePair(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldPair))
+	f.Where(p.Field(entfieldtype.FieldPair))
 }
 
 // WhereNilPair applies the entql []byte predicate on the nil_pair field.
 func (f *FieldTypeFilter) WhereNilPair(p entql.BytesP) {
-	f.Where(p.Field(fieldtype.FieldNilPair))
+	f.Where(p.Field(entfieldtype.FieldNilPair))
 }
 
 // WhereVstring applies the entql string predicate on the vstring field.
 func (f *FieldTypeFilter) WhereVstring(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldVstring))
+	f.Where(p.Field(entfieldtype.FieldVstring))
 }
 
 // WhereTriple applies the entql string predicate on the triple field.
 func (f *FieldTypeFilter) WhereTriple(p entql.StringP) {
-	f.Where(p.Field(fieldtype.FieldTriple))
+	f.Where(p.Field(entfieldtype.FieldTriple))
 }
 
 // WhereBigInt applies the entql int predicate on the big_int field.
 func (f *FieldTypeFilter) WhereBigInt(p entql.IntP) {
-	f.Where(p.Field(fieldtype.FieldBigInt))
+	f.Where(p.Field(entfieldtype.FieldBigInt))
 }
 
 // WherePasswordOther applies the entql other predicate on the password_other field.
 func (f *FieldTypeFilter) WherePasswordOther(p entql.OtherP) {
-	f.Where(p.Field(fieldtype.FieldPasswordOther))
+	f.Where(p.Field(entfieldtype.FieldPasswordOther))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1470,47 +1470,47 @@ func (f *FileFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *FileFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(file.FieldId))
+	f.Where(p.Field(entfile.FieldId))
 }
 
 // WhereSetId applies the entql int predicate on the set_id field.
 func (f *FileFilter) WhereSetId(p entql.IntP) {
-	f.Where(p.Field(file.FieldSetId))
+	f.Where(p.Field(entfile.FieldSetId))
 }
 
 // WhereSize applies the entql int predicate on the size field.
 func (f *FileFilter) WhereSize(p entql.IntP) {
-	f.Where(p.Field(file.FieldSize))
+	f.Where(p.Field(entfile.FieldSize))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *FileFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(file.FieldName))
+	f.Where(p.Field(entfile.FieldName))
 }
 
 // WhereUser applies the entql string predicate on the user field.
 func (f *FileFilter) WhereUser(p entql.StringP) {
-	f.Where(p.Field(file.FieldUser))
+	f.Where(p.Field(entfile.FieldUser))
 }
 
 // WhereGroup applies the entql string predicate on the group field.
 func (f *FileFilter) WhereGroup(p entql.StringP) {
-	f.Where(p.Field(file.FieldGroup))
+	f.Where(p.Field(entfile.FieldGroup))
 }
 
 // WhereOp applies the entql bool predicate on the op field.
 func (f *FileFilter) WhereOp(p entql.BoolP) {
-	f.Where(p.Field(file.FieldOp))
+	f.Where(p.Field(entfile.FieldOp))
 }
 
 // WhereFieldId applies the entql int predicate on the field_id field.
 func (f *FileFilter) WhereFieldId(p entql.IntP) {
-	f.Where(p.Field(file.FieldFieldId))
+	f.Where(p.Field(entfile.FieldFieldId))
 }
 
 // WhereCreateTime applies the entql time.Time predicate on the create_time field.
 func (f *FileFilter) WhereCreateTime(p entql.TimeP) {
-	f.Where(p.Field(file.FieldCreateTime))
+	f.Where(p.Field(entfile.FieldCreateTime))
 }
 
 // WhereHasOwner applies a predicate to check if query has an edge owner.
@@ -1592,22 +1592,22 @@ func (f *FileTypeFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *FileTypeFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(filetype.FieldId))
+	f.Where(p.Field(entfiletype.FieldId))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *FileTypeFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(filetype.FieldName))
+	f.Where(p.Field(entfiletype.FieldName))
 }
 
 // WhereType applies the entql string predicate on the type field.
 func (f *FileTypeFilter) WhereType(p entql.StringP) {
-	f.Where(p.Field(filetype.FieldType))
+	f.Where(p.Field(entfiletype.FieldType))
 }
 
 // WhereState applies the entql string predicate on the state field.
 func (f *FileTypeFilter) WhereState(p entql.StringP) {
-	f.Where(p.Field(filetype.FieldState))
+	f.Where(p.Field(entfiletype.FieldState))
 }
 
 // WhereHasFiles applies a predicate to check if query has an edge files.
@@ -1661,7 +1661,7 @@ func (f *GoodsFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GoodsFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(goods.FieldId))
+	f.Where(p.Field(entgoods.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1701,32 +1701,32 @@ func (f *GroupFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(group.FieldId))
+	f.Where(p.Field(entgroup.FieldId))
 }
 
 // WhereActive applies the entql bool predicate on the active field.
 func (f *GroupFilter) WhereActive(p entql.BoolP) {
-	f.Where(p.Field(group.FieldActive))
+	f.Where(p.Field(entgroup.FieldActive))
 }
 
 // WhereExpire applies the entql time.Time predicate on the expire field.
 func (f *GroupFilter) WhereExpire(p entql.TimeP) {
-	f.Where(p.Field(group.FieldExpire))
+	f.Where(p.Field(entgroup.FieldExpire))
 }
 
 // WhereType applies the entql string predicate on the type field.
 func (f *GroupFilter) WhereType(p entql.StringP) {
-	f.Where(p.Field(group.FieldType))
+	f.Where(p.Field(entgroup.FieldType))
 }
 
 // WhereMaxUsers applies the entql int predicate on the max_users field.
 func (f *GroupFilter) WhereMaxUsers(p entql.IntP) {
-	f.Where(p.Field(group.FieldMaxUsers))
+	f.Where(p.Field(entgroup.FieldMaxUsers))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *GroupFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(group.FieldName))
+	f.Where(p.Field(entgroup.FieldName))
 }
 
 // WhereHasFiles applies a predicate to check if query has an edge files.
@@ -1822,17 +1822,17 @@ func (f *GroupInfoFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *GroupInfoFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(groupinfo.FieldId))
+	f.Where(p.Field(entgroupinfo.FieldId))
 }
 
 // WhereDesc applies the entql string predicate on the desc field.
 func (f *GroupInfoFilter) WhereDesc(p entql.StringP) {
-	f.Where(p.Field(groupinfo.FieldDesc))
+	f.Where(p.Field(entgroupinfo.FieldDesc))
 }
 
 // WhereMaxUsers applies the entql int predicate on the max_users field.
 func (f *GroupInfoFilter) WhereMaxUsers(p entql.IntP) {
-	f.Where(p.Field(groupinfo.FieldMaxUsers))
+	f.Where(p.Field(entgroupinfo.FieldMaxUsers))
 }
 
 // WhereHasGroups applies a predicate to check if query has an edge groups.
@@ -1886,12 +1886,12 @@ func (f *ItemFilter) Where(p entql.P) {
 
 // WhereId applies the entql string predicate on the id field.
 func (f *ItemFilter) WhereId(p entql.StringP) {
-	f.Where(p.Field(item.FieldId))
+	f.Where(p.Field(entitem.FieldId))
 }
 
 // WhereText applies the entql string predicate on the text field.
 func (f *ItemFilter) WhereText(p entql.StringP) {
-	f.Where(p.Field(item.FieldText))
+	f.Where(p.Field(entitem.FieldText))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1931,17 +1931,17 @@ func (f *LicenseFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *LicenseFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(license.FieldId))
+	f.Where(p.Field(entlicense.FieldId))
 }
 
 // WhereCreateTime applies the entql time.Time predicate on the create_time field.
 func (f *LicenseFilter) WhereCreateTime(p entql.TimeP) {
-	f.Where(p.Field(license.FieldCreateTime))
+	f.Where(p.Field(entlicense.FieldCreateTime))
 }
 
 // WhereUpdateTime applies the entql time.Time predicate on the update_time field.
 func (f *LicenseFilter) WhereUpdateTime(p entql.TimeP) {
-	f.Where(p.Field(license.FieldUpdateTime))
+	f.Where(p.Field(entlicense.FieldUpdateTime))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -1981,17 +1981,17 @@ func (f *NodeFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *NodeFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(node.FieldId))
+	f.Where(p.Field(entnode.FieldId))
 }
 
 // WhereValue applies the entql int predicate on the value field.
 func (f *NodeFilter) WhereValue(p entql.IntP) {
-	f.Where(p.Field(node.FieldValue))
+	f.Where(p.Field(entnode.FieldValue))
 }
 
 // WhereUpdatedAt applies the entql time.Time predicate on the updated_at field.
 func (f *NodeFilter) WhereUpdatedAt(p entql.TimeP) {
-	f.Where(p.Field(node.FieldUpdatedAt))
+	f.Where(p.Field(entnode.FieldUpdatedAt))
 }
 
 // WhereHasPrev applies a predicate to check if query has an edge prev.
@@ -2059,7 +2059,7 @@ func (f *PCFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *PCFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(pc.FieldId))
+	f.Where(p.Field(entpc.FieldId))
 }
 
 // addPredicate implements the predicateAdder interface.
@@ -2099,37 +2099,37 @@ func (f *PetFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *PetFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(pet.FieldId))
+	f.Where(p.Field(entpet.FieldId))
 }
 
 // WhereAge applies the entql float64 predicate on the age field.
 func (f *PetFilter) WhereAge(p entql.Float64P) {
-	f.Where(p.Field(pet.FieldAge))
+	f.Where(p.Field(entpet.FieldAge))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *PetFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(pet.FieldName))
+	f.Where(p.Field(entpet.FieldName))
 }
 
 // WhereUuid applies the entql [16]byte predicate on the uuid field.
 func (f *PetFilter) WhereUuid(p entql.ValueP) {
-	f.Where(p.Field(pet.FieldUuid))
+	f.Where(p.Field(entpet.FieldUuid))
 }
 
 // WhereNickname applies the entql string predicate on the nickname field.
 func (f *PetFilter) WhereNickname(p entql.StringP) {
-	f.Where(p.Field(pet.FieldNickname))
+	f.Where(p.Field(entpet.FieldNickname))
 }
 
 // WhereTrained applies the entql bool predicate on the trained field.
 func (f *PetFilter) WhereTrained(p entql.BoolP) {
-	f.Where(p.Field(pet.FieldTrained))
+	f.Where(p.Field(entpet.FieldTrained))
 }
 
 // WhereOptionalTime applies the entql time.Time predicate on the optional_time field.
 func (f *PetFilter) WhereOptionalTime(p entql.TimeP) {
-	f.Where(p.Field(pet.FieldOptionalTime))
+	f.Where(p.Field(entpet.FieldOptionalTime))
 }
 
 // WhereHasTeam applies a predicate to check if query has an edge team.
@@ -2197,7 +2197,7 @@ func (f *SpecFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *SpecFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(spec.FieldId))
+	f.Where(p.Field(entspec.FieldId))
 }
 
 // WhereHasCard applies a predicate to check if query has an edge card.
@@ -2331,67 +2331,67 @@ func (f *UserFilter) Where(p entql.P) {
 
 // WhereId applies the entql int predicate on the id field.
 func (f *UserFilter) WhereId(p entql.IntP) {
-	f.Where(p.Field(user.FieldId))
+	f.Where(p.Field(entuser.FieldId))
 }
 
 // WhereOptionalInt applies the entql int predicate on the optional_int field.
 func (f *UserFilter) WhereOptionalInt(p entql.IntP) {
-	f.Where(p.Field(user.FieldOptionalInt))
+	f.Where(p.Field(entuser.FieldOptionalInt))
 }
 
 // WhereAge applies the entql int predicate on the age field.
 func (f *UserFilter) WhereAge(p entql.IntP) {
-	f.Where(p.Field(user.FieldAge))
+	f.Where(p.Field(entuser.FieldAge))
 }
 
 // WhereName applies the entql string predicate on the name field.
 func (f *UserFilter) WhereName(p entql.StringP) {
-	f.Where(p.Field(user.FieldName))
+	f.Where(p.Field(entuser.FieldName))
 }
 
 // WhereLast applies the entql string predicate on the last field.
 func (f *UserFilter) WhereLast(p entql.StringP) {
-	f.Where(p.Field(user.FieldLast))
+	f.Where(p.Field(entuser.FieldLast))
 }
 
 // WhereNickname applies the entql string predicate on the nickname field.
 func (f *UserFilter) WhereNickname(p entql.StringP) {
-	f.Where(p.Field(user.FieldNickname))
+	f.Where(p.Field(entuser.FieldNickname))
 }
 
 // WhereAddress applies the entql string predicate on the address field.
 func (f *UserFilter) WhereAddress(p entql.StringP) {
-	f.Where(p.Field(user.FieldAddress))
+	f.Where(p.Field(entuser.FieldAddress))
 }
 
 // WherePhone applies the entql string predicate on the phone field.
 func (f *UserFilter) WherePhone(p entql.StringP) {
-	f.Where(p.Field(user.FieldPhone))
+	f.Where(p.Field(entuser.FieldPhone))
 }
 
 // WherePassword applies the entql string predicate on the password field.
 func (f *UserFilter) WherePassword(p entql.StringP) {
-	f.Where(p.Field(user.FieldPassword))
+	f.Where(p.Field(entuser.FieldPassword))
 }
 
 // WhereRole applies the entql string predicate on the role field.
 func (f *UserFilter) WhereRole(p entql.StringP) {
-	f.Where(p.Field(user.FieldRole))
+	f.Where(p.Field(entuser.FieldRole))
 }
 
 // WhereEmployment applies the entql string predicate on the employment field.
 func (f *UserFilter) WhereEmployment(p entql.StringP) {
-	f.Where(p.Field(user.FieldEmployment))
+	f.Where(p.Field(entuser.FieldEmployment))
 }
 
 // WhereSsoCert applies the entql string predicate on the SsoCert field.
 func (f *UserFilter) WhereSsoCert(p entql.StringP) {
-	f.Where(p.Field(user.FieldSsoCert))
+	f.Where(p.Field(entuser.FieldSsoCert))
 }
 
 // WhereFilesCount applies the entql int predicate on the files_count field.
 func (f *UserFilter) WhereFilesCount(p entql.IntP) {
-	f.Where(p.Field(user.FieldFilesCount))
+	f.Where(p.Field(entuser.FieldFilesCount))
 }
 
 // WhereHasCard applies a predicate to check if query has an edge card.

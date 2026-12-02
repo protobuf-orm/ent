@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
+	entintsid "github.com/protobuf-orm/ent/entc/integration/customid/ent/intsid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -25,7 +25,7 @@ import (
 type IntSIdQuery struct {
 	config
 	ctx          *QueryContext
-	order        []intsid.OrderOption
+	order        []entintsid.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.IntSId
 	withParent   *IntSIdQuery
@@ -62,7 +62,7 @@ func (_q *IntSIdQuery) Unique(unique bool) *IntSIdQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *IntSIdQuery) Order(o ...intsid.OrderOption) *IntSIdQuery {
+func (_q *IntSIdQuery) Order(o ...entintsid.OrderOption) *IntSIdQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *IntSIdQuery) QueryParent() *IntSIdQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(intsid.Table, intsid.FieldId, selector),
-			sqlgraph.To(intsid.Table, intsid.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, intsid.ParentTable, intsid.ParentColumn),
+			sqlgraph.From(entintsid.Table, entintsid.FieldId, selector),
+			sqlgraph.To(entintsid.Table, entintsid.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entintsid.ParentTable, entintsid.ParentColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *IntSIdQuery) QueryChildren() *IntSIdQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(intsid.Table, intsid.FieldId, selector),
-			sqlgraph.To(intsid.Table, intsid.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, intsid.ChildrenTable, intsid.ChildrenColumn),
+			sqlgraph.From(entintsid.Table, entintsid.FieldId, selector),
+			sqlgraph.To(entintsid.Table, entintsid.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, entintsid.ChildrenTable, entintsid.ChildrenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -119,7 +119,7 @@ func (_q *IntSIdQuery) First(ctx context.Context) (*IntSId, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{intsid.Label}
+		return nil, &NotFoundError{entintsid.Label}
 	}
 	return nodes[0], nil
 }
@@ -141,7 +141,7 @@ func (_q *IntSIdQuery) FirstId(ctx context.Context) (id sid.Id, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{intsid.Label}
+		err = &NotFoundError{entintsid.Label}
 		return
 	}
 	return ids[0], nil
@@ -168,9 +168,9 @@ func (_q *IntSIdQuery) Only(ctx context.Context) (*IntSId, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{intsid.Label}
+		return nil, &NotFoundError{entintsid.Label}
 	default:
-		return nil, &NotSingularError{intsid.Label}
+		return nil, &NotSingularError{entintsid.Label}
 	}
 }
 
@@ -195,9 +195,9 @@ func (_q *IntSIdQuery) OnlyId(ctx context.Context) (id sid.Id, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{intsid.Label}
+		err = &NotFoundError{entintsid.Label}
 	default:
-		err = &NotSingularError{intsid.Label}
+		err = &NotSingularError{entintsid.Label}
 	}
 	return
 }
@@ -236,7 +236,7 @@ func (_q *IntSIdQuery) Ids(ctx context.Context) (ids []sid.Id, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(intsid.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entintsid.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -300,7 +300,7 @@ func (_q *IntSIdQuery) Clone() *IntSIdQuery {
 	return &IntSIdQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]intsid.OrderOption{}, _q.order...),
+		order:        append([]entintsid.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.IntSId{}, _q.predicates...),
 		withParent:   _q.withParent.Clone(),
@@ -339,7 +339,7 @@ func (_q *IntSIdQuery) GroupBy(field string, fields ...string) *IntSIdGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &IntSIdGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = intsid.Label
+	grbuild.label = entintsid.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -349,7 +349,7 @@ func (_q *IntSIdQuery) GroupBy(field string, fields ...string) *IntSIdGroupBy {
 func (_q *IntSIdQuery) Select(fields ...string) *IntSIdSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &IntSIdSelect{IntSIdQuery: _q}
-	sbuild.label = intsid.Label
+	sbuild.label = entintsid.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -371,7 +371,7 @@ func (_q *IntSIdQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !intsid.ValidColumn(f) {
+		if !entintsid.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -399,7 +399,7 @@ func (_q *IntSIdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*IntSI
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, intsid.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entintsid.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*IntSId).scanValues(nil, columns)
@@ -451,7 +451,7 @@ func (_q *IntSIdQuery) loadParent(ctx context.Context, query *IntSIdQuery, nodes
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(intsid.IdIn(ids...))
+	query.Where(entintsid.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -479,7 +479,7 @@ func (_q *IntSIdQuery) loadChildren(ctx context.Context, query *IntSIdQuery, nod
 	}
 	query.withFKs = true
 	query.Where(predicate.IntSId(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(intsid.ChildrenColumn), fks...))
+		s.Where(sql.InValues(s.C(entintsid.ChildrenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -509,7 +509,7 @@ func (_q *IntSIdQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *IntSIdQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(intsid.Table, intsid.Columns, sqlgraph.NewFieldSpec(intsid.FieldId, field.TypeInt64))
+	_spec := sqlgraph.NewQuerySpec(entintsid.Table, entintsid.Columns, sqlgraph.NewFieldSpec(entintsid.FieldId, field.TypeInt64))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -518,9 +518,9 @@ func (_q *IntSIdQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, intsid.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entintsid.FieldId)
 		for i := range fields {
-			if fields[i] != intsid.FieldId {
+			if fields[i] != entintsid.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -550,10 +550,10 @@ func (_q *IntSIdQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *IntSIdQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(intsid.Table)
+	t1 := builder.Table(entintsid.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = intsid.Columns
+		columns = entintsid.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

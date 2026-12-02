@@ -12,10 +12,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/entc/integration/hooks/ent"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
+	entcard "github.com/protobuf-orm/ent/entc/integration/hooks/ent/card"
+	entpet "github.com/protobuf-orm/ent/entc/integration/hooks/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/hooks/ent/user"
 )
 
 // The Query interface represents an operation that queries a graph.
@@ -159,11 +159,11 @@ func (f TraverseUser) Traverse(ctx context.Context, q ent.Query) error {
 func NewQuery(q ent.Query) (Query, error) {
 	switch q := q.(type) {
 	case *ent.CardQuery:
-		return &query[*ent.CardQuery, predicate.Card, card.OrderOption]{typ: ent.TypeCard, tq: q}, nil
+		return &query[*ent.CardQuery, predicate.Card, entcard.OrderOption]{typ: ent.TypeCard, tq: q}, nil
 	case *ent.PetQuery:
-		return &query[*ent.PetQuery, predicate.Pet, pet.OrderOption]{typ: ent.TypePet, tq: q}, nil
+		return &query[*ent.PetQuery, predicate.Pet, entpet.OrderOption]{typ: ent.TypePet, tq: q}, nil
 	case *ent.UserQuery:
-		return &query[*ent.UserQuery, predicate.User, user.OrderOption]{typ: ent.TypeUser, tq: q}, nil
+		return &query[*ent.UserQuery, predicate.User, entuser.OrderOption]{typ: ent.TypeUser, tq: q}, nil
 	default:
 		return nil, fmt.Errorf("unknown query type %T", q)
 	}

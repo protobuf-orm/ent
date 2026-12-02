@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 )
 
 // MixinId is the model entity for the MixinId schema.
@@ -33,9 +33,9 @@ func (*MixinId) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case mixinid.FieldSomeField, mixinid.FieldMixinField:
+		case entmixinid.FieldSomeField, entmixinid.FieldMixinField:
 			values[i] = new(sql.NullString)
-		case mixinid.FieldId:
+		case entmixinid.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -52,19 +52,19 @@ func (_m *MixinId) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case mixinid.FieldId:
+		case entmixinid.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case mixinid.FieldSomeField:
+		case entmixinid.FieldSomeField:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field some_field", values[i])
 			} else if value.Valid {
 				_m.SomeField = value.String
 			}
-		case mixinid.FieldMixinField:
+		case entmixinid.FieldMixinField:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field mixin_field", values[i])
 			} else if value.Valid {

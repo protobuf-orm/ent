@@ -16,15 +16,24 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+
+	entcard "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/card"
+
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+
+	entnode "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/node"
+
+	entpet "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/pet"
+
+	entpost "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
+
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -85,15 +94,15 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			car.Table:      car.ValidColumn,
-			card.Table:     card.ValidColumn,
-			info.Table:     info.ValidColumn,
-			metadata.Table: metadata.ValidColumn,
-			node.Table:     node.ValidColumn,
-			pet.Table:      pet.ValidColumn,
-			post.Table:     post.ValidColumn,
-			rental.Table:   rental.ValidColumn,
-			user.Table:     user.ValidColumn,
+			entcar.Table:      entcar.ValidColumn,
+			entcard.Table:     entcard.ValidColumn,
+			entinfo.Table:     entinfo.ValidColumn,
+			entmetadata.Table: entmetadata.ValidColumn,
+			entnode.Table:     entnode.ValidColumn,
+			entpet.Table:      entpet.ValidColumn,
+			entpost.Table:     entpost.ValidColumn,
+			entrental.Table:   entrental.ValidColumn,
+			entuser.Table:     entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

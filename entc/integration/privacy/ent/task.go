@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 )
 
 // Task is the model entity for the Task schema.
@@ -27,7 +27,7 @@ type Task struct {
 	// Description holds the value of the "description" field.
 	Description string `json:"description,omitempty"`
 	// Status holds the value of the "status" field.
-	Status task.Status `json:"status,omitempty"`
+	Status enttask.Status `json:"status,omitempty"`
 	// Uuid holds the value of the "uuid" field.
 	Uuid uuid.UUID `json:"uuid,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -63,7 +63,7 @@ func (e TaskEdges) OwnerOrErr() (*User, error) {
 	if e.Owner != nil {
 		return e.Owner, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "owner"}
 }
@@ -73,13 +73,13 @@ func (*Task) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case task.FieldId:
+		case enttask.FieldId:
 			values[i] = new(sql.NullInt64)
-		case task.FieldTitle, task.FieldDescription, task.FieldStatus:
+		case enttask.FieldTitle, enttask.FieldDescription, enttask.FieldStatus:
 			values[i] = new(sql.NullString)
-		case task.FieldUuid:
+		case enttask.FieldUuid:
 			values[i] = new(sql.Null[uuid.UUID])
-		case task.ForeignKeys[0]: // user_tasks
+		case enttask.ForeignKeys[0]: // user_tasks
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -96,37 +96,37 @@ func (_m *Task) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case task.FieldId:
+		case enttask.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case task.FieldTitle:
+		case enttask.FieldTitle:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field title", values[i])
 			} else if value.Valid {
 				_m.Title = value.String
 			}
-		case task.FieldDescription:
+		case enttask.FieldDescription:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field description", values[i])
 			} else if value.Valid {
 				_m.Description = value.String
 			}
-		case task.FieldStatus:
+		case enttask.FieldStatus:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field status", values[i])
 			} else if value.Valid {
-				_m.Status = task.Status(value.String)
+				_m.Status = enttask.Status(value.String)
 			}
-		case task.FieldUuid:
+		case enttask.FieldUuid:
 			if value, ok := values[i].(*sql.Null[uuid.UUID]); !ok {
 				return fmt.Errorf("unexpected type %T for field uuid", values[i])
 			} else if value.Valid {
 				_m.Uuid = value.V
 			}
-		case task.ForeignKeys[0]:
+		case enttask.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field user_tasks", value)
 			} else if value.Valid {

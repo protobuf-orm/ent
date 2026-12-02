@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
+	entcard "github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
 	"github.com/protobuf-orm/ent/examples/o2o2types/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -24,7 +24,7 @@ import (
 type CardQuery struct {
 	config
 	ctx        *QueryContext
-	order      []card.OrderOption
+	order      []entcard.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Card
 	withOwner  *UserQuery
@@ -60,7 +60,7 @@ func (_q *CardQuery) Unique(unique bool) *CardQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *CardQuery) Order(o ...card.OrderOption) *CardQuery {
+func (_q *CardQuery) Order(o ...entcard.OrderOption) *CardQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *CardQuery) QueryOwner() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(card.Table, card.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.O2O, true, card.OwnerTable, card.OwnerColumn),
+			sqlgraph.From(entcard.Table, entcard.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.O2O, true, entcard.OwnerTable, entcard.OwnerColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -95,7 +95,7 @@ func (_q *CardQuery) First(ctx context.Context) (*Card, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{card.Label}
+		return nil, &NotFoundError{entcard.Label}
 	}
 	return nodes[0], nil
 }
@@ -117,7 +117,7 @@ func (_q *CardQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{card.Label}
+		err = &NotFoundError{entcard.Label}
 		return
 	}
 	return ids[0], nil
@@ -144,9 +144,9 @@ func (_q *CardQuery) Only(ctx context.Context) (*Card, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{card.Label}
+		return nil, &NotFoundError{entcard.Label}
 	default:
-		return nil, &NotSingularError{card.Label}
+		return nil, &NotSingularError{entcard.Label}
 	}
 }
 
@@ -171,9 +171,9 @@ func (_q *CardQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{card.Label}
+		err = &NotFoundError{entcard.Label}
 	default:
-		err = &NotSingularError{card.Label}
+		err = &NotSingularError{entcard.Label}
 	}
 	return
 }
@@ -212,7 +212,7 @@ func (_q *CardQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(card.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entcard.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -276,7 +276,7 @@ func (_q *CardQuery) Clone() *CardQuery {
 	return &CardQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]card.OrderOption{}, _q.order...),
+		order:      append([]entcard.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Card{}, _q.predicates...),
 		withOwner:  _q.withOwner.Clone(),
@@ -308,14 +308,14 @@ func (_q *CardQuery) WithOwner(opts ...func(*UserQuery)) *CardQuery {
 //	}
 //
 //	client.Card.Query().
-//		GroupBy(card.FieldExpired).
+//		GroupBy(entcard.FieldExpired).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *CardQuery) GroupBy(field string, fields ...string) *CardGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &CardGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = card.Label
+	grbuild.label = entcard.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -330,12 +330,12 @@ func (_q *CardQuery) GroupBy(field string, fields ...string) *CardGroupBy {
 //	}
 //
 //	client.Card.Query().
-//		Select(card.FieldExpired).
+//		Select(entcard.FieldExpired).
 //		Scan(ctx, &v)
 func (_q *CardQuery) Select(fields ...string) *CardSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &CardSelect{CardQuery: _q}
-	sbuild.label = card.Label
+	sbuild.label = entcard.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -357,7 +357,7 @@ func (_q *CardQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !card.ValidColumn(f) {
+		if !entcard.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -384,7 +384,7 @@ func (_q *CardQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Card, e
 		withFKs = true
 	}
 	if withFKs {
-		_spec.Node.Columns = append(_spec.Node.Columns, card.ForeignKeys...)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcard.ForeignKeys...)
 	}
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Card).scanValues(nil, columns)
@@ -429,7 +429,7 @@ func (_q *CardQuery) loadOwner(ctx context.Context, query *UserQuery, nodes []*C
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -456,7 +456,7 @@ func (_q *CardQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *CardQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entcard.Table, entcard.Columns, sqlgraph.NewFieldSpec(entcard.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -465,9 +465,9 @@ func (_q *CardQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, card.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcard.FieldId)
 		for i := range fields {
-			if fields[i] != card.FieldId {
+			if fields[i] != entcard.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -497,10 +497,10 @@ func (_q *CardQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *CardQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(card.Table)
+	t1 := builder.Table(entcard.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = card.Columns
+		columns = entcard.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

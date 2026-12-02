@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/group"
+	entgrouptag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/grouptag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -119,18 +119,18 @@ func (_c *GroupTagCreate) sqlSave(ctx context.Context) (*GroupTag, error) {
 func (_c *GroupTagCreate) createSpec() (*GroupTag, *sqlgraph.CreateSpec) {
 	var (
 		_node = &GroupTag{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(grouptag.Table, sqlgraph.NewFieldSpec(grouptag.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgrouptag.Table, sqlgraph.NewFieldSpec(entgrouptag.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if nodes := _c.mutation.TagIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   grouptag.TagTable,
-			Columns: []string{grouptag.TagColumn},
+			Table:   entgrouptag.TagTable,
+			Columns: []string{entgrouptag.TagColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -143,11 +143,11 @@ func (_c *GroupTagCreate) createSpec() (*GroupTag, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   grouptag.GroupTable,
-			Columns: []string{grouptag.GroupColumn},
+			Table:   entgrouptag.GroupTable,
+			Columns: []string{entgrouptag.GroupColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -210,25 +210,25 @@ type (
 
 // SetTagId sets the "tag_id" field.
 func (u *GroupTagUpsert) SetTagId(v int) *GroupTagUpsert {
-	u.Set(grouptag.FieldTagId, v)
+	u.Set(entgrouptag.FieldTagId, v)
 	return u
 }
 
 // UpdateTagId sets the "tag_id" field to the value that was provided on create.
 func (u *GroupTagUpsert) UpdateTagId() *GroupTagUpsert {
-	u.SetExcluded(grouptag.FieldTagId)
+	u.SetExcluded(entgrouptag.FieldTagId)
 	return u
 }
 
 // SetGroupId sets the "group_id" field.
 func (u *GroupTagUpsert) SetGroupId(v int) *GroupTagUpsert {
-	u.Set(grouptag.FieldGroupId, v)
+	u.Set(entgrouptag.FieldGroupId, v)
 	return u
 }
 
 // UpdateGroupId sets the "group_id" field to the value that was provided on create.
 func (u *GroupTagUpsert) UpdateGroupId() *GroupTagUpsert {
-	u.SetExcluded(grouptag.FieldGroupId)
+	u.SetExcluded(entgrouptag.FieldGroupId)
 	return u
 }
 

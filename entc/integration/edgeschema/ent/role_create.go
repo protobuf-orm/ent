@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrole "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/role"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -98,8 +98,8 @@ func (_c *RoleCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *RoleCreate) defaults() {
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(role.FieldCreatedAt); !ok {
-			v := role.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(entrole.FieldCreatedAt); !ok {
+			v := entrole.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -140,26 +140,26 @@ func (_c *RoleCreate) sqlSave(ctx context.Context) (*Role, error) {
 func (_c *RoleCreate) createSpec() (*Role, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Role{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(role.Table, sqlgraph.NewFieldSpec(role.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entrole.Table, sqlgraph.NewFieldSpec(entrole.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(role.FieldName, field.TypeString, value)
+		_spec.SetField(entrole.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(role.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entrole.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   role.UserTable,
-			Columns: role.UserPrimaryKey,
+			Table:   entrole.UserTable,
+			Columns: entrole.UserPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -225,25 +225,25 @@ type (
 
 // SetName sets the "name" field.
 func (u *RoleUpsert) SetName(v string) *RoleUpsert {
-	u.Set(role.FieldName, v)
+	u.Set(entrole.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *RoleUpsert) UpdateName() *RoleUpsert {
-	u.SetExcluded(role.FieldName)
+	u.SetExcluded(entrole.FieldName)
 	return u
 }
 
 // SetCreatedAt sets the "created_at" field.
 func (u *RoleUpsert) SetCreatedAt(v time.Time) *RoleUpsert {
-	u.Set(role.FieldCreatedAt, v)
+	u.Set(entrole.FieldCreatedAt, v)
 	return u
 }
 
 // UpdateCreatedAt sets the "created_at" field to the value that was provided on create.
 func (u *RoleUpsert) UpdateCreatedAt() *RoleUpsert {
-	u.SetExcluded(role.FieldCreatedAt)
+	u.SetExcluded(entrole.FieldCreatedAt)
 	return u
 }
 

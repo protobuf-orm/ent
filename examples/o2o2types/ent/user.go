@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
-	"github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
+	entcard "github.com/protobuf-orm/ent/examples/o2o2types/ent/card"
+	entuser "github.com/protobuf-orm/ent/examples/o2o2types/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -46,7 +46,7 @@ func (e UserEdges) CardOrErr() (*Card, error) {
 	if e.Card != nil {
 		return e.Card, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: card.Label}
+		return nil, &NotFoundError{label: entcard.Label}
 	}
 	return nil, &NotLoadedError{edge: "card"}
 }
@@ -56,9 +56,9 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId, user.FieldAge:
+		case entuser.FieldId, entuser.FieldAge:
 			values[i] = new(sql.NullInt64)
-		case user.FieldName:
+		case entuser.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,19 +75,19 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldAge:
+		case entuser.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int(value.Int64)
 			}
-		case user.FieldName:
+		case entuser.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {

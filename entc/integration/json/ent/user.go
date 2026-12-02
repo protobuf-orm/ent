@@ -17,7 +17,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/json/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/json/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -59,9 +59,9 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldT, user.FieldUrl, user.FieldUrls, user.FieldRaw, user.FieldDirs, user.FieldInts, user.FieldFloats, user.FieldStrings, user.FieldIntsValidate, user.FieldFloatsValidate, user.FieldStringsValidate, user.FieldAddr, user.FieldUnknown:
+		case entuser.FieldT, entuser.FieldUrl, entuser.FieldUrls, entuser.FieldRaw, entuser.FieldDirs, entuser.FieldInts, entuser.FieldFloats, entuser.FieldStrings, entuser.FieldIntsValidate, entuser.FieldFloatsValidate, entuser.FieldStringsValidate, entuser.FieldAddr, entuser.FieldUnknown:
 			values[i] = new([]byte)
-		case user.FieldId:
+		case entuser.FieldId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -78,13 +78,13 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldT:
+		case entuser.FieldT:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field t", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -92,7 +92,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field t: %w", err)
 				}
 			}
-		case user.FieldUrl:
+		case entuser.FieldUrl:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field url", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -100,7 +100,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field url: %w", err)
 				}
 			}
-		case user.FieldUrls:
+		case entuser.FieldUrls:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field Urls", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -108,7 +108,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field Urls: %w", err)
 				}
 			}
-		case user.FieldRaw:
+		case entuser.FieldRaw:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field raw", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -116,7 +116,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field raw: %w", err)
 				}
 			}
-		case user.FieldDirs:
+		case entuser.FieldDirs:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field dirs", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -124,7 +124,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field dirs: %w", err)
 				}
 			}
-		case user.FieldInts:
+		case entuser.FieldInts:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field ints", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -132,7 +132,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field ints: %w", err)
 				}
 			}
-		case user.FieldFloats:
+		case entuser.FieldFloats:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field floats", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -140,7 +140,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field floats: %w", err)
 				}
 			}
-		case user.FieldStrings:
+		case entuser.FieldStrings:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field strings", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -148,7 +148,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field strings: %w", err)
 				}
 			}
-		case user.FieldIntsValidate:
+		case entuser.FieldIntsValidate:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field ints_validate", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -156,7 +156,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field ints_validate: %w", err)
 				}
 			}
-		case user.FieldFloatsValidate:
+		case entuser.FieldFloatsValidate:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field floats_validate", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -164,7 +164,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field floats_validate: %w", err)
 				}
 			}
-		case user.FieldStringsValidate:
+		case entuser.FieldStringsValidate:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field strings_validate", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -172,7 +172,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field strings_validate: %w", err)
 				}
 			}
-		case user.FieldAddr:
+		case entuser.FieldAddr:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field addr", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -180,7 +180,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field addr: %w", err)
 				}
 			}
-		case user.FieldUnknown:
+		case entuser.FieldUnknown:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field unknown", values[i])
 			} else if value != nil && len(*value) > 0 {

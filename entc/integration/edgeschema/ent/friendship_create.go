@@ -14,8 +14,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -119,14 +119,14 @@ func (_c *FriendshipCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *FriendshipCreate) defaults() {
 	if _, ok := _c.mutation.Weight(); !ok {
-		if _, ok := _c.mutation.FieldExpr(friendship.FieldWeight); !ok {
-			v := friendship.DefaultWeight
+		if _, ok := _c.mutation.FieldExpr(entfriendship.FieldWeight); !ok {
+			v := entfriendship.DefaultWeight
 			_c.mutation.SetWeight(v)
 		}
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(friendship.FieldCreatedAt); !ok {
-			v := friendship.DefaultCreatedAt()
+		if _, ok := _c.mutation.FieldExpr(entfriendship.FieldCreatedAt); !ok {
+			v := entfriendship.DefaultCreatedAt()
 			_c.mutation.SetCreatedAt(v)
 		}
 	}
@@ -179,26 +179,26 @@ func (_c *FriendshipCreate) sqlSave(ctx context.Context) (*Friendship, error) {
 func (_c *FriendshipCreate) createSpec() (*Friendship, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Friendship{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(friendship.Table, sqlgraph.NewFieldSpec(friendship.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entfriendship.Table, sqlgraph.NewFieldSpec(entfriendship.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Weight(); ok {
-		_spec.SetField(friendship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(entfriendship.FieldWeight, field.TypeInt, value)
 		_node.Weight = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
-		_spec.SetField(friendship.FieldCreatedAt, field.TypeTime, value)
+		_spec.SetField(entfriendship.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.UserTable,
-			Columns: []string{friendship.UserColumn},
+			Table:   entfriendship.UserTable,
+			Columns: []string{entfriendship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -211,11 +211,11 @@ func (_c *FriendshipCreate) createSpec() (*Friendship, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   friendship.FriendTable,
-			Columns: []string{friendship.FriendColumn},
+			Table:   entfriendship.FriendTable,
+			Columns: []string{entfriendship.FriendColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -278,31 +278,31 @@ type (
 
 // SetWeight sets the "weight" field.
 func (u *FriendshipUpsert) SetWeight(v int) *FriendshipUpsert {
-	u.Set(friendship.FieldWeight, v)
+	u.Set(entfriendship.FieldWeight, v)
 	return u
 }
 
 // UpdateWeight sets the "weight" field to the value that was provided on create.
 func (u *FriendshipUpsert) UpdateWeight() *FriendshipUpsert {
-	u.SetExcluded(friendship.FieldWeight)
+	u.SetExcluded(entfriendship.FieldWeight)
 	return u
 }
 
 // AddWeight adds v to the "weight" field.
 func (u *FriendshipUpsert) AddWeight(v int) *FriendshipUpsert {
-	u.Add(friendship.FieldWeight, v)
+	u.Add(entfriendship.FieldWeight, v)
 	return u
 }
 
 // SetCreatedAt sets the "created_at" field.
 func (u *FriendshipUpsert) SetCreatedAt(v time.Time) *FriendshipUpsert {
-	u.Set(friendship.FieldCreatedAt, v)
+	u.Set(entfriendship.FieldCreatedAt, v)
 	return u
 }
 
 // UpdateCreatedAt sets the "created_at" field to the value that was provided on create.
 func (u *FriendshipUpsert) UpdateCreatedAt() *FriendshipUpsert {
-	u.SetExcluded(friendship.FieldCreatedAt)
+	u.SetExcluded(entfriendship.FieldCreatedAt)
 	return u
 }
 
@@ -318,10 +318,10 @@ func (u *FriendshipUpsertOne) UpdateNewValues() *FriendshipUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.UserId(); exists {
-			s.SetIgnore(friendship.FieldUserId)
+			s.SetIgnore(entfriendship.FieldUserId)
 		}
 		if _, exists := u.create.mutation.FriendsId(); exists {
-			s.SetIgnore(friendship.FieldFriendsId)
+			s.SetIgnore(entfriendship.FieldFriendsId)
 		}
 	}))
 	return u
@@ -566,10 +566,10 @@ func (u *FriendshipUpsertBulk) UpdateNewValues() *FriendshipUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.UserId(); exists {
-				s.SetIgnore(friendship.FieldUserId)
+				s.SetIgnore(entfriendship.FieldUserId)
 			}
 			if _, exists := b.mutation.FriendsId(); exists {
-				s.SetIgnore(friendship.FieldFriendsId)
+				s.SetIgnore(entfriendship.FieldFriendsId)
 			}
 		}
 	}))

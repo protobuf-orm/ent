@@ -15,9 +15,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/schema"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/template/ent/user"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/template/ent/group"
+	entpet "github.com/protobuf-orm/ent/entc/integration/template/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/template/ent/user"
 
 	"golang.org/x/sync/semaphore"
 )
@@ -94,7 +94,7 @@ func (_m *Pet) Node(ctx context.Context) (node *Node, err error) {
 	}
 	var ids []int
 	ids, err = _m.QueryOwner().
-		Select(user.FieldId).
+		Select(entuser.FieldId).
 		Ints(ctx)
 	if err != nil {
 		return nil, err
@@ -125,7 +125,7 @@ func (_m *User) Node(ctx context.Context) (node *Node, err error) {
 	}
 	var ids []int
 	ids, err = _m.QueryPets().
-		Select(pet.FieldId).
+		Select(entpet.FieldId).
 		Ints(ctx)
 	if err != nil {
 		return nil, err
@@ -136,7 +136,7 @@ func (_m *User) Node(ctx context.Context) (node *Node, err error) {
 		Name: "Pets",
 	}
 	ids, err = _m.QueryFriends().
-		Select(user.FieldId).
+		Select(entuser.FieldId).
 		Ints(ctx)
 	if err != nil {
 		return nil, err
@@ -171,19 +171,19 @@ func (c *Client) Noder(ctx context.Context, id int) (Noder, error) {
 
 func (c *Client) noder(ctx context.Context, tbl string, id int) (Noder, error) {
 	switch tbl {
-	case group.Table:
+	case entgroup.Table:
 		n, err := c.Group.Get(ctx, id)
 		if err != nil {
 			return nil, err
 		}
 		return n, nil
-	case pet.Table:
+	case entpet.Table:
 		n, err := c.Pet.Get(ctx, id)
 		if err != nil {
 			return nil, err
 		}
 		return n, nil
-	case user.Table:
+	case entuser.Table:
 		n, err := c.User.Get(ctx, id)
 		if err != nil {
 			return nil, err

@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweetlike "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweetlike"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 )
 
 // TweetLike is the model entity for the TweetLike schema.
@@ -50,7 +50,7 @@ func (e TweetLikeEdges) TweetOrErr() (*Tweet, error) {
 	if e.Tweet != nil {
 		return e.Tweet, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: tweet.Label}
+		return nil, &NotFoundError{label: enttweet.Label}
 	}
 	return nil, &NotLoadedError{edge: "tweet"}
 }
@@ -61,7 +61,7 @@ func (e TweetLikeEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -71,9 +71,9 @@ func (*TweetLike) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case tweetlike.FieldUserId, tweetlike.FieldTweetId:
+		case enttweetlike.FieldUserId, enttweetlike.FieldTweetId:
 			values[i] = new(sql.NullInt64)
-		case tweetlike.FieldLikedAt:
+		case enttweetlike.FieldLikedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -90,19 +90,19 @@ func (_m *TweetLike) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case tweetlike.FieldLikedAt:
+		case enttweetlike.FieldLikedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field liked_at", values[i])
 			} else if value.Valid {
 				_m.LikedAt = value.Time
 			}
-		case tweetlike.FieldUserId:
+		case enttweetlike.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case tweetlike.FieldTweetId:
+		case enttweetlike.FieldTweetId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field tweet_id", values[i])
 			} else if value.Valid {

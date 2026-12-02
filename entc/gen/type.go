@@ -307,21 +307,35 @@ func (t Type) EntSql() *entsql.Annotation {
 	return sqlAnnotate(t.Annotations)
 }
 
-// Package returns the package name of this node.
-func (t Type) Package() string {
-	if name := t.PackageAlias(); name != "" {
-		return name
-	}
-	return t.PackageDir()
-}
+// Package returns the name the generated code uses the package of this node
+// by: its alias (see PackageAlias).
+func (t Type) Package() string { return t.PackageAlias() }
 
 // PackageDir returns the name of the package directory.
 func (t Type) PackageDir() string { return strings.ToLower(t.Name) }
 
-// PackageAlias returns local package name of a type if there is one.
-// A package has an alias if its generated name conflicts with
-// one of the imports of the user-defined or ent builtin types.
-func (t Type) PackageAlias() string { return t.alias }
+// PackageAlias returns the local name the generated code imports the package
+// of this node by: the generated package's name and the directory's, "entpet"
+// for a package "pet". It is the alias always, so that no name the generated
+// code declares or imports -- a parameter ctx, a local err, an import fmt --
+// can hide the package of a schema named after it.
+func (t Type) PackageAlias() string {
+	if t.Config == nil || t.Config.Package == "" {
+		return t.PackageDir()
+	}
+	return path.Base(t.Config.Package) + t.PackageDir()
+}
+
+// PackageName returns the name in the package clause of the package of this
+// node: its directory's, or its alias if the directory's name is the name of
+// one of the imports of the user-defined or ent builtin types, which code
+// written by hand imports the package beside.
+func (t Type) PackageName() string {
+	if t.alias != "" {
+		return t.alias
+	}
+	return t.PackageDir()
+}
 
 // Receiver returns the receiver name of this node. It makes sure the
 // receiver names doesn't conflict with import names.
@@ -1020,8 +1034,14 @@ func (t *Type) checkField(tf *Field, f *load.Field) (err error) {
 		err = fmt.Errorf("sensitive field %q cannot have struct tags", f.Name)
 	case f.Info.Type == field.TypeEnum:
 		if tf.Enums, err = tf.enums(f); err == nil && !tf.HasGoType() {
-			// Enum types should be named as follows: typepkg.Field.
+			// Enum types should be named as follows: typepkg.Field. The
+			// schema keeps the package directory's name, as a snapshot of it
+			// records, and the field the name the generated code imports the
+			// type's package by.
 			f.Info.Ident = fmt.Sprintf("%s.%s", t.PackageDir(), pascal(f.Name))
+			info := *f.Info
+			info.Ident = fmt.Sprintf("%s.%s", t.PackageAlias(), pascal(f.Name))
+			tf.Type = &info
 		}
 	case tf.Validators > 0 && !tf.ConvertedToBasic() && f.Info.Type != field.TypeJson:
 		err = fmt.Errorf("GoType %q for field %q must be converted to the basic %q type for validators", tf.Type, f.Name, tf.Type.Type)
@@ -1043,8 +1063,9 @@ func (t Type) UnexportedForeignKeys() []*ForeignKey {
 	return fks
 }
 
-// aliases adds package aliases (local names) for all type-packages that
-// their import identifier conflicts with user-defined packages (i.e. GoType).
+// aliases names the package clause of each type-package whose directory's
+// name conflicts with user-defined packages (i.e. GoType) by its alias (see
+// PackageName). Every type-package is imported by its alias.
 func aliases(g *Graph) {
 	mayAlias := make(map[string]*Type)
 	for _, n := range g.Nodes {

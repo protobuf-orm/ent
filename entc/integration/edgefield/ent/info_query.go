@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
+	entinfo "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/info"
 	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -24,7 +24,7 @@ import (
 type InfoQuery struct {
 	config
 	ctx        *QueryContext
-	order      []info.OrderOption
+	order      []entinfo.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Info
 	withUser   *UserQuery
@@ -59,7 +59,7 @@ func (_q *InfoQuery) Unique(unique bool) *InfoQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *InfoQuery) Order(o ...info.OrderOption) *InfoQuery {
+func (_q *InfoQuery) Order(o ...entinfo.OrderOption) *InfoQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -76,9 +76,9 @@ func (_q *InfoQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(info.Table, info.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, info.UserTable, info.UserColumn),
+			sqlgraph.From(entinfo.Table, entinfo.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entinfo.UserTable, entinfo.UserColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -94,7 +94,7 @@ func (_q *InfoQuery) First(ctx context.Context) (*Info, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{info.Label}
+		return nil, &NotFoundError{entinfo.Label}
 	}
 	return nodes[0], nil
 }
@@ -116,7 +116,7 @@ func (_q *InfoQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{info.Label}
+		err = &NotFoundError{entinfo.Label}
 		return
 	}
 	return ids[0], nil
@@ -143,9 +143,9 @@ func (_q *InfoQuery) Only(ctx context.Context) (*Info, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{info.Label}
+		return nil, &NotFoundError{entinfo.Label}
 	default:
-		return nil, &NotSingularError{info.Label}
+		return nil, &NotSingularError{entinfo.Label}
 	}
 }
 
@@ -170,9 +170,9 @@ func (_q *InfoQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{info.Label}
+		err = &NotFoundError{entinfo.Label}
 	default:
-		err = &NotSingularError{info.Label}
+		err = &NotSingularError{entinfo.Label}
 	}
 	return
 }
@@ -211,7 +211,7 @@ func (_q *InfoQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(info.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entinfo.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -275,7 +275,7 @@ func (_q *InfoQuery) Clone() *InfoQuery {
 	return &InfoQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]info.OrderOption{}, _q.order...),
+		order:      append([]entinfo.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Info{}, _q.predicates...),
 		withUser:   _q.withUser.Clone(),
@@ -307,14 +307,14 @@ func (_q *InfoQuery) WithUser(opts ...func(*UserQuery)) *InfoQuery {
 //	}
 //
 //	client.Info.Query().
-//		GroupBy(info.FieldContent).
+//		GroupBy(entinfo.FieldContent).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *InfoQuery) GroupBy(field string, fields ...string) *InfoGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &InfoGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = info.Label
+	grbuild.label = entinfo.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -329,12 +329,12 @@ func (_q *InfoQuery) GroupBy(field string, fields ...string) *InfoGroupBy {
 //	}
 //
 //	client.Info.Query().
-//		Select(info.FieldContent).
+//		Select(entinfo.FieldContent).
 //		Scan(ctx, &v)
 func (_q *InfoQuery) Select(fields ...string) *InfoSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &InfoSelect{InfoQuery: _q}
-	sbuild.label = info.Label
+	sbuild.label = entinfo.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -356,7 +356,7 @@ func (_q *InfoQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !info.ValidColumn(f) {
+		if !entinfo.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -418,7 +418,7 @@ func (_q *InfoQuery) loadUser(ctx context.Context, query *UserQuery, nodes []*In
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -445,7 +445,7 @@ func (_q *InfoQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *InfoQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(info.Table, info.Columns, sqlgraph.NewFieldSpec(info.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entinfo.Table, entinfo.Columns, sqlgraph.NewFieldSpec(entinfo.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -454,9 +454,9 @@ func (_q *InfoQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, info.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entinfo.FieldId)
 		for i := range fields {
-			if fields[i] != info.FieldId {
+			if fields[i] != entinfo.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -486,10 +486,10 @@ func (_q *InfoQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *InfoQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(info.Table)
+	t1 := builder.Table(entinfo.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = info.Columns
+		columns = entinfo.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

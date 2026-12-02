@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -118,7 +118,7 @@ func (_u *AccountUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *AccountUpdate) check() error {
 	if v, ok := _u.mutation.Email(); ok {
-		if err := account.EmailValidator(v); err != nil {
+		if err := entaccount.EmailValidator(v); err != nil {
 			return &ValidationError{Name: "email", err: fmt.Errorf(`ent: validator failed for field "Account.email": %w`, err)}
 		}
 	}
@@ -129,7 +129,7 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(account.Table, account.Columns, sqlgraph.NewFieldSpec(account.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewUpdateSpec(entaccount.Table, entaccount.Columns, sqlgraph.NewFieldSpec(entaccount.FieldId, field.TypeOther))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -138,17 +138,17 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Email(); ok {
-		_spec.SetField(account.FieldEmail, field.TypeString, value)
+		_spec.SetField(entaccount.FieldEmail, field.TypeString, value)
 	}
 	if _u.mutation.TokenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -157,11 +157,11 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -173,11 +173,11 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -187,7 +187,7 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{account.Label}
+			err = &NotFoundError{entaccount.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -303,7 +303,7 @@ func (_u *AccountUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *AccountUpdateOne) check() error {
 	if v, ok := _u.mutation.Email(); ok {
-		if err := account.EmailValidator(v); err != nil {
+		if err := entaccount.EmailValidator(v); err != nil {
 			return &ValidationError{Name: "email", err: fmt.Errorf(`ent: validator failed for field "Account.email": %w`, err)}
 		}
 	}
@@ -314,7 +314,7 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(account.Table, account.Columns, sqlgraph.NewFieldSpec(account.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewUpdateSpec(entaccount.Table, entaccount.Columns, sqlgraph.NewFieldSpec(entaccount.FieldId, field.TypeOther))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Account.id" for update`)}
@@ -322,12 +322,12 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, account.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entaccount.FieldId)
 		for _, f := range fields {
-			if !account.ValidColumn(f) {
+			if !entaccount.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != account.FieldId {
+			if f != entaccount.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -340,17 +340,17 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 		}
 	}
 	if value, ok := _u.mutation.Email(); ok {
-		_spec.SetField(account.FieldEmail, field.TypeString, value)
+		_spec.SetField(entaccount.FieldEmail, field.TypeString, value)
 	}
 	if _u.mutation.TokenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -359,11 +359,11 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -375,11 +375,11 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   account.TokenTable,
-			Columns: []string{account.TokenColumn},
+			Table:   entaccount.TokenTable,
+			Columns: []string{entaccount.TokenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(token.FieldId, field.TypeOther),
+				IdSpec: sqlgraph.NewFieldSpec(enttoken.FieldId, field.TypeOther),
 			},
 		}
 		for _, k := range nodes {
@@ -392,7 +392,7 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{account.Label}
+			err = &NotFoundError{entaccount.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

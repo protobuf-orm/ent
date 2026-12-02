@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -26,7 +26,7 @@ import (
 type AccountQuery struct {
 	config
 	ctx        *QueryContext
-	order      []account.OrderOption
+	order      []entaccount.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Account
 	withToken  *TokenQuery
@@ -61,7 +61,7 @@ func (_q *AccountQuery) Unique(unique bool) *AccountQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *AccountQuery) Order(o ...account.OrderOption) *AccountQuery {
+func (_q *AccountQuery) Order(o ...entaccount.OrderOption) *AccountQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -78,9 +78,9 @@ func (_q *AccountQuery) QueryToken() *TokenQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(account.Table, account.FieldId, selector),
-			sqlgraph.To(token.Table, token.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, account.TokenTable, account.TokenColumn),
+			sqlgraph.From(entaccount.Table, entaccount.FieldId, selector),
+			sqlgraph.To(enttoken.Table, enttoken.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entaccount.TokenTable, entaccount.TokenColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -96,7 +96,7 @@ func (_q *AccountQuery) First(ctx context.Context) (*Account, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{account.Label}
+		return nil, &NotFoundError{entaccount.Label}
 	}
 	return nodes[0], nil
 }
@@ -118,7 +118,7 @@ func (_q *AccountQuery) FirstId(ctx context.Context) (id sid.Id, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{account.Label}
+		err = &NotFoundError{entaccount.Label}
 		return
 	}
 	return ids[0], nil
@@ -145,9 +145,9 @@ func (_q *AccountQuery) Only(ctx context.Context) (*Account, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{account.Label}
+		return nil, &NotFoundError{entaccount.Label}
 	default:
-		return nil, &NotSingularError{account.Label}
+		return nil, &NotSingularError{entaccount.Label}
 	}
 }
 
@@ -172,9 +172,9 @@ func (_q *AccountQuery) OnlyId(ctx context.Context) (id sid.Id, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{account.Label}
+		err = &NotFoundError{entaccount.Label}
 	default:
-		err = &NotSingularError{account.Label}
+		err = &NotSingularError{entaccount.Label}
 	}
 	return
 }
@@ -213,7 +213,7 @@ func (_q *AccountQuery) Ids(ctx context.Context) (ids []sid.Id, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(account.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entaccount.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -277,7 +277,7 @@ func (_q *AccountQuery) Clone() *AccountQuery {
 	return &AccountQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]account.OrderOption{}, _q.order...),
+		order:      append([]entaccount.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Account{}, _q.predicates...),
 		withToken:  _q.withToken.Clone(),
@@ -309,14 +309,14 @@ func (_q *AccountQuery) WithToken(opts ...func(*TokenQuery)) *AccountQuery {
 //	}
 //
 //	client.Account.Query().
-//		GroupBy(account.FieldEmail).
+//		GroupBy(entaccount.FieldEmail).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *AccountQuery) GroupBy(field string, fields ...string) *AccountGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &AccountGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = account.Label
+	grbuild.label = entaccount.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -331,12 +331,12 @@ func (_q *AccountQuery) GroupBy(field string, fields ...string) *AccountGroupBy 
 //	}
 //
 //	client.Account.Query().
-//		Select(account.FieldEmail).
+//		Select(entaccount.FieldEmail).
 //		Scan(ctx, &v)
 func (_q *AccountQuery) Select(fields ...string) *AccountSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &AccountSelect{AccountQuery: _q}
-	sbuild.label = account.Label
+	sbuild.label = entaccount.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -358,7 +358,7 @@ func (_q *AccountQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !account.ValidColumn(f) {
+		if !entaccount.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -420,7 +420,7 @@ func (_q *AccountQuery) loadToken(ctx context.Context, query *TokenQuery, nodes 
 	}
 	query.withFKs = true
 	query.Where(predicate.Token(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(account.TokenColumn), fks...))
+		s.Where(sql.InValues(s.C(entaccount.TokenColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -450,7 +450,7 @@ func (_q *AccountQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *AccountQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(account.Table, account.Columns, sqlgraph.NewFieldSpec(account.FieldId, field.TypeOther))
+	_spec := sqlgraph.NewQuerySpec(entaccount.Table, entaccount.Columns, sqlgraph.NewFieldSpec(entaccount.FieldId, field.TypeOther))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -459,9 +459,9 @@ func (_q *AccountQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, account.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entaccount.FieldId)
 		for i := range fields {
-			if fields[i] != account.FieldId {
+			if fields[i] != entaccount.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -491,10 +491,10 @@ func (_q *AccountQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *AccountQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(account.Table)
+	t1 := builder.Table(entaccount.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = account.Columns
+		columns = entaccount.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

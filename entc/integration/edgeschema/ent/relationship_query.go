@@ -16,16 +16,16 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 )
 
 // RelationshipQuery is the builder for querying Relationship entities.
 type RelationshipQuery struct {
 	config
 	ctx          *QueryContext
-	order        []relationship.OrderOption
+	order        []entrelationship.OrderOption
 	inters       []Interceptor
 	predicates   []predicate.Relationship
 	withUser     *UserQuery
@@ -62,7 +62,7 @@ func (_q *RelationshipQuery) Unique(unique bool) *RelationshipQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *RelationshipQuery) Order(o ...relationship.OrderOption) *RelationshipQuery {
+func (_q *RelationshipQuery) Order(o ...entrelationship.OrderOption) *RelationshipQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -79,9 +79,9 @@ func (_q *RelationshipQuery) QueryUser() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(relationship.Table, relationship.UserColumn, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, relationship.UserTable, relationship.UserColumn),
+			sqlgraph.From(entrelationship.Table, entrelationship.UserColumn, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entrelationship.UserTable, entrelationship.UserColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -101,9 +101,9 @@ func (_q *RelationshipQuery) QueryRelative() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(relationship.Table, relationship.RelativeColumn, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, relationship.RelativeTable, relationship.RelativeColumn),
+			sqlgraph.From(entrelationship.Table, entrelationship.RelativeColumn, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entrelationship.RelativeTable, entrelationship.RelativeColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -123,9 +123,9 @@ func (_q *RelationshipQuery) QueryInfo() *RelationshipInfoQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(relationship.Table, relationship.InfoColumn, selector),
-			sqlgraph.To(relationshipinfo.Table, relationshipinfo.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, relationship.InfoTable, relationship.InfoColumn),
+			sqlgraph.From(entrelationship.Table, entrelationship.InfoColumn, selector),
+			sqlgraph.To(entrelationshipinfo.Table, entrelationshipinfo.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entrelationship.InfoTable, entrelationship.InfoColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -141,7 +141,7 @@ func (_q *RelationshipQuery) First(ctx context.Context) (*Relationship, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{relationship.Label}
+		return nil, &NotFoundError{entrelationship.Label}
 	}
 	return nodes[0], nil
 }
@@ -167,9 +167,9 @@ func (_q *RelationshipQuery) Only(ctx context.Context) (*Relationship, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{relationship.Label}
+		return nil, &NotFoundError{entrelationship.Label}
 	default:
-		return nil, &NotSingularError{relationship.Label}
+		return nil, &NotSingularError{entrelationship.Label}
 	}
 }
 
@@ -250,7 +250,7 @@ func (_q *RelationshipQuery) Clone() *RelationshipQuery {
 	return &RelationshipQuery{
 		config:       _q.config,
 		ctx:          _q.ctx.Clone(),
-		order:        append([]relationship.OrderOption{}, _q.order...),
+		order:        append([]entrelationship.OrderOption{}, _q.order...),
 		inters:       append([]Interceptor{}, _q.inters...),
 		predicates:   append([]predicate.Relationship{}, _q.predicates...),
 		withUser:     _q.withUser.Clone(),
@@ -306,14 +306,14 @@ func (_q *RelationshipQuery) WithInfo(opts ...func(*RelationshipInfoQuery)) *Rel
 //	}
 //
 //	client.Relationship.Query().
-//		GroupBy(relationship.FieldWeight).
+//		GroupBy(entrelationship.FieldWeight).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *RelationshipQuery) GroupBy(field string, fields ...string) *RelationshipGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &RelationshipGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = relationship.Label
+	grbuild.label = entrelationship.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -328,12 +328,12 @@ func (_q *RelationshipQuery) GroupBy(field string, fields ...string) *Relationsh
 //	}
 //
 //	client.Relationship.Query().
-//		Select(relationship.FieldWeight).
+//		Select(entrelationship.FieldWeight).
 //		Scan(ctx, &v)
 func (_q *RelationshipQuery) Select(fields ...string) *RelationshipSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &RelationshipSelect{RelationshipQuery: _q}
-	sbuild.label = relationship.Label
+	sbuild.label = entrelationship.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -355,7 +355,7 @@ func (_q *RelationshipQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !relationship.ValidColumn(f) {
+		if !entrelationship.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -366,10 +366,10 @@ func (_q *RelationshipQuery) prepareQuery(ctx context.Context) error {
 		}
 		_q.sql = prev
 	}
-	if relationship.Policy == nil {
-		return errors.New("ent: uninitialized relationship.Policy (forgotten import ent/runtime?)")
+	if entrelationship.Policy == nil {
+		return errors.New("ent: uninitialized entrelationship.Policy (forgotten import ent/runtime?)")
 	}
-	if err := relationship.Policy.EvalQuery(ctx, _q); err != nil {
+	if err := entrelationship.Policy.EvalQuery(ctx, _q); err != nil {
 		return err
 	}
 	return nil
@@ -437,7 +437,7 @@ func (_q *RelationshipQuery) loadUser(ctx context.Context, query *UserQuery, nod
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -466,7 +466,7 @@ func (_q *RelationshipQuery) loadRelative(ctx context.Context, query *UserQuery,
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(user.IdIn(ids...))
+	query.Where(entuser.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -495,7 +495,7 @@ func (_q *RelationshipQuery) loadInfo(ctx context.Context, query *RelationshipIn
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(relationshipinfo.IdIn(ids...))
+	query.Where(entrelationshipinfo.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -520,7 +520,7 @@ func (_q *RelationshipQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *RelationshipQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(relationship.Table, relationship.Columns, nil)
+	_spec := sqlgraph.NewQuerySpec(entrelationship.Table, entrelationship.Columns, nil)
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -533,13 +533,13 @@ func (_q *RelationshipQuery) querySpec() *sqlgraph.QuerySpec {
 			_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 		}
 		if _q.withUser != nil {
-			_spec.Node.AddColumnOnce(relationship.FieldUserId)
+			_spec.Node.AddColumnOnce(entrelationship.FieldUserId)
 		}
 		if _q.withRelative != nil {
-			_spec.Node.AddColumnOnce(relationship.FieldRelativesId)
+			_spec.Node.AddColumnOnce(entrelationship.FieldRelativesId)
 		}
 		if _q.withInfo != nil {
-			_spec.Node.AddColumnOnce(relationship.FieldInfoId)
+			_spec.Node.AddColumnOnce(entrelationship.FieldInfoId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -567,10 +567,10 @@ func (_q *RelationshipQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *RelationshipQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(relationship.Table)
+	t1 := builder.Table(entrelationship.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = relationship.Columns
+		columns = entrelationship.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

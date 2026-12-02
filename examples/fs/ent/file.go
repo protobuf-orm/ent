@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/fs/ent/file"
+	entfile "github.com/protobuf-orm/ent/examples/fs/ent/file"
 )
 
 // File is the model entity for the File schema.
@@ -49,7 +49,7 @@ func (e FileEdges) ParentOrErr() (*File, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: file.Label}
+		return nil, &NotFoundError{label: entfile.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -68,11 +68,11 @@ func (*File) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case file.FieldDeleted:
+		case entfile.FieldDeleted:
 			values[i] = new(sql.NullBool)
-		case file.FieldId, file.FieldParentId:
+		case entfile.FieldId, entfile.FieldParentId:
 			values[i] = new(sql.NullInt64)
-		case file.FieldName:
+		case entfile.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -89,25 +89,25 @@ func (_m *File) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case file.FieldId:
+		case entfile.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case file.FieldName:
+		case entfile.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case file.FieldDeleted:
+		case entfile.FieldDeleted:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field deleted", values[i])
 			} else if value.Valid {
 				_m.Deleted = value.Bool
 			}
-		case file.FieldParentId:
+		case entfile.FieldParentId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field parent_id", values[i])
 			} else if value.Valid {

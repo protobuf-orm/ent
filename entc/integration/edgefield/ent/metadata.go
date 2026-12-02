@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entmetadata "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/metadata"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // Metadata is the model entity for the Metadata schema.
@@ -51,7 +51,7 @@ func (e MetadataEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -71,7 +71,7 @@ func (e MetadataEdges) ParentOrErr() (*Metadata, error) {
 	if e.Parent != nil {
 		return e.Parent, nil
 	} else if e.loadedTypes[2] {
-		return nil, &NotFoundError{label: metadata.Label}
+		return nil, &NotFoundError{label: entmetadata.Label}
 	}
 	return nil, &NotLoadedError{edge: "parent"}
 }
@@ -81,7 +81,7 @@ func (*Metadata) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case metadata.FieldId, metadata.FieldAge, metadata.FieldParentId:
+		case entmetadata.FieldId, entmetadata.FieldAge, entmetadata.FieldParentId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -98,19 +98,19 @@ func (_m *Metadata) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case metadata.FieldId:
+		case entmetadata.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case metadata.FieldAge:
+		case entmetadata.FieldAge:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field age", values[i])
 			} else if value.Valid {
 				_m.Age = int(value.Int64)
 			}
-		case metadata.FieldParentId:
+		case entmetadata.FieldParentId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field parent_id", values[i])
 			} else if value.Valid {

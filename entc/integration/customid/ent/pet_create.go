@@ -14,9 +14,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entuser "github.com/protobuf-orm/ent/entc/integration/customid/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -146,7 +146,7 @@ func (_c *PetCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *PetCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := pet.DefaultId()
+		v := entpet.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -154,7 +154,7 @@ func (_c *PetCreate) defaults() {
 // check runs all checks and user-defined validators on the builder.
 func (_c *PetCreate) check() error {
 	if v, ok := _c.mutation.Id(); ok {
-		if err := pet.IdValidator(v); err != nil {
+		if err := entpet.IdValidator(v); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Pet.id": %w`, err)}
 		}
 	}
@@ -187,7 +187,7 @@ func (_c *PetCreate) sqlSave(ctx context.Context) (*Pet, error) {
 func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Pet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pet.Table, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString))
+		_spec = sqlgraph.NewCreateSpec(entpet.Table, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -198,11 +198,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -215,11 +215,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   pet.CarsTable,
-			Columns: []string{pet.CarsColumn},
+			Table:   entpet.CarsTable,
+			Columns: []string{entpet.CarsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -231,11 +231,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   pet.FriendsTable,
-			Columns: pet.FriendsPrimaryKey,
+			Table:   entpet.FriendsTable,
+			Columns: entpet.FriendsPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -247,11 +247,11 @@ func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2O,
 			Inverse: false,
-			Table:   pet.BestFriendTable,
-			Columns: []string{pet.BestFriendColumn},
+			Table:   entpet.BestFriendTable,
+			Columns: []string{entpet.BestFriendColumn},
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -313,7 +313,7 @@ type (
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(pet.FieldId)
+//				u.SetIgnore(entpet.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -321,7 +321,7 @@ func (u *PetUpsertOne) UpdateNewValues() *PetUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(pet.FieldId)
+			s.SetIgnore(entpet.FieldId)
 		}
 	}))
 	return u
@@ -521,7 +521,7 @@ type PetUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(pet.FieldId)
+//				u.SetIgnore(entpet.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -530,7 +530,7 @@ func (u *PetUpsertBulk) UpdateNewValues() *PetUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(pet.FieldId)
+				s.SetIgnore(entpet.FieldId)
 			}
 		}
 	}))

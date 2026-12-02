@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
 )
 
 // City is the model entity for the City schema.
@@ -51,9 +51,9 @@ func (*City) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case city.FieldId:
+		case entcity.FieldId:
 			values[i] = new(sql.NullInt64)
-		case city.FieldName:
+		case entcity.FieldName:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -70,13 +70,13 @@ func (_m *City) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case city.FieldId:
+		case entcity.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case city.FieldName:
+		case entcity.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {

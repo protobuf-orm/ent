@@ -16,7 +16,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/json/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/json/ent/user"
+	entuser "github.com/protobuf-orm/ent/entc/integration/json/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -149,14 +149,14 @@ func (_c *UserCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *UserCreate) defaults() {
 	if _, ok := _c.mutation.Dirs(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldDirs); !ok {
-			v := user.DefaultDirs()
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldDirs); !ok {
+			v := entuser.DefaultDirs()
 			_c.mutation.SetDirs(v)
 		}
 	}
 	if _, ok := _c.mutation.Ints(); !ok {
-		if _, ok := _c.mutation.FieldExpr(user.FieldInts); !ok {
-			v := user.DefaultInts
+		if _, ok := _c.mutation.FieldExpr(entuser.FieldInts); !ok {
+			v := entuser.DefaultInts
 			_c.mutation.SetInts(v)
 		}
 	}
@@ -171,17 +171,17 @@ func (_c *UserCreate) check() error {
 		return &ValidationError{Name: "dirs", err: errors.New(`ent: missing required field "User.dirs"`)}
 	}
 	if v, ok := _c.mutation.IntsValidate(); ok {
-		if err := user.IntsValidateValidator(v); err != nil {
+		if err := entuser.IntsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "ints_validate", err: fmt.Errorf(`ent: validator failed for field "User.ints_validate": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.FloatsValidate(); ok {
-		if err := user.FloatsValidateValidator(v); err != nil {
+		if err := entuser.FloatsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "floats_validate", err: fmt.Errorf(`ent: validator failed for field "User.floats_validate": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.StringsValidate(); ok {
-		if err := user.StringsValidateValidator(v); err != nil {
+		if err := entuser.StringsValidateValidator(v); err != nil {
 			return &ValidationError{Name: "strings_validate", err: fmt.Errorf(`ent: validator failed for field "User.strings_validate": %w`, err)}
 		}
 	}
@@ -209,58 +209,58 @@ func (_c *UserCreate) sqlSave(ctx context.Context) (*User, error) {
 func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	var (
 		_node = &User{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(user.Table, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entuser.Table, sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.T(); ok {
-		_spec.SetField(user.FieldT, field.TypeJson, value)
+		_spec.SetField(entuser.FieldT, field.TypeJson, value)
 		_node.T = value
 	}
 	if value, ok := _c.mutation.Url(); ok {
-		_spec.SetField(user.FieldUrl, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrl, field.TypeJson, value)
 		_node.Url = value
 	}
 	if value, ok := _c.mutation.Urls(); ok {
-		_spec.SetField(user.FieldUrls, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUrls, field.TypeJson, value)
 		_node.Urls = value
 	}
 	if value, ok := _c.mutation.Raw(); ok {
-		_spec.SetField(user.FieldRaw, field.TypeJson, value)
+		_spec.SetField(entuser.FieldRaw, field.TypeJson, value)
 		_node.Raw = value
 	}
 	if value, ok := _c.mutation.Dirs(); ok {
-		_spec.SetField(user.FieldDirs, field.TypeJson, value)
+		_spec.SetField(entuser.FieldDirs, field.TypeJson, value)
 		_node.Dirs = value
 	}
 	if value, ok := _c.mutation.Ints(); ok {
-		_spec.SetField(user.FieldInts, field.TypeJson, value)
+		_spec.SetField(entuser.FieldInts, field.TypeJson, value)
 		_node.Ints = value
 	}
 	if value, ok := _c.mutation.Floats(); ok {
-		_spec.SetField(user.FieldFloats, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloats, field.TypeJson, value)
 		_node.Floats = value
 	}
 	if value, ok := _c.mutation.Strings(); ok {
-		_spec.SetField(user.FieldStrings, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStrings, field.TypeJson, value)
 		_node.Strings = value
 	}
 	if value, ok := _c.mutation.IntsValidate(); ok {
-		_spec.SetField(user.FieldIntsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldIntsValidate, field.TypeJson, value)
 		_node.IntsValidate = value
 	}
 	if value, ok := _c.mutation.FloatsValidate(); ok {
-		_spec.SetField(user.FieldFloatsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldFloatsValidate, field.TypeJson, value)
 		_node.FloatsValidate = value
 	}
 	if value, ok := _c.mutation.StringsValidate(); ok {
-		_spec.SetField(user.FieldStringsValidate, field.TypeJson, value)
+		_spec.SetField(entuser.FieldStringsValidate, field.TypeJson, value)
 		_node.StringsValidate = value
 	}
 	if value, ok := _c.mutation.Addr(); ok {
-		_spec.SetField(user.FieldAddr, field.TypeJson, value)
+		_spec.SetField(entuser.FieldAddr, field.TypeJson, value)
 		_node.Addr = value
 	}
 	if value, ok := _c.mutation.Unknown(); ok {
-		_spec.SetField(user.FieldUnknown, field.TypeJson, value)
+		_spec.SetField(entuser.FieldUnknown, field.TypeJson, value)
 		_node.Unknown = value
 	}
 	return _node, _spec

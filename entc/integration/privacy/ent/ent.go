@@ -16,9 +16,12 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -79,9 +82,9 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			task.Table: task.ValidColumn,
-			team.Table: team.ValidColumn,
-			user.Table: user.ValidColumn,
+			enttask.Table: enttask.ValidColumn,
+			entteam.Table: entteam.ValidColumn,
+			entuser.Table: entuser.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

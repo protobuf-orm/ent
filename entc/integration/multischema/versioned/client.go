@@ -19,10 +19,10 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/internal"
 )
@@ -361,7 +361,7 @@ func (c *FriendshipClient) DeleteOne(_m *Friendship) *FriendshipDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *FriendshipClient) DeleteOneId(id int) *FriendshipDeleteOne {
-	builder := c.Delete().Where(friendship.Id(id))
+	builder := c.Delete().Where(versionedfriendship.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &FriendshipDeleteOne{builder}
@@ -378,7 +378,7 @@ func (c *FriendshipClient) Query() *FriendshipQuery {
 
 // Get returns a Friendship entity by its id.
 func (c *FriendshipClient) Get(ctx context.Context, id int) (*Friendship, error) {
-	return c.Query().Where(friendship.Id(id)).Only(ctx)
+	return c.Query().Where(versionedfriendship.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -396,9 +396,9 @@ func (c *FriendshipClient) QueryUser(_m *Friendship) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.UserTable, friendship.UserColumn),
+			sqlgraph.From(versionedfriendship.Table, versionedfriendship.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, versionedfriendship.UserTable, versionedfriendship.UserColumn),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -415,9 +415,9 @@ func (c *FriendshipClient) QueryFriend(_m *Friendship) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(friendship.Table, friendship.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, friendship.FriendTable, friendship.FriendColumn),
+			sqlgraph.From(versionedfriendship.Table, versionedfriendship.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, versionedfriendship.FriendTable, versionedfriendship.FriendColumn),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -532,7 +532,7 @@ func (c *GroupClient) DeleteOne(_m *Group) *GroupDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *GroupClient) DeleteOneId(id int) *GroupDeleteOne {
-	builder := c.Delete().Where(group.Id(id))
+	builder := c.Delete().Where(versionedgroup.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &GroupDeleteOne{builder}
@@ -549,7 +549,7 @@ func (c *GroupClient) Query() *GroupQuery {
 
 // Get returns a Group entity by its id.
 func (c *GroupClient) Get(ctx context.Context, id int) (*Group, error) {
-	return c.Query().Where(group.Id(id)).Only(ctx)
+	return c.Query().Where(versionedgroup.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -567,9 +567,9 @@ func (c *GroupClient) QueryUsers(_m *Group) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(group.Table, group.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, group.UsersTable, group.UsersPrimaryKey...),
+			sqlgraph.From(versionedgroup.Table, versionedgroup.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, versionedgroup.UsersTable, versionedgroup.UsersPrimaryKey...),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -684,7 +684,7 @@ func (c *PetClient) DeleteOne(_m *Pet) *PetDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *PetClient) DeleteOneId(id int) *PetDeleteOne {
-	builder := c.Delete().Where(pet.Id(id))
+	builder := c.Delete().Where(versionedpet.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &PetDeleteOne{builder}
@@ -701,7 +701,7 @@ func (c *PetClient) Query() *PetQuery {
 
 // Get returns a Pet entity by its id.
 func (c *PetClient) Get(ctx context.Context, id int) (*Pet, error) {
-	return c.Query().Where(pet.Id(id)).Only(ctx)
+	return c.Query().Where(versionedpet.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -719,9 +719,9 @@ func (c *PetClient) QueryOwner(_m *Pet) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(pet.Table, pet.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, true, pet.OwnerTable, pet.OwnerColumn),
+			sqlgraph.From(versionedpet.Table, versionedpet.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, true, versionedpet.OwnerTable, versionedpet.OwnerColumn),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -836,7 +836,7 @@ func (c *UserClient) DeleteOne(_m *User) *UserDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *UserClient) DeleteOneId(id int) *UserDeleteOne {
-	builder := c.Delete().Where(user.Id(id))
+	builder := c.Delete().Where(versioneduser.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &UserDeleteOne{builder}
@@ -853,7 +853,7 @@ func (c *UserClient) Query() *UserQuery {
 
 // Get returns a User entity by its id.
 func (c *UserClient) Get(ctx context.Context, id int) (*User, error) {
-	return c.Query().Where(user.Id(id)).Only(ctx)
+	return c.Query().Where(versioneduser.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -871,9 +871,9 @@ func (c *UserClient) QueryPets(_m *User) *PetQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(pet.Table, pet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.PetsTable, user.PetsColumn),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versionedpet.Table, versionedpet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, versioneduser.PetsTable, versioneduser.PetsColumn),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.Pet
@@ -890,9 +890,9 @@ func (c *UserClient) QueryGroups(_m *User) *GroupQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, user.GroupsTable, user.GroupsPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versionedgroup.Table, versionedgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, versioneduser.GroupsTable, versioneduser.GroupsPrimaryKey...),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.Group
@@ -909,9 +909,9 @@ func (c *UserClient) QueryFriends(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FriendsTable, user.FriendsPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, versioneduser.FriendsTable, versioneduser.FriendsPrimaryKey...),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -928,9 +928,9 @@ func (c *UserClient) QueryFollowers(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, user.FollowersTable, user.FollowersPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, versioneduser.FollowersTable, versioneduser.FollowersPrimaryKey...),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -947,9 +947,9 @@ func (c *UserClient) QueryFollowing(_m *User) *UserQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FollowingTable, user.FollowingPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, versioneduser.FollowingTable, versioneduser.FollowingPrimaryKey...),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -966,9 +966,9 @@ func (c *UserClient) QueryFriendships(_m *User) *FriendshipQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, id),
-			sqlgraph.To(friendship.Table, friendship.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.FriendshipsTable, user.FriendshipsColumn),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, id),
+			sqlgraph.To(versionedfriendship.Table, versionedfriendship.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, versioneduser.FriendshipsTable, versioneduser.FriendshipsColumn),
 		)
 		schemaConfig := _m.schemaConfig
 		step.To.Schema = schemaConfig.Friendship

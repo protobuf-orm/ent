@@ -13,7 +13,7 @@ import (
 	"sync"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
+	entitem "github.com/protobuf-orm/ent/entc/integration/expr/ent/item"
 )
 
 const (
@@ -30,7 +30,7 @@ const (
 
 // ItemMutation represents an operation that mutates the Item nodes in the graph.
 type ItemMutation struct {
-	item.Mutation
+	entitem.Mutation
 	config
 	id       *int
 	done     bool
@@ -45,7 +45,7 @@ type itemOption func(*ItemMutation)
 // newItemMutation creates new mutation for the Item entity.
 func newItemMutation(c config, op Op, opts ...itemOption) *ItemMutation {
 	m := &ItemMutation{
-		Mutation: *item.NewMutation(op),
+		Mutation: *entitem.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -240,17 +240,17 @@ func (m *ItemMutation) OldRevision(ctx context.Context) (v int, err error) {
 // database failed.
 func (m *ItemMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case item.FieldName:
+	case entitem.FieldName:
 		return m.OldName(ctx)
-	case item.FieldCode:
+	case entitem.FieldCode:
 		return m.OldCode(ctx)
-	case item.FieldLabel:
+	case entitem.FieldLabel:
 		return m.OldLabel(ctx)
-	case item.FieldNote:
+	case entitem.FieldNote:
 		return m.OldNote(ctx)
-	case item.FieldTags:
+	case entitem.FieldTags:
 		return m.OldTags(ctx)
-	case item.FieldRevision:
+	case entitem.FieldRevision:
 		return m.OldRevision(ctx)
 	}
 	return nil, fmt.Errorf("unknown Item field %s", name)

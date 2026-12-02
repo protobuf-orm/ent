@@ -17,9 +17,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
-	"github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
+	enttask "github.com/protobuf-orm/ent/entc/integration/privacy/ent/task"
+	entteam "github.com/protobuf-orm/ent/entc/integration/privacy/ent/team"
+	entuser "github.com/protobuf-orm/ent/entc/integration/privacy/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -27,7 +27,7 @@ import (
 type TeamQuery struct {
 	config
 	ctx        *QueryContext
-	order      []team.OrderOption
+	order      []entteam.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Team
 	withTasks  *TaskQuery
@@ -63,7 +63,7 @@ func (_q *TeamQuery) Unique(unique bool) *TeamQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TeamQuery) Order(o ...team.OrderOption) *TeamQuery {
+func (_q *TeamQuery) Order(o ...entteam.OrderOption) *TeamQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -80,9 +80,9 @@ func (_q *TeamQuery) QueryTasks() *TaskQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(team.Table, team.FieldId, selector),
-			sqlgraph.To(task.Table, task.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, team.TasksTable, team.TasksPrimaryKey...),
+			sqlgraph.From(entteam.Table, entteam.FieldId, selector),
+			sqlgraph.To(enttask.Table, enttask.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entteam.TasksTable, entteam.TasksPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -102,9 +102,9 @@ func (_q *TeamQuery) QueryUsers() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(team.Table, team.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, team.UsersTable, team.UsersPrimaryKey...),
+			sqlgraph.From(entteam.Table, entteam.FieldId, selector),
+			sqlgraph.To(entuser.Table, entuser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, entteam.UsersTable, entteam.UsersPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -120,7 +120,7 @@ func (_q *TeamQuery) First(ctx context.Context) (*Team, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{team.Label}
+		return nil, &NotFoundError{entteam.Label}
 	}
 	return nodes[0], nil
 }
@@ -142,7 +142,7 @@ func (_q *TeamQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{team.Label}
+		err = &NotFoundError{entteam.Label}
 		return
 	}
 	return ids[0], nil
@@ -169,9 +169,9 @@ func (_q *TeamQuery) Only(ctx context.Context) (*Team, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{team.Label}
+		return nil, &NotFoundError{entteam.Label}
 	default:
-		return nil, &NotSingularError{team.Label}
+		return nil, &NotSingularError{entteam.Label}
 	}
 }
 
@@ -196,9 +196,9 @@ func (_q *TeamQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{team.Label}
+		err = &NotFoundError{entteam.Label}
 	default:
-		err = &NotSingularError{team.Label}
+		err = &NotSingularError{entteam.Label}
 	}
 	return
 }
@@ -237,7 +237,7 @@ func (_q *TeamQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(team.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entteam.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -301,7 +301,7 @@ func (_q *TeamQuery) Clone() *TeamQuery {
 	return &TeamQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]team.OrderOption{}, _q.order...),
+		order:      append([]entteam.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Team{}, _q.predicates...),
 		withTasks:  _q.withTasks.Clone(),
@@ -345,14 +345,14 @@ func (_q *TeamQuery) WithUsers(opts ...func(*UserQuery)) *TeamQuery {
 //	}
 //
 //	client.Team.Query().
-//		GroupBy(team.FieldName).
+//		GroupBy(entteam.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TeamQuery) GroupBy(field string, fields ...string) *TeamGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TeamGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = team.Label
+	grbuild.label = entteam.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -367,12 +367,12 @@ func (_q *TeamQuery) GroupBy(field string, fields ...string) *TeamGroupBy {
 //	}
 //
 //	client.Team.Query().
-//		Select(team.FieldName).
+//		Select(entteam.FieldName).
 //		Scan(ctx, &v)
 func (_q *TeamQuery) Select(fields ...string) *TeamSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TeamSelect{TeamQuery: _q}
-	sbuild.label = team.Label
+	sbuild.label = entteam.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -394,7 +394,7 @@ func (_q *TeamQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !team.ValidColumn(f) {
+		if !entteam.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -405,10 +405,10 @@ func (_q *TeamQuery) prepareQuery(ctx context.Context) error {
 		}
 		_q.sql = prev
 	}
-	if team.Policy == nil {
-		return errors.New("ent: uninitialized team.Policy (forgotten import ent/runtime?)")
+	if entteam.Policy == nil {
+		return errors.New("ent: uninitialized entteam.Policy (forgotten import ent/runtime?)")
 	}
-	if err := team.Policy.EvalQuery(ctx, _q); err != nil {
+	if err := entteam.Policy.EvalQuery(ctx, _q); err != nil {
 		return err
 	}
 	return nil
@@ -470,11 +470,11 @@ func (_q *TeamQuery) loadTasks(ctx context.Context, query *TaskQuery, nodes []*T
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(team.TasksTable)
-		s.Join(joinT).On(s.C(task.FieldId), joinT.C(team.TasksPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(team.TasksPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(entteam.TasksTable)
+		s.Join(joinT).On(s.C(enttask.FieldId), joinT.C(entteam.TasksPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(entteam.TasksPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(team.TasksPrimaryKey[1]))
+		s.Select(joinT.C(entteam.TasksPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -531,11 +531,11 @@ func (_q *TeamQuery) loadUsers(ctx context.Context, query *UserQuery, nodes []*T
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(team.UsersTable)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(team.UsersPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(team.UsersPrimaryKey[1]), edgeIds...))
+		joinT := sql.Table(entteam.UsersTable)
+		s.Join(joinT).On(s.C(entuser.FieldId), joinT.C(entteam.UsersPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(entteam.UsersPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(team.UsersPrimaryKey[1]))
+		s.Select(joinT.C(entteam.UsersPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -591,7 +591,7 @@ func (_q *TeamQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TeamQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(team.Table, team.Columns, sqlgraph.NewFieldSpec(team.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entteam.Table, entteam.Columns, sqlgraph.NewFieldSpec(entteam.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -600,9 +600,9 @@ func (_q *TeamQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, team.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entteam.FieldId)
 		for i := range fields {
-			if fields[i] != team.FieldId {
+			if fields[i] != entteam.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -632,10 +632,10 @@ func (_q *TeamQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TeamQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(team.Table)
+	t1 := builder.Table(entteam.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = team.Columns
+		columns = entteam.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

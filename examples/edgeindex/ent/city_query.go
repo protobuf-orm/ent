@@ -15,9 +15,9 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
+	entcity "github.com/protobuf-orm/ent/examples/edgeindex/ent/city"
 	"github.com/protobuf-orm/ent/examples/edgeindex/ent/predicate"
-	"github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
+	entstreet "github.com/protobuf-orm/ent/examples/edgeindex/ent/street"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -25,7 +25,7 @@ import (
 type CityQuery struct {
 	config
 	ctx         *QueryContext
-	order       []city.OrderOption
+	order       []entcity.OrderOption
 	inters      []Interceptor
 	predicates  []predicate.City
 	withStreets *StreetQuery
@@ -60,7 +60,7 @@ func (_q *CityQuery) Unique(unique bool) *CityQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *CityQuery) Order(o ...city.OrderOption) *CityQuery {
+func (_q *CityQuery) Order(o ...entcity.OrderOption) *CityQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -77,9 +77,9 @@ func (_q *CityQuery) QueryStreets() *StreetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(city.Table, city.FieldId, selector),
-			sqlgraph.To(street.Table, street.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, city.StreetsTable, city.StreetsColumn),
+			sqlgraph.From(entcity.Table, entcity.FieldId, selector),
+			sqlgraph.To(entstreet.Table, entstreet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, entcity.StreetsTable, entcity.StreetsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -95,7 +95,7 @@ func (_q *CityQuery) First(ctx context.Context) (*City, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{city.Label}
+		return nil, &NotFoundError{entcity.Label}
 	}
 	return nodes[0], nil
 }
@@ -117,7 +117,7 @@ func (_q *CityQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{city.Label}
+		err = &NotFoundError{entcity.Label}
 		return
 	}
 	return ids[0], nil
@@ -144,9 +144,9 @@ func (_q *CityQuery) Only(ctx context.Context) (*City, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{city.Label}
+		return nil, &NotFoundError{entcity.Label}
 	default:
-		return nil, &NotSingularError{city.Label}
+		return nil, &NotSingularError{entcity.Label}
 	}
 }
 
@@ -171,9 +171,9 @@ func (_q *CityQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{city.Label}
+		err = &NotFoundError{entcity.Label}
 	default:
-		err = &NotSingularError{city.Label}
+		err = &NotSingularError{entcity.Label}
 	}
 	return
 }
@@ -212,7 +212,7 @@ func (_q *CityQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(city.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entcity.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -276,7 +276,7 @@ func (_q *CityQuery) Clone() *CityQuery {
 	return &CityQuery{
 		config:      _q.config,
 		ctx:         _q.ctx.Clone(),
-		order:       append([]city.OrderOption{}, _q.order...),
+		order:       append([]entcity.OrderOption{}, _q.order...),
 		inters:      append([]Interceptor{}, _q.inters...),
 		predicates:  append([]predicate.City{}, _q.predicates...),
 		withStreets: _q.withStreets.Clone(),
@@ -308,14 +308,14 @@ func (_q *CityQuery) WithStreets(opts ...func(*StreetQuery)) *CityQuery {
 //	}
 //
 //	client.City.Query().
-//		GroupBy(city.FieldName).
+//		GroupBy(entcity.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *CityQuery) GroupBy(field string, fields ...string) *CityGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &CityGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = city.Label
+	grbuild.label = entcity.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -330,12 +330,12 @@ func (_q *CityQuery) GroupBy(field string, fields ...string) *CityGroupBy {
 //	}
 //
 //	client.City.Query().
-//		Select(city.FieldName).
+//		Select(entcity.FieldName).
 //		Scan(ctx, &v)
 func (_q *CityQuery) Select(fields ...string) *CitySelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &CitySelect{CityQuery: _q}
-	sbuild.label = city.Label
+	sbuild.label = entcity.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -357,7 +357,7 @@ func (_q *CityQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !city.ValidColumn(f) {
+		if !entcity.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -419,7 +419,7 @@ func (_q *CityQuery) loadStreets(ctx context.Context, query *StreetQuery, nodes 
 	}
 	query.withFKs = true
 	query.Where(predicate.Street(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(city.StreetsColumn), fks...))
+		s.Where(sql.InValues(s.C(entcity.StreetsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -449,7 +449,7 @@ func (_q *CityQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *CityQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(city.Table, city.Columns, sqlgraph.NewFieldSpec(city.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(entcity.Table, entcity.Columns, sqlgraph.NewFieldSpec(entcity.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -458,9 +458,9 @@ func (_q *CityQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, city.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcity.FieldId)
 		for i := range fields {
-			if fields[i] != city.FieldId {
+			if fields[i] != entcity.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -490,10 +490,10 @@ func (_q *CityQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *CityQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(city.Table)
+	t1 := builder.Table(entcity.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = city.Columns
+		columns = entcity.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

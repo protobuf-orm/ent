@@ -13,9 +13,9 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -126,8 +126,8 @@ func (_c *RelationshipCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *RelationshipCreate) defaults() error {
 	if _, ok := _c.mutation.Weight(); !ok {
-		if _, ok := _c.mutation.FieldExpr(relationship.FieldWeight); !ok {
-			v := relationship.DefaultWeight
+		if _, ok := _c.mutation.FieldExpr(entrelationship.FieldWeight); !ok {
+			v := entrelationship.DefaultWeight
 			_c.mutation.SetWeight(v)
 		}
 	}
@@ -174,22 +174,22 @@ func (_c *RelationshipCreate) sqlSave(ctx context.Context) (*Relationship, error
 func (_c *RelationshipCreate) createSpec() (*Relationship, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Relationship{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(relationship.Table, nil)
+		_spec = sqlgraph.NewCreateSpec(entrelationship.Table, nil)
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Weight(); ok {
-		_spec.SetField(relationship.FieldWeight, field.TypeInt, value)
+		_spec.SetField(entrelationship.FieldWeight, field.TypeInt, value)
 		_node.Weight = value
 	}
 	if nodes := _c.mutation.UserIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.UserTable,
-			Columns: []string{relationship.UserColumn},
+			Table:   entrelationship.UserTable,
+			Columns: []string{entrelationship.UserColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -202,11 +202,11 @@ func (_c *RelationshipCreate) createSpec() (*Relationship, *sqlgraph.CreateSpec)
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.RelativeTable,
-			Columns: []string{relationship.RelativeColumn},
+			Table:   entrelationship.RelativeTable,
+			Columns: []string{entrelationship.RelativeColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -219,11 +219,11 @@ func (_c *RelationshipCreate) createSpec() (*Relationship, *sqlgraph.CreateSpec)
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   relationship.InfoTable,
-			Columns: []string{relationship.InfoColumn},
+			Table:   entrelationship.InfoTable,
+			Columns: []string{entrelationship.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(relationshipinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entrelationshipinfo.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -286,61 +286,61 @@ type (
 
 // SetWeight sets the "weight" field.
 func (u *RelationshipUpsert) SetWeight(v int) *RelationshipUpsert {
-	u.Set(relationship.FieldWeight, v)
+	u.Set(entrelationship.FieldWeight, v)
 	return u
 }
 
 // UpdateWeight sets the "weight" field to the value that was provided on create.
 func (u *RelationshipUpsert) UpdateWeight() *RelationshipUpsert {
-	u.SetExcluded(relationship.FieldWeight)
+	u.SetExcluded(entrelationship.FieldWeight)
 	return u
 }
 
 // AddWeight adds v to the "weight" field.
 func (u *RelationshipUpsert) AddWeight(v int) *RelationshipUpsert {
-	u.Add(relationship.FieldWeight, v)
+	u.Add(entrelationship.FieldWeight, v)
 	return u
 }
 
 // SetUserId sets the "user_id" field.
 func (u *RelationshipUpsert) SetUserId(v int) *RelationshipUpsert {
-	u.Set(relationship.FieldUserId, v)
+	u.Set(entrelationship.FieldUserId, v)
 	return u
 }
 
 // UpdateUserId sets the "user_id" field to the value that was provided on create.
 func (u *RelationshipUpsert) UpdateUserId() *RelationshipUpsert {
-	u.SetExcluded(relationship.FieldUserId)
+	u.SetExcluded(entrelationship.FieldUserId)
 	return u
 }
 
 // SetRelativesId sets the "relatives_id" field.
 func (u *RelationshipUpsert) SetRelativesId(v int) *RelationshipUpsert {
-	u.Set(relationship.FieldRelativesId, v)
+	u.Set(entrelationship.FieldRelativesId, v)
 	return u
 }
 
 // UpdateRelativesId sets the "relatives_id" field to the value that was provided on create.
 func (u *RelationshipUpsert) UpdateRelativesId() *RelationshipUpsert {
-	u.SetExcluded(relationship.FieldRelativesId)
+	u.SetExcluded(entrelationship.FieldRelativesId)
 	return u
 }
 
 // SetInfoId sets the "info_id" field.
 func (u *RelationshipUpsert) SetInfoId(v int) *RelationshipUpsert {
-	u.Set(relationship.FieldInfoId, v)
+	u.Set(entrelationship.FieldInfoId, v)
 	return u
 }
 
 // UpdateInfoId sets the "info_id" field to the value that was provided on create.
 func (u *RelationshipUpsert) UpdateInfoId() *RelationshipUpsert {
-	u.SetExcluded(relationship.FieldInfoId)
+	u.SetExcluded(entrelationship.FieldInfoId)
 	return u
 }
 
 // ClearInfoId clears the value of the "info_id" field.
 func (u *RelationshipUpsert) ClearInfoId() *RelationshipUpsert {
-	u.SetNull(relationship.FieldInfoId)
+	u.SetNull(entrelationship.FieldInfoId)
 	return u
 }
 

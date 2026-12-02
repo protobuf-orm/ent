@@ -346,13 +346,13 @@ func New{{ $client }}(c config) *{{ $client }} {
 }
 
 // Use adds a list of mutation hooks to the hooks stack.
-// A call to `Use(f, g, h)` equals to `{{ $n.Package }}.Hooks(f(g(h())))`.
+// A call to `Use(f, g, h)` equals to `{{ $n.PackageName }}.Hooks(f(g(h())))`.
 func (c *{{ $client }}) Use(hooks ...Hook) {
 	c.hooks.{{ $n.Name }} = append(c.hooks.{{ $n.Name }}, hooks...)
 }
 
 // Intercept adds a list of query interceptors to the interceptors stack.
-// A call to `Intercept(f, g, h)` equals to `{{ $n.Package }}.Intercept(f(g(h())))`.
+// A call to `Intercept(f, g, h)` equals to `{{ $n.PackageName }}.Intercept(f(g(h())))`.
 func (c *{{ $client }}) Intercept(interceptors ...Interceptor) {
 	c.inters.{{ $n.Name }} = append(c.inters.{{ $n.Name }}, interceptors...)
 }
@@ -425,7 +425,8 @@ func (c *{{ $client }}) Delete() *{{ $n.DeleteName }} {
 
 	// DeleteOneId returns a builder for deleting the given entity by its id.
 	func (c *{{ $client }}) DeleteOneId(id {{ $n.Id.Type }}) *{{ $n.DeleteOneName }} {
-		{{- $builder := "builder" }}{{ if eq $n.Package $builder }}{{ $builder = "builderC" }}{{ end }}
+		{{- /* As in query.tmpl: the name it had before the package had an alias. */}}
+		{{- $builder := "builder" }}{{ if eq $n.PackageName $builder }}{{ $builder = "builderC" }}{{ end }}
 		{{ $builder }} := c.Delete().Where({{ $n.Package }}.Id(id))
 		{{ $builder }}.mutation.{{ $n.Id.BuilderField }} = &id
 		{{ $builder }}.mutation.SetOp(OpDeleteOne)

@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entfriendship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/friendship"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 )
 
 // Friendship is the model entity for the Friendship schema.
@@ -53,7 +53,7 @@ func (e FriendshipEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -64,7 +64,7 @@ func (e FriendshipEdges) FriendOrErr() (*User, error) {
 	if e.Friend != nil {
 		return e.Friend, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "friend"}
 }
@@ -74,9 +74,9 @@ func (*Friendship) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case friendship.FieldId, friendship.FieldWeight, friendship.FieldUserId, friendship.FieldFriendsId:
+		case entfriendship.FieldId, entfriendship.FieldWeight, entfriendship.FieldUserId, entfriendship.FieldFriendsId:
 			values[i] = new(sql.NullInt64)
-		case friendship.FieldCreatedAt:
+		case entfriendship.FieldCreatedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -93,31 +93,31 @@ func (_m *Friendship) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case friendship.FieldId:
+		case entfriendship.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case friendship.FieldWeight:
+		case entfriendship.FieldWeight:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field weight", values[i])
 			} else if value.Valid {
 				_m.Weight = int(value.Int64)
 			}
-		case friendship.FieldCreatedAt:
+		case entfriendship.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created_at", values[i])
 			} else if value.Valid {
 				_m.CreatedAt = value.Time
 			}
-		case friendship.FieldUserId:
+		case entfriendship.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case friendship.FieldFriendsId:
+		case entfriendship.FieldFriendsId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field friends_id", values[i])
 			} else if value.Valid {

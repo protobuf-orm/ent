@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -92,7 +92,7 @@ func (_u *MixinIdUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *MixinIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(mixinid.Table, mixinid.Columns, sqlgraph.NewFieldSpec(mixinid.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmixinid.Table, entmixinid.Columns, sqlgraph.NewFieldSpec(entmixinid.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -101,20 +101,20 @@ func (_u *MixinIdUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.SomeField(); ok {
-		_spec.SetField(mixinid.FieldSomeField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldSomeField, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(mixinid.FieldSomeField); ok {
-		_spec.SetField(mixinid.FieldSomeField, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entmixinid.FieldSomeField); ok {
+		_spec.SetField(entmixinid.FieldSomeField, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MixinField(); ok {
-		_spec.SetField(mixinid.FieldMixinField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldMixinField, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(mixinid.FieldMixinField); ok {
-		_spec.SetField(mixinid.FieldMixinField, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entmixinid.FieldMixinField); ok {
+		_spec.SetField(entmixinid.FieldMixinField, field.TypeString, e)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{mixinid.Label}
+			err = &NotFoundError{entmixinid.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -206,7 +206,7 @@ func (_u *MixinIdUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *MixinIdUpdateOne) sqlSave(ctx context.Context) (_node *MixinId, err error) {
-	_spec := sqlgraph.NewUpdateSpec(mixinid.Table, mixinid.Columns, sqlgraph.NewFieldSpec(mixinid.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmixinid.Table, entmixinid.Columns, sqlgraph.NewFieldSpec(entmixinid.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "MixinId.id" for update`)}
@@ -214,12 +214,12 @@ func (_u *MixinIdUpdateOne) sqlSave(ctx context.Context) (_node *MixinId, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, mixinid.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmixinid.FieldId)
 		for _, f := range fields {
-			if !mixinid.ValidColumn(f) {
+			if !entmixinid.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != mixinid.FieldId {
+			if f != entmixinid.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -232,23 +232,23 @@ func (_u *MixinIdUpdateOne) sqlSave(ctx context.Context) (_node *MixinId, err er
 		}
 	}
 	if value, ok := _u.mutation.SomeField(); ok {
-		_spec.SetField(mixinid.FieldSomeField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldSomeField, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(mixinid.FieldSomeField); ok {
-		_spec.SetField(mixinid.FieldSomeField, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entmixinid.FieldSomeField); ok {
+		_spec.SetField(entmixinid.FieldSomeField, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.MixinField(); ok {
-		_spec.SetField(mixinid.FieldMixinField, field.TypeString, value)
+		_spec.SetField(entmixinid.FieldMixinField, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(mixinid.FieldMixinField); ok {
-		_spec.SetField(mixinid.FieldMixinField, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entmixinid.FieldMixinField); ok {
+		_spec.SetField(entmixinid.FieldMixinField, field.TypeString, e)
 	}
 	_node = &MixinId{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{mixinid.Label}
+			err = &NotFoundError{entmixinid.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -10,21 +10,21 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entaccount "github.com/protobuf-orm/ent/entc/integration/customid/ent/account"
+	entblob "github.com/protobuf-orm/ent/entc/integration/customid/ent/blob"
+	entbloblink "github.com/protobuf-orm/ent/entc/integration/customid/ent/bloblink"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entdevice "github.com/protobuf-orm/ent/entc/integration/customid/ent/device"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entlink "github.com/protobuf-orm/ent/entc/integration/customid/ent/link"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entnote "github.com/protobuf-orm/ent/entc/integration/customid/ent/note"
+	entother "github.com/protobuf-orm/ent/entc/integration/customid/ent/other"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entsession "github.com/protobuf-orm/ent/entc/integration/customid/ent/session"
+	enttoken "github.com/protobuf-orm/ent/entc/integration/customid/ent/token"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/entc/integration/customid/sid"
 	uuidc "github.com/protobuf-orm/ent/entc/integration/customid/uuidcompatible"
 
@@ -39,32 +39,32 @@ func init() {
 	_ = accountFields
 	// accountDescEmail is the schema descriptor for email field.
 	accountDescEmail := accountFields[1].Descriptor()
-	// account.EmailValidator is a validator for the "email" field. It is called by the builders before save.
-	account.EmailValidator = accountDescEmail.Validators[0].(func(string) error)
+	// entaccount.EmailValidator is a validator for the "email" field. It is called by the builders before save.
+	entaccount.EmailValidator = accountDescEmail.Validators[0].(func(string) error)
 	// accountDescId is the schema descriptor for id field.
 	accountDescId := accountFields[0].Descriptor()
-	// account.DefaultId holds the default value on creation for the id field.
-	account.DefaultId = accountDescId.Default.(func() sid.Id)
+	// entaccount.DefaultId holds the default value on creation for the id field.
+	entaccount.DefaultId = accountDescId.Default.(func() sid.Id)
 	blobFields := schema.Blob{}.Fields()
 	_ = blobFields
 	// blobDescUuid is the schema descriptor for uuid field.
 	blobDescUuid := blobFields[1].Descriptor()
-	// blob.DefaultUuid holds the default value on creation for the uuid field.
-	blob.DefaultUuid = blobDescUuid.Default.(func() uuid.UUID)
+	// entblob.DefaultUuid holds the default value on creation for the uuid field.
+	entblob.DefaultUuid = blobDescUuid.Default.(func() uuid.UUID)
 	// blobDescCount is the schema descriptor for count field.
 	blobDescCount := blobFields[2].Descriptor()
-	// blob.DefaultCount holds the default value on creation for the count field.
-	blob.DefaultCount = blobDescCount.Default.(int)
+	// entblob.DefaultCount holds the default value on creation for the count field.
+	entblob.DefaultCount = blobDescCount.Default.(int)
 	// blobDescId is the schema descriptor for id field.
 	blobDescId := blobFields[0].Descriptor()
-	// blob.DefaultId holds the default value on creation for the id field.
-	blob.DefaultId = blobDescId.Default.(func() uuid.UUID)
+	// entblob.DefaultId holds the default value on creation for the id field.
+	entblob.DefaultId = blobDescId.Default.(func() uuid.UUID)
 	bloblinkFields := schema.BlobLink{}.Fields()
 	_ = bloblinkFields
 	// bloblinkDescCreatedAt is the schema descriptor for created_at field.
 	bloblinkDescCreatedAt := bloblinkFields[0].Descriptor()
-	// bloblink.DefaultCreatedAt holds the default value on creation for the created_at field.
-	bloblink.DefaultCreatedAt = bloblinkDescCreatedAt.Default.(func() time.Time)
+	// entbloblink.DefaultCreatedAt holds the default value on creation for the created_at field.
+	entbloblink.DefaultCreatedAt = bloblinkDescCreatedAt.Default.(func() time.Time)
 	carMixin := schema.Car{}.Mixin()
 	carMixinFields0 := carMixin[0].Fields()
 	_ = carMixinFields0
@@ -72,32 +72,32 @@ func init() {
 	_ = carFields
 	// carDescBeforeId is the schema descriptor for before_id field.
 	carDescBeforeId := carMixinFields0[0].Descriptor()
-	// car.BeforeIdValidator is a validator for the "before_id" field. It is called by the builders before save.
-	car.BeforeIdValidator = carDescBeforeId.Validators[0].(func(float64) error)
+	// entcar.BeforeIdValidator is a validator for the "before_id" field. It is called by the builders before save.
+	entcar.BeforeIdValidator = carDescBeforeId.Validators[0].(func(float64) error)
 	// carDescAfterId is the schema descriptor for after_id field.
 	carDescAfterId := carMixinFields0[2].Descriptor()
-	// car.AfterIdValidator is a validator for the "after_id" field. It is called by the builders before save.
-	car.AfterIdValidator = carDescAfterId.Validators[0].(func(float64) error)
+	// entcar.AfterIdValidator is a validator for the "after_id" field. It is called by the builders before save.
+	entcar.AfterIdValidator = carDescAfterId.Validators[0].(func(float64) error)
 	// carDescId is the schema descriptor for id field.
 	carDescId := carMixinFields0[1].Descriptor()
-	// car.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	car.IdValidator = carDescId.Validators[0].(func(int) error)
+	// entcar.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entcar.IdValidator = carDescId.Validators[0].(func(int) error)
 	deviceFields := schema.Device{}.Fields()
 	_ = deviceFields
 	// deviceDescId is the schema descriptor for id field.
 	deviceDescId := deviceFields[0].Descriptor()
-	// device.DefaultId holds the default value on creation for the id field.
-	device.DefaultId = deviceDescId.Default.(func() schema.Id)
-	// device.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	device.IdValidator = deviceDescId.Validators[0].(func([]byte) error)
+	// entdevice.DefaultId holds the default value on creation for the id field.
+	entdevice.DefaultId = deviceDescId.Default.(func() schema.Id)
+	// entdevice.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entdevice.IdValidator = deviceDescId.Validators[0].(func([]byte) error)
 	docFields := schema.Doc{}.Fields()
 	_ = docFields
 	// docDescId is the schema descriptor for id field.
 	docDescId := docFields[0].Descriptor()
-	// doc.DefaultId holds the default value on creation for the id field.
-	doc.DefaultId = docDescId.Default.(func() schema.DocId)
-	// doc.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	doc.IdValidator = func() func(string) error {
+	// entdoc.DefaultId holds the default value on creation for the id field.
+	entdoc.DefaultId = docDescId.Default.(func() schema.DocId)
+	// entdoc.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entdoc.IdValidator = func() func(string) error {
 		validators := docDescId.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
@@ -116,12 +116,12 @@ func init() {
 	_ = linkFields
 	// linkDescLinkInformation is the schema descriptor for link_information field.
 	linkDescLinkInformation := linkFields[1].Descriptor()
-	// link.DefaultLinkInformation holds the default value on creation for the link_information field.
-	link.DefaultLinkInformation = linkDescLinkInformation.Default.(map[string]schema.LinkInformation)
+	// entlink.DefaultLinkInformation holds the default value on creation for the link_information field.
+	entlink.DefaultLinkInformation = linkDescLinkInformation.Default.(map[string]schema.LinkInformation)
 	// linkDescId is the schema descriptor for id field.
 	linkDescId := linkFields[0].Descriptor()
-	// link.DefaultId holds the default value on creation for the id field.
-	link.DefaultId = linkDescId.Default.(func() uuidc.UuidC)
+	// entlink.DefaultId holds the default value on creation for the id field.
+	entlink.DefaultId = linkDescId.Default.(func() uuidc.UuidC)
 	mixinidMixin := schema.MixinId{}.Mixin()
 	mixinidMixinFields0 := mixinidMixin[0].Fields()
 	_ = mixinidMixinFields0
@@ -129,16 +129,16 @@ func init() {
 	_ = mixinidFields
 	// mixinidDescId is the schema descriptor for id field.
 	mixinidDescId := mixinidMixinFields0[0].Descriptor()
-	// mixinid.DefaultId holds the default value on creation for the id field.
-	mixinid.DefaultId = mixinidDescId.Default.(func() uuid.UUID)
+	// entmixinid.DefaultId holds the default value on creation for the id field.
+	entmixinid.DefaultId = mixinidDescId.Default.(func() uuid.UUID)
 	noteFields := schema.Note{}.Fields()
 	_ = noteFields
 	// noteDescId is the schema descriptor for id field.
 	noteDescId := noteFields[0].Descriptor()
-	// note.DefaultId holds the default value on creation for the id field.
-	note.DefaultId = noteDescId.Default.(func() schema.NoteId)
-	// note.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	note.IdValidator = func() func(string) error {
+	// entnote.DefaultId holds the default value on creation for the id field.
+	entnote.DefaultId = noteDescId.Default.(func() schema.NoteId)
+	// entnote.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entnote.IdValidator = func() func(string) error {
 		validators := noteDescId.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
@@ -157,16 +157,16 @@ func init() {
 	_ = otherFields
 	// otherDescId is the schema descriptor for id field.
 	otherDescId := otherFields[0].Descriptor()
-	// other.DefaultId holds the default value on creation for the id field.
-	other.DefaultId = otherDescId.Default.(func() sid.Id)
+	// entother.DefaultId holds the default value on creation for the id field.
+	entother.DefaultId = otherDescId.Default.(func() sid.Id)
 	petFields := schema.Pet{}.Fields()
 	_ = petFields
 	// petDescId is the schema descriptor for id field.
 	petDescId := petFields[0].Descriptor()
-	// pet.DefaultId holds the default value on creation for the id field.
-	pet.DefaultId = petDescId.Default.(func() string)
-	// pet.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	pet.IdValidator = func() func(string) error {
+	// entpet.DefaultId holds the default value on creation for the id field.
+	entpet.DefaultId = petDescId.Default.(func() string)
+	// entpet.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entpet.IdValidator = func() func(string) error {
 		validators := petDescId.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
@@ -185,23 +185,23 @@ func init() {
 	_ = sessionFields
 	// sessionDescId is the schema descriptor for id field.
 	sessionDescId := sessionFields[0].Descriptor()
-	// session.DefaultId holds the default value on creation for the id field.
-	session.DefaultId = sessionDescId.Default.(func() schema.Id)
-	// session.IdValidator is a validator for the "id" field. It is called by the builders before save.
-	session.IdValidator = sessionDescId.Validators[0].(func([]byte) error)
+	// entsession.DefaultId holds the default value on creation for the id field.
+	entsession.DefaultId = sessionDescId.Default.(func() schema.Id)
+	// entsession.IdValidator is a validator for the "id" field. It is called by the builders before save.
+	entsession.IdValidator = sessionDescId.Validators[0].(func([]byte) error)
 	tokenFields := schema.Token{}.Fields()
 	_ = tokenFields
 	// tokenDescBody is the schema descriptor for body field.
 	tokenDescBody := tokenFields[1].Descriptor()
-	// token.BodyValidator is a validator for the "body" field. It is called by the builders before save.
-	token.BodyValidator = tokenDescBody.Validators[0].(func(string) error)
+	// enttoken.BodyValidator is a validator for the "body" field. It is called by the builders before save.
+	enttoken.BodyValidator = tokenDescBody.Validators[0].(func(string) error)
 	// tokenDescId is the schema descriptor for id field.
 	tokenDescId := tokenFields[0].Descriptor()
-	// token.DefaultId holds the default value on creation for the id field.
-	token.DefaultId = tokenDescId.Default.(func() sid.Id)
+	// enttoken.DefaultId holds the default value on creation for the id field.
+	enttoken.DefaultId = tokenDescId.Default.(func() sid.Id)
 	valuescanFields := schema.ValueScan{}.Fields()
 	_ = valuescanFields
 	// valuescanDescId is the schema descriptor for id field.
 	valuescanDescId := valuescanFields[0].Descriptor()
-	valuescan.ValueScanner.Id = valuescanDescId.ValueScanner.(field.TypeValueScanner[schema.ValueScanId])
+	entvaluescan.ValueScanner.Id = valuescanDescId.ValueScanner.(field.TypeValueScanner[schema.ValueScanId])
 }

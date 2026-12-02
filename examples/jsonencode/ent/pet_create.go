@@ -12,8 +12,8 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
-	"github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
+	entpet "github.com/protobuf-orm/ent/examples/jsonencode/ent/pet"
+	entuser "github.com/protobuf-orm/ent/examples/jsonencode/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -120,25 +120,25 @@ func (_c *PetCreate) sqlSave(ctx context.Context) (*Pet, error) {
 func (_c *PetCreate) createSpec() (*Pet, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Pet{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(pet.Table, sqlgraph.NewFieldSpec(pet.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entpet.Table, sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Age(); ok {
-		_spec.SetField(pet.FieldAge, field.TypeInt, value)
+		_spec.SetField(entpet.FieldAge, field.TypeInt, value)
 		_node.Age = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(pet.FieldName, field.TypeString, value)
+		_spec.SetField(entpet.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.OwnerIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   pet.OwnerTable,
-			Columns: []string{pet.OwnerColumn},
+			Table:   entpet.OwnerTable,
+			Columns: []string{entpet.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

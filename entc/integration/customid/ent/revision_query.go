@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
+	entrevision "github.com/protobuf-orm/ent/entc/integration/customid/ent/revision"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -23,7 +23,7 @@ import (
 type RevisionQuery struct {
 	config
 	ctx        *QueryContext
-	order      []revision.OrderOption
+	order      []entrevision.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Revision
 	// intermediate query (i.e. traversal path).
@@ -57,7 +57,7 @@ func (_q *RevisionQuery) Unique(unique bool) *RevisionQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *RevisionQuery) Order(o ...revision.OrderOption) *RevisionQuery {
+func (_q *RevisionQuery) Order(o ...entrevision.OrderOption) *RevisionQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -70,7 +70,7 @@ func (_q *RevisionQuery) First(ctx context.Context) (*Revision, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{revision.Label}
+		return nil, &NotFoundError{entrevision.Label}
 	}
 	return nodes[0], nil
 }
@@ -92,7 +92,7 @@ func (_q *RevisionQuery) FirstId(ctx context.Context) (id string, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{revision.Label}
+		err = &NotFoundError{entrevision.Label}
 		return
 	}
 	return ids[0], nil
@@ -119,9 +119,9 @@ func (_q *RevisionQuery) Only(ctx context.Context) (*Revision, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{revision.Label}
+		return nil, &NotFoundError{entrevision.Label}
 	default:
-		return nil, &NotSingularError{revision.Label}
+		return nil, &NotSingularError{entrevision.Label}
 	}
 }
 
@@ -146,9 +146,9 @@ func (_q *RevisionQuery) OnlyId(ctx context.Context) (id string, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{revision.Label}
+		err = &NotFoundError{entrevision.Label}
 	default:
-		err = &NotSingularError{revision.Label}
+		err = &NotSingularError{entrevision.Label}
 	}
 	return
 }
@@ -187,7 +187,7 @@ func (_q *RevisionQuery) Ids(ctx context.Context) (ids []string, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(revision.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entrevision.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -251,7 +251,7 @@ func (_q *RevisionQuery) Clone() *RevisionQuery {
 	return &RevisionQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]revision.OrderOption{}, _q.order...),
+		order:      append([]entrevision.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Revision{}, _q.predicates...),
 		// clone intermediate query.
@@ -266,7 +266,7 @@ func (_q *RevisionQuery) GroupBy(field string, fields ...string) *RevisionGroupB
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &RevisionGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = revision.Label
+	grbuild.label = entrevision.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -276,7 +276,7 @@ func (_q *RevisionQuery) GroupBy(field string, fields ...string) *RevisionGroupB
 func (_q *RevisionQuery) Select(fields ...string) *RevisionSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &RevisionSelect{RevisionQuery: _q}
-	sbuild.label = revision.Label
+	sbuild.label = entrevision.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -298,7 +298,7 @@ func (_q *RevisionQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !revision.ValidColumn(f) {
+		if !entrevision.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -347,7 +347,7 @@ func (_q *RevisionQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *RevisionQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(revision.Table, revision.Columns, sqlgraph.NewFieldSpec(revision.FieldId, field.TypeString))
+	_spec := sqlgraph.NewQuerySpec(entrevision.Table, entrevision.Columns, sqlgraph.NewFieldSpec(entrevision.FieldId, field.TypeString))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -356,9 +356,9 @@ func (_q *RevisionQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, revision.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entrevision.FieldId)
 		for i := range fields {
-			if fields[i] != revision.FieldId {
+			if fields[i] != entrevision.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -388,10 +388,10 @@ func (_q *RevisionQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *RevisionQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(revision.Table)
+	t1 := builder.Table(entrevision.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = revision.Columns
+		columns = entrevision.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

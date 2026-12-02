@@ -15,7 +15,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -162,71 +162,71 @@ func (_c *ExValueScanCreate) sqlSave(ctx context.Context) (*ExValueScan, error) 
 func (_c *ExValueScanCreate) createSpec() (*ExValueScan, *sqlgraph.CreateSpec, error) {
 	var (
 		_node = &ExValueScan{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(exvaluescan.Table, sqlgraph.NewFieldSpec(exvaluescan.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entexvaluescan.Table, sqlgraph.NewFieldSpec(entexvaluescan.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Binary(); ok {
-		vv, err := exvaluescan.ValueScanner.Binary.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Binary.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinary, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinary, field.TypeString, vv)
 		_node.Binary = value
 	}
 	if value, ok := _c.mutation.BinaryBytes(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryBytes.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryBytes.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryBytes, field.TypeBytes, vv)
 		_node.BinaryBytes = value
 	}
 	if value, ok := _c.mutation.BinaryOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.BinaryOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.BinaryOptional.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBinaryOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBinaryOptional, field.TypeString, vv)
 		_node.BinaryOptional = value
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		vv, err := exvaluescan.ValueScanner.Text.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Text.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldText, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldText, field.TypeString, vv)
 		_node.Text = value
 	}
 	if value, ok := _c.mutation.TextOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.TextOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.TextOptional.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldTextOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldTextOptional, field.TypeString, vv)
 		_node.TextOptional = value
 	}
 	if value, ok := _c.mutation.Base64(); ok {
-		vv, err := exvaluescan.ValueScanner.Base64.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Base64.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldBase64, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldBase64, field.TypeString, vv)
 		_node.Base64 = value
 	}
 	if value, ok := _c.mutation.Custom(); ok {
-		vv, err := exvaluescan.ValueScanner.Custom.Value(value)
+		vv, err := entexvaluescan.ValueScanner.Custom.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldCustom, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustom, field.TypeString, vv)
 		_node.Custom = value
 	}
 	if value, ok := _c.mutation.CustomOptional(); ok {
-		vv, err := exvaluescan.ValueScanner.CustomOptional.Value(value)
+		vv, err := entexvaluescan.ValueScanner.CustomOptional.Value(value)
 		if err != nil {
 			return nil, nil, err
 		}
-		_spec.SetField(exvaluescan.FieldCustomOptional, field.TypeString, vv)
+		_spec.SetField(entexvaluescan.FieldCustomOptional, field.TypeString, vv)
 		_node.CustomOptional = value
 	}
 	return _node, _spec, nil
@@ -283,115 +283,115 @@ type (
 
 // SetBinary sets the "binary" field.
 func (u *ExValueScanUpsert) SetBinary(v *url.URL) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldBinary, v)
+	u.Set(entexvaluescan.FieldBinary, v)
 	return u
 }
 
 // UpdateBinary sets the "binary" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateBinary() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldBinary)
+	u.SetExcluded(entexvaluescan.FieldBinary)
 	return u
 }
 
 // SetBinaryBytes sets the "binary_bytes" field.
 func (u *ExValueScanUpsert) SetBinaryBytes(v *url.URL) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldBinaryBytes, v)
+	u.Set(entexvaluescan.FieldBinaryBytes, v)
 	return u
 }
 
 // UpdateBinaryBytes sets the "binary_bytes" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateBinaryBytes() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldBinaryBytes)
+	u.SetExcluded(entexvaluescan.FieldBinaryBytes)
 	return u
 }
 
 // SetBinaryOptional sets the "binary_optional" field.
 func (u *ExValueScanUpsert) SetBinaryOptional(v *url.URL) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldBinaryOptional, v)
+	u.Set(entexvaluescan.FieldBinaryOptional, v)
 	return u
 }
 
 // UpdateBinaryOptional sets the "binary_optional" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateBinaryOptional() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldBinaryOptional)
+	u.SetExcluded(entexvaluescan.FieldBinaryOptional)
 	return u
 }
 
 // ClearBinaryOptional clears the value of the "binary_optional" field.
 func (u *ExValueScanUpsert) ClearBinaryOptional() *ExValueScanUpsert {
-	u.SetNull(exvaluescan.FieldBinaryOptional)
+	u.SetNull(entexvaluescan.FieldBinaryOptional)
 	return u
 }
 
 // SetText sets the "text" field.
 func (u *ExValueScanUpsert) SetText(v *big.Int) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldText, v)
+	u.Set(entexvaluescan.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateText() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldText)
+	u.SetExcluded(entexvaluescan.FieldText)
 	return u
 }
 
 // SetTextOptional sets the "text_optional" field.
 func (u *ExValueScanUpsert) SetTextOptional(v *big.Int) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldTextOptional, v)
+	u.Set(entexvaluescan.FieldTextOptional, v)
 	return u
 }
 
 // UpdateTextOptional sets the "text_optional" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateTextOptional() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldTextOptional)
+	u.SetExcluded(entexvaluescan.FieldTextOptional)
 	return u
 }
 
 // ClearTextOptional clears the value of the "text_optional" field.
 func (u *ExValueScanUpsert) ClearTextOptional() *ExValueScanUpsert {
-	u.SetNull(exvaluescan.FieldTextOptional)
+	u.SetNull(entexvaluescan.FieldTextOptional)
 	return u
 }
 
 // SetBase64 sets the "base64" field.
 func (u *ExValueScanUpsert) SetBase64(v string) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldBase64, v)
+	u.Set(entexvaluescan.FieldBase64, v)
 	return u
 }
 
 // UpdateBase64 sets the "base64" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateBase64() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldBase64)
+	u.SetExcluded(entexvaluescan.FieldBase64)
 	return u
 }
 
 // SetCustom sets the "custom" field.
 func (u *ExValueScanUpsert) SetCustom(v string) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldCustom, v)
+	u.Set(entexvaluescan.FieldCustom, v)
 	return u
 }
 
 // UpdateCustom sets the "custom" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateCustom() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldCustom)
+	u.SetExcluded(entexvaluescan.FieldCustom)
 	return u
 }
 
 // SetCustomOptional sets the "custom_optional" field.
 func (u *ExValueScanUpsert) SetCustomOptional(v string) *ExValueScanUpsert {
-	u.Set(exvaluescan.FieldCustomOptional, v)
+	u.Set(entexvaluescan.FieldCustomOptional, v)
 	return u
 }
 
 // UpdateCustomOptional sets the "custom_optional" field to the value that was provided on create.
 func (u *ExValueScanUpsert) UpdateCustomOptional() *ExValueScanUpsert {
-	u.SetExcluded(exvaluescan.FieldCustomOptional)
+	u.SetExcluded(entexvaluescan.FieldCustomOptional)
 	return u
 }
 
 // ClearCustomOptional clears the value of the "custom_optional" field.
 func (u *ExValueScanUpsert) ClearCustomOptional() *ExValueScanUpsert {
-	u.SetNull(exvaluescan.FieldCustomOptional)
+	u.SetNull(entexvaluescan.FieldCustomOptional)
 	return u
 }
 

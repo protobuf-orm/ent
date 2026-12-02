@@ -13,7 +13,7 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
+	entv2media "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/media"
 	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -124,7 +124,7 @@ func (_u *MediaUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *MediaUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(media.Table, media.Columns, sqlgraph.NewFieldSpec(media.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2media.Table, entv2media.Columns, sqlgraph.NewFieldSpec(entv2media.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -133,35 +133,35 @@ func (_u *MediaUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Source(); ok {
-		_spec.SetField(media.FieldSource, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSource, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldSource); ok {
-		_spec.SetField(media.FieldSource, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldSource); ok {
+		_spec.SetField(entv2media.FieldSource, field.TypeString, e)
 	}
 	if _u.mutation.SourceCleared() {
-		_spec.ClearField(media.FieldSource, field.TypeString)
+		_spec.ClearField(entv2media.FieldSource, field.TypeString)
 	}
 	if value, ok := _u.mutation.SourceUri(); ok {
-		_spec.SetField(media.FieldSourceUri, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSourceUri, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldSourceUri); ok {
-		_spec.SetField(media.FieldSourceUri, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldSourceUri); ok {
+		_spec.SetField(entv2media.FieldSourceUri, field.TypeString, e)
 	}
 	if _u.mutation.SourceUriCleared() {
-		_spec.ClearField(media.FieldSourceUri, field.TypeString)
+		_spec.ClearField(entv2media.FieldSourceUri, field.TypeString)
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(media.FieldText, field.TypeString, value)
+		_spec.SetField(entv2media.FieldText, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldText); ok {
-		_spec.SetField(media.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldText); ok {
+		_spec.SetField(entv2media.FieldText, field.TypeString, e)
 	}
 	if _u.mutation.TextCleared() {
-		_spec.ClearField(media.FieldText, field.TypeString)
+		_spec.ClearField(entv2media.FieldText, field.TypeString)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{media.Label}
+			err = &NotFoundError{entv2media.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -285,7 +285,7 @@ func (_u *MediaUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *MediaUpdateOne) sqlSave(ctx context.Context) (_node *Media, err error) {
-	_spec := sqlgraph.NewUpdateSpec(media.Table, media.Columns, sqlgraph.NewFieldSpec(media.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entv2media.Table, entv2media.Columns, sqlgraph.NewFieldSpec(entv2media.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`entv2: missing "Media.id" for update`)}
@@ -293,12 +293,12 @@ func (_u *MediaUpdateOne) sqlSave(ctx context.Context) (_node *Media, err error)
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, media.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entv2media.FieldId)
 		for _, f := range fields {
-			if !media.ValidColumn(f) {
+			if !entv2media.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("entv2: invalid field %q for query", f)}
 			}
-			if f != media.FieldId {
+			if f != entv2media.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -311,38 +311,38 @@ func (_u *MediaUpdateOne) sqlSave(ctx context.Context) (_node *Media, err error)
 		}
 	}
 	if value, ok := _u.mutation.Source(); ok {
-		_spec.SetField(media.FieldSource, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSource, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldSource); ok {
-		_spec.SetField(media.FieldSource, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldSource); ok {
+		_spec.SetField(entv2media.FieldSource, field.TypeString, e)
 	}
 	if _u.mutation.SourceCleared() {
-		_spec.ClearField(media.FieldSource, field.TypeString)
+		_spec.ClearField(entv2media.FieldSource, field.TypeString)
 	}
 	if value, ok := _u.mutation.SourceUri(); ok {
-		_spec.SetField(media.FieldSourceUri, field.TypeString, value)
+		_spec.SetField(entv2media.FieldSourceUri, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldSourceUri); ok {
-		_spec.SetField(media.FieldSourceUri, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldSourceUri); ok {
+		_spec.SetField(entv2media.FieldSourceUri, field.TypeString, e)
 	}
 	if _u.mutation.SourceUriCleared() {
-		_spec.ClearField(media.FieldSourceUri, field.TypeString)
+		_spec.ClearField(entv2media.FieldSourceUri, field.TypeString)
 	}
 	if value, ok := _u.mutation.Text(); ok {
-		_spec.SetField(media.FieldText, field.TypeString, value)
+		_spec.SetField(entv2media.FieldText, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(media.FieldText); ok {
-		_spec.SetField(media.FieldText, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entv2media.FieldText); ok {
+		_spec.SetField(entv2media.FieldText, field.TypeString, e)
 	}
 	if _u.mutation.TextCleared() {
-		_spec.ClearField(media.FieldText, field.TypeString)
+		_spec.ClearField(entv2media.FieldText, field.TypeString)
 	}
 	_node = &Media{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{media.Label}
+			err = &NotFoundError{entv2media.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

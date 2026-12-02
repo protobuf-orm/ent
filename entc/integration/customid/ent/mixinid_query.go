@@ -15,7 +15,7 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
+	entmixinid "github.com/protobuf-orm/ent/entc/integration/customid/ent/mixinid"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -24,7 +24,7 @@ import (
 type MixinIdQuery struct {
 	config
 	ctx        *QueryContext
-	order      []mixinid.OrderOption
+	order      []entmixinid.OrderOption
 	inters     []Interceptor
 	predicates []predicate.MixinId
 	// intermediate query (i.e. traversal path).
@@ -58,7 +58,7 @@ func (_q *MixinIdQuery) Unique(unique bool) *MixinIdQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *MixinIdQuery) Order(o ...mixinid.OrderOption) *MixinIdQuery {
+func (_q *MixinIdQuery) Order(o ...entmixinid.OrderOption) *MixinIdQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -71,7 +71,7 @@ func (_q *MixinIdQuery) First(ctx context.Context) (*MixinId, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{mixinid.Label}
+		return nil, &NotFoundError{entmixinid.Label}
 	}
 	return nodes[0], nil
 }
@@ -93,7 +93,7 @@ func (_q *MixinIdQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{mixinid.Label}
+		err = &NotFoundError{entmixinid.Label}
 		return
 	}
 	return ids[0], nil
@@ -120,9 +120,9 @@ func (_q *MixinIdQuery) Only(ctx context.Context) (*MixinId, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{mixinid.Label}
+		return nil, &NotFoundError{entmixinid.Label}
 	default:
-		return nil, &NotSingularError{mixinid.Label}
+		return nil, &NotSingularError{entmixinid.Label}
 	}
 }
 
@@ -147,9 +147,9 @@ func (_q *MixinIdQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{mixinid.Label}
+		err = &NotFoundError{entmixinid.Label}
 	default:
-		err = &NotSingularError{mixinid.Label}
+		err = &NotSingularError{entmixinid.Label}
 	}
 	return
 }
@@ -188,7 +188,7 @@ func (_q *MixinIdQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(mixinid.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entmixinid.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -252,7 +252,7 @@ func (_q *MixinIdQuery) Clone() *MixinIdQuery {
 	return &MixinIdQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]mixinid.OrderOption{}, _q.order...),
+		order:      append([]entmixinid.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.MixinId{}, _q.predicates...),
 		// clone intermediate query.
@@ -272,14 +272,14 @@ func (_q *MixinIdQuery) Clone() *MixinIdQuery {
 //	}
 //
 //	client.MixinId.Query().
-//		GroupBy(mixinid.FieldSomeField).
+//		GroupBy(entmixinid.FieldSomeField).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *MixinIdQuery) GroupBy(field string, fields ...string) *MixinIdGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &MixinIdGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = mixinid.Label
+	grbuild.label = entmixinid.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -294,12 +294,12 @@ func (_q *MixinIdQuery) GroupBy(field string, fields ...string) *MixinIdGroupBy 
 //	}
 //
 //	client.MixinId.Query().
-//		Select(mixinid.FieldSomeField).
+//		Select(entmixinid.FieldSomeField).
 //		Scan(ctx, &v)
 func (_q *MixinIdQuery) Select(fields ...string) *MixinIdSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &MixinIdSelect{MixinIdQuery: _q}
-	sbuild.label = mixinid.Label
+	sbuild.label = entmixinid.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -321,7 +321,7 @@ func (_q *MixinIdQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !mixinid.ValidColumn(f) {
+		if !entmixinid.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -370,7 +370,7 @@ func (_q *MixinIdQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *MixinIdQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(mixinid.Table, mixinid.Columns, sqlgraph.NewFieldSpec(mixinid.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entmixinid.Table, entmixinid.Columns, sqlgraph.NewFieldSpec(entmixinid.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -379,9 +379,9 @@ func (_q *MixinIdQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, mixinid.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmixinid.FieldId)
 		for i := range fields {
-			if fields[i] != mixinid.FieldId {
+			if fields[i] != entmixinid.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -411,10 +411,10 @@ func (_q *MixinIdQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *MixinIdQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(mixinid.Table)
+	t1 := builder.Table(entmixinid.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = mixinid.Columns
+		columns = entmixinid.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

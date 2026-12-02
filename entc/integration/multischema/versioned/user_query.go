@@ -15,12 +15,12 @@ import (
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
+	versionedfriendship "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/friendship"
+	versionedgroup "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/group"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/internal"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
+	versionedpet "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/pet"
 	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
+	versioneduser "github.com/protobuf-orm/ent/entc/integration/multischema/versioned/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -28,7 +28,7 @@ import (
 type UserQuery struct {
 	config
 	ctx             *QueryContext
-	order           []user.OrderOption
+	order           []versioneduser.OrderOption
 	inters          []Interceptor
 	predicates      []predicate.User
 	withPets        *PetQuery
@@ -69,7 +69,7 @@ func (_q *UserQuery) Unique(unique bool) *UserQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *UserQuery) Order(o ...user.OrderOption) *UserQuery {
+func (_q *UserQuery) Order(o ...versioneduser.OrderOption) *UserQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -86,9 +86,9 @@ func (_q *UserQuery) QueryPets() *PetQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(pet.Table, pet.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, false, user.PetsTable, user.PetsColumn),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versionedpet.Table, versionedpet.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, false, versioneduser.PetsTable, versioneduser.PetsColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.Pet
@@ -111,9 +111,9 @@ func (_q *UserQuery) QueryGroups() *GroupQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(group.Table, group.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, user.GroupsTable, user.GroupsPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versionedgroup.Table, versionedgroup.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, versioneduser.GroupsTable, versioneduser.GroupsPrimaryKey...),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.Group
@@ -136,9 +136,9 @@ func (_q *UserQuery) QueryFriends() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FriendsTable, user.FriendsPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, versioneduser.FriendsTable, versioneduser.FriendsPrimaryKey...),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -161,9 +161,9 @@ func (_q *UserQuery) QueryFollowers() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, true, user.FollowersTable, user.FollowersPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, true, versioneduser.FollowersTable, versioneduser.FollowersPrimaryKey...),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -186,9 +186,9 @@ func (_q *UserQuery) QueryFollowing() *UserQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(user.Table, user.FieldId),
-			sqlgraph.Edge(sqlgraph.M2M, false, user.FollowingTable, user.FollowingPrimaryKey...),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versioneduser.Table, versioneduser.FieldId),
+			sqlgraph.Edge(sqlgraph.M2M, false, versioneduser.FollowingTable, versioneduser.FollowingPrimaryKey...),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.User
@@ -211,9 +211,9 @@ func (_q *UserQuery) QueryFriendships() *FriendshipQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(user.Table, user.FieldId, selector),
-			sqlgraph.To(friendship.Table, friendship.FieldId),
-			sqlgraph.Edge(sqlgraph.O2M, true, user.FriendshipsTable, user.FriendshipsColumn),
+			sqlgraph.From(versioneduser.Table, versioneduser.FieldId, selector),
+			sqlgraph.To(versionedfriendship.Table, versionedfriendship.FieldId),
+			sqlgraph.Edge(sqlgraph.O2M, true, versioneduser.FriendshipsTable, versioneduser.FriendshipsColumn),
 		)
 		schemaConfig := _q.schemaConfig
 		step.To.Schema = schemaConfig.Friendship
@@ -232,7 +232,7 @@ func (_q *UserQuery) First(ctx context.Context) (*User, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{versioneduser.Label}
 	}
 	return nodes[0], nil
 }
@@ -254,7 +254,7 @@ func (_q *UserQuery) FirstId(ctx context.Context) (id int, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{versioneduser.Label}
 		return
 	}
 	return ids[0], nil
@@ -281,9 +281,9 @@ func (_q *UserQuery) Only(ctx context.Context) (*User, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{user.Label}
+		return nil, &NotFoundError{versioneduser.Label}
 	default:
-		return nil, &NotSingularError{user.Label}
+		return nil, &NotSingularError{versioneduser.Label}
 	}
 }
 
@@ -308,9 +308,9 @@ func (_q *UserQuery) OnlyId(ctx context.Context) (id int, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{user.Label}
+		err = &NotFoundError{versioneduser.Label}
 	default:
-		err = &NotSingularError{user.Label}
+		err = &NotSingularError{versioneduser.Label}
 	}
 	return
 }
@@ -349,7 +349,7 @@ func (_q *UserQuery) Ids(ctx context.Context) (ids []int, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(user.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(versioneduser.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -413,7 +413,7 @@ func (_q *UserQuery) Clone() *UserQuery {
 	return &UserQuery{
 		config:          _q.config,
 		ctx:             _q.ctx.Clone(),
-		order:           append([]user.OrderOption{}, _q.order...),
+		order:           append([]versioneduser.OrderOption{}, _q.order...),
 		inters:          append([]Interceptor{}, _q.inters...),
 		predicates:      append([]predicate.User{}, _q.predicates...),
 		withPets:        _q.withPets.Clone(),
@@ -506,14 +506,14 @@ func (_q *UserQuery) WithFriendships(opts ...func(*FriendshipQuery)) *UserQuery 
 //	}
 //
 //	client.User.Query().
-//		GroupBy(user.FieldName).
+//		GroupBy(versioneduser.FieldName).
 //		Aggregate(versioned.Count()).
 //		Scan(ctx, &v)
 func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &UserGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = user.Label
+	grbuild.label = versioneduser.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -528,12 +528,12 @@ func (_q *UserQuery) GroupBy(field string, fields ...string) *UserGroupBy {
 //	}
 //
 //	client.User.Query().
-//		Select(user.FieldName).
+//		Select(versioneduser.FieldName).
 //		Scan(ctx, &v)
 func (_q *UserQuery) Select(fields ...string) *UserSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &UserSelect{UserQuery: _q}
-	sbuild.label = user.Label
+	sbuild.label = versioneduser.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -555,7 +555,7 @@ func (_q *UserQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !user.ValidColumn(f) {
+		if !versioneduser.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("versioned: invalid field %q for query", f)}
 		}
 	}
@@ -661,10 +661,10 @@ func (_q *UserQuery) loadPets(ctx context.Context, query *PetQuery, nodes []*Use
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(pet.FieldOwnerId)
+		query.ctx.AppendFieldOnce(versionedpet.FieldOwnerId)
 	}
 	query.Where(predicate.Pet(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.PetsColumn), fks...))
+		s.Where(sql.InValues(s.C(versioneduser.PetsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -692,12 +692,12 @@ func (_q *UserQuery) loadGroups(ctx context.Context, query *GroupQuery, nodes []
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.GroupsTable)
+		joinT := sql.Table(versioneduser.GroupsTable)
 		joinT.Schema(_q.schemaConfig.GroupUsers)
-		s.Join(joinT).On(s.C(group.FieldId), joinT.C(user.GroupsPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(user.GroupsPrimaryKey[1]), edgeIds...))
+		s.Join(joinT).On(s.C(versionedgroup.FieldId), joinT.C(versioneduser.GroupsPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(versioneduser.GroupsPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.GroupsPrimaryKey[1]))
+		s.Select(joinT.C(versioneduser.GroupsPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -754,12 +754,12 @@ func (_q *UserQuery) loadFriends(ctx context.Context, query *UserQuery, nodes []
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.FriendsTable)
+		joinT := sql.Table(versioneduser.FriendsTable)
 		joinT.Schema(_q.schemaConfig.Friendship)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(user.FriendsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.FriendsPrimaryKey[0]), edgeIds...))
+		s.Join(joinT).On(s.C(versioneduser.FieldId), joinT.C(versioneduser.FriendsPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(versioneduser.FriendsPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.FriendsPrimaryKey[0]))
+		s.Select(joinT.C(versioneduser.FriendsPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -816,12 +816,12 @@ func (_q *UserQuery) loadFollowers(ctx context.Context, query *UserQuery, nodes 
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.FollowersTable)
+		joinT := sql.Table(versioneduser.FollowersTable)
 		joinT.Schema(_q.schemaConfig.UserFollowing)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(user.FollowersPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(user.FollowersPrimaryKey[1]), edgeIds...))
+		s.Join(joinT).On(s.C(versioneduser.FieldId), joinT.C(versioneduser.FollowersPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(versioneduser.FollowersPrimaryKey[1]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.FollowersPrimaryKey[1]))
+		s.Select(joinT.C(versioneduser.FollowersPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -878,12 +878,12 @@ func (_q *UserQuery) loadFollowing(ctx context.Context, query *UserQuery, nodes 
 		}
 	}
 	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(user.FollowingTable)
+		joinT := sql.Table(versioneduser.FollowingTable)
 		joinT.Schema(_q.schemaConfig.UserFollowing)
-		s.Join(joinT).On(s.C(user.FieldId), joinT.C(user.FollowingPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(user.FollowingPrimaryKey[0]), edgeIds...))
+		s.Join(joinT).On(s.C(versioneduser.FieldId), joinT.C(versioneduser.FollowingPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(versioneduser.FollowingPrimaryKey[0]), edgeIds...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(user.FollowingPrimaryKey[0]))
+		s.Select(joinT.C(versioneduser.FollowingPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -939,10 +939,10 @@ func (_q *UserQuery) loadFriendships(ctx context.Context, query *FriendshipQuery
 		}
 	}
 	if len(query.ctx.Fields) > 0 {
-		query.ctx.AppendFieldOnce(friendship.FieldUserId)
+		query.ctx.AppendFieldOnce(versionedfriendship.FieldUserId)
 	}
 	query.Where(predicate.Friendship(func(s *sql.Selector) {
-		s.Where(sql.InValues(s.C(user.FriendshipsColumn), fks...))
+		s.Where(sql.InValues(s.C(versioneduser.FriendshipsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -974,7 +974,7 @@ func (_q *UserQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(user.Table, user.Columns, sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewQuerySpec(versioneduser.Table, versioneduser.Columns, sqlgraph.NewFieldSpec(versioneduser.FieldId, field.TypeInt))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -983,9 +983,9 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, user.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, versioneduser.FieldId)
 		for i := range fields {
-			if fields[i] != user.FieldId {
+			if fields[i] != versioneduser.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -1015,10 +1015,10 @@ func (_q *UserQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *UserQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(user.Table)
+	t1 := builder.Table(versioneduser.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = user.Columns
+		columns = versioneduser.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

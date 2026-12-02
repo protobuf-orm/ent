@@ -12,9 +12,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
+	entrelationship "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationship"
+	entrelationshipinfo "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/relationshipinfo"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/user"
 )
 
 // Relationship is the model entity for the Relationship schema.
@@ -53,7 +53,7 @@ func (e RelationshipEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -64,7 +64,7 @@ func (e RelationshipEdges) RelativeOrErr() (*User, error) {
 	if e.Relative != nil {
 		return e.Relative, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "relative"}
 }
@@ -75,7 +75,7 @@ func (e RelationshipEdges) InfoOrErr() (*RelationshipInfo, error) {
 	if e.Info != nil {
 		return e.Info, nil
 	} else if e.loadedTypes[2] {
-		return nil, &NotFoundError{label: relationshipinfo.Label}
+		return nil, &NotFoundError{label: entrelationshipinfo.Label}
 	}
 	return nil, &NotLoadedError{edge: "info"}
 }
@@ -85,7 +85,7 @@ func (*Relationship) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case relationship.FieldWeight, relationship.FieldUserId, relationship.FieldRelativesId, relationship.FieldInfoId:
+		case entrelationship.FieldWeight, entrelationship.FieldUserId, entrelationship.FieldRelativesId, entrelationship.FieldInfoId:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -102,25 +102,25 @@ func (_m *Relationship) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case relationship.FieldWeight:
+		case entrelationship.FieldWeight:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field weight", values[i])
 			} else if value.Valid {
 				_m.Weight = int(value.Int64)
 			}
-		case relationship.FieldUserId:
+		case entrelationship.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case relationship.FieldRelativesId:
+		case entrelationship.FieldRelativesId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field relatives_id", values[i])
 			} else if value.Valid {
 				_m.RelativesId = int(value.Int64)
 			}
-		case relationship.FieldInfoId:
+		case entrelationship.FieldInfoId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field info_id", values[i])
 			} else if value.Valid {

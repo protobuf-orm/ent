@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/protobuf-orm/ent"
-	"github.com/protobuf-orm/ent/examples/start/ent/car"
-	"github.com/protobuf-orm/ent/examples/start/ent/group"
-	"github.com/protobuf-orm/ent/examples/start/ent/user"
+	entcar "github.com/protobuf-orm/ent/examples/start/ent/car"
+	entgroup "github.com/protobuf-orm/ent/examples/start/ent/group"
+	entuser "github.com/protobuf-orm/ent/examples/start/ent/user"
 )
 
 const (
@@ -35,7 +35,7 @@ const (
 
 // CarMutation represents an operation that mutates the Car nodes in the graph.
 type CarMutation struct {
-	car.Mutation
+	entcar.Mutation
 	config
 	id       *int
 	done     bool
@@ -50,7 +50,7 @@ type carOption func(*CarMutation)
 // newCarMutation creates new mutation for the Car entity.
 func newCarMutation(c config, op Op, opts ...carOption) *CarMutation {
 	m := &CarMutation{
-		Mutation: *car.NewMutation(op),
+		Mutation: *entcar.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -177,9 +177,9 @@ func (m *CarMutation) OldRegisteredAt(ctx context.Context) (v time.Time, err err
 // database failed.
 func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case car.FieldModel:
+	case entcar.FieldModel:
 		return m.OldModel(ctx)
-	case car.FieldRegisteredAt:
+	case entcar.FieldRegisteredAt:
 		return m.OldRegisteredAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown Car field %s", name)
@@ -187,7 +187,7 @@ func (m *CarMutation) OldField(ctx context.Context, name string) (ent.Value, err
 
 // GroupMutation represents an operation that mutates the Group nodes in the graph.
 type GroupMutation struct {
-	group.Mutation
+	entgroup.Mutation
 	config
 	id       *int
 	done     bool
@@ -202,7 +202,7 @@ type groupOption func(*GroupMutation)
 // newGroupMutation creates new mutation for the Group entity.
 func newGroupMutation(c config, op Op, opts ...groupOption) *GroupMutation {
 	m := &GroupMutation{
-		Mutation: *group.NewMutation(op),
+		Mutation: *entgroup.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -312,7 +312,7 @@ func (m *GroupMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case group.FieldName:
+	case entgroup.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown Group field %s", name)
@@ -320,7 +320,7 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 
 // UserMutation represents an operation that mutates the User nodes in the graph.
 type UserMutation struct {
-	user.Mutation
+	entuser.Mutation
 	config
 	id       *int
 	done     bool
@@ -335,7 +335,7 @@ type userOption func(*UserMutation)
 // newUserMutation creates new mutation for the User entity.
 func newUserMutation(c config, op Op, opts ...userOption) *UserMutation {
 	m := &UserMutation{
-		Mutation: *user.NewMutation(op),
+		Mutation: *entuser.NewMutation(op),
 		config:   c,
 	}
 	for _, opt := range opts {
@@ -462,9 +462,9 @@ func (m *UserMutation) OldName(ctx context.Context) (v string, err error) {
 // database failed.
 func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case user.FieldAge:
+	case entuser.FieldAge:
 		return m.OldAge(ctx)
-	case user.FieldName:
+	case entuser.FieldName:
 		return m.OldName(ctx)
 	}
 	return nil, fmt.Errorf("unknown User field %s", name)

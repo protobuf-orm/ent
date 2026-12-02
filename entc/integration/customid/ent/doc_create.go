@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
+	entdoc "github.com/protobuf-orm/ent/entc/integration/customid/ent/doc"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/schema"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -140,7 +140,7 @@ func (_c *DocCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *DocCreate) defaults() {
 	if _, ok := _c.mutation.Id(); !ok {
-		v := doc.DefaultId()
+		v := entdoc.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -151,7 +151,7 @@ func (_c *DocCreate) check() error {
 		return &ValidationError{Name: fs[0], err: fmt.Errorf(`ent: field "Doc.%s" was assigned an expression, which only an update writes`, fs[0])}
 	}
 	if v, ok := _c.mutation.Id(); ok {
-		if err := doc.IdValidator(string(v)); err != nil {
+		if err := entdoc.IdValidator(string(v)); err != nil {
 			return &ValidationError{Name: "id", err: fmt.Errorf(`ent: validator failed for field "Doc.id": %w`, err)}
 		}
 	}
@@ -184,7 +184,7 @@ func (_c *DocCreate) sqlSave(ctx context.Context) (*Doc, error) {
 func (_c *DocCreate) createSpec() (*Doc, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Doc{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(doc.Table, sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString))
+		_spec = sqlgraph.NewCreateSpec(entdoc.Table, sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -192,18 +192,18 @@ func (_c *DocCreate) createSpec() (*Doc, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Text(); ok {
-		_spec.SetField(doc.FieldText, field.TypeString, value)
+		_spec.SetField(entdoc.FieldText, field.TypeString, value)
 		_node.Text = value
 	}
 	if nodes := _c.mutation.ParentIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   doc.ParentTable,
-			Columns: []string{doc.ParentColumn},
+			Table:   entdoc.ParentTable,
+			Columns: []string{entdoc.ParentColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -216,11 +216,11 @@ func (_c *DocCreate) createSpec() (*Doc, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   doc.ChildrenTable,
-			Columns: []string{doc.ChildrenColumn},
+			Table:   entdoc.ChildrenTable,
+			Columns: []string{entdoc.ChildrenColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -232,11 +232,11 @@ func (_c *DocCreate) createSpec() (*Doc, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
-			Table:   doc.RelatedTable,
-			Columns: doc.RelatedPrimaryKey,
+			Table:   entdoc.RelatedTable,
+			Columns: entdoc.RelatedPrimaryKey,
 			Bidi:    true,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(doc.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entdoc.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -298,19 +298,19 @@ type (
 
 // SetText sets the "text" field.
 func (u *DocUpsert) SetText(v string) *DocUpsert {
-	u.Set(doc.FieldText, v)
+	u.Set(entdoc.FieldText, v)
 	return u
 }
 
 // UpdateText sets the "text" field to the value that was provided on create.
 func (u *DocUpsert) UpdateText() *DocUpsert {
-	u.SetExcluded(doc.FieldText)
+	u.SetExcluded(entdoc.FieldText)
 	return u
 }
 
 // ClearText clears the value of the "text" field.
 func (u *DocUpsert) ClearText() *DocUpsert {
-	u.SetNull(doc.FieldText)
+	u.SetNull(entdoc.FieldText)
 	return u
 }
 
@@ -321,7 +321,7 @@ func (u *DocUpsert) ClearText() *DocUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(doc.FieldId)
+//				u.SetIgnore(entdoc.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -329,7 +329,7 @@ func (u *DocUpsertOne) UpdateNewValues() *DocUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(doc.FieldId)
+			s.SetIgnore(entdoc.FieldId)
 		}
 	}))
 	return u
@@ -555,7 +555,7 @@ type DocUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(doc.FieldId)
+//				u.SetIgnore(entdoc.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -564,7 +564,7 @@ func (u *DocUpsertBulk) UpdateNewValues() *DocUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(doc.FieldId)
+				s.SetIgnore(entdoc.FieldId)
 			}
 		}
 	}))

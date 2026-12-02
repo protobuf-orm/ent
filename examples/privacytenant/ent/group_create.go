@@ -12,9 +12,9 @@ import (
 	"fmt"
 
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/group"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
-	"github.com/protobuf-orm/ent/examples/privacytenant/ent/user"
+	entgroup "github.com/protobuf-orm/ent/examples/privacytenant/ent/group"
+	enttenant "github.com/protobuf-orm/ent/examples/privacytenant/ent/tenant"
+	entuser "github.com/protobuf-orm/ent/examples/privacytenant/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -103,8 +103,8 @@ func (_c *GroupCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *GroupCreate) defaults() error {
 	if _, ok := _c.mutation.Name(); !ok {
-		if _, ok := _c.mutation.FieldExpr(group.FieldName); !ok {
-			v := group.DefaultName
+		if _, ok := _c.mutation.FieldExpr(entgroup.FieldName); !ok {
+			v := entgroup.DefaultName
 			_c.mutation.SetName(v)
 		}
 	}
@@ -149,21 +149,21 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgroup.Table, sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt))
 	)
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(group.FieldName, field.TypeString, value)
+		_spec.SetField(entgroup.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.TenantIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   group.TenantTable,
-			Columns: []string{group.TenantColumn},
+			Table:   entgroup.TenantTable,
+			Columns: []string{entgroup.TenantColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tenant.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttenant.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -176,11 +176,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {

@@ -11,9 +11,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 	"github.com/protobuf-orm/ent/entc/integration/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entexvaluescan "github.com/protobuf-orm/ent/entc/integration/ent/exvaluescan"
 )
 
 // ExValueScanDelete is the builder for deleting a ExValueScan entity.
@@ -44,7 +45,7 @@ func (_d *ExValueScanDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ExValueScanDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(exvaluescan.Table, sqlgraph.NewFieldSpec(exvaluescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewDeleteSpec(entexvaluescan.Table, sqlgraph.NewFieldSpec(entexvaluescan.FieldId, field.TypeInt))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -78,7 +79,7 @@ func (_d *ExValueScanDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{exvaluescan.Label}
+		return &NotFoundError{entexvaluescan.Label}
 	default:
 		return nil
 	}

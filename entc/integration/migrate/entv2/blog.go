@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
+	entv2blog "github.com/protobuf-orm/ent/entc/integration/migrate/entv2/blog"
 )
 
 // Blog is the model entity for the Blog schema.
@@ -51,7 +51,7 @@ func (*Blog) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case blog.FieldId, blog.FieldOid:
+		case entv2blog.FieldId, entv2blog.FieldOid:
 			values[i] = new(sql.NullInt64)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -68,13 +68,13 @@ func (_m *Blog) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case blog.FieldId:
+		case entv2blog.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case blog.FieldOid:
+		case entv2blog.FieldOid:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field oid", values[i])
 			} else if value.Valid {

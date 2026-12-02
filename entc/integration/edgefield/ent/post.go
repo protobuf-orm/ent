@@ -12,8 +12,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entpost "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/post"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // Post is the model entity for the Post schema.
@@ -46,7 +46,7 @@ func (e PostEdges) AuthorOrErr() (*User, error) {
 	if e.Author != nil {
 		return e.Author, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "author"}
 }
@@ -56,9 +56,9 @@ func (*Post) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case post.FieldId, post.FieldAuthorId:
+		case entpost.FieldId, entpost.FieldAuthorId:
 			values[i] = new(sql.NullInt64)
-		case post.FieldText:
+		case entpost.FieldText:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -75,19 +75,19 @@ func (_m *Post) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case post.FieldId:
+		case entpost.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case post.FieldText:
+		case entpost.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
 				_m.Text = value.String
 			}
-		case post.FieldAuthorId:
+		case entpost.FieldAuthorId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field author_id", values[i])
 			} else if value.Valid {

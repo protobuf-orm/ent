@@ -14,7 +14,7 @@ import (
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
+	entvaluescan "github.com/protobuf-orm/ent/entc/integration/customid/ent/valuescan"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -78,7 +78,7 @@ func (_u *ValueScanUpdate) ExecX(ctx context.Context) {
 }
 
 func (_u *ValueScanUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(valuescan.Table, valuescan.Columns, sqlgraph.NewFieldSpec(valuescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entvaluescan.Table, entvaluescan.Columns, sqlgraph.NewFieldSpec(entvaluescan.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -87,14 +87,14 @@ func (_u *ValueScanUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(valuescan.FieldName, field.TypeString, value)
+		_spec.SetField(entvaluescan.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(valuescan.FieldName); ok {
-		_spec.SetField(valuescan.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entvaluescan.FieldName); ok {
+		_spec.SetField(entvaluescan.FieldName, field.TypeString, e)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{valuescan.Label}
+			err = &NotFoundError{entvaluescan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -172,24 +172,24 @@ func (_u *ValueScanUpdateOne) ExecX(ctx context.Context) {
 }
 
 func (_u *ValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ValueScan, err error) {
-	_spec := sqlgraph.NewUpdateSpec(valuescan.Table, valuescan.Columns, sqlgraph.NewFieldSpec(valuescan.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entvaluescan.Table, entvaluescan.Columns, sqlgraph.NewFieldSpec(entvaluescan.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "ValueScan.id" for update`)}
 	}
-	vv, err := valuescan.ValueScanner.Id.Value(id)
+	vv, err := entvaluescan.ValueScanner.Id.Value(id)
 	if err != nil {
 		return nil, err
 	}
 	_spec.Node.Id.Value = vv
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, valuescan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entvaluescan.FieldId)
 		for _, f := range fields {
-			if !valuescan.ValidColumn(f) {
+			if !entvaluescan.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != valuescan.FieldId {
+			if f != entvaluescan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -202,17 +202,17 @@ func (_u *ValueScanUpdateOne) sqlSave(ctx context.Context) (_node *ValueScan, er
 		}
 	}
 	if value, ok := _u.mutation.Name(); ok {
-		_spec.SetField(valuescan.FieldName, field.TypeString, value)
+		_spec.SetField(entvaluescan.FieldName, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(valuescan.FieldName); ok {
-		_spec.SetField(valuescan.FieldName, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entvaluescan.FieldName); ok {
+		_spec.SetField(entvaluescan.FieldName, field.TypeString, e)
 	}
 	_node = &ValueScan{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{valuescan.Label}
+			err = &NotFoundError{entvaluescan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

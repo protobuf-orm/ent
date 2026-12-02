@@ -16,9 +16,9 @@ import (
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
-	"github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
+	enttag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tag"
+	enttweet "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweet"
+	enttweettag "github.com/protobuf-orm/ent/entc/integration/edgeschema/ent/tweettag"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -116,13 +116,13 @@ func (_c *TweetTagCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *TweetTagCreate) defaults() {
 	if _, ok := _c.mutation.AddedAt(); !ok {
-		if _, ok := _c.mutation.FieldExpr(tweettag.FieldAddedAt); !ok {
-			v := tweettag.DefaultAddedAt()
+		if _, ok := _c.mutation.FieldExpr(enttweettag.FieldAddedAt); !ok {
+			v := enttweettag.DefaultAddedAt()
 			_c.mutation.SetAddedAt(v)
 		}
 	}
 	if _, ok := _c.mutation.Id(); !ok {
-		v := tweettag.DefaultId()
+		v := enttweettag.DefaultId()
 		_c.mutation.SetId(v)
 	}
 }
@@ -180,7 +180,7 @@ func (_c *TweetTagCreate) sqlSave(ctx context.Context) (*TweetTag, error) {
 func (_c *TweetTagCreate) createSpec() (*TweetTag, *sqlgraph.CreateSpec) {
 	var (
 		_node = &TweetTag{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tweettag.Table, sqlgraph.NewFieldSpec(tweettag.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(enttweettag.Table, sqlgraph.NewFieldSpec(enttweettag.FieldId, field.TypeUuid))
 	)
 	_spec.OnConflict = _c.conflict
 	if id, ok := _c.mutation.Id(); ok {
@@ -188,18 +188,18 @@ func (_c *TweetTagCreate) createSpec() (*TweetTag, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.AddedAt(); ok {
-		_spec.SetField(tweettag.FieldAddedAt, field.TypeTime, value)
+		_spec.SetField(enttweettag.FieldAddedAt, field.TypeTime, value)
 		_node.AddedAt = value
 	}
 	if nodes := _c.mutation.TagIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweettag.TagTable,
-			Columns: []string{tweettag.TagColumn},
+			Table:   enttweettag.TagTable,
+			Columns: []string{enttweettag.TagColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tag.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -212,11 +212,11 @@ func (_c *TweetTagCreate) createSpec() (*TweetTag, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tweettag.TweetTable,
-			Columns: []string{tweettag.TweetColumn},
+			Table:   enttweettag.TweetTable,
+			Columns: []string{enttweettag.TweetColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tweet.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(enttweet.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -279,37 +279,37 @@ type (
 
 // SetAddedAt sets the "added_at" field.
 func (u *TweetTagUpsert) SetAddedAt(v time.Time) *TweetTagUpsert {
-	u.Set(tweettag.FieldAddedAt, v)
+	u.Set(enttweettag.FieldAddedAt, v)
 	return u
 }
 
 // UpdateAddedAt sets the "added_at" field to the value that was provided on create.
 func (u *TweetTagUpsert) UpdateAddedAt() *TweetTagUpsert {
-	u.SetExcluded(tweettag.FieldAddedAt)
+	u.SetExcluded(enttweettag.FieldAddedAt)
 	return u
 }
 
 // SetTagId sets the "tag_id" field.
 func (u *TweetTagUpsert) SetTagId(v int) *TweetTagUpsert {
-	u.Set(tweettag.FieldTagId, v)
+	u.Set(enttweettag.FieldTagId, v)
 	return u
 }
 
 // UpdateTagId sets the "tag_id" field to the value that was provided on create.
 func (u *TweetTagUpsert) UpdateTagId() *TweetTagUpsert {
-	u.SetExcluded(tweettag.FieldTagId)
+	u.SetExcluded(enttweettag.FieldTagId)
 	return u
 }
 
 // SetTweetId sets the "tweet_id" field.
 func (u *TweetTagUpsert) SetTweetId(v int) *TweetTagUpsert {
-	u.Set(tweettag.FieldTweetId, v)
+	u.Set(enttweettag.FieldTweetId, v)
 	return u
 }
 
 // UpdateTweetId sets the "tweet_id" field to the value that was provided on create.
 func (u *TweetTagUpsert) UpdateTweetId() *TweetTagUpsert {
-	u.SetExcluded(tweettag.FieldTweetId)
+	u.SetExcluded(enttweettag.FieldTweetId)
 	return u
 }
 
@@ -320,7 +320,7 @@ func (u *TweetTagUpsert) UpdateTweetId() *TweetTagUpsert {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(tweettag.FieldId)
+//				u.SetIgnore(enttweettag.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -328,7 +328,7 @@ func (u *TweetTagUpsertOne) UpdateNewValues() *TweetTagUpsertOne {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWithNewValues())
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		if _, exists := u.create.mutation.Id(); exists {
-			s.SetIgnore(tweettag.FieldId)
+			s.SetIgnore(enttweettag.FieldId)
 		}
 	}))
 	return u
@@ -575,7 +575,7 @@ type TweetTagUpsertBulk struct {
 //		OnConflict(
 //			sql.ResolveWithNewValues(),
 //			sql.ResolveWith(func(u *sql.UpdateSet) {
-//				u.SetIgnore(tweettag.FieldId)
+//				u.SetIgnore(enttweettag.FieldId)
 //			}),
 //		).
 //		Exec(ctx)
@@ -584,7 +584,7 @@ func (u *TweetTagUpsertBulk) UpdateNewValues() *TweetTagUpsertBulk {
 	u.create.conflict = append(u.create.conflict, sql.ResolveWith(func(s *sql.UpdateSet) {
 		for _, b := range u.create.builders {
 			if _, exists := b.mutation.Id(); exists {
-				s.SetIgnore(tweettag.FieldId)
+				s.SetIgnore(enttweettag.FieldId)
 			}
 		}
 	}))

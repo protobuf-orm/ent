@@ -12,7 +12,7 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/version/ent/user"
+	entuser "github.com/protobuf-orm/ent/examples/version/ent/user"
 )
 
 // User is the model entity for the User schema.
@@ -23,7 +23,7 @@ type User struct {
 	// Unix time of when the latest update occurred
 	Version int64 `json:"version,omitempty"`
 	// Status holds the value of the "status" field.
-	Status       user.Status `json:"status,omitempty"`
+	Status       entuser.Status `json:"status,omitempty"`
 	selectValues sql.SelectValues
 }
 
@@ -32,9 +32,9 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId, user.FieldVersion:
+		case entuser.FieldId, entuser.FieldVersion:
 			values[i] = new(sql.NullInt64)
-		case user.FieldStatus:
+		case entuser.FieldStatus:
 			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -51,23 +51,23 @@ func (_m *User) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldId:
+		case entuser.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case user.FieldVersion:
+		case entuser.FieldVersion:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field version", values[i])
 			} else if value.Valid {
 				_m.Version = value.Int64
 			}
-		case user.FieldStatus:
+		case entuser.FieldStatus:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field status", values[i])
 			} else if value.Valid {
-				_m.Status = user.Status(value.String)
+				_m.Status = entuser.Status(value.String)
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])

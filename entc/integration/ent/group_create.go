@@ -14,10 +14,10 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/ent/file"
-	"github.com/protobuf-orm/ent/entc/integration/ent/group"
-	"github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
-	"github.com/protobuf-orm/ent/entc/integration/ent/user"
+	entfile "github.com/protobuf-orm/ent/entc/integration/ent/file"
+	entgroup "github.com/protobuf-orm/ent/entc/integration/ent/group"
+	entgroupinfo "github.com/protobuf-orm/ent/entc/integration/ent/groupinfo"
+	entuser "github.com/protobuf-orm/ent/entc/integration/ent/user"
 	"github.com/protobuf-orm/ent/schema/field"
 )
 
@@ -175,13 +175,13 @@ func (_c *GroupCreate) ExecX(ctx context.Context) {
 // defaults sets the default values of the builder before save.
 func (_c *GroupCreate) defaults() {
 	if _, ok := _c.mutation.Active(); !ok {
-		if _, ok := _c.mutation.FieldExpr(group.FieldActive); !ok {
-			v := group.DefaultActive
+		if _, ok := _c.mutation.FieldExpr(entgroup.FieldActive); !ok {
+			v := entgroup.DefaultActive
 			_c.mutation.SetActive(v)
 		}
 	}
 	if _, ok := _c.mutation.MaxUsers(); !ok {
-		v := group.DefaultMaxUsers
+		v := entgroup.DefaultMaxUsers
 		_c.mutation.SetMaxUsers(v)
 	}
 }
@@ -198,12 +198,12 @@ func (_c *GroupCreate) check() error {
 		return &ValidationError{Name: "expire", err: errors.New(`ent: missing required field "Group.expire"`)}
 	}
 	if v, ok := _c.mutation.GetType(); ok {
-		if err := group.TypeValidator(v); err != nil {
+		if err := entgroup.TypeValidator(v); err != nil {
 			return &ValidationError{Name: "type", err: fmt.Errorf(`ent: validator failed for field "Group.type": %w`, err)}
 		}
 	}
 	if v, ok := _c.mutation.MaxUsers(); ok {
-		if err := group.MaxUsersValidator(v); err != nil {
+		if err := entgroup.MaxUsersValidator(v); err != nil {
 			return &ValidationError{Name: "max_users", err: fmt.Errorf(`ent: validator failed for field "Group.max_users": %w`, err)}
 		}
 	}
@@ -211,7 +211,7 @@ func (_c *GroupCreate) check() error {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Group.name"`)}
 	}
 	if v, ok := _c.mutation.Name(); ok {
-		if err := group.NameValidator(v); err != nil {
+		if err := entgroup.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Group.name": %w`, err)}
 		}
 	}
@@ -242,38 +242,38 @@ func (_c *GroupCreate) sqlSave(ctx context.Context) (*Group, error) {
 func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Group{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(group.Table, sqlgraph.NewFieldSpec(group.FieldId, field.TypeInt))
+		_spec = sqlgraph.NewCreateSpec(entgroup.Table, sqlgraph.NewFieldSpec(entgroup.FieldId, field.TypeInt))
 	)
 	_spec.OnConflict = _c.conflict
 	if value, ok := _c.mutation.Active(); ok {
-		_spec.SetField(group.FieldActive, field.TypeBool, value)
+		_spec.SetField(entgroup.FieldActive, field.TypeBool, value)
 		_node.Active = value
 	}
 	if value, ok := _c.mutation.Expire(); ok {
-		_spec.SetField(group.FieldExpire, field.TypeTime, value)
+		_spec.SetField(entgroup.FieldExpire, field.TypeTime, value)
 		_node.Expire = value
 	}
 	if value, ok := _c.mutation.GetType(); ok {
-		_spec.SetField(group.FieldType, field.TypeString, value)
+		_spec.SetField(entgroup.FieldType, field.TypeString, value)
 		_node.Type = &value
 	}
 	if value, ok := _c.mutation.MaxUsers(); ok {
-		_spec.SetField(group.FieldMaxUsers, field.TypeInt, value)
+		_spec.SetField(entgroup.FieldMaxUsers, field.TypeInt, value)
 		_node.MaxUsers = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(group.FieldName, field.TypeString, value)
+		_spec.SetField(entgroup.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if nodes := _c.mutation.FilesIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   group.FilesTable,
-			Columns: []string{group.FilesColumn},
+			Table:   entgroup.FilesTable,
+			Columns: []string{entgroup.FilesColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(file.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entfile.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -285,11 +285,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
-			Table:   group.BlockedTable,
-			Columns: []string{group.BlockedColumn},
+			Table:   entgroup.BlockedTable,
+			Columns: []string{entgroup.BlockedColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -301,11 +301,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
-			Table:   group.UsersTable,
-			Columns: group.UsersPrimaryKey,
+			Table:   entgroup.UsersTable,
+			Columns: entgroup.UsersPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(user.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entuser.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -317,11 +317,11 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   group.InfoTable,
-			Columns: []string{group.InfoColumn},
+			Table:   entgroup.InfoTable,
+			Columns: []string{entgroup.InfoColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(groupinfo.FieldId, field.TypeInt),
+				IdSpec: sqlgraph.NewFieldSpec(entgroupinfo.FieldId, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -384,79 +384,79 @@ type (
 
 // SetActive sets the "active" field.
 func (u *GroupUpsert) SetActive(v bool) *GroupUpsert {
-	u.Set(group.FieldActive, v)
+	u.Set(entgroup.FieldActive, v)
 	return u
 }
 
 // UpdateActive sets the "active" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateActive() *GroupUpsert {
-	u.SetExcluded(group.FieldActive)
+	u.SetExcluded(entgroup.FieldActive)
 	return u
 }
 
 // SetExpire sets the "expire" field.
 func (u *GroupUpsert) SetExpire(v time.Time) *GroupUpsert {
-	u.Set(group.FieldExpire, v)
+	u.Set(entgroup.FieldExpire, v)
 	return u
 }
 
 // UpdateExpire sets the "expire" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateExpire() *GroupUpsert {
-	u.SetExcluded(group.FieldExpire)
+	u.SetExcluded(entgroup.FieldExpire)
 	return u
 }
 
 // SetType sets the "type" field.
 func (u *GroupUpsert) SetType(v string) *GroupUpsert {
-	u.Set(group.FieldType, v)
+	u.Set(entgroup.FieldType, v)
 	return u
 }
 
 // UpdateType sets the "type" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateType() *GroupUpsert {
-	u.SetExcluded(group.FieldType)
+	u.SetExcluded(entgroup.FieldType)
 	return u
 }
 
 // ClearType clears the value of the "type" field.
 func (u *GroupUpsert) ClearType() *GroupUpsert {
-	u.SetNull(group.FieldType)
+	u.SetNull(entgroup.FieldType)
 	return u
 }
 
 // SetMaxUsers sets the "max_users" field.
 func (u *GroupUpsert) SetMaxUsers(v int) *GroupUpsert {
-	u.Set(group.FieldMaxUsers, v)
+	u.Set(entgroup.FieldMaxUsers, v)
 	return u
 }
 
 // UpdateMaxUsers sets the "max_users" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateMaxUsers() *GroupUpsert {
-	u.SetExcluded(group.FieldMaxUsers)
+	u.SetExcluded(entgroup.FieldMaxUsers)
 	return u
 }
 
 // AddMaxUsers adds v to the "max_users" field.
 func (u *GroupUpsert) AddMaxUsers(v int) *GroupUpsert {
-	u.Add(group.FieldMaxUsers, v)
+	u.Add(entgroup.FieldMaxUsers, v)
 	return u
 }
 
 // ClearMaxUsers clears the value of the "max_users" field.
 func (u *GroupUpsert) ClearMaxUsers() *GroupUpsert {
-	u.SetNull(group.FieldMaxUsers)
+	u.SetNull(entgroup.FieldMaxUsers)
 	return u
 }
 
 // SetName sets the "name" field.
 func (u *GroupUpsert) SetName(v string) *GroupUpsert {
-	u.Set(group.FieldName, v)
+	u.Set(entgroup.FieldName, v)
 	return u
 }
 
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateName() *GroupUpsert {
-	u.SetExcluded(group.FieldName)
+	u.SetExcluded(entgroup.FieldName)
 	return u
 }
 

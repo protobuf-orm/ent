@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/examples/migration/ent/card"
-	"github.com/protobuf-orm/ent/examples/migration/ent/payment"
+	entcard "github.com/protobuf-orm/ent/examples/migration/ent/card"
+	entpayment "github.com/protobuf-orm/ent/examples/migration/ent/payment"
 )
 
 // Payment is the model entity for the Payment schema.
@@ -27,13 +27,13 @@ type Payment struct {
 	// Amount holds the value of the "amount" field.
 	Amount float64 `json:"amount,omitempty"`
 	// Currency holds the value of the "currency" field.
-	Currency payment.Currency `json:"currency,omitempty"`
+	Currency entpayment.Currency `json:"currency,omitempty"`
 	// Time holds the value of the "time" field.
 	Time time.Time `json:"time,omitempty"`
 	// Description holds the value of the "description" field.
 	Description string `json:"description,omitempty"`
 	// Status holds the value of the "status" field.
-	Status payment.Status `json:"status,omitempty"`
+	Status entpayment.Status `json:"status,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the PaymentQuery when eager-loading is set.
 	Edges        PaymentEdges `json:"edges"`
@@ -55,7 +55,7 @@ func (e PaymentEdges) CardOrErr() (*Card, error) {
 	if e.Card != nil {
 		return e.Card, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: card.Label}
+		return nil, &NotFoundError{label: entcard.Label}
 	}
 	return nil, &NotLoadedError{edge: "card"}
 }
@@ -65,13 +65,13 @@ func (*Payment) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case payment.FieldAmount:
+		case entpayment.FieldAmount:
 			values[i] = new(sql.NullFloat64)
-		case payment.FieldId, payment.FieldCardId:
+		case entpayment.FieldId, entpayment.FieldCardId:
 			values[i] = new(sql.NullInt64)
-		case payment.FieldCurrency, payment.FieldDescription, payment.FieldStatus:
+		case entpayment.FieldCurrency, entpayment.FieldDescription, entpayment.FieldStatus:
 			values[i] = new(sql.NullString)
-		case payment.FieldTime:
+		case entpayment.FieldTime:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -88,47 +88,47 @@ func (_m *Payment) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case payment.FieldId:
+		case entpayment.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case payment.FieldCardId:
+		case entpayment.FieldCardId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field card_id", values[i])
 			} else if value.Valid {
 				_m.CardId = int(value.Int64)
 			}
-		case payment.FieldAmount:
+		case entpayment.FieldAmount:
 			if value, ok := values[i].(*sql.NullFloat64); !ok {
 				return fmt.Errorf("unexpected type %T for field amount", values[i])
 			} else if value.Valid {
 				_m.Amount = value.Float64
 			}
-		case payment.FieldCurrency:
+		case entpayment.FieldCurrency:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field currency", values[i])
 			} else if value.Valid {
-				_m.Currency = payment.Currency(value.String)
+				_m.Currency = entpayment.Currency(value.String)
 			}
-		case payment.FieldTime:
+		case entpayment.FieldTime:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field time", values[i])
 			} else if value.Valid {
 				_m.Time = value.Time
 			}
-		case payment.FieldDescription:
+		case entpayment.FieldDescription:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field description", values[i])
 			} else if value.Valid {
 				_m.Description = value.String
 			}
-		case payment.FieldStatus:
+		case entpayment.FieldStatus:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field status", values[i])
 			} else if value.Valid {
-				_m.Status = payment.Status(value.String)
+				_m.Status = entpayment.Status(value.String)
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])

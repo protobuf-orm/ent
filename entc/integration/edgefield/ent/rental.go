@@ -14,9 +14,9 @@ import (
 
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
-	"github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
+	entcar "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/car"
+	entrental "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/rental"
+	entuser "github.com/protobuf-orm/ent/entc/integration/edgefield/ent/user"
 )
 
 // Rental is the model entity for the Rental schema.
@@ -53,7 +53,7 @@ func (e RentalEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: user.Label}
+		return nil, &NotFoundError{label: entuser.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
 }
@@ -64,7 +64,7 @@ func (e RentalEdges) CarOrErr() (*Car, error) {
 	if e.Car != nil {
 		return e.Car, nil
 	} else if e.loadedTypes[1] {
-		return nil, &NotFoundError{label: car.Label}
+		return nil, &NotFoundError{label: entcar.Label}
 	}
 	return nil, &NotLoadedError{edge: "car"}
 }
@@ -74,11 +74,11 @@ func (*Rental) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case rental.FieldId, rental.FieldUserId:
+		case entrental.FieldId, entrental.FieldUserId:
 			values[i] = new(sql.NullInt64)
-		case rental.FieldDate:
+		case entrental.FieldDate:
 			values[i] = new(sql.NullTime)
-		case rental.FieldCarId:
+		case entrental.FieldCarId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -95,25 +95,25 @@ func (_m *Rental) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case rental.FieldId:
+		case entrental.FieldId:
 			value, ok := values[i].(*sql.NullInt64)
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.Id = int(value.Int64)
-		case rental.FieldDate:
+		case entrental.FieldDate:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date", values[i])
 			} else if value.Valid {
 				_m.Date = value.Time
 			}
-		case rental.FieldUserId:
+		case entrental.FieldUserId:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
 				_m.UserId = int(value.Int64)
 			}
-		case rental.FieldCarId:
+		case entrental.FieldCarId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field car_id", values[i])
 			} else if value != nil {

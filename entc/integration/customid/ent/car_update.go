@@ -13,8 +13,8 @@ import (
 
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
-	"github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
+	entcar "github.com/protobuf-orm/ent/entc/integration/customid/ent/car"
+	entpet "github.com/protobuf-orm/ent/entc/integration/customid/ent/pet"
 	"github.com/protobuf-orm/ent/entc/integration/customid/ent/predicate"
 	"github.com/protobuf-orm/ent/schema/field"
 )
@@ -160,12 +160,12 @@ func (_u *CarUpdate) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *CarUpdate) check() error {
 	if v, ok := _u.mutation.BeforeId(); ok {
-		if err := car.BeforeIdValidator(v); err != nil {
+		if err := entcar.BeforeIdValidator(v); err != nil {
 			return &ValidationError{Name: "before_id", err: fmt.Errorf(`ent: validator failed for field "Car.before_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.AfterId(); ok {
-		if err := car.AfterIdValidator(v); err != nil {
+		if err := entcar.AfterIdValidator(v); err != nil {
 			return &ValidationError{Name: "after_id", err: fmt.Errorf(`ent: validator failed for field "Car.after_id": %w`, err)}
 		}
 	}
@@ -176,7 +176,7 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcar.Table, entcar.Columns, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -185,38 +185,38 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.BeforeId(); ok {
-		_spec.SetField(car.FieldBeforeId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldBeforeId, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedBeforeId(); ok {
-		_spec.AddField(car.FieldBeforeId, field.TypeFloat64, value)
+		_spec.AddField(entcar.FieldBeforeId, field.TypeFloat64, value)
 	}
 	if _u.mutation.BeforeIdCleared() {
-		_spec.ClearField(car.FieldBeforeId, field.TypeFloat64)
+		_spec.ClearField(entcar.FieldBeforeId, field.TypeFloat64)
 	}
 	if value, ok := _u.mutation.AfterId(); ok {
-		_spec.SetField(car.FieldAfterId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldAfterId, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedAfterId(); ok {
-		_spec.AddField(car.FieldAfterId, field.TypeFloat64, value)
+		_spec.AddField(entcar.FieldAfterId, field.TypeFloat64, value)
 	}
 	if _u.mutation.AfterIdCleared() {
-		_spec.ClearField(car.FieldAfterId, field.TypeFloat64)
+		_spec.ClearField(entcar.FieldAfterId, field.TypeFloat64)
 	}
 	if value, ok := _u.mutation.Model(); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, value)
+		_spec.SetField(entcar.FieldModel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldModel); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldModel); ok {
+		_spec.SetField(entcar.FieldModel, field.TypeString, e)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -225,11 +225,11 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -239,7 +239,7 @@ func (_u *CarUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{car.Label}
+			err = &NotFoundError{entcar.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -398,12 +398,12 @@ func (_u *CarUpdateOne) ExecX(ctx context.Context) {
 // check runs all checks and user-defined validators on the builder.
 func (_u *CarUpdateOne) check() error {
 	if v, ok := _u.mutation.BeforeId(); ok {
-		if err := car.BeforeIdValidator(v); err != nil {
+		if err := entcar.BeforeIdValidator(v); err != nil {
 			return &ValidationError{Name: "before_id", err: fmt.Errorf(`ent: validator failed for field "Car.before_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.AfterId(); ok {
-		if err := car.AfterIdValidator(v); err != nil {
+		if err := entcar.AfterIdValidator(v); err != nil {
 			return &ValidationError{Name: "after_id", err: fmt.Errorf(`ent: validator failed for field "Car.after_id": %w`, err)}
 		}
 	}
@@ -414,7 +414,7 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(car.Table, car.Columns, sqlgraph.NewFieldSpec(car.FieldId, field.TypeInt))
+	_spec := sqlgraph.NewUpdateSpec(entcar.Table, entcar.Columns, sqlgraph.NewFieldSpec(entcar.FieldId, field.TypeInt))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Car.id" for update`)}
@@ -422,12 +422,12 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, car.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entcar.FieldId)
 		for _, f := range fields {
-			if !car.ValidColumn(f) {
+			if !entcar.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != car.FieldId {
+			if f != entcar.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -440,38 +440,38 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 		}
 	}
 	if value, ok := _u.mutation.BeforeId(); ok {
-		_spec.SetField(car.FieldBeforeId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldBeforeId, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedBeforeId(); ok {
-		_spec.AddField(car.FieldBeforeId, field.TypeFloat64, value)
+		_spec.AddField(entcar.FieldBeforeId, field.TypeFloat64, value)
 	}
 	if _u.mutation.BeforeIdCleared() {
-		_spec.ClearField(car.FieldBeforeId, field.TypeFloat64)
+		_spec.ClearField(entcar.FieldBeforeId, field.TypeFloat64)
 	}
 	if value, ok := _u.mutation.AfterId(); ok {
-		_spec.SetField(car.FieldAfterId, field.TypeFloat64, value)
+		_spec.SetField(entcar.FieldAfterId, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedAfterId(); ok {
-		_spec.AddField(car.FieldAfterId, field.TypeFloat64, value)
+		_spec.AddField(entcar.FieldAfterId, field.TypeFloat64, value)
 	}
 	if _u.mutation.AfterIdCleared() {
-		_spec.ClearField(car.FieldAfterId, field.TypeFloat64)
+		_spec.ClearField(entcar.FieldAfterId, field.TypeFloat64)
 	}
 	if value, ok := _u.mutation.Model(); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, value)
+		_spec.SetField(entcar.FieldModel, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(car.FieldModel); ok {
-		_spec.SetField(car.FieldModel, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entcar.FieldModel); ok {
+		_spec.SetField(entcar.FieldModel, field.TypeString, e)
 	}
 	if _u.mutation.OwnerCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
@@ -480,11 +480,11 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
-			Table:   car.OwnerTable,
-			Columns: []string{car.OwnerColumn},
+			Table:   entcar.OwnerTable,
+			Columns: []string{entcar.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(pet.FieldId, field.TypeString),
+				IdSpec: sqlgraph.NewFieldSpec(entpet.FieldId, field.TypeString),
 			},
 		}
 		for _, k := range nodes {
@@ -497,7 +497,7 @@ func (_u *CarUpdateOne) sqlSave(ctx context.Context) (_node *Car, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{car.Label}
+			err = &NotFoundError{entcar.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
