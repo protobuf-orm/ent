@@ -173,6 +173,9 @@ func NewGraph(c *Config, schemas ...*load.Schema) (g *Graph, err error) {
 	for _, t := range g.Nodes {
 		check(t.setupFKs(), "set %q foreign-keys", t.Name)
 	}
+	for _, t := range g.Nodes {
+		check(t.checkMethods(), "check %q method names", t.Name)
+	}
 	for i := range schemas {
 		g.addIndexes(schemas[i])
 	}
