@@ -358,18 +358,12 @@ func TestAbortDuplicateFK(t *testing.T) {
 		}
 		pet = &load.Schema{
 			Name: "Pet",
-			Fields: []*load.Field{
-				{Name: "owner_id", Info: &field.TypeInfo{Type: field.TypeInt}, Nillable: true, Optional: true},
-			},
 			Edges: []*load.Edge{
 				{Name: "owner", Type: "User", RefName: "pets", Inverse: true, Unique: true},
 			},
 		}
 		car = &load.Schema{
 			Name: "Car",
-			Fields: []*load.Field{
-				{Name: "owner_id", Info: &field.TypeInfo{Type: field.TypeInt}, Nillable: true, Optional: true},
-			},
 			Edges: []*load.Edge{
 				{Name: "owner", Type: "User", RefName: "cars", Inverse: true, Unique: true},
 			},

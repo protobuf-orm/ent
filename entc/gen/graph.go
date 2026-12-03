@@ -159,6 +159,18 @@ func (a *Annotations) Set(k string, v any) {
 // NewGraph creates a new Graph for the code generation from the given schema definitions.
 // It fails if one of the schemas is invalid.
 func NewGraph(c *Config, schemas ...*load.Schema) (g *Graph, err error) {
+	if g, err = newGraph(c, schemas...); err != nil {
+		return nil, err
+	}
+	if err := g.checkNames(); err != nil {
+		return nil, fmt.Errorf("entc/gen: %w", err)
+	}
+	return g, nil
+}
+
+// newGraph is NewGraph, but for the names the generated code declares, which
+// it does not check (see checkNames).
+func newGraph(c *Config, schemas ...*load.Schema) (g *Graph, err error) {
 	defer catch(&err)
 	g = &Graph{Config: c, Nodes: make([]*Type, 0, len(schemas)), Schemas: schemas}
 	for i := range schemas {
@@ -172,9 +184,6 @@ func NewGraph(c *Config, schemas ...*load.Schema) (g *Graph, err error) {
 	}
 	for _, t := range g.Nodes {
 		check(t.setupFKs(), "set %q foreign-keys", t.Name)
-	}
-	for _, t := range g.Nodes {
-		check(t.checkMethods(), "check %q method names", t.Name)
 	}
 	for i := range schemas {
 		g.addIndexes(schemas[i])

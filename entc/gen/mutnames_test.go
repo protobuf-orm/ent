@@ -133,14 +133,3 @@ func TestMutationMethods(t *testing.T) {
 		require.True(t, mutMethods[m], "every mutation has %s, and a field may be given a method of that name", m)
 	}
 }
-
-// named is the name of a receiver's type, through its pointer.
-func named(e ast.Expr) string {
-	if s, ok := e.(*ast.StarExpr); ok {
-		e = s.X
-	}
-	if id, ok := e.(*ast.Ident); ok {
-		return id.Name
-	}
-	return ""
-}
