@@ -95,11 +95,11 @@ func TestType_PackageAlias(t *testing.T) {
 	require.Equal(t, "time", tm.PackageDir())
 }
 
-// TestType_checkMethods_edge refuses an edge whose own mutation method is one
+// TestNames_edgeMethods refuses an edge whose own mutation method is one
 // every mutation has. Edges named added and removed are the only ones: their
 // getters are AddedIds and RemovedIds, which the namers do not rename, and the
 // ones the namers do rename never land on such a method.
-func TestType_checkMethods_edge(t *testing.T) {
+func TestNames_edgeMethods(t *testing.T) {
 	for _, tt := range []struct {
 		edge   string
 		unique bool
@@ -114,10 +114,10 @@ func TestType_checkMethods_edge(t *testing.T) {
 			&load.Schema{Name: "Item", Edges: []*load.Edge{{Name: tt.edge, Type: "Peer", Unique: tt.unique}}},
 			&load.Schema{Name: "Peer"},
 		)
-		require.EqualError(t, err, `entc/gen: check "Item" method names: edge "`+tt.edge+`" of schema "Item" conflicts with the mutation method `+tt.method)
+		require.EqualError(t, err, `entc/gen: Item.`+tt.edge+`: its generated `+tt.method+` on item.Mutation meets ent's own `+tt.method+`; name it otherwise`)
 	}
 
-	// Every name an edge's method can be made of, beside those two, compiles.
+	// Every name an edge's method can be made of, beside those two, is taken.
 	var refused []string
 	for m := range mutMethods {
 		for _, rest := range append(trimmed(m), m) {
@@ -127,7 +127,7 @@ func TestType_checkMethods_edge(t *testing.T) {
 					&load.Schema{Name: "Item", Edges: []*load.Edge{{Name: name, Type: "Peer", Unique: unique}}},
 					&load.Schema{Name: "Peer"},
 				)
-				if err != nil && strings.Contains(err.Error(), "method names") {
+				if err != nil {
 					refused = append(refused, name)
 				}
 			}
@@ -150,23 +150,23 @@ func trimmed(m string) (rest []string) {
 	return rest
 }
 
-// TestType_checkMethods_entql refuses a field whose getter is the Filter
-// method entql gives the query and the mutation, with entql on or not: a
-// schema that took it could not turn entql on without renaming the field.
-func TestType_checkMethods_entql(t *testing.T) {
+// TestNames_entqlFilter refuses a field whose getter is the Filter method
+// entql gives the query and the mutation, with entql on or not: a schema that
+// took it could not turn entql on without renaming the field.
+func TestNames_entqlFilter(t *testing.T) {
 	item := func() *load.Schema { return &load.Schema{Name: "Item", Fields: stringFields("filter")} }
 	for _, features := range [][]Feature{{FeatureEntQL}, nil} {
 		require.EqualError(t, namesGraph(features, item()),
-			`entc/gen: check "Item" method names: field "filter" of schema "Item" conflicts with the method Filter that entql generates on the query and the mutation`)
+			`entc/gen: Item.filter: its generated Filter on ItemMutation meets ent's own Filter; name it otherwise`)
 	}
 	require.NoError(t, namesGraph([]Feature{FeatureEntQL}, &load.Schema{Name: "Item", Fields: stringFields("filters", "where_filter")}))
 }
 
-// TestType_checkMethods_old refuses two fields where the old-value getter of
-// one is the getter of the other: name and old_name, and through the namers,
-// which put Get before a getter that every mutation has, field and old_field,
-// and field and get_old_field.
-func TestType_checkMethods_old(t *testing.T) {
+// TestNames_oldValue refuses two fields where the old-value getter of one is
+// the getter of the other: name and old_name, and through the namers, which
+// put Get before a getter that every mutation has, field and old_field, and
+// field and get_old_field.
+func TestNames_oldValue(t *testing.T) {
 	for _, tt := range []struct{ a, b, method string }{
 		{"name", "old_name", "OldName"},
 		{"field", "old_field", "GetOldField"},
@@ -174,7 +174,7 @@ func TestType_checkMethods_old(t *testing.T) {
 	} {
 		for _, fields := range [][]string{{tt.a, tt.b}, {tt.b, tt.a}} {
 			err := namesGraph(nil, &load.Schema{Name: "Item", Fields: stringFields(fields...)})
-			require.EqualError(t, err, `entc/gen: check "Item" method names: field "`+tt.b+`" of schema "Item" conflicts with field "`+tt.a+`": the getter of one and the old-value getter of the other are both `+tt.method)
+			require.EqualError(t, err, `entc/gen: Item.`+fields[1]+`: its generated `+tt.method+` on ItemMutation meets Item.`+fields[0]+`'s `+tt.method+`; name it otherwise`)
 		}
 	}
 	require.NoError(t, namesGraph(nil, &load.Schema{Name: "Item", Fields: stringFields("name", "old", "name_old", "old_names")}))
