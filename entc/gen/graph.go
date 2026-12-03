@@ -233,36 +233,11 @@ func (g *Graph) Gen() error {
 
 // generate is the default Generator implementation.
 func generate(g *Graph) error {
-	var (
-		assets   assets
-		external []GraphTemplate
-	)
+	var external []GraphTemplate
 	templates, external = g.templates()
-	for _, n := range g.Nodes {
-		assets.addDir(filepath.Join(g.Config.Target, n.PackageDir()))
-		for _, tmpl := range Templates {
-			if tmpl.Cond != nil && !tmpl.Cond(n) {
-				continue
-			}
-			b := bytes.NewBuffer(nil)
-			if err := templates.ExecuteTemplate(b, tmpl.Name, n); err != nil {
-				return fmt.Errorf("execute template %q: %w", tmpl.Name, err)
-			}
-			assets.add(filepath.Join(g.Config.Target, tmpl.Format(n)), b.Bytes())
-		}
-	}
-	for _, tmpl := range append(GraphTemplates, external...) {
-		if tmpl.Skip != nil && tmpl.Skip(g) {
-			continue
-		}
-		if dir := filepath.Dir(tmpl.Format); dir != "." {
-			assets.addDir(filepath.Join(g.Config.Target, dir))
-		}
-		b := bytes.NewBuffer(nil)
-		if err := templates.ExecuteTemplate(b, tmpl.Name, g); err != nil {
-			return fmt.Errorf("execute template %q: %w", tmpl.Name, err)
-		}
-		assets.add(filepath.Join(g.Config.Target, tmpl.Format), b.Bytes())
+	assets, err := g.execute(templates, external)
+	if err != nil {
+		return err
 	}
 	for _, f := range allFeatures {
 		if f.cleanup == nil || g.featureEnabled(f) {
@@ -289,6 +264,39 @@ func generate(g *Graph) error {
 	// Because, "goimports" will drop undefined package. Therefore, it
 	// is suspended to the end of the writing.
 	return assets.format()
+}
+
+// execute executes the templates for the graph, and returns the files they
+// write, by path; it writes none.
+func (g *Graph) execute(templates *Template, external []GraphTemplate) (assets, error) {
+	var assets assets
+	for _, n := range g.Nodes {
+		assets.addDir(filepath.Join(g.Config.Target, n.PackageDir()))
+		for _, tmpl := range Templates {
+			if tmpl.Cond != nil && !tmpl.Cond(n) {
+				continue
+			}
+			b := bytes.NewBuffer(nil)
+			if err := templates.ExecuteTemplate(b, tmpl.Name, n); err != nil {
+				return assets, fmt.Errorf("execute template %q: %w", tmpl.Name, err)
+			}
+			assets.add(filepath.Join(g.Config.Target, tmpl.Format(n)), b.Bytes())
+		}
+	}
+	for _, tmpl := range append(GraphTemplates, external...) {
+		if tmpl.Skip != nil && tmpl.Skip(g) {
+			continue
+		}
+		if dir := filepath.Dir(tmpl.Format); dir != "." {
+			assets.addDir(filepath.Join(g.Config.Target, dir))
+		}
+		b := bytes.NewBuffer(nil)
+		if err := templates.ExecuteTemplate(b, tmpl.Name, g); err != nil {
+			return assets, fmt.Errorf("execute template %q: %w", tmpl.Name, err)
+		}
+		assets.add(filepath.Join(g.Config.Target, tmpl.Format), b.Bytes())
+	}
+	return assets, nil
 }
 
 // addNode creates a new Type/Node/Ent to the graph.
